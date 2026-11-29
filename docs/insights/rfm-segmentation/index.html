@@ -71,8 +71,46 @@ footer{border-top:1px solid var(--line);padding:27px 0 38px;color:var(--muted);f
 <div class="share"><a class="primary" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fnurmithu.github.io%2FNurMithu%2Finsights%2Frfm-segmentation%2F" target="_blank" rel="noopener">Share on LinkedIn ↗</a><a href="../">Explore more insights</a></div>
 <section class="cta"><div class="category" style="color:#9dd9e5">Put the insight to work</div><h2>Have a customer growth question?</h2><p>Let's discuss the decision you need to make, the data you already have and the analysis that could help.</p><a class="primary" href="../../#consultation">Book a free 30-minute call ↗</a></section>
 <div class="related"><div class="category">Keep exploring</div><a href="../cohort-retention/">Your repeat-purchase rate is hiding the real retention story ↗</a><a href="../ltv-cac/">LTV:CAC is not a strategy: build a customer value view ↗</a></div>
+<section id="sql-workflow">
+<h2>SQL workflow: build a customer-level RFM table</h2>
+<p>The query below creates one row per customer, calculates recency, frequency and monetary value, then assigns quintile scores. It assumes one row per order in <code>dbo.Orders</code> and that net revenue is already adjusted for discounts and refunds. If contribution margin is available, use it instead of revenue for a profitability-oriented monetary score.</p>
+<div class="formula">Assumed fields: CustomerID, OrderID, OrderDate, OrderStatus, NetRevenue</div>
+<pre><code>DECLARE @AsOfDate date = '2026-11-29';
+DECLARE @WindowStart date = DATEADD(day, -365, @AsOfDate);
+
+WITH customer_metrics AS (
+    SELECT
+        CustomerID,
+        DATEDIFF(day, MAX(OrderDate), @AsOfDate) AS RecencyDays,
+        COUNT(DISTINCT OrderID) AS Frequency,
+        SUM(NetRevenue) AS MonetaryValue
+    FROM dbo.Orders
+    WHERE OrderDate &gt;= @WindowStart
+      AND OrderDate &lt; @AsOfDate
+      AND OrderStatus IN ('Paid', 'Fulfilled', 'Completed')
+      AND CustomerID IS NOT NULL
+    GROUP BY CustomerID
+),
+scored AS (
+    SELECT *,
+        NTILE(5) OVER (ORDER BY RecencyDays DESC) AS R_Score,
+        NTILE(5) OVER (ORDER BY Frequency ASC) AS F_Score,
+        NTILE(5) OVER (ORDER BY MonetaryValue ASC) AS M_Score
+    FROM customer_metrics
+)
+SELECT CustomerID, RecencyDays, Frequency, MonetaryValue,
+       R_Score, F_Score, M_Score,
+       CONCAT(R_Score, F_Score, M_Score) AS RFM_Code
+FROM scored
+ORDER BY R_Score DESC, F_Score DESC, M_Score DESC;</code></pre>
+<div class="note"><strong>Scoring direction:</strong> a higher R score means more recent because the oldest recency values are assigned to the lowest bucket; higher F and M scores mean more frequent and higher-spending customers. Confirm bucket direction with a small sample before activating segments.</div>
+<h3>Turn scores into a campaign decision</h3>
+<ul><li><strong>High R, high F, high M:</strong> protect the relationship with service, early access and relevant product discovery. Avoid unnecessary blanket discounts.</li><li><strong>Low R, high F or M:</strong> investigate lapsed valuable customers and test a targeted win-back message.</li><li><strong>High R, low F:</strong> improve onboarding and product education before assuming the customer is loyal.</li></ul>
+<p>RFM is a descriptive prioritization tool, not a churn probability or proof that a campaign will work. Validate segment size, purchase cadence, consent and incremental outcomes before sending messages.</p>
+</section>
 </article>
-<aside class="toc"><strong>In this article</strong><a href="#rfm">What RFM measures</a><a href="#build">Build the scores</a><a href="#segments">Create useful groups</a><a href="#limits">Know the limitations</a><a href="#activate">Move from segments to action</a></aside>
+<aside class="toc"><strong>In this article</strong><a href="#rfm">What RFM measures</a><a href="#build">Build the scores</a><a href="#segments">Create useful groups</a><a href="#limits">Know the limitations</a><a href="#activate">Move from segments to action</a><a href="#sql-workflow">SQL workflow</a>
+</aside>
 </main>
 <footer class="shell"><span>© 2026 Nur-A-Alam · Customer &amp; Growth Analytics</span><span><a href="../../">Portfolio</a> · <a href="../">Insights</a> · <a href="../../#consultation">Contact</a></span></footer>
 </body></html>
