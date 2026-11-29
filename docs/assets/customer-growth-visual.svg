@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 620" role="img" aria-labelledby="title desc">
+<title id="title">Customer growth analytics journey</title>
+<desc id="desc">An abstract analytical flow from acquisition through customer value and retention to growth.</desc>
+<defs>
+  <linearGradient id="flow" x1="0" x2="1">
+    <stop offset="0" stop-color="#10252a"/>
+    <stop offset=".48" stop-color="#0c7d84"/>
+    <stop offset="1" stop-color="#4aa9aa"/>
+  </linearGradient>
+  <linearGradient id="gold" x1="0" x2="1">
+    <stop offset="0" stop-color="#c39148" stop-opacity=".15"/>
+    <stop offset="1" stop-color="#c39148" stop-opacity=".7"/>
+  </linearGradient>
+  <linearGradient id="coral" x1="0" x2="1">
+    <stop offset="0" stop-color="#e85c49" stop-opacity=".08"/>
+    <stop offset="1" stop-color="#e85c49" stop-opacity=".55"/>
+  </linearGradient>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+    <feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#10252a" flood-opacity=".10"/>
+  </filter>
+  <pattern id="grid" width="56" height="56" patternUnits="userSpaceOnUse">
+    <path d="M56 0H0V56" fill="none" stroke="#10252a" stroke-opacity=".055"/>
+  </pattern>
+</defs>
+<rect width="1600" height="620" rx="28" fill="#fbfaf7"/>
+<rect x="18" y="18" width="1564" height="584" rx="24" fill="url(#grid)"/>
+<path d="M80 420 C270 390 330 250 510 285 S760 440 930 330 S1160 170 1510 105" fill="none" stroke="#0c7d84" stroke-opacity=".10" stroke-width="92" stroke-linecap="round"/>
+<path d="M80 420 C270 390 330 250 510 285 S760 440 930 330 S1160 170 1510 105" fill="none" stroke="url(#flow)" stroke-width="24" stroke-linecap="round" filter="url(#shadow)"/>
+<path d="M80 420 C270 390 330 250 510 285 S760 440 930 330 S1160 170 1510 105" fill="none" stroke="#fff" stroke-opacity=".72" stroke-width="2" stroke-dasharray="2 16" stroke-linecap="round"/>
+<path d="M90 505 C320 470 440 500 640 450 S980 390 1190 310 S1370 240 1515 220" fill="none" stroke="url(#gold)" stroke-width="5" stroke-linecap="round"/>
+<path d="M90 545 C310 525 500 535 690 510 S1000 470 1190 420 S1380 365 1515 350" fill="none" stroke="url(#coral)" stroke-width="4" stroke-linecap="round"/>
+<g fill="#fff" stroke="#0c7d84" stroke-width="4">
+  <circle cx="210" cy="392" r="13"/><circle cx="510" cy="285" r="13"/><circle cx="780" cy="395" r="13"/><circle cx="1045" cy="270" r="13"/><circle cx="1280" cy="185" r="13"/>
+</g>
+<g fill="#10252a" font-family="Arial, Helvetica, sans-serif" font-weight="700">
+  <text x="150" y="105" font-size="16" letter-spacing="3">CUSTOMER JOURNEY / ANALYTICS LAYER</text>
+  <text x="150" y="150" font-size="38">From acquisition to lasting value.</text>
+</g>
+<g font-family="Arial, Helvetica, sans-serif">
+  <g transform="translate(128 355)">
+    <circle r="32" fill="#10252a"/><path d="M-13-8h22l4 17h-25zM-7-8l-3-7h-8" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="-7" cy="15" r="3" fill="#fff"/><circle cx="9" cy="15" r="3" fill="#fff"/>
+    <text x="-4" y="70" fill="#657377" font-size="14" font-weight="700">ACQUIRE</text>
+  </g>
+  <g transform="translate(510 285)">
+    <circle r="32" fill="#0c7d84"/><path d="M-15 10V-4M-5 10V-12M5 10V0M15 10V-18" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+    <text x="-22" y="70" fill="#657377" font-size="14" font-weight="700">UNDERSTAND</text>
+  </g>
+  <g transform="translate(780 395)">
+    <circle r="32" fill="#10252a"/><path d="M-14 0l9 9 19-21" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="-13" y="70" fill="#657377" font-size="14" font-weight="700">RETAIN</text>
+  </g>
+  <g transform="translate(1045 270)">
+    <circle r="32" fill="#0c7d84"/><path d="M-15 8C-4-8 4 10 15-10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M11-11h6v6" fill="none" stroke="#fff" stroke-width="3"/>
+    <text x="-34" y="70" fill="#657377" font-size="14" font-weight="700">VALUE</text>
+  </g>
+  <g transform="translate(1280 185)">
+    <circle r="32" fill="#c39148"/><path d="M-14 12V-3M-4 12V-10M6 12V-18M16 12V-25" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+    <text x="-38" y="70" fill="#657377" font-size="14" font-weight="700">GROWTH</text>
+  </g>
+</g>
+<g opacity=".7">
+  <rect x="1040" y="430" width="300" height="86" rx="14" fill="#fff" stroke="#10252a" stroke-opacity=".10"/>
+  <text x="1065" y="457" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" letter-spacing="2" fill="#0c7d84">DECISION SIGNALS</text>
+  <path d="M1065 480h180" stroke="#10252a" stroke-opacity=".10" stroke-width="6" stroke-linecap="round"/>
+  <path d="M1065 480h143" stroke="#0c7d84" stroke-width="6" stroke-linecap="round"/>
+  <path d="M1065 495h180" stroke="#10252a" stroke-opacity=".10" stroke-width="6" stroke-linecap="round"/>
+  <path d="M1065 495h111" stroke="#c39148" stroke-width="6" stroke-linecap="round"/>
+</g>
+</svg>
