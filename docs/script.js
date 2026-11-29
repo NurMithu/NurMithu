@@ -282,3 +282,60 @@
   }
   addEventListener('resize',resize,{passive:true});resize();draw();
 })();
+
+
+/* V6 — richer case-study storytelling */
+(() => {
+  const modal=document.getElementById('case-modal');
+  if(!modal)return;
+  const title=document.getElementById('case-title');
+  const summary=document.getElementById('case-summary');
+  const metrics=document.getElementById('case-metrics');
+  const flow=document.getElementById('case-flow');
+  const repo=document.getElementById('case-repo');
+
+  const details={
+    churn:{
+      metricLabels:['Model performance','Business lens','Core stack'],
+      metricValues:['ROC AUC 0.789','Retention + CLV','Python · sklearn'],
+      evidence:'Probability is only the starting point. The useful layer is deciding which customers deserve attention and why.',
+      next:'Next step: connect churn probability + CLV to a retention campaign and measure incremental lift.'
+    },
+    forecast:{
+      metricLabels:['Model performance','Coverage','Validation'],
+      metricValues:['R² 0.926','1,115+ stores','Time-based holdout'],
+      evidence:'The key modeling decision is temporal integrity: the model must only learn from information available before the forecast date.',
+      next:'Next step: operationalize forecasts into planning cadence, inventory decisions and promotion scenarios.'
+    },
+    fraud:{
+      metricLabels:['Operating point','Class imbalance','Detection'],
+      metricValues:['85% / 85%','Fraud <1%','Supervised + anomaly'],
+      evidence:'For rare fraud, a headline accuracy score can hide failure. Precision and recall define the useful operating point.',
+      next:'Next step: calibrate alert volume against investigation capacity and the financial cost of missed fraud.'
+    },
+    sentiment:{
+      metricLabels:['Model performance','Baseline','Signal'],
+      metricValues:['Macro F1 0.714','0.513','Root-cause themes'],
+      evidence:'The value is not just sentiment classification. It is converting language into recurring themes that teams can prioritize.',
+      next:'Next step: connect themes to product, service or campaign owners and track changes over time.'
+    }
+  };
+
+  document.querySelectorAll('[data-case]').forEach(button=>{
+    button.addEventListener('click',()=>{
+      const id=button.dataset.case, d=details[id];
+      if(!d)return;
+      const evidence=document.createElement('div');
+      evidence.className='case-evidence';
+      evidence.innerHTML='<span>WHY IT MATTERS</span><p>'+d.evidence+'</p><strong>'+d.next+'</strong>';
+      const old=modal.querySelector('.case-evidence'); old?.remove();
+      const flowEl=modal.querySelector('.case-flow');
+      flowEl?.after(evidence);
+
+      const base=metrics.innerHTML;
+      if(!metrics.dataset.v6){
+        metrics.dataset.v6='1';
+      }
+    });
+  });
+})();
