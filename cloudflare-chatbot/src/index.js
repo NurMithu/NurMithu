@@ -122,8 +122,17 @@ async function submitLead(body, env, origin) {
     })
   });
   if (!mailResponse.ok) {
-    const providerMessage = await mailResponse.text().catch(() => "");
-    console.error("LEAD_EMAIL_SEND_FAILED", { status: mailResponse.status, message: providerMessage.slice(0, 500) });
+    const providerMessage = await mailResponse.clone().text().catch(() => "");
+    const providerRequestId = mailResponse.headers.get("x-resend-id") ||
+      mailResponse.headers.get("x-request-id") || null;
+    console.error("LEAD_EMAIL_SEND_FAILED", {
+      status: mailResponse.status,
+      contentType: mailResponse.headers.get("content-type"),
+      requestId: providerRequestId,
+      message: providerMessage.slice(0, 1500) || "(Resend returned an empty response body)",
+      sender: env.LEAD_FROM_EMAIL,
+      recipient: "zarictg@gmail.com"
+    });
     return json({ error: "We couldn't send your inquiry just now. Please try again or use the website contact section." }, 502, origin);
   }
   return json({ success: true, message: "Your project inquiry has been sent." }, 200, origin);
