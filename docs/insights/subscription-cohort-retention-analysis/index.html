@@ -67,9 +67,9 @@ SELECT x.cohort_month, x.month_number,
        SUM(x.is_active) AS active_subscribers,
        CAST(SUM(x.is_active) * 1.0 / MAX(c.cohort_size) AS decimal(8,4))
            AS subscriber_retention,
-       SUM(CASE WHEN x.is_active=1 THEN x.recurring_net_amount ELSE 0 END)
+       SUM(CASE WHEN x.is_active=1 THEN x.monthly_recurring_revenue ELSE 0 END)
            AS monthly_recurring_revenue,
-       SUM(CASE WHEN x.is_active=1 THEN x.recurring_contribution ELSE 0 END)
+       SUM(CASE WHEN x.is_active=1 THEN x.monthly_contribution ELSE 0 END)
            AS monthly_contribution
 FROM snapshots x
 JOIN cohort_sizes c ON c.cohort_month=x.cohort_month
