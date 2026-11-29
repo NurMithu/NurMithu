@@ -107,6 +107,7 @@ customer_activity_months AS (
     FROM dbo.Orders
     WHERE OrderStatus = 'Completed'
       AND CustomerID IS NOT NULL
+      AND CAST(OrderDate AS date) <= @AsOfDate
 ),
 month_offsets AS (
     SELECT MonthOffset

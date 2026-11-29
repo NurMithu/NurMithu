@@ -85,6 +85,7 @@ footer{border-top:1px solid var(--line);padding:27px 0 38px;color:var(--muted);f
 <p>This template assumes <code>dbo.Customers(CustomerID, AcquisitionChannel)</code>, <code>dbo.Orders(OrderID, CustomerID, OrderDate, OrderStatus)</code>, <code>dbo.OrderItems(OrderID, Quantity, UnitPrice, UnitCost, DiscountAmount)</code> and <code>dbo.MarketingSpendMonthly(SpendMonth, AcquisitionChannel, AcquisitionSpend)</code>. It treats <code>UnitPrice</code> as the pre-discount selling price and <code>DiscountAmount</code> as the line-level discount. Adapt the names and cost definitions to your warehouse.</p>
 <pre><code>DECLARE @CohortStart date = '2025-01-01';
 DECLARE @CohortEnd   date = '2026-01-01';
+DECLARE @AsOfDate    date = '2026-11-29';
 
 WITH valid_orders AS (
     SELECT
@@ -114,6 +115,7 @@ customer_cohorts AS (
       ON c.CustomerID = f.CustomerID
     WHERE f.FirstOrderDate &gt;= @CohortStart
       AND f.FirstOrderDate &lt;  @CohortEnd
+      AND DATEADD(day, 180, f.FirstOrderDate) &lt;= @AsOfDate
 ),
 customer_contribution AS (
     SELECT

@@ -78,6 +78,7 @@ WITH sequenced_orders AS (
     FROM dbo.Orders
     WHERE OrderStatus = 'Completed'
       AND CustomerID IS NOT NULL
+      AND CAST(OrderDate AS date) <= @AsOfDate
 ),
 first_and_second_order AS (
     SELECT
