@@ -1,40 +1,47 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 700" role="img" aria-labelledby="title desc">
-<title id="title">Retention pattern visual</title>
-<desc id="desc">Abstract cohort retention curves showing how customer behavior changes over time.</desc>
-<defs>
-  <pattern id="grid" width="52" height="52" patternUnits="userSpaceOnUse"><path d="M52 0H0V52" fill="none" stroke="#10252a" stroke-opacity=".055"/></pattern>
-  <linearGradient id="teal" x1="0" x2="1"><stop stop-color="#10252a"/><stop offset=".65" stop-color="#0c7d84"/><stop offset="1" stop-color="#6aada8"/></linearGradient>
-  <linearGradient id="gold" x1="0" x2="1"><stop stop-color="#c39148" stop-opacity=".15"/><stop offset="1" stop-color="#c39148" stop-opacity=".75"/></linearGradient>
-</defs>
-<rect width="1600" height="700" rx="30" fill="#fbfaf7"/>
-<rect x="20" y="20" width="1560" height="660" rx="26" fill="url(#grid)"/>
-<text x="88" y="100" fill="#0c7d84" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="700" letter-spacing="3">RETENTION / COHORT PATTERN</text>
-<text x="88" y="146" fill="#10252a" font-family="Arial,Helvetica,sans-serif" font-size="40" font-weight="700">Retention is a pattern, not a single metric.</text>
-
-<g transform="translate(88 205)">
-  <rect width="1424" height="360" rx="24" fill="#fff" stroke="#10252a" stroke-opacity=".10"/>
-  <g stroke="#10252a" stroke-opacity=".09" stroke-width="1">
-    <path d="M90 55V310M90 310H1360"/>
-    <path d="M90 245H1360M90 180H1360M90 115H1360"/>
-  </g>
-  <g fill="#7b8787" font-family="Arial,Helvetica,sans-serif" font-size="12">
-    <text x="90" y="340">TIME / PURCHASE CYCLES</text>
-    <text x="22" y="62">HIGH</text><text x="25" y="316">LOW</text>
-  </g>
-  <path d="M90 84 C230 105 300 150 420 165 S650 188 790 212 S1050 235 1360 260" fill="none" stroke="url(#teal)" stroke-width="9" stroke-linecap="round"/>
-  <path d="M90 112 C230 130 340 175 470 185 S700 205 850 236 S1090 270 1360 294" fill="none" stroke="#7ea7a4" stroke-width="6" stroke-linecap="round" opacity=".85"/>
-  <path d="M90 145 C240 162 340 208 500 224 S760 250 920 273 S1130 302 1360 316" fill="none" stroke="url(#gold)" stroke-width="5" stroke-linecap="round"/>
-  <path d="M90 75 C260 120 360 128 520 145 S760 174 900 205 S1150 238 1360 248" fill="none" stroke="#e85c49" stroke-width="3" stroke-linecap="round" opacity=".75"/>
-  <g fill="#fff" stroke="#0c7d84" stroke-width="4">
-    <circle cx="420" cy="165" r="9"/><circle cx="790" cy="212" r="9"/><circle cx="1050" cy="235" r="9"/><circle cx="1360" cy="260" r="9"/>
-  </g>
-  <g font-family="Arial,Helvetica,sans-serif">
-    <rect x="1010" y="70" width="292" height="92" rx="16" fill="#f1f6f5"/>
-    <text x="1035" y="98" fill="#0c7d84" font-size="11" font-weight="700" letter-spacing="2">WHAT TO LOOK FOR</text>
-    <text x="1035" y="125" fill="#10252a" font-size="15" font-weight="700">Repeat behavior · cohort shape</text>
-    <text x="1035" y="147" fill="#657377" font-size="12">Where value persists or leaks away.</text>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 700" role="img" aria-labelledby="t d">
+<title id="t">Customer retention cohort analysis</title><desc id="d">A conceptual cohort retention heatmap and repeat-purchase curve used to identify retention leakage and durable customer value.</desc>
+<defs><pattern id="g" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#173136" stroke-opacity=".045"/></pattern><linearGradient id="curve" x1="0" x2="1"><stop stop-color="#173136"/><stop offset=".65" stop-color="#176b68"/><stop offset="1" stop-color="#b58a52"/></linearGradient></defs>
+<rect width="1600" height="700" rx="30" fill="#f8f6f1"/><rect x="18" y="18" width="1564" height="664" rx="26" fill="url(#g)"/>
+<text x="88" y="98" font-family="Arial,sans-serif" font-size="14" font-weight="700" letter-spacing="3" fill="#176b68">RETENTION / COHORT ANALYSIS</text>
+<text x="88" y="144" font-family="Arial,sans-serif" font-size="38" font-weight="700" fill="#173136">Find where repeat behavior strengthens or leaks.</text>
+<text x="88" y="174" font-family="Arial,sans-serif" font-size="15" fill="#687678">Cohorts make retention differences visible across acquisition periods and purchase cycles.</text>
+<g font-family="Arial,sans-serif">
+<g transform="translate(88 220)">
+<rect width="860" height="360" rx="22" fill="#fff" stroke="#173136" stroke-opacity=".11"/>
+<text x="28" y="40" font-size="11" font-weight="700" letter-spacing="2" fill="#8a9496">COHORT RETENTION HEATMAP / CONCEPTUAL</text>
+<g transform="translate(28 70)">
+<text x="0" y="24" font-size="10" font-weight="700" fill="#8a9496">COHORT</text>
+<g fill="#687678" font-size="10"><text x="115" y="24">M0</text><text x="177" y="24">M1</text><text x="239" y="24">M2</text><text x="301" y="24">M3</text><text x="363" y="24">M4</text><text x="425" y="24">M5</text><text x="487" y="24">M6</text></g>
+<g font-size="10" fill="#687678">
+<text y="62">JAN</text><text y="98">FEB</text><text y="134">MAR</text><text y="170">APR</text><text y="206">MAY</text><text y="242">JUN</text>
 </g>
-<text x="88" y="625" fill="#7d8989" font-family="Arial,Helvetica,sans-serif" font-size="12">Illustrative analytical pattern · curves are conceptual, not client results.</text>
+<g stroke="#fff" stroke-width="4">
+<g fill="#173136"><rect x="112" y="38" width="48" height="28" rx="6"/><rect x="174" y="38" width="48" height="28" rx="6" fill="#3d6866"/><rect x="236" y="38" width="48" height="28" rx="6" fill="#6f9691"/><rect x="298" y="38" width="48" height="28" rx="6" fill="#a8bbb6"/><rect x="360" y="38" width="48" height="28" rx="6" fill="#d9dfdc"/><rect x="422" y="38" width="48" height="28" rx="6" fill="#e8ece9"/><rect x="484" y="38" width="48" height="28" rx="6" fill="#eef1ee"/>
+<rect x="112" y="74" width="48" height="28" rx="6"/><rect x="174" y="74" width="48" height="28" rx="6" fill="#547c78"/><rect x="236" y="74" width="48" height="28" rx="6" fill="#8ba8a3"/><rect x="298" y="74" width="48" height="28" rx="6" fill="#bdcbc7"/><rect x="360" y="74" width="48" height="28" rx="6" fill="#e2e7e4"/><rect x="422" y="74" width="48" height="28" rx="6" fill="#edf0ed"/>
+<rect x="112" y="110" width="48" height="28" rx="6"/><rect x="174" y="110" width="48" height="28" rx="6" fill="#6b8f8a"/><rect x="236" y="110" width="48" height="28" rx="6" fill="#a4b9b4"/><rect x="298" y="110" width="48" height="28" rx="6" fill="#d0d9d6"/><rect x="360" y="110" width="48" height="28" rx="6" fill="#e7ebe8"/>
+<rect x="112" y="146" width="48" height="28" rx="6"/><rect x="174" y="146" width="48" height="28" rx="6" fill="#3f6d69"/><rect x="236" y="146" width="48" height="28" rx="6" fill="#789d98"/><rect x="298" y="146" width="48" height="28" rx="6" fill="#b6c7c3"/><rect x="360" y="146" width="48" height="28" rx="6" fill="#e0e6e3"/>
+<rect x="112" y="182" width="48" height="28" rx="6"/><rect x="174" y="182" width="48" height="28" rx="6" fill="#648983"/><rect x="236" y="182" width="48" height="28" rx="6" fill="#9bb2ad"/><rect x="298" y="182" width="48" height="28" rx="6" fill="#c7d3cf"/>
+<rect x="112" y="218" width="48" height="28" rx="6"/><rect x="174" y="218" width="48" height="28" rx="6" fill="#4c7773"/><rect x="236" y="218" width="48" height="28" rx="6" fill="#87a6a1"/>
+</g></g>
+<g transform="translate(560 70)">
+<text x="0" y="24" font-size="10" font-weight="700" fill="#8a9496">READING THE PATTERN</text>
+<path d="M0 56h245" stroke="#dfe5e2" stroke-width="8" stroke-linecap="round"/><path d="M0 56h175" stroke="#176b68" stroke-width="8" stroke-linecap="round"/>
+<text x="0" y="85" font-size="12" fill="#536367">stronger repeat behavior</text>
+<path d="M0 124h245" stroke="#dfe5e2" stroke-width="8" stroke-linecap="round"/><path d="M0 124h95" stroke="#c96a59" stroke-width="8" stroke-linecap="round"/>
+<text x="0" y="153" font-size="12" fill="#536367">retention leakage</text>
+<path d="M0 192 C45 175 70 210 110 188 S170 165 245 176" fill="none" stroke="url(#curve)" stroke-width="5" stroke-linecap="round"/>
+<text x="0" y="222" font-size="12" fill="#536367">repeat-purchase signal over time</text>
+</g></g>
+<g transform="translate(992 220)">
+<rect width="520" height="360" rx="22" fill="#173136"/>
+<text x="30" y="42" font-size="11" font-weight="700" letter-spacing="2" fill="#9ecbc6">WHAT THIS CAN INFORM</text>
+<g transform="translate(30 78)">
+<rect width="460" height="68" rx="14" fill="#fff" fill-opacity=".07"/><text x="20" y="27" font-size="10" font-weight="700" fill="#7fc2bb">COHORT QUALITY</text><text x="20" y="50" font-size="15" font-weight="700" fill="#fff">Which acquisition periods retain better?</text>
+<rect y="84" width="460" height="68" rx="14" fill="#fff" fill-opacity=".07"/><text x="20" y="111" font-size="10" font-weight="700" fill="#d7b37a">CUSTOMER VALUE</text><text x="20" y="134" font-size="15" font-weight="700" fill="#fff">Where does repeat value compound?</text>
+<rect y="168" width="460" height="68" rx="14" fill="#fff" fill-opacity=".07"/><text x="20" y="195" font-size="10" font-weight="700" fill="#e6a69b">RETENTION ACTION</text><text x="20" y="218" font-size="15" font-weight="700" fill="#fff">Which customers need attention first?</text>
+</g>
+</g>
+</g>
+<text x="88" y="625" font-family="Arial,sans-serif" font-size="12" fill="#7d8989">Illustrative cohort pattern · values are conceptual, not client results.</text>
 </svg>
