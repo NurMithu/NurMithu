@@ -3113,30 +3113,34 @@ html body{
 
 
 <style>
-.xmart-testimonial{position:relative;display:grid;grid-template-columns:minmax(280px,.82fr) minmax(0,1.18fr);gap:clamp(24px,4vw,54px);align-items:center;margin:clamp(54px,7vw,92px) auto;padding:clamp(20px,3vw,34px);max-width:1180px;border:1px solid rgba(23,49,54,.12);border-radius:24px;background:linear-gradient(125deg,#f7f7f1 0%,#eef4f0 100%);box-shadow:0 18px 48px rgba(23,49,54,.06);overflow:hidden}
-.xmart-testimonial:before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:linear-gradient(180deg,#d5b77e,#176b68)}
-.xmart-photo-wrap{position:relative;min-height:360px;height:100%;max-height:440px;border-radius:17px;overflow:hidden;background:#e8eeeb}
-.xmart-photo{display:block;width:100%;height:100%;min-height:360px;max-height:440px;object-fit:cover;object-position:center 34%;filter:saturate(.88);transition:transform .7s cubic-bezier(.2,.7,.2,1)}
-.xmart-photo-wrap:hover .xmart-photo{transform:scale(1.025)}
-.xmart-photo-caption{position:absolute;left:15px;bottom:15px;padding:9px 12px;border:1px solid rgba(255,255,255,.35);border-radius:10px;background:rgba(17,49,54,.83);color:#fff;font-size:10px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;backdrop-filter:blur(8px)}
-.xmart-quote{position:relative;z-index:1;padding:8px 8px 8px 0}
-.xmart-brand{display:flex;align-items:center;gap:10px;margin-bottom:22px;color:#176b68;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
-.xmart-brand-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#173136;color:#e7c995;font-size:16px;font-weight:800;letter-spacing:-.06em}
-.xmart-quote-mark{display:block;margin-bottom:5px;color:#c29b60;font-family:Georgia,serif;font-size:62px;line-height:.7}
-.xmart-quote blockquote{margin:0;color:#173136;font-size:clamp(19px,2.2vw,27px);font-weight:500;line-height:1.48;letter-spacing:-.025em}
-.xmart-quote blockquote strong{color:#176b68;font-weight:750}
-.xmart-quote-footer{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:25px;padding-top:18px;border-top:1px solid rgba(23,49,54,.16)}
-.xmart-client{display:flex;align-items:center;gap:12px}
-.xmart-client-mark{display:grid;place-items:center;width:42px;height:42px;border:1px solid rgba(23,107,104,.22);border-radius:50%;background:#e2eee8;color:#176b68;font-size:12px;font-weight:800}
-.xmart-client b{display:block;color:#173136;font-size:14px}
-.xmart-client span{display:block;margin-top:3px;color:#71807b;font-size:11px}
-.xmart-sample-note{max-width:180px;color:#85918b;font-size:9px;line-height:1.45;text-align:right}
-@media(max-width:720px){.xmart-testimonial{grid-template-columns:1fr;gap:20px;margin:48px 14px;padding:15px;border-radius:18px}.xmart-photo-wrap,.xmart-photo{min-height:280px;max-height:340px}.xmart-photo{object-position:center 30%}.xmart-quote{padding:4px 5px 8px}.xmart-brand{margin-bottom:18px}.xmart-quote blockquote{font-size:20px}.xmart-quote-footer{align-items:flex-start;flex-direction:column}.xmart-sample-note{max-width:none;text-align:left}}
+/* XMart testimonial — refined to match the site's deep-teal, ivory and muted-gold palette */
+.xmart-testimonial{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(280px,.78fr) minmax(0,1.22fr);gap:0;align-items:stretch;max-width:1160px;margin:clamp(48px,6vw,78px) auto;padding:10px;border:1px solid rgba(23,49,54,.13);border-radius:26px;background:#f5f5ef;box-shadow:0 22px 60px rgba(23,49,54,.11);overflow:hidden}
+.xmart-photo-wrap{position:relative;min-height:410px;max-height:470px;border-radius:19px;overflow:hidden;background:#dfe8e3}
+.xmart-photo{display:block;width:100%;height:100%;min-height:410px;max-height:470px;object-fit:cover;object-position:center 32%;filter:saturate(.9) contrast(1.015);transition:transform .75s cubic-bezier(.2,.7,.2,1)}
+.xmart-photo-wrap:hover .xmart-photo{transform:scale(1.035)}
+.xmart-photo-wrap:after{content:"";position:absolute;inset:48% 0 0;background:linear-gradient(180deg,transparent,rgba(13,39,42,.62));pointer-events:none}
+.xmart-photo-caption{position:absolute;z-index:1;left:17px;bottom:17px;padding:9px 12px;border:1px solid rgba(255,255,255,.24);border-radius:999px;background:rgba(19,48,49,.82);color:#fff;font-size:9px;font-weight:750;letter-spacing:.14em;text-transform:uppercase;backdrop-filter:blur(10px)}
+.xmart-quote{position:relative;display:flex;flex-direction:column;justify-content:center;min-width:0;margin:0 0 0 10px;padding:clamp(28px,4vw,52px);border-radius:19px;background:linear-gradient(145deg,#193b3d 0%,#112d31 100%);color:#f8f6ee;overflow:hidden}
+.xmart-quote:before{content:"";position:absolute;top:0;right:0;width:190px;height:190px;border:1px solid rgba(221,190,133,.12);border-radius:50%;transform:translate(38%,-42%);pointer-events:none}
+.xmart-quote:after{content:"";position:absolute;right:45px;bottom:-95px;width:210px;height:210px;border:1px solid rgba(221,190,133,.09);border-radius:50%;pointer-events:none}
+.xmart-brand{position:relative;z-index:1;display:flex;align-items:center;gap:11px;margin:0 0 30px;color:#d9c18f;font-size:10px;font-weight:800;letter-spacing:.17em;text-transform:uppercase}
+.xmart-brand-mark{display:grid;place-items:center;width:36px;height:36px;border:1px solid rgba(221,190,133,.4);border-radius:11px;background:rgba(221,190,133,.1);color:#e7cf9c;font-size:16px;font-weight:850;letter-spacing:-.06em}
+.xmart-quote-mark{position:relative;z-index:1;display:block;margin:0 0 12px;color:#d9bd83;font-family:Georgia,serif;font-size:66px;line-height:.55}
+.xmart-quote blockquote{position:relative;z-index:1;max-width:650px;margin:0;color:#f7f5ed;font-size:clamp(19px,2.15vw,26px);font-weight:450;line-height:1.52;letter-spacing:-.024em}
+.xmart-quote blockquote strong{color:#e4c98f;font-weight:700}
+.xmart-quote-footer{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:30px;padding-top:20px;border-top:1px solid rgba(239,237,224,.17)}
+.xmart-client{display:flex;align-items:center;gap:12px;flex:0 0 auto}
+.xmart-client-mark{display:grid;place-items:center;width:43px;height:43px;border:1px solid rgba(221,190,133,.38);border-radius:50%;background:rgba(221,190,133,.1);color:#e5cb95;font-size:12px;font-weight:850}
+.xmart-client b{display:block;color:#fff;font-size:13px;font-weight:750;letter-spacing:.01em}
+.xmart-client span{display:block;margin-top:4px;color:#c0ccc4;font-size:10px;letter-spacing:.02em}
+.xmart-sample-note{max-width:205px;color:#aebdb5;font-size:9px;line-height:1.55;text-align:right}
+@media(max-width:760px){.xmart-testimonial{grid-template-columns:1fr;gap:0;margin:44px 14px;padding:8px;border-radius:21px}.xmart-photo-wrap{min-height:300px;max-height:360px;border-radius:15px}.xmart-photo{min-height:300px;max-height:360px;object-position:center 29%}.xmart-quote{margin:8px 0 0;padding:28px 23px 25px;border-radius:15px}.xmart-brand{margin-bottom:26px}.xmart-quote blockquote{font-size:20px;line-height:1.5}.xmart-quote-footer{align-items:flex-start;flex-direction:column;gap:14px;margin-top:24px}.xmart-sample-note{max-width:none;text-align:left}}
+@media(max-width:390px){.xmart-quote{padding:25px 19px 22px}.xmart-quote blockquote{font-size:18px}.xmart-photo-wrap,.xmart-photo{min-height:270px;max-height:320px}}
 @media(prefers-reduced-motion:reduce){.xmart-photo{transition:none}}
 </style>
 <section class="xmart-testimonial rv" id="xmart-testimonial" aria-labelledby="xmart-testimonial-title">
   <div class="xmart-photo-wrap">
-    <img class="xmart-photo" src="https://images.pexels.com/photos/7580821/pexels-photo-7580821.jpeg?cs=srgb&amp;dl=pexels-rdne-7580821.jpg&amp;fm=jpg" alt="Professional businesswoman in a navy blazer, photographed in a studio" loading="lazy" decoding="async">
+    <img class="xmart-photo" src="https://images.pexels.com/photos/7580821/pexels-photo-7580821.jpeg?cs=srgb&amp;dl=pexels-rdne-7580821.jpg&amp;fm=jpg" alt="Professional businesswoman in a navy blazer" loading="lazy" decoding="async">
     <span class="xmart-photo-caption">XMart · Customer retention</span>
   </div>
   <div class="xmart-quote">
