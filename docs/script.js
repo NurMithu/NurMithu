@@ -339,3 +339,40 @@
     });
   });
 })();
+
+
+/* V7 — client command center */
+(() => {
+  const modes = {
+    analysis: {i:'01',title:'Find the signal before building the model.',copy:'EDA, statistical analysis, segmentation, experiment design and decision-ready reporting.',tags:['EDA','Statistics','Business insight'],best:'Unclear business questions'},
+    ml: {i:'02',title:'Prove the prediction is useful.',copy:'Baseline-first predictive modeling for churn, forecasting, classification, risk and decision thresholds.',tags:['Baseline','ML','Evaluation'],best:'A decision needs a prediction'},
+    ongoing: {i:'03',title:'Turn analytics into a repeatable system.',copy:'Recurring customer analytics, KPI monitoring, experimentation and reusable Python/SQL workflows.',tags:['Python','SQL','Reporting'],best:'Teams that need an ongoing data partner'}
+  };
+  const tabs=document.querySelectorAll('.command-tab');
+  const setMode=(key)=>{
+    const m=modes[key]; if(!m)return;
+    tabs.forEach(t=>t.classList.toggle('active',t.dataset.mode===key));
+    const set=(id,val)=>{const el=document.getElementById(id);if(el)el.textContent=val};
+    set('command-index',m.i);set('command-title',m.title);set('command-copy',m.copy);set('command-best',m.best);
+    const tags=document.getElementById('command-tags');if(tags)tags.innerHTML=m.tags.map(x=>'<span>'+x+'</span>').join('');
+  };
+  tabs.forEach(t=>t.addEventListener('click',()=>setMode(t.dataset.mode)));
+
+  const copy=document.getElementById('copy-brief');
+  if(copy){
+    copy.addEventListener('click',async()=>{
+      const name=document.getElementById('brief-name')?.value.trim()||'Not provided';
+      const type=document.getElementById('brief-type')?.value||'Not provided';
+      const problem=document.getElementById('brief-problem')?.value.trim()||'Not provided';
+      const brief='PROJECT BRIEF\n\nName: '+name+'\nProject: '+type+'\nProblem: '+problem+'\n\nSent from Nur-A-Alam portfolio.';
+      try{
+        await navigator.clipboard.writeText(brief);
+        const s=document.getElementById('brief-status');if(s)s.textContent='Copied. Paste it into your email or message.';
+        copy.innerHTML='Copied ✓';
+        setTimeout(()=>copy.innerHTML='Copy project brief ↗',1800);
+      }catch(e){
+        const s=document.getElementById('brief-status');if(s)s.textContent='Copy blocked by browser. Select the fields and copy manually.';
+      }
+    });
+  }
+})();
