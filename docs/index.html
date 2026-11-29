@@ -781,20 +781,21 @@ footer{padding:34px 0 26px;font-size:11px}
 .industry-ribbon-set{
   display:flex;
   align-items:center;
+  justify-content:center;
   flex:none;
-  width:100vw;
-  min-width:100vw;
+  width:700px;
+  min-width:700px;
   padding:0;
 }
 .industry-ribbon-art{
   display:block;
-  width:100%;
-  max-width:1280px;
+  width:700px;
+  max-width:90vw;
   height:auto;
-  max-height:190px;
   object-fit:contain;
   flex:none;
   mix-blend-mode:multiply;
+  border-radius:12px;
 }
 .ribbon-logo{
   --logo-tone:var(--a2);
@@ -843,8 +844,8 @@ footer{padding:34px 0 26px;font-size:11px}
 @media(max-width:600px){
   .industry-ribbon{margin:22px 0 8px;padding:14px 0}
   .industry-ribbon-track{animation-duration:34s}
-  .industry-ribbon-set{width:100vw;min-width:100vw}
-  .industry-ribbon-art{max-height:150px}
+  .industry-ribbon-set{width:90vw;min-width:90vw}
+  .industry-ribbon-art{width:90vw;max-width:90vw}
 }
 @media(prefers-reduced-motion:reduce){
   .industry-ribbon-track{animation:none;transform:none}
