@@ -1949,6 +1949,27 @@ nav.top a{
 }
 </style>
 <link rel="stylesheet" href="assets/chatbot.css">
+<style>
+/* Google Translate banner/toolbar: keep the custom language selector,
+   but never allow Google's generated page banner to occupy the page. */
+body > .skiptranslate,
+.goog-te-banner-frame,
+.goog-te-balloon-frame,
+iframe.goog-te-banner-frame{
+  display:none!important;
+  visibility:hidden!important;
+  opacity:0!important;
+  height:0!important;
+  width:0!important;
+  max-height:0!important;
+  max-width:0!important;
+  pointer-events:none!important;
+}
+html,body{
+  top:0!important;
+  margin-top:0!important;
+}
+</style>
 </head>
 <body translate="no" class="notranslate">
 <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c5cff"/><stop offset="1" stop-color="#22d3ee"/></linearGradient><linearGradient id="benchmarkRainbow" gradientUnits="userSpaceOnUse" x1="5" y1="5" x2="95" y2="95"><stop offset="0" stop-color="#f05c79"/><stop offset=".17" stop-color="#f5a34d"/><stop offset=".34" stop-color="#e9cb4c"/><stop offset=".5" stop-color="#43b982"/><stop offset=".67" stop-color="#29b9ca"/><stop offset=".83" stop-color="#527cf0"/><stop offset="1" stop-color="#9562dc"/></linearGradient></defs></svg>
@@ -2938,12 +2959,41 @@ footer{font-size:11px;font-weight:400;letter-spacing:.045em}
   document.head.appendChild(script);
 
   /* Keep the custom UI stable and prevent the Google banner from shifting it. */
-  var observer=new MutationObserver(function(){
+  /* Keep the custom language selector, but remove Google's generated
+     translation banner/toolbar from the page. Google creates this iframe
+     dynamically after the widget loads, so CSS alone is not reliable. */
+  function removeGoogleBanner(){
     document.body.style.top="0";
-    var frame=document.querySelector(".goog-te-banner-frame");
-    if(frame)frame.style.display="none";
-  });
+    document.documentElement.style.top="0";
+
+    document.querySelectorAll(
+      ".goog-te-banner-frame, .goog-te-balloon-frame, iframe.goog-te-banner-frame"
+    ).forEach(function(frame){
+      var parent=frame.parentElement;
+      frame.remove();
+      if(parent && parent.classList.contains("skiptranslate") &&
+         !parent.querySelector("#google_translate_element")){
+        parent.remove();
+      }
+    });
+
+    document.querySelectorAll("body > .skiptranslate").forEach(function(node){
+      if(!node.querySelector("#google_translate_element") &&
+         !node.querySelector(".goog-te-combo")){
+        node.remove();
+      }
+    });
+  }
+
+  var observer=new MutationObserver(removeGoogleBanner);
   observer.observe(document.documentElement,{childList:true,subtree:true});
+
+  /* Google Translate can recreate its banner after language changes. */
+  var bannerGuard=setInterval(removeGoogleBanner,500);
+  window.addEventListener("load",removeGoogleBanner);
+  setTimeout(function(){
+    clearInterval(bannerGuard);
+  },15000);
 })();</script><style>
 /* SIGNATURE CUSTOMER GROWTH PANEL — refined visual hierarchy */
 .growth-panel{
