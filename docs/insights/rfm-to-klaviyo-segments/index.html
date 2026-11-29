@@ -40,19 +40,24 @@ footer{border-top:1px solid var(--line);padding:27px 0 38px;color:var(--muted);f
 <h2 id="grain">Start with a clear customer-level table</h2>
 <p>Assume <code>dbo.Orders</code> contains one row per valid order with <code>OrderID</code>, <code>CustomerID</code>, <code>OrderDate</code> and <code>NetRevenue</code>. Assume <code>dbo.Customers</code> contains <code>CustomerID</code>, <code>Email</code>, <code>EmailMarketingConsent</code> and <code>IsSuppressed</code>. Adapt the field names to your platform export.</p><p>Use completed orders only. Decide how refunds, cancellations, guest checkouts and merged customer profiles are treated. Monetary value below uses net revenue as an example; contribution margin is often a better measure for commercial prioritization when it is available.</p>
 <h2 id="score">Calculate R, F and M scores</h2>
-<p>Recency is the number of days since the last valid order. Frequency is the number of valid orders in the chosen lookback window. Monetary value is the sum of net revenue in that same window. The query uses <code>NTILE(5)</code> to create relative quintile scores.</p><pre><code>DECLARE @AsOfDate date = CAST(GETDATE() AS date);
+<p>Recency is the number of days since the last valid order. Frequency is the number of valid orders in the chosen lookback window. Monetary value is the sum of net revenue in that same window. The query uses full order history to calculate recency, while frequency and monetary value use the last 365 days. This keeps customers who have not purchased recently in the analysis. <code>NTILE(5)</code> creates relative quintile scores.</p><pre><code>DECLARE @AsOfDate date = CAST(GETDATE() AS date);
 DECLARE @LookbackStart date = DATEADD(day, -365, @AsOfDate);
 
-WITH CustomerRFM AS (
-    SELECT CustomerID,
-           DATEDIFF(day, MAX(OrderDate), @AsOfDate) AS RecencyDays,
-           COUNT(DISTINCT OrderID) AS Frequency,
-           SUM(NetRevenue) AS MonetaryValue
+WITH ValidOrders AS (
+    SELECT OrderID, CustomerID, OrderDate, NetRevenue
     FROM dbo.Orders
     WHERE OrderStatus IN ('Paid', 'Fulfilled', 'Completed')
       AND CustomerID IS NOT NULL
-      AND OrderDate >= @LookbackStart
       AND OrderDate < DATEADD(day, 1, @AsOfDate)
+),
+CustomerRFM AS (
+    SELECT CustomerID,
+           DATEDIFF(day, MAX(OrderDate), @AsOfDate) AS RecencyDays,
+           COUNT(DISTINCT CASE WHEN OrderDate >= @LookbackStart
+                               THEN OrderID END) AS Frequency,
+           SUM(CASE WHEN OrderDate >= @LookbackStart
+                    THEN NetRevenue ELSE 0 END) AS MonetaryValue
+    FROM ValidOrders
     GROUP BY CustomerID
 ),
 Scored AS (
