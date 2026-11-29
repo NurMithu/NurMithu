@@ -1,6 +1,5 @@
 {
-  "$schema": "https://schema  
-.cloudflare.com/wrangler/config-schema.json",
+  "$schema": "https://schema.cloudflare.com/wrangler/config-schema.json",
   "name": "nur-growth-analytics-chatbot",
   "main": "src/index.js",
   "compatibility_date": "2026-11-29",
