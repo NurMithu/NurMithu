@@ -1631,8 +1631,19 @@ section{scroll-margin-top:84px}
 </div>
 </section>
 
-
-
+<section class="customer-journey-visual rv" aria-labelledby="journey-visual-title">
+  <div class="journey-visual-wrap">
+    <div class="journey-visual-copy">
+      <div class="tag">The customer journey</div>
+      <h2 id="journey-visual-title">See the path from acquisition to value.</h2>
+      <p class="sub">A visual shorthand for the questions behind customer and growth analytics: where customers come from, how they behave, what keeps them, and where value compounds.</p>
+    </div>
+    <figure class="journey-visual-figure">
+      <img src="assets/customer-growth-visual.svg" alt="Abstract customer analytics journey from acquisition through understanding, retention, value and growth" loading="lazy">
+      <figcaption>Illustrative analytical framework · no client data or live business metrics shown.</figcaption>
+    </figure>
+  </div>
+</section>
 
 <section class="client-focus rv" id="client-focus" aria-labelledby="client-focus-title">
   <div class="client-focus-top">
@@ -2913,5 +2924,70 @@ footer{
 }
 </style>
 
+<style>
+/* PREMIUM CUSTOMER JOURNEY VISUAL */
+.customer-journey-visual{
+  margin-top:76px;
+  padding:0;
+}
+.journey-visual-wrap{
+  border:1px solid rgba(16,37,42,.11);
+  border-radius:26px;
+  background:rgba(255,255,255,.58);
+  box-shadow:0 30px 80px -60px rgba(16,37,42,.30);
+  overflow:hidden;
+}
+.journey-visual-copy{
+  display:grid;
+  grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);
+  gap:42px;
+  align-items:end;
+  padding:34px 38px 28px;
+}
+.journey-visual-copy .tag{margin-bottom:10px}
+.journey-visual-copy h2{
+  margin:0!important;
+  font-size:clamp(29px,4vw,42px)!important;
+  max-width:430px;
+}
+.journey-visual-copy .sub{
+  margin:0!important;
+  max-width:600px;
+}
+.journey-visual-figure{
+  margin:0;
+  padding:0 20px 20px;
+}
+.journey-visual-figure img{
+  display:block;
+  width:100%;
+  height:auto;
+  border-radius:18px;
+  border:1px solid rgba(16,37,42,.08);
+  background:#fbfaf7;
+}
+.journey-visual-figure figcaption{
+  padding:9px 4px 0;
+  color:#8a9496;
+  font:10px/1.5 ui-monospace,Menlo,monospace;
+  letter-spacing:.02em;
+}
+@media(max-width:820px){
+  .customer-journey-visual{margin-top:58px}
+  .journey-visual-copy{
+    grid-template-columns:1fr;
+    gap:12px;
+    padding:28px 26px 22px;
+  }
+  .journey-visual-figure{padding:0 14px 14px}
+}
+@media(max-width:600px){
+  .customer-journey-visual{margin-top:48px}
+  .journey-visual-wrap{border-radius:20px}
+  .journey-visual-copy{padding:24px 20px 18px}
+  .journey-visual-copy h2{font-size:32px!important}
+  .journey-visual-figure img{border-radius:14px}
+}
+</style>
 </body>
 </html>
