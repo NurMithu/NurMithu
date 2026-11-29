@@ -446,3 +446,194 @@ body{overflow-x:hidden}.ambient-orb{position:fixed;z-index:-1;pointer-events:non
 @media(max-width:1000px){.worlds-head{grid-template-columns:1fr;gap:25px}.world-card,.world-card:nth-child(n){grid-column:span 6}}
 @media(max-width:650px){.world-card,.world-card:nth-child(n){grid-column:span 12}.worlds-head h2{font-size:50px}.world-visual{height:215px}.world-copy{padding:20px 18px}.bridge-inner{padding:28px 22px}.bridge-inner h2{font-size:43px}}
 @media(prefers-reduced-motion:reduce){.growth-ring{animation:none}}
+
+
+/* V12 — business atmosphere system
+   The page keeps one visual identity, but its ambient language changes
+   as the visitor moves through different business contexts. */
+:root{
+  --world-accent:#b7ff3c;
+  --world-accent-rgb:183,255,60;
+  --world-secondary:#7c5cff;
+  --world-bg:#07090d;
+  --world-grid:rgba(183,255,60,.055);
+  --world-glow:rgba(183,255,60,.09);
+}
+body{
+  background:
+    radial-gradient(circle at 82% 18%, rgba(var(--world-accent-rgb),.045), transparent 32rem),
+    radial-gradient(circle at 12% 72%, rgba(var(--world-accent-rgb),.025), transparent 28rem),
+    var(--world-bg);
+  transition:background .9s ease;
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+  opacity:.32;
+  background-image:
+    linear-gradient(to right, var(--world-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--world-grid) 1px, transparent 1px);
+  background-size:64px 64px;
+  mask-image:linear-gradient(to bottom, transparent 0%, black 16%, black 82%, transparent 100%);
+  transition:background-image .9s ease,opacity .9s ease;
+}
+main,.footer,.nav{position:relative;z-index:1}
+.world-atmosphere{
+  position:fixed;
+  left:22px;
+  top:50%;
+  transform:translateY(-50%);
+  z-index:20;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  writing-mode:vertical-rl;
+  text-orientation:mixed;
+  pointer-events:none;
+  mix-blend-mode:difference;
+}
+.world-atmosphere-line{
+  width:1px;
+  height:64px;
+  background:linear-gradient(to bottom,transparent,var(--world-accent),transparent);
+  box-shadow:0 0 16px rgba(var(--world-accent-rgb),.55);
+  transition:background .7s ease,box-shadow .7s ease;
+}
+.world-atmosphere-label{
+  font:500 9px/1 "DM Mono",monospace;
+  letter-spacing:.22em;
+  color:#fff;
+  opacity:.72;
+  transition:color .7s ease;
+}
+.world-atmosphere-dot{
+  width:5px;
+  height:5px;
+  border-radius:50%;
+  background:var(--world-accent);
+  box-shadow:0 0 14px rgba(var(--world-accent-rgb),.9);
+  transition:background .7s ease,box-shadow .7s ease;
+}
+body[data-world="growth"]{
+  --world-accent:#b7ff3c;
+  --world-accent-rgb:183,255,60;
+  --world-secondary:#7c5cff;
+  --world-bg:#07090d;
+  --world-grid:rgba(183,255,60,.055);
+}
+body[data-world="executive"]{
+  --world-accent:#e8edf3;
+  --world-accent-rgb:232,237,243;
+  --world-secondary:#8d98a8;
+  --world-bg:#080b10;
+  --world-grid:rgba(232,237,243,.045);
+}
+body[data-world="operations"]{
+  --world-accent:#5cc8ff;
+  --world-accent-rgb:92,200,255;
+  --world-secondary:#5c7cff;
+  --world-bg:#061018;
+  --world-grid:rgba(92,200,255,.065);
+}
+body[data-world="risk"]{
+  --world-accent:#ffb24a;
+  --world-accent-rgb:255,178,74;
+  --world-secondary:#ff5c5c;
+  --world-bg:#110b07;
+  --world-grid:rgba(255,178,74,.06);
+}
+body[data-world="research"]{
+  --world-accent:#6ff0b4;
+  --world-accent-rgb:111,240,180;
+  --world-secondary:#63b7ff;
+  --world-bg:#06110d;
+  --world-grid:rgba(111,240,180,.055);
+}
+body[data-world="marketing"]{
+  --world-accent:#ff7eaa;
+  --world-accent-rgb:255,126,170;
+  --world-secondary:#ffb45c;
+  --world-bg:#11070d;
+  --world-grid:rgba(255,126,170,.055);
+}
+body[data-world="growth"] .section-kicker,
+body[data-world="growth"] .world-atmosphere-label{color:#b7ff3c}
+body[data-world="executive"] .section-kicker{color:#e8edf3}
+body[data-world="operations"] .section-kicker{color:#5cc8ff}
+body[data-world="risk"] .section-kicker{color:#ffb24a}
+body[data-world="research"] .section-kicker{color:#6ff0b4}
+body[data-world="marketing"] .section-kicker{color:#ff7eaa}
+.business-worlds,
+.work,
+.services,
+.process,
+.about,
+.intelligence,
+.client-command,
+.outcome-map,
+.contact{
+  position:relative;
+}
+.business-worlds::before,
+.work::before,
+.services::before,
+.process::before,
+.about::before,
+.intelligence::before,
+.client-command::before,
+.outcome-map::before,
+.contact::before{
+  content:"";
+  position:absolute;
+  left:0;
+  right:0;
+  top:0;
+  height:1px;
+  background:linear-gradient(90deg,transparent,rgba(var(--world-accent-rgb),.28),transparent);
+  opacity:.7;
+  transition:background .8s ease;
+}
+.world-card{
+  transition:border-color .7s ease,box-shadow .7s ease,transform .45s ease,background .7s ease;
+}
+.world-card:hover{
+  border-color:rgba(var(--world-accent-rgb),.42);
+  box-shadow:0 28px 80px rgba(var(--world-accent-rgb),.08);
+}
+.world-card .world-top strong,
+.world-card .world-output strong{
+  transition:color .7s ease;
+}
+body[data-world="growth"] .world-growth{box-shadow:0 0 80px rgba(183,255,60,.07)}
+body[data-world="executive"] .world-executive{box-shadow:0 0 80px rgba(232,237,243,.06)}
+body[data-world="operations"] .world-operations{box-shadow:0 0 80px rgba(92,200,255,.07)}
+body[data-world="risk"] .world-risk{box-shadow:0 0 80px rgba(255,178,74,.08)}
+body[data-world="research"] .world-research{box-shadow:0 0 80px rgba(111,240,180,.07)}
+body[data-world="marketing"] .world-marketing{box-shadow:0 0 80px rgba(255,126,170,.08)}
+@media (max-width:900px){
+  .world-atmosphere{left:10px}
+}
+@media (max-width:650px){
+  .world-atmosphere{
+    top:auto;
+    bottom:18px;
+    left:50%;
+    transform:translateX(-50%);
+    writing-mode:horizontal-tb;
+    flex-direction:row;
+    padding:8px 11px;
+    border:1px solid rgba(255,255,255,.1);
+    border-radius:999px;
+    background:rgba(7,9,13,.72);
+    backdrop-filter:blur(14px);
+  }
+  .world-atmosphere-line{width:22px;height:1px}
+  .world-atmosphere-label{font-size:8px}
+}
+@media (prefers-reduced-motion:reduce){
+  body{transition:none}
+  .world-atmosphere-line,.world-atmosphere-dot{transition:none}
+}
