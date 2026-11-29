@@ -44,7 +44,7 @@ footer{border-top:1px solid var(--line);padding:27px 0 38px;color:var(--muted);f
 <h2 id="sql">Build the comparison in SQL Server</h2>
 <p>The query assigns each customer to the month of their first valid order, labels customers first acquired during the promotion, and measures repeat behavior after that first order.</p><pre><code>DECLARE @SaleStart date = '2025-11-28';
 DECLARE @SaleEnd   date = '2025-12-02'; -- exclusive
-DECLARE @AsOfDate  date = '2026-03-15';
+DECLARE @AsOfDate  date = '2026-11-29';
 
 WITH ValidOrders AS (
     SELECT OrderID, CustomerID, OrderDate,
@@ -95,12 +95,24 @@ CustomerOutcomes AS (
 )
 SELECT CohortName,
        COUNT(*) AS AcquiredCustomers,
-       100.0 * SUM(CASE WHEN OrdersIn30Days > 0 THEN 1 ELSE 0 END)
-           / NULLIF(COUNT(*), 0) AS RepeatRate30Day,
-       100.0 * SUM(CASE WHEN OrdersIn60Days > 0 THEN 1 ELSE 0 END)
-           / NULLIF(COUNT(*), 0) AS RepeatRate60Day,
-       100.0 * SUM(CASE WHEN OrdersIn90Days > 0 THEN 1 ELSE 0 END)
-           / NULLIF(COUNT(*), 0) AS RepeatRate90Day,
+       SUM(CASE WHEN FirstOrderDate <= DATEADD(day, -30, @AsOfDate)
+                THEN 1 ELSE 0 END) AS EligibleCustomers30Day,
+       100.0 * SUM(CASE WHEN FirstOrderDate <= DATEADD(day, -30, @AsOfDate)
+                         AND OrdersIn30Days > 0 THEN 1 ELSE 0 END)
+           / NULLIF(SUM(CASE WHEN FirstOrderDate <= DATEADD(day, -30, @AsOfDate)
+                             THEN 1 ELSE 0 END), 0) AS RepeatRate30Day,
+       SUM(CASE WHEN FirstOrderDate <= DATEADD(day, -60, @AsOfDate)
+                THEN 1 ELSE 0 END) AS EligibleCustomers60Day,
+       100.0 * SUM(CASE WHEN FirstOrderDate <= DATEADD(day, -60, @AsOfDate)
+                         AND OrdersIn60Days > 0 THEN 1 ELSE 0 END)
+           / NULLIF(SUM(CASE WHEN FirstOrderDate <= DATEADD(day, -60, @AsOfDate)
+                             THEN 1 ELSE 0 END), 0) AS RepeatRate60Day,
+       SUM(CASE WHEN FirstOrderDate <= DATEADD(day, -90, @AsOfDate)
+                THEN 1 ELSE 0 END) AS EligibleCustomers90Day,
+       100.0 * SUM(CASE WHEN FirstOrderDate <= DATEADD(day, -90, @AsOfDate)
+                         AND OrdersIn90Days > 0 THEN 1 ELSE 0 END)
+           / NULLIF(SUM(CASE WHEN FirstOrderDate <= DATEADD(day, -90, @AsOfDate)
+                             THEN 1 ELSE 0 END), 0) AS RepeatRate90Day,
        AVG(LaterNetRevenue) AS AvgLaterNetRevenuePerCustomer,
        AVG(LaterContribution) AS AvgLaterContributionPerCustomer
 FROM CustomerOutcomes
