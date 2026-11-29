@@ -58,6 +58,71 @@ function json(data, status, origin) {
   });
 }
 
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  })[char]);
+}
+
+async function submitLead(body, env, origin) {
+  const name = typeof body.name === "string" ? body.name.trim().slice(0, 100) : "";
+  const email = typeof body.email === "string" ? body.email.trim().slice(0, 254) : "";
+  const company = typeof body.company === "string" ? body.company.trim().slice(0, 120) : "";
+  const requirements = typeof body.requirements === "string" ? body.requirements.trim().slice(0, 3000) : "";
+  if (typeof body.website === "string" && body.website.trim()) return json({ success: true }, 200, origin);
+
+  if (name.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
+      requirements.length < 15 || body.consent !== true) {
+    return json({ error: "Please provide your name, a valid email, project details and consent." }, 400, origin);
+  }
+  if (!env.RESEND_API_KEY || !env.LEAD_FROM_EMAIL) {
+    console.error("LEAD_EMAIL_NOT_CONFIGURED");
+    return json({ error: "The inquiry form is not fully configured yet. Please use the website contact section for now." }, 503, origin);
+  }
+
+  const submittedAt = new Date().toISOString();
+  const safeName = escapeHtml(name);
+  const safeEmail = escapeHtml(email);
+  const safeCompany = escapeHtml(company || "Not provided");
+  const safeRequirements = escapeHtml(requirements).replace(/\n/g, "<br>");
+  const text = [
+    "NEW WEBSITE PROJECT INQUIRY", "",
+    "Name: " + name, "Email: " + email,
+    "Company: " + (company || "Not provided"), "",
+    "Project requirements:", requirements, "",
+    "Submitted: " + submittedAt,
+    "Source: https://nurmithu.github.io/NurMithu/"
+  ].join("\n");
+  const html = '<div style="font-family:Arial,sans-serif;color:#203638;max-width:640px">' +
+    '<h2 style="color:#173b3d">New website project inquiry</h2>' +
+    '<p><strong>Name:</strong> ' + safeName + '</p>' +
+    '<p><strong>Email:</strong> <a href="mailto:' + safeEmail + '">' + safeEmail + '</a></p>' +
+    '<p><strong>Company:</strong> ' + safeCompany + '</p>' +
+    '<h3>Project requirements</h3><p style="line-height:1.6">' + safeRequirements + '</p>' +
+    '<hr><p style="font-size:12px;color:#6b7775">Submitted: ' + escapeHtml(submittedAt) +
+    '<br>Source: <a href="https://nurmithu.github.io/NurMithu/">Portfolio website</a></p></div>';
+
+  const mailResponse = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: { "Authorization": "Bearer " + env.RESEND_API_KEY, "Content-Type": "application/json" },
+    body: JSON.stringify({
+      from: env.LEAD_FROM_EMAIL,
+      to: ["zarictg@gmail.com"],
+      reply_to: email,
+      subject: "New project inquiry from " + name,
+      text,
+      html
+    })
+  });
+  if (!mailResponse.ok) {
+    const providerMessage = await mailResponse.text().catch(() => "");
+    console.error("LEAD_EMAIL_SEND_FAILED", { status: mailResponse.status, message: providerMessage.slice(0, 500) });
+    return json({ error: "We couldn't send your inquiry just now. Please try again or use the website contact section." }, 502, origin);
+  }
+  return json({ success: true, message: "Your project inquiry has been sent." }, 200, origin);
+}
+
 export default {
   async fetch(request, env) {
     const origin = request.headers.get("Origin") || "";
@@ -84,6 +149,7 @@ export default {
       if (length > 12000) return json({ error: "Message is too long." }, 413, origin);
 
       const body = await request.json();
+      if (body && body.action === "lead") return await submitLead(body, env, origin);
       if (!Array.isArray(body.messages) || body.messages.length < 1 || body.messages.length > 8) {
         return json({ error: "Please send a valid conversation." }, 400, origin);
       }
