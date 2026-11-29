@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 760" role="img" aria-labelledby="title desc">
+<title id="title">Analytics systems visual</title>
+<desc id="desc">Editorial illustration of fragmented business sources becoming a clean analytical decision layer.</desc>
+<defs>
+  <linearGradient id="flow" x1="0" x2="1"><stop offset="0" stop-color="#10252a"/><stop offset=".52" stop-color="#0c7d84"/><stop offset="1" stop-color="#6aada8"/></linearGradient>
+  <linearGradient id="gold" x1="0" x2="1"><stop stop-color="#c39148" stop-opacity=".15"/><stop offset="1" stop-color="#c39148" stop-opacity=".65"/></linearGradient>
+  <pattern id="grid" width="52" height="52" patternUnits="userSpaceOnUse"><path d="M52 0H0V52" fill="none" stroke="#10252a" stroke-opacity=".055"/></pattern>
+  <filter id="shadow"><feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#10252a" flood-opacity=".10"/></filter>
+</defs>
+<rect width="1600" height="760" rx="30" fill="#fbfaf7"/>
+<rect x="20" y="20" width="1560" height="720" rx="26" fill="url(#grid)"/>
+<text x="92" y="105" fill="#0c7d84" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="700" letter-spacing="3">DATA FOUNDATION / ANALYTICS SYSTEM</text>
+<text x="92" y="151" fill="#10252a" font-family="Arial,Helvetica,sans-serif" font-size="40" font-weight="700">Fragmented sources. One decision layer.</text>
+
+<g font-family="Arial,Helvetica,sans-serif">
+  <g transform="translate(92 235)">
+    <rect width="330" height="360" rx="22" fill="#fff" stroke="#10252a" stroke-opacity=".10" filter="url(#shadow)"/>
+    <text x="28" y="42" fill="#10252a" font-size="13" font-weight="700" letter-spacing="2">BUSINESS SOURCES</text>
+    <g transform="translate(28 78)">
+      <rect width="274" height="52" rx="12" fill="#f1f6f5"/><circle cx="24" cy="26" r="7" fill="#0c7d84"/><text x="45" y="31" fill="#536367" font-size="14">Commerce / orders</text>
+      <rect y="64" width="274" height="52" rx="12" fill="#f6f1e8"/><circle cx="24" cy="90" r="7" fill="#c39148"/><text x="45" y="95" fill="#536367" font-size="14">Paid media / acquisition</text>
+      <rect y="128" width="274" height="52" rx="12" fill="#f8ece8"/><circle cx="24" cy="154" r="7" fill="#e85c49"/><text x="45" y="159" fill="#536367" font-size="14">CRM / lifecycle</text>
+      <rect y="192" width="274" height="52" rx="12" fill="#f3f4f1"/><circle cx="24" cy="218" r="7" fill="#6b817b"/><text x="45" y="223" fill="#536367" font-size="14">CSV / spreadsheets</text>
+    </g>
+  </g>
+
+  <g transform="translate(570 260)">
+    <rect width="380" height="310" rx="22" fill="#10252a" filter="url(#shadow)"/>
+    <text x="30" y="48" fill="#a7d3cf" font-size="12" font-weight="700" letter-spacing="2">DATA FOUNDATION</text>
+    <text x="30" y="91" fill="#fff" font-size="30" font-weight="700">Clean → validate → model</text>
+    <g transform="translate(30 125)">
+      <rect width="320" height="38" rx="19" fill="#fff" fill-opacity=".08"/><rect width="238" height="38" rx="19" fill="#0c7d84"/><text x="18" y="25" fill="#fff" font-size="11" font-weight="700">SQL / PYTHON / PANDAS</text>
+      <rect y="58" width="320" height="38" rx="19" fill="#fff" fill-opacity=".08"/><rect width="276" height="38" rx="19" fill="#527f7d"/><text x="18" y="83" fill="#fff" font-size="11" font-weight="700">QUALITY / VALIDATION</text>
+      <rect y="116" width="320" height="38" rx="19" fill="#fff" fill-opacity=".08"/><rect width="196" height="38" rx="19" fill="#c39148"/><text x="18" y="141" fill="#fff" font-size="11" font-weight="700">REPEATABLE PIPELINES</text>
+    </g>
+  </g>
+
+  <g transform="translate(1098 235)">
+    <rect width="410" height="360" rx="22" fill="#fff" stroke="#10252a" stroke-opacity=".10" filter="url(#shadow)"/>
+    <text x="28" y="42" fill="#10252a" font-size="13" font-weight="700" letter-spacing="2">DECISION LAYER</text>
+    <g transform="translate(28 78)">
+      <rect width="354" height="70" rx="14" fill="#e8f2f1"/><text x="22" y="28" fill="#0c7d84" font-size="11" font-weight="700">01 / CUSTOMER</text><text x="22" y="51" fill="#10252a" font-size="16" font-weight="700">LTV · cohorts · retention</text>
+      <rect y="86" width="354" height="70" rx="14" fill="#f5eee2"/><text x="22" y="114" fill="#9a6a28" font-size="11" font-weight="700">02 / MARKETING</text><text x="22" y="137" fill="#10252a" font-size="16" font-weight="700">CAC · channels · efficiency</text>
+      <rect y="172" width="354" height="70" rx="14" fill="#f8e9e5"/><text x="22" y="200" fill="#b54e3d" font-size="11" font-weight="700">03 / PREDICTIVE</text><text x="22" y="223" fill="#10252a" font-size="16" font-weight="700">Churn · forecast · segments</text>
+    </g>
+  </g>
+</g>
+<path d="M422 415H548M950 415H1072" stroke="url(#flow)" stroke-width="5" stroke-linecap="round"/>
+<path d="M532 401l20 14-20 14M1056 401l20 14-20 14" fill="none" stroke="#0c7d84" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M94 662C390 620 650 710 890 648S1270 574 1508 620" fill="none" stroke="url(#gold)" stroke-width="5" stroke-linecap="round"/>
+<text x="92" y="695" fill="#7d8989" font-family="Arial,Helvetica,sans-serif" font-size="12">Illustrative framework · no client data or performance claims shown.</text>
+</svg>
