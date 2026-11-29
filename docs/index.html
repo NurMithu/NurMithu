@@ -899,58 +899,97 @@ var ids=["top","about","services","work","board","hire"],sa=[].slice.call($("sp"
 function spy(){var cur=0;ids.forEach(function(id,i){var el=id=="top"?document.body:$(id);if(el&&(id=="top"||el.getBoundingClientRect().top<innerHeight*.45))cur=i});sa.forEach(function(a,i){a.classList.toggle("on",i==cur)})}
 addEventListener("scroll",spy,{passive:true});spy();
 </script>
+<style>
+/* Full-page multilingual translation layer */
+#google_translate_element{display:none!important}
+.goog-te-banner-frame.skiptranslate{display:none!important}
+body{top:0!important}
+.goog-logo-link,.goog-te-gadget{display:none!important}
+.goog-te-balloon-frame{display:none!important}
+.goog-text-highlight{background:transparent!important;box-shadow:none!important}
+html[dir="rtl"] nav.top .w{direction:rtl}
+html[dir="rtl"] .hero,html[dir="rtl"] .about,html[dir="rtl"] .case,html[dir="rtl"] .final{text-align:right}
+html[dir="rtl"] .cta,html[dir="rtl"] .chips,html[dir="rtl"] .links{justify-content:flex-start}
+</style>
+<div id="google_translate_element" aria-hidden="true"></div>
 <script>
-/* Multilingual content layer — English remains the source language. */
+/* Complete multilingual site translation.
+   Google Translate handles all visible static + JavaScript-generated content,
+   while the custom selector keeps the portfolio UI clean. */
 (function(){
-var LANGS=[
-["en","English"],["es","Español"],["fr","Français"],["de","Deutsch"],["pt","Português"],["it","Italiano"],["nl","Nederlands"],
-["tr","Türkçe"],["ar","العربية"],["fa","فارسی"],["ur","اردو"],["bn","বাংলা"],["hi","हिन्दी"],["zh","中文"],["ja","日本語"],
-["ko","한국어"],["ru","Русский"],["uk","Українська"],["pl","Polski"],["vi","Tiếng Việt"],["id","Bahasa Indonesia"]
-];
-var translations={
-es:{nav:["Servicios","Casos de estudio","Benchmarks","Contrátame"],avail:"Disponible para proyectos remotos de analítica y ML · UTC+6",hero:"Convierte datos complejos en decisiones más claras.",lead:"Desarrollo soluciones prácticas de machine learning y analítica que conectan el análisis riguroso con las decisiones que un negocio necesita tomar.",services:"Servicios de datos orientados a resultados de negocio.",cases:"Casos de estudio",hire:"¿Tienes un problema de datos? Hagámoslo útil."},
-fr:{nav:["Services","Études de cas","Benchmarks","Travailler ensemble"],avail:"Disponible pour des projets d’analytique et de ML à distance · UTC+6",hero:"Transformez des données complexes en décisions plus claires.",lead:"Je construis des solutions pratiques de machine learning et d’analytique qui relient une analyse rigoureuse aux décisions métier.",services:"Des services data conçus autour des résultats métier.",cases:"Études de cas",hire:"Un problème de données ? Rendons-le utile."},
-de:{nav:["Services","Fallstudien","Benchmarks","Zusammenarbeiten"],avail:"Verfügbar für Remote-Projekte in Analytics & ML · UTC+6",hero:"Komplexe Daten in klarere Entscheidungen verwandeln.",lead:"Ich entwickle praxisnahe Machine-Learning- und Analytics-Lösungen, die fundierte Analysen mit geschäftlichen Entscheidungen verbinden.",services:"Datenservices mit Fokus auf Geschäftsergebnisse.",cases:"Fallstudien",hire:"Ein Datenproblem? Machen wir es nutzbar."},
-pt:{nav:["Serviços","Estudos de caso","Benchmarks","Trabalhe comigo"],avail:"Disponível para projetos remotos de analytics e ML · UTC+6",hero:"Transforme dados complexos em decisões mais claras.",lead:"Construo soluções práticas de machine learning e analytics que conectam análise rigorosa às decisões que uma empresa precisa tomar.",services:"Serviços de dados orientados a resultados de negócio.",cases:"Estudos de caso",hire:"Tem um problema de dados? Vamos torná-lo útil."},
-it:{nav:["Servizi","Casi studio","Benchmark","Lavoriamo insieme"],avail:"Disponibile per progetti remoti di analytics e ML · UTC+6",hero:"Trasforma dati complessi in decisioni più chiare.",lead:"Creo soluzioni pratiche di machine learning e analytics che collegano analisi rigorose alle decisioni aziendali.",services:"Servizi dati costruiti intorno ai risultati di business.",cases:"Casi studio",hire:"Hai un problema di dati? Rendiamolo utile."},
-nl:{nav:["Diensten","Case studies","Benchmarks","Werk met mij"],avail:"Beschikbaar voor remote analytics- en ML-projecten · UTC+6",hero:"Zet complexe data om in duidelijkere beslissingen.",lead:"Ik bouw praktische machine-learning- en analytics-oplossingen die grondige analyse verbinden met zakelijke beslissingen.",services:"Dataservices gericht op zakelijke resultaten.",cases:"Case studies",hire:"Een dataprobleem? Laten we het bruikbaar maken."},
-tr:{nav:["Hizmetler","Vaka çalışmaları","Benchmarkler","Benimle çalışın"],avail:"Uzaktan analitik ve ML projelerine açık · UTC+6",hero:"Karmaşık verileri daha net kararlara dönüştürün.",lead:"Titiz analizi iş kararlarıyla birleştiren pratik makine öğrenmesi ve analitik çözümler geliştiriyorum.",services:"İş sonuçlarına odaklanan veri hizmetleri.",cases:"Vaka çalışmaları",hire:"Bir veri probleminiz mi var? Onu işe yarar hale getirelim."},
-ar:{nav:["الخدمات","دراسات الحالة","المعايير","اعمل معي"],avail:"متاح لمشاريع التحليلات وتعلم الآلة عن بُعد · UTC+6",hero:"حوّل البيانات المعقدة إلى قرارات أوضح.",lead:"أبني حلولاً عملية في تعلم الآلة والتحليلات تربط التحليل الدقيق بالقرارات التي يحتاجها العمل.",services:"خدمات بيانات تركز على نتائج الأعمال.",cases:"دراسات الحالة",hire:"لديك مشكلة في البيانات؟ لنجعلها مفيدة."},
-fa:{nav:["خدمات","مطالعات موردی","معیارها","همکاری با من"],avail:"آماده برای پروژه‌های تحلیل داده و یادگیری ماشین از راه دور · UTC+6",hero:"داده‌های پیچیده را به تصمیم‌های روشن‌تر تبدیل کنید.",lead:"راهکارهای عملی یادگیری ماشین و تحلیل داده می‌سازم که تحلیل دقیق را به تصمیم‌های کسب‌وکار متصل می‌کند.",services:"خدمات داده با تمرکز بر نتایج کسب‌وکار.",cases:"مطالعات موردی",hire:"مشکل داده دارید؟ بیایید آن را کاربردی کنیم."},
-ur:{nav:["سروسز","کیس اسٹڈیز","بینچ مارکس","میرے ساتھ کام کریں"],avail:"ریموٹ اینالیٹکس اور ML پروجیکٹس کے لیے دستیاب · UTC+6",hero:"پیچیدہ ڈیٹا کو واضح فیصلوں میں تبدیل کریں۔",lead:"میں عملی مشین لرننگ اور اینالیٹکس حل تیار کرتا ہوں جو مضبوط تجزیے کو کاروباری فیصلوں سے جوڑتے ہیں۔",services:"کاروباری نتائج پر مبنی ڈیٹا سروسز۔",cases:"کیس اسٹڈیز",hire:"ڈیٹا کا مسئلہ ہے؟ اسے مفید بناتے ہیں۔"},
-bn:{nav:["সার্ভিস","কেস স্টাডি","বেঞ্চমার্ক","আমার সাথে কাজ করুন"],avail:"রিমোট অ্যানালিটিক্স ও ML প্রজেক্টের জন্য উপলব্ধ · UTC+6",hero:"জটিল ডেটাকে আরও পরিষ্কার সিদ্ধান্তে রূপ দিন।",lead:"আমি ব্যবহারিক মেশিন লার্নিং ও অ্যানালিটিক্স সমাধান তৈরি করি, যা নির্ভরযোগ্য বিশ্লেষণকে ব্যবসায়িক সিদ্ধান্তের সঙ্গে যুক্ত করে।",services:"ব্যবসায়িক ফলাফলকেন্দ্রিক ডেটা সার্ভিস।",cases:"কেস স্টাডি",hire:"ডেটা নিয়ে সমস্যা আছে? এটিকে কাজে লাগাই।"},
-hi:{nav:["सेवाएँ","केस स्टडी","बेंचमार्क","मेरे साथ काम करें"],avail:"रिमोट एनालिटिक्स और ML प्रोजेक्ट्स के लिए उपलब्ध · UTC+6",hero:"जटिल डेटा को अधिक स्पष्ट निर्णयों में बदलें।",lead:"मैं व्यावहारिक मशीन लर्निंग और एनालिटिक्स समाधान बनाता हूँ जो मजबूत विश्लेषण को व्यावसायिक निर्णयों से जोड़ते हैं।",services:"व्यावसायिक परिणामों पर केंद्रित डेटा सेवाएँ।",cases:"केस स्टडी",hire:"डेटा की समस्या है? इसे उपयोगी बनाते हैं।"},
-zh:{nav:["服务","案例研究","基准","与我合作"],avail:"可承接远程数据分析与机器学习项目 · UTC+6",hero:"将复杂数据转化为更清晰的决策。",lead:"我构建实用的机器学习与数据分析解决方案，将严谨分析与企业需要做出的决策连接起来。",services:"以业务成果为导向的数据服务。",cases:"案例研究",hire:"有数据问题？让我们把它变得有用。"},
-ja:{nav:["サービス","ケーススタディ","ベンチマーク","依頼する"],avail:"リモートの分析・MLプロジェクトに対応 · UTC+6",hero:"複雑なデータを、より明確な意思決定へ。",lead:"厳密な分析とビジネス上の意思決定をつなぐ、実践的な機械学習・分析ソリューションを構築します。",services:"ビジネス成果を軸にしたデータサービス。",cases:"ケーススタディ",hire:"データの課題がありますか？役立つ形にしましょう。"},
-ko:{nav:["서비스","사례 연구","벤치마크","함께 일하기"],avail:"원격 데이터 분석 및 ML 프로젝트 진행 가능 · UTC+6",hero:"복잡한 데이터를 더 명확한 의사결정으로 바꾸세요.",lead:"엄밀한 분석과 비즈니스 의사결정을 연결하는 실용적인 머신러닝 및 분석 솔루션을 구축합니다.",services:"비즈니스 성과 중심의 데이터 서비스.",cases:"사례 연구",hire:"데이터 문제가 있나요? 실용적인 결과로 만들어 보겠습니다."},
-ru:{nav:["Услуги","Кейсы","Бенчмарки","Работать со мной"],avail:"Доступен для удалённых проектов в аналитике и ML · UTC+6",hero:"Превращаю сложные данные в более ясные решения.",lead:"Создаю практические решения в машинном обучении и аналитике, связывая строгий анализ с бизнес-решениями.",services:"Услуги по работе с данными, ориентированные на бизнес-результат.",cases:"Кейсы",hire:"Есть проблема с данными? Давайте сделаем её полезной."},
-uk:{nav:["Послуги","Кейси","Бенчмарки","Працювати зі мною"],avail:"Доступний для віддалених проєктів з аналітики та ML · UTC+6",hero:"Перетворюю складні дані на зрозуміліші рішення.",lead:"Створюю практичні рішення з машинного навчання та аналітики, поєднуючи ретельний аналіз із бізнес-рішеннями.",services:"Послуги з роботи з даними, орієнтовані на бізнес-результат.",cases:"Кейси",hire:"Маєте проблему з даними? Зробімо її корисною."},
-pl:{nav:["Usługi","Studia przypadków","Benchmarki","Współpraca"],avail:"Dostępny dla zdalnych projektów analitycznych i ML · UTC+6",hero:"Zamieniam złożone dane w bardziej klarowne decyzje.",lead:"Tworzę praktyczne rozwiązania machine learning i analityki, łącząc rzetelną analizę z decyzjami biznesowymi.",services:"Usługi danych skoncentrowane na wynikach biznesowych.",cases:"Studia przypadków",hire:"Masz problem z danymi? Zróbmy z nich coś użytecznego."},
-vi:{nav:["Dịch vụ","Case study","Benchmark","Làm việc cùng tôi"],avail:"Sẵn sàng cho các dự án phân tích và ML từ xa · UTC+6",hero:"Biến dữ liệu phức tạp thành những quyết định rõ ràng hơn.",lead:"Tôi xây dựng các giải pháp machine learning và phân tích thực tế, kết nối phân tích chặt chẽ với quyết định kinh doanh.",services:"Dịch vụ dữ liệu tập trung vào kết quả kinh doanh.",cases:"Case study",hire:"Bạn có vấn đề về dữ liệu? Hãy biến nó thành giá trị."},
-id:{nav:["Layanan","Studi kasus","Benchmark","Bekerja dengan saya"],avail:"Tersedia untuk proyek analytics dan ML jarak jauh · UTC+6",hero:"Ubah data yang kompleks menjadi keputusan yang lebih jelas.",lead:"Saya membangun solusi machine learning dan analytics praktis yang menghubungkan analisis yang kuat dengan keputusan bisnis.",services:"Layanan data yang berfokus pada hasil bisnis.",cases:"Studi kasus",hire:"Punya masalah data? Mari kita jadikan berguna."}
-};
-var base={nav:["Services","Case studies","Benchmarks","Hire me"],avail:"Available for remote analytics & ML projects · UTC+6",hero:"Turn complex data into clearer decisions.",lead:"I build practical machine learning and analytics solutions that connect rigorous analysis with the decisions a business needs to make.",services:"Data services built around business outcomes.",cases:"Case studies",hire:"Have a data problem? Let’s make it useful."};
-var sels=document.getElementById("lang");
-if(!sels)return;
-LANGS.forEach(function(x){var o=document.createElement("option");o.value=x[0];o.textContent=x[1];sels.appendChild(o)});
-function apply(code){
- var t=translations[code]||base;
- var links=document.querySelectorAll("nav.top a");
- if(links.length>=4)links.forEach(function(a,i){a.textContent=t.nav[i]});
- var tag=document.querySelector(".hero .tag");if(tag)tag.innerHTML='<span class="dot"></span>'+t.avail;
- var h=document.querySelector(".hero h1");if(h)h.innerHTML=t.hero;
- var lead=document.querySelector(".hero .lead");if(lead)lead.textContent=t.lead;
- var sh=document.querySelector("#services .services-head h2");if(sh)sh.innerHTML=t.services;
- var wh=document.querySelector("#work h2");if(wh)wh.textContent=t.cases;
- var fh=document.querySelector("#hire h2");if(fh)fh.innerHTML=t.hire;
- document.documentElement.lang=code;
- document.documentElement.dir=(code==="ar"||code==="fa"||code==="ur")?"rtl":"ltr";
- localStorage.setItem("site-language",code);
- sels.value=code;
-}
-var saved=localStorage.getItem("site-language")||"en";
-apply(saved);
-sels.addEventListener("change",function(){apply(this.value)});
+  var LANGS=[
+    ["en","English"],["es","Español"],["fr","Français"],["de","Deutsch"],["pt","Português"],
+    ["it","Italiano"],["nl","Nederlands"],["tr","Türkçe"],["ar","العربية"],["fa","فارسی"],
+    ["ur","اردو"],["bn","বাংলা"],["hi","हिन्दी"],["zh-CN","中文"],["ja","日本語"],
+    ["ko","한국어"],["ru","Русский"],["uk","Українська"],["pl","Polski"],["vi","Tiếng Việt"],
+    ["id","Bahasa Indonesia"]
+  ];
+  var select=document.getElementById("lang");
+  if(!select)return;
+
+  select.innerHTML="";
+  LANGS.forEach(function(item){
+    var option=document.createElement("option");
+    option.value=item[0];
+    option.textContent=item[1];
+    select.appendChild(option);
+  });
+
+  function getLang(){
+    var match=document.cookie.match(/(?:^|;\\s*)googtrans=([^;]+)/);
+    if(!match)return "en";
+    var value=decodeURIComponent(match[1]);
+    var parts=value.split("/");
+    return parts[2]||"en";
+  }
+
+  function setDirection(code){
+    var rtl=code==="ar"||code==="fa"||code==="ur";
+    document.documentElement.lang=code;
+    document.documentElement.dir=rtl?"rtl":"ltr";
+  }
+
+  function translateTo(code){
+    if(code==="en"){
+      document.cookie="googtrans=/en/en;path=/";
+      document.cookie="googtrans=/en/en;path=/;domain="+location.hostname;
+    }else{
+      document.cookie="googtrans=/en/"+code+";path=/";
+      document.cookie="googtrans=/en/"+code+";path=/;domain="+location.hostname;
+    }
+    setDirection(code);
+    /* Reload lets Google Translate translate the entire DOM, including
+       case studies generated by JavaScript. */
+    location.reload();
+  }
+
+  var current=getLang();
+  select.value=LANGS.some(function(x){return x[0]===current})?current:"en";
+  setDirection(select.value);
+  select.addEventListener("change",function(){translateTo(this.value)});
+
+  /* Load Google's translator after the portfolio has rendered its dynamic
+     case studies, KPI cards and benchmark table. */
+  window.googleTranslateElementInit=function(){
+    new google.translate.TranslateElement({
+      pageLanguage:"en",
+      includedLanguages:LANGS.filter(function(x){return x[0]!=="en";}).map(function(x){return x[0]}).join(","),
+      autoDisplay:false
+    },"google_translate_element");
+  };
+
+  var script=document.createElement("script");
+  script.src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
+  script.async=true;
+  document.head.appendChild(script);
+
+  /* Prevent the default Google top banner from shifting the premium layout. */
+  var observer=new MutationObserver(function(){
+    document.body.style.top="0";
+    var frame=document.querySelector(".goog-te-banner-frame");
+    if(frame)frame.style.display="none";
+  });
+  observer.observe(document.documentElement,{childList:true,subtree:true});
 })();
 </script></body>
 </html>
