@@ -401,6 +401,34 @@ footer{padding:55px 0 36px;font-size:10px;letter-spacing:.08em;text-transform:up
   body:before{animation:none}
   .case:hover{transform:none}
 }
+/* Client-focused sections inspired by outcome-led analytics consulting */
+.client-focus{margin:86px 0 30px;padding:clamp(26px,4vw,48px);border:1px solid var(--bd);border-radius:28px;background:linear-gradient(135deg,rgba(255,255,255,.94),rgba(249,247,244,.72));box-shadow:0 24px 70px rgba(11,32,38,.055);overflow:hidden}
+.client-focus-top{display:grid;grid-template-columns:1.05fr .75fr;gap:38px;align-items:end}
+.client-focus .focus-kicker{font-size:9px;letter-spacing:.18em;font-weight:750;color:var(--mute);margin:18px 0 0}
+.client-focus h2,.delivery-path h2{margin:14px 0 0;font-size:clamp(36px,5vw,58px);line-height:.98;letter-spacing:-.06em}
+.client-focus h2:after,.delivery-path h2:after{display:none}
+.client-focus h2 span{color:var(--a1)}
+.focus-intro{max-width:470px;margin:0 0 5px;color:var(--mute);font-size:14px;line-height:1.85}
+.focus-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:38px}
+.focus-grid article{min-height:190px;padding:22px 18px;border:1px solid var(--bd);border-radius:17px;background:rgba(255,255,255,.78);transition:transform .25s ease,border-color .25s ease}
+.focus-grid article:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--a1) 40%,var(--bd))}
+.focus-grid article>span,.focus-foot>span{font-size:9px;letter-spacing:.14em;font-weight:750;color:var(--a1)}
+.focus-grid h3{font-size:17px;letter-spacing:-.035em;margin:25px 0 8px;color:var(--ink)}
+.focus-grid p{font-size:12px;line-height:1.75;color:var(--mute);margin:0}
+.focus-foot{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:20px;padding-top:19px;border-top:1px solid var(--bd)}
+.focus-foot b{font-size:12px;font-weight:650;color:var(--ink);flex:1}
+.focus-foot a{font-size:11px;font-weight:750;color:var(--a1);text-decoration:none}
+.delivery-path{margin:80px 0 35px}
+.delivery-path .tag{margin-bottom:12px}
+.path-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:34px}
+.path-grid>div{border-top:1px solid var(--bd);padding-top:17px}
+.path-grid>div>b{font-size:11px;color:var(--a1);letter-spacing:.12em}
+.path-grid h3{font-size:16px;letter-spacing:-.03em;margin:18px 0 7px;color:var(--ink)}
+.path-grid p{font-size:12px;line-height:1.75;color:var(--mute);margin:0;max-width:250px}
+@media(max-width:760px){.client-focus{margin:58px 0 20px;padding:24px}.client-focus-top{grid-template-columns:1fr;gap:18px}.focus-grid{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:25px}.focus-grid article{min-height:165px;padding:17px 14px}.focus-grid h3{margin-top:18px}.path-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 16px}.delivery-path{margin:58px 0 25px}}
+@media(max-width:420px){.focus-grid{grid-template-columns:1fr}.focus-grid article{min-height:auto}.focus-grid h3{margin-top:12px}}
+@media(prefers-reduced-motion:reduce){.focus-grid article{transition:none}.focus-grid article:hover{transform:none}}
+
 </style>
 
 <style>
@@ -963,6 +991,35 @@ footer{padding:34px 0 26px;font-size:11px}
   <div class="service-bottom glass">
     <h3>Need something more specific?</h3>
     <p>Bring the business question, dataset or workflow. I can scope the analytical problem first, then recommend the simplest useful solution.</p>
+  </div>
+</section>
+
+<section class="client-focus rv" id="client-focus" aria-labelledby="client-focus-title">
+  <div class="client-focus-top">
+    <div>
+      <div class="tag">A focused engagement</div>
+      <p class="focus-kicker">FOR E-COMMERCE TEAMS &amp; DIGITAL AGENCIES</p>
+      <h2 id="client-focus-title">Make customer data<br><span>work harder.</span></h2>
+    </div>
+    <p class="focus-intro">Find where repeat revenue is weakening, which customers deserve attention and what your team can do next. A practical customer analytics workflow, built around the data you already have.</p>
+  </div>
+  <div class="focus-grid">
+    <article><span>01 / UNDERSTAND</span><h3>Customer data audit</h3><p>Review order history, customer activity and data quality before drawing conclusions.</p></article>
+    <article><span>02 / REVEAL</span><h3>Cohorts &amp; lifetime value</h3><p>See repeat-purchase patterns, customer value and where retention changes over time.</p></article>
+    <article><span>03 / PRIORITISE</span><h3>Churn risk &amp; segments</h3><p>Identify at-risk and high-value groups, with explainable signals behind each segment.</p></article>
+    <article><span>04 / ACTIVATE</span><h3>Action-ready outputs</h3><p>Prepare usable customer segments for marketing workflows, including platforms such as Klaviyo, with a clear handoff.</p></article>
+  </div>
+  <div class="focus-foot"><span>THE DELIVERABLE</span><b>Customer insight · prioritised segments · practical next steps</b><a href="#hire">Discuss a customer analytics project ↗</a></div>
+</section>
+
+<section class="delivery-path rv" aria-label="How an engagement works">
+  <div class="tag">How I work</div>
+  <h2>From business question<br><span class="accent">to confident next step.</span></h2>
+  <div class="path-grid">
+    <div><b>01</b><h3>Frame the decision</h3><p>Agree on the business question, success measure and constraints.</p></div>
+    <div><b>02</b><h3>Prepare the evidence</h3><p>Inspect, clean and understand the data before choosing a method.</p></div>
+    <div><b>03</b><h3>Test what works</h3><p>Compare sensible baselines, validate assumptions and explain uncertainty.</p></div>
+    <div><b>04</b><h3>Make it usable</h3><p>Deliver clear findings, reproducible work and a practical handoff.</p></div>
   </div>
 </section>
 
