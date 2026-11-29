@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Insights | Customer Growth, Retention & E-commerce Analytics — Nur-A-Alam</title>
+<meta name="description" content="Practical customer analytics, retention, lifetime value, cohort analysis and marketing measurement insights for e-commerce brands and growth teams.">
+<meta name="author" content="Nur-A-Alam">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://nurmithu.github.io/NurMithu/insights/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Insights | Customer Growth & E-commerce Analytics">
+<meta property="og:description" content="Practical ideas for understanding customer value, improving retention and making better growth decisions.">
+<meta property="og:url" content="https://nurmithu.github.io/NurMithu/insights/">
+<meta name="theme-color" content="#f5f6fb">
+<style>
+:root{--bg:#f5f6fb;--paper:#fff;--ink:#0d1220;--muted:#586078;--line:rgba(20,30,70,.13);--violet:#5b3df5;--teal:#0891b2;--gold:#a87525;--soft:#edf1f8;--max:1120px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(55vw 50vh at 8% 0%,rgba(91,61,245,.12),transparent 70%),radial-gradient(45vw 45vh at 95% 10%,rgba(8,145,178,.10),transparent 70%)}
+a{color:inherit}.shell{width:min(var(--max),calc(100% - 44px));margin:auto}
+header{position:sticky;top:0;z-index:10;background:rgba(245,246,251,.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav{height:68px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{text-decoration:none;font-weight:800;letter-spacing:-.04em;font-size:19px}.brand i{font-style:normal;color:var(--teal)}.navlinks{display:flex;align-items:center;gap:25px}.navlinks a{text-decoration:none;color:var(--muted);font-size:14px}.navlinks a:hover{color:var(--ink)}.navlinks .book{padding:9px 15px;border-radius:10px;color:#fff;background:linear-gradient(100deg,var(--violet),var(--teal));font-weight:700}
+.hero{padding:84px 0 62px;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}.eyebrow{font:12px ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700}.hero h1{font-size:clamp(42px,6vw,72px);line-height:.99;letter-spacing:-.065em;margin:18px 0 22px;max-width:700px}.hero h1 span{background:linear-gradient(100deg,var(--teal),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{font-size:18px;color:var(--muted);max-width:600px;margin:0}.hero-art{min-height:320px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(145deg,rgba(255,255,255,.92),rgba(237,241,248,.8));padding:24px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}.hero-art:before{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(91,61,245,.14),transparent 68%);right:-40px;top:-50px}.hero-art img{width:100%;height:100%;max-height:300px;object-fit:contain;position:relative}
+.introline{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);color:var(--muted);font-size:13px}.introline strong{color:var(--ink);font-weight:700}
+.content{padding:64px 0 90px}.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:26px}.sectionhead h2{font-size:clamp(30px,4vw,44px);line-height:1.05;letter-spacing:-.05em;margin:8px 0 0}.sectionhead p{color:var(--muted);max-width:420px;margin:0}
+.featured{display:grid;grid-template-columns:1.04fr .96fr;gap:0;background:rgba(255,255,255,.82);border:1px solid var(--line);border-radius:22px;overflow:hidden;text-decoration:none;box-shadow:0 20px 60px rgba(30,40,80,.06);transition:transform .25s,box-shadow .25s}.featured:hover,.article:hover{transform:translateY(-4px);box-shadow:0 22px 55px rgba(30,40,80,.10)}.featured-visual{background:#eef2f6;min-height:340px;display:grid;place-items:center;padding:24px}.featured-visual img{width:100%;height:100%;max-height:340px;object-fit:contain}.featured-copy{padding:clamp(26px,4vw,48px);display:flex;flex-direction:column;justify-content:center}.meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;color:var(--muted);font-size:12px}.category{color:var(--gold);font:11px ui-monospace,Menlo,monospace;letter-spacing:.11em;text-transform:uppercase;font-weight:700}.featured h3{font-size:clamp(28px,3.4vw,42px);letter-spacing:-.05em;line-height:1.06;margin:15px 0}.featured p{color:var(--muted);margin:0 0 22px}.read{font-size:14px;font-weight:750;color:var(--violet)}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:48px 0 22px}.filters{display:flex;flex-wrap:wrap;gap:8px}.filter{border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.65);padding:8px 13px;font-size:12px;color:var(--muted);cursor:pointer}.filter[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}.search{width:min(280px,100%);padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.8);font:inherit;font-size:13px;outline:none}.search:focus{border-color:var(--violet);box-shadow:0 0 0 3px rgba(91,61,245,.1)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.article{background:rgba(255,255,255,.82);border:1px solid var(--line);border-radius:18px;overflow:hidden;text-decoration:none;transition:transform .25s,box-shadow .25s;display:flex;flex-direction:column;min-width:0}.article-visual{height:190px;background:#eef2f6;display:grid;place-items:center;padding:18px}.article-visual img{width:100%;height:100%;object-fit:contain}.article-copy{padding:22px;display:flex;flex-direction:column;flex:1}.article h3{font-size:21px;line-height:1.18;letter-spacing:-.035em;margin:10px 0}.article p{font-size:14px;color:var(--muted);margin:0 0 20px}.article .read{margin-top:auto}.empty{display:none;padding:35px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:16px}
+.newsletter{margin-top:74px;padding:clamp(28px,5vw,54px);border-radius:22px;background:#10182b;color:#fff;display:grid;grid-template-columns:1fr auto;align-items:center;gap:30px}.newsletter .eyebrow{color:#9dd9e5}.newsletter h2{font-size:clamp(28px,4vw,42px);line-height:1.05;letter-spacing:-.05em;margin:10px 0}.newsletter p{color:#c3cad9;margin:0;max-width:650px}.newsletter a{display:inline-block;text-decoration:none;background:#fff;color:#10182b;padding:13px 18px;border-radius:10px;font-size:14px;font-weight:750;white-space:nowrap}
+footer{padding:30px 0 42px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px}footer a{text-decoration:none;color:var(--ink)}
+@media(max-width:850px){.hero{grid-template-columns:1fr;gap:30px;padding-top:60px}.hero-art{min-height:250px}.featured{grid-template-columns:1fr}.featured-visual{min-height:250px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sectionhead{align-items:start;flex-direction:column}.newsletter{grid-template-columns:1fr}.newsletter a{justify-self:start}}
+@media(max-width:580px){.shell{width:min(var(--max),calc(100% - 30px))}.nav{height:60px}.navlinks{gap:13px}.navlinks a{font-size:12px}.navlinks .hide-mobile{display:none}.hero{padding:52px 0 42px}.hero p{font-size:16px}.hero-art{min-height:205px}.introline{align-items:flex-start;flex-direction:column;gap:5px}.content{padding:48px 0 65px}.toolbar{align-items:stretch;flex-direction:column}.search{width:100%}.grid{grid-template-columns:1fr}.article-visual{height:205px}footer{flex-direction:column}}
+</style>
+</head>
+<body>
+<header><div class="shell nav"><a class="brand" href="../">Nur<i>-A-</i>Alam</a><nav class="navlinks" aria-label="Main navigation"><a class="hide-mobile" href="../">Home</a><a href="#articles">Articles</a><a class="book" href="../#consultation">Book 30 min ↗</a></nav></div></header>
+<main>
+<section class="shell hero">
+<div><div class="eyebrow">The growth intelligence journal</div><h1>Better questions.<br><span>Smarter growth.</span></h1><p>Practical thinking on customer value, retention and marketing performance. Clear explanations, useful frameworks and analytical ideas your team can put to work.</p></div>
+<div class="hero-art"><img src="../assets/analytics-systems-visual.svg" alt="Customer and marketing data flowing into an integrated analytics system"></div>
+</section>
+<div class="shell introline"><span><strong>For e-commerce founders, operators and growth agencies</strong></span><span>Customer intelligence · Retention · Marketing analytics</span></div>
+<section class="shell content" id="articles">
+<div class="sectionhead"><div><div class="eyebrow">Start with the signal</div><h2>Ideas worth acting on.</h2></div><p>Skip vanity metrics. Explore the measures, patterns and decisions that shape durable customer growth.</p></div>
+<a class="featured" href="cohort-retention/">
+<div class="featured-visual"><img src="../assets/retention-pattern-visual.svg" alt="Customer retention curves and cohort patterns"></div>
+<div class="featured-copy"><div class="meta"><span class="category">Retention &amp; cohorts</span><span>8 min read</span><span>Nov 29, 2026</span></div><h3>Your repeat-purchase rate is hiding the real retention story</h3><p>Why one blended repeat-purchase number can mislead you, how to build a useful cohort view, and what to investigate when customers stop coming back.</p><span class="read">Read the article ↗</span></div>
+</a>
+<div class="toolbar"><div class="filters" role="group" aria-label="Filter articles"><button class="filter" type="button" data-filter="all" aria-pressed="true">All insights</button><button class="filter" type="button" data-filter="Retention" aria-pressed="false">Retention</button><button class="filter" type="button" data-filter="Customer value" aria-pressed="false">Customer value</button><button class="filter" type="button" data-filter="Segmentation" aria-pressed="false">Segmentation</button></div><label><span class="sr-only" style="position:absolute;left:-9999px">Search articles</span><input class="search" id="search" type="search" placeholder="Search insights..." aria-label="Search insights"></label></div>
+<div class="grid" id="article-grid">
+<a class="article" data-category="Retention" data-title="cohort retention repeat purchase" href="cohort-retention/"><div class="article-visual"><img src="../assets/retention-pattern-visual.svg" alt="" loading="lazy"></div><div class="article-copy"><div class="meta"><span class="category">Retention</span><span>8 min read</span></div><h3>Your repeat-purchase rate is hiding the real retention story</h3><p>Use cohorts to see when customers return, where momentum fades and which customer groups deserve a closer look.</p><span class="read">Read article ↗</span></div></a>
+<a class="article" data-category="Customer value" data-title="customer lifetime value CAC contribution margin payback" href="ltv-cac/"><div class="article-visual"><img src="../assets/customer-growth-visual.svg" alt="" loading="lazy"></div><div class="article-copy"><div class="meta"><span class="category">Customer value</span><span>9 min read</span></div><h3>LTV:CAC is not a strategy. Build a customer value view that guides spend</h3><p>Move beyond a single ratio and connect acquisition cost, contribution margin, payback and cohort quality.</p><span class="read">Read article ↗</span></div></a>
+<a class="article" data-category="Segmentation" data-title="RFM segmentation recency frequency monetary customer groups" href="rfm-segmentation/"><div class="article-visual"><img src="../assets/analytics-systems-visual.svg" alt="" loading="lazy"></div><div class="article-copy"><div class="meta"><span class="category">Segmentation</span><span>7 min read</span></div><h3>RFM segmentation: turn order history into useful customer groups</h3><p>Understand recency, frequency and monetary value, then translate segments into sensible next actions.</p><span class="read">Read article ↗</span></div></a>
+</div>
+<div class="empty" id="empty">No articles match that search. Try another keyword or category.</div>
+<section class="newsletter"><div><div class="eyebrow">Have a business question?</div><h2>Make your customer data more useful.</h2><p>If you are trying to understand retention, customer value or marketing performance, let's discuss the decision you need to make and the data you already have.</p></div><a href="../#consultation">Book a free 30-minute call ↗</a></section>
+</section>
+</main>
+<footer class="shell"><span>© 2026 Nur-A-Alam · Customer &amp; Growth Analytics</span><span><a href="../">Portfolio</a> · <a href="../#services">Services</a> · <a href="../#consultation">Contact</a></span></footer>
+<script>
+(function(){
+ const cards=[...document.querySelectorAll(".article")],buttons=[...document.querySelectorAll(".filter")],search=document.getElementById("search"),empty=document.getElementById("empty");
+ let category="all";
+ function apply(){const q=search.value.trim().toLowerCase();let visible=0;cards.forEach(card=>{const okCategory=category==="all"||card.dataset.category===category;const okSearch=(card.dataset.title+" "+card.innerText).toLowerCase().includes(q);card.hidden=!(okCategory&&okSearch);if(!card.hidden)visible++;});empty.style.display=visible?"none":"block";}
+ buttons.forEach(b=>b.addEventListener("click",()=>{category=b.dataset.filter;buttons.forEach(x=>x.setAttribute("aria-pressed",String(x===b)));apply();}));
+ search.addEventListener("input",apply);
+})();
+</script>
+</body>
+</html>
