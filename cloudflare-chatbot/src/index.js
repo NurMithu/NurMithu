@@ -88,14 +88,27 @@ export default {
         return json({ error: "Please send a valid conversation." }, 400, origin);
       }
 
+      let totalCharacters = 0;
       const messages = body.messages.map(item => {
         if (!item || !["user", "assistant"].includes(item.role) || typeof item.content !== "string") {
           throw new Error("Invalid message format.");
         }
+
         const content = item.content.trim();
-        if (!content || content.length > 900) throw new Error("Message must be between 1 and 900 characters.");
+        const maxLength = item.role === "user" ? 800 : 1800;
+        if (!content || content.length > maxLength) {
+          throw new Error(item.role === "user"
+            ? "Visitor messages must be between 1 and 800 characters."
+            : "Conversation history contains an invalid assistant message.");
+        }
+
+        totalCharacters += content.length;
         return { role: item.role, content };
       });
+
+      if (totalCharacters > 6000) {
+        return json({ error: "This conversation is too long. Please start a new chat and try again." }, 413, origin);
+      }
 
       if (messages[messages.length - 1].role !== "user") {
         return json({ error: "The latest message must be from the visitor." }, 400, origin);
