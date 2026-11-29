@@ -123,8 +123,8 @@ customer_contribution AS (
         cc.AcquisitionChannel,
         cc.CohortMonth,
         COALESCE(SUM(
-            oi.Quantity * (oi.UnitPrice - COALESCE(oi.DiscountAmount, 0)
-                           - oi.UnitCost)
+            oi.Quantity * (oi.UnitPrice - oi.UnitCost)
+            - COALESCE(oi.DiscountAmount, 0)
         ), 0) AS Contribution180d
     FROM customer_cohorts AS cc
     LEFT JOIN valid_orders AS o
