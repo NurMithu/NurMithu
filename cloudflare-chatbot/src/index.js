@@ -70,7 +70,7 @@ async function submitLead(body, env, origin) {
   const email = typeof body.email === "string" ? body.email.trim().slice(0, 254) : "";
   const company = typeof body.company === "string" ? body.company.trim().slice(0, 120) : "";
   const requirements = typeof body.requirements === "string" ? body.requirements.trim().slice(0, 3000) : "";
-  if (typeof body.website === "string" && body.website.trim()) return json({ success: true }, 200, origin);
+  const conversation = Array.isArray(body.conversation) ? body.conversation\n    .filter(item => item && ["user", "assistant"].includes(item.role) && typeof item.content === "string")\n    .slice(-8).map(item => ({ role: item.role, content: item.content.trim().slice(0, 1200) })) : [];\n  if (typeof body.website === "string" && body.website.trim()) return json({ success: true }, 200, origin);
 
   if (name.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
       requirements.length < 15 || body.consent !== true) {
@@ -86,11 +86,13 @@ async function submitLead(body, env, origin) {
   const safeEmail = escapeHtml(email);
   const safeCompany = escapeHtml(company || "Not provided");
   const safeRequirements = escapeHtml(requirements).replace(/\n/g, "<br>");
+  const safeConversation = conversation.map(item => '<p><strong>' + escapeHtml(item.role) + ':</strong><br>' + escapeHtml(item.content).replace(/\n/g, '<br>') + '</p>').join('');
   const text = [
     "NEW WEBSITE PROJECT INQUIRY", "",
     "Name: " + name, "Email: " + email,
     "Company: " + (company || "Not provided"), "",
     "Project requirements:", requirements, "",
+    "Recent chatbot conversation:", ...conversation.flatMap(item => [item.role.toUpperCase() + ":", item.content, ""]),
     "Submitted: " + submittedAt,
     "Source: https://nurmithu.github.io/NurMithu/"
   ].join("\n");
@@ -100,6 +102,7 @@ async function submitLead(body, env, origin) {
     '<p><strong>Email:</strong> <a href="mailto:' + safeEmail + '">' + safeEmail + '</a></p>' +
     '<p><strong>Company:</strong> ' + safeCompany + '</p>' +
     '<h3>Project requirements</h3><p style="line-height:1.6">' + safeRequirements + '</p>' +
+    (safeConversation ? '<h3>Recent chatbot conversation</h3>' + safeConversation : '') +
     '<hr><p style="font-size:12px;color:#6b7775">Submitted: ' + escapeHtml(submittedAt) +
     '<br>Source: <a href="https://nurmithu.github.io/NurMithu/">Portfolio website</a></p></div>';
 
