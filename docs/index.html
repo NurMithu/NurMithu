@@ -1,13 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nur-A-Alam — Data Scientist · Machine Learning · Analytics</title>
 <meta name="description" content="Nur-A-Alam is a data scientist focused on machine learning, business analytics and statistical problem solving. Explore benchmarked case studies in forecasting, churn, fraud and NLP.">
 <style>
-:root{--bg:#05060c;--ink:#eef1fb;--mute:#97a0b8;--glass:rgba(255,255,255,.045);--bd:rgba(255,255,255,.1);--a1:#7c5cff;--a2:#22d3ee;--a3:#f5c451;--good:#4ade80;--nav:rgba(5,6,12,.65)}
-:root[data-theme="light"]{--bg:#f5f6fb;--ink:#0d1220;--mute:#586078;--glass:rgba(255,255,255,.75);--bd:rgba(20,30,70,.12);--a1:#5b3df5;--a2:#0891b2;--a3:#b7791f;--good:#15803d;--nav:rgba(245,246,251,.75)}
+:root{--bg:#f5f6fb;--ink:#0d1220;--mute:#586078;--glass:rgba(255,255,255,.75);--bd:rgba(20,30,70,.12);--a1:#5b3df5;--a2:#0891b2;--a3:#b7791f;--good:#15803d;--nav:rgba(245,246,251,.75)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
 body:before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(60vw 50vh at 10% -5%,color-mix(in srgb,var(--a1) 38%,transparent),transparent),radial-gradient(50vw 45vh at 95% 10%,color-mix(in srgb,var(--a2) 28%,transparent),transparent),radial-gradient(45vw 40vh at 60% 105%,color-mix(in srgb,var(--a3) 16%,transparent),transparent)}
@@ -448,17 +447,6 @@ footer{padding:55px 0 36px;font-size:10px;letter-spacing:.08em;text-transform:up
 <style>
 /* 2026 EDITORIAL REFINEMENT — restrained, human, premium */
 :root{
-  --bg:#07090d;
-  --ink:#f1f3f5;
-  --mute:#8d949f;
-  --bd:rgba(255,255,255,.11);
-  --glass:rgba(255,255,255,.035);
-  --a1:#8b78ff;
-  --a2:#57c7d9;
-  --a3:#d6b56a;
-  --good:#63c88a;
-}
-:root[data-theme="light"]{
   --bg:#f4f3ef;
   --ink:#17191c;
   --mute:#666b73;
@@ -858,7 +846,7 @@ footer{padding:34px 0 26px;font-size:11px}
 <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c5cff"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs></svg>
 <div id="ld"><b>Nur-A-Alam</b><i></i></div><div id="cg"></div>
 <div class="sp" id="sp"><a href="#top" data-t="Top"></a><a href="#about" data-t="About"></a><a href="#services" data-t="Services"></a><a href="#industries" data-t="Industries"></a><a href="#work" data-t="Case studies"></a><a href="#board" data-t="Benchmarks"></a><a href="#hire" data-t="Hire me"></a></div>
-<div id="pg"></div><nav class="top"><div class="w"><span class="logo"><span>Nur<i>-A-</i>Alam</span></span><span><a href="#services">Services</a><a href="#industries">Industries</a><a href="#work">Case studies</a><a href="#board">Benchmarks</a><a href="#hire">Hire me</a><span class="lang-wrap"><select class="lang-select" id="lang" aria-label="Select language"></select></span><button class="chip" id="th" aria-label="Toggle theme">◐</button></span></div></nav>
+<div id="pg"></div><nav class="top"><div class="w"><span class="logo"><span>Nur<i>-A-</i>Alam</span></span><span><a href="#services">Services</a><a href="#industries">Industries</a><a href="#work">Case studies</a><a href="#board">Benchmarks</a><a href="#hire">Hire me</a><span class="lang-wrap"><select class="lang-select" id="lang" aria-label="Select language"></select></span></span></div></nav>
 <div class="w">
 <section class="hero"><canvas id="net"></canvas>
 <div>
@@ -1215,8 +1203,6 @@ function bar(l,v,c){return '<div class="row"><span>'+l+'</span><div class="trk">
 $("cmp").innerHTML='<b>Sentiment analysis · macro F1</b>'+bar("Rule-based baseline",0.513,"b")+bar("TF-IDF + classifier",0.714,"")+'<p class="sub" style="margin:14px 0 0">+39% over baseline. Forecasting cut RMSPE by about 40% against its linear baseline; absolute values are in the repo.</p>';
 io.observe($("cmp"));
 renderExtraCases();
-// theme
-$("th").onclick=function(){var r=document.documentElement;r.dataset.theme=r.dataset.theme=="light"?"dark":"light"};
 // live model field
 (function(){var c=$("net"),x=c.getContext("2d"),N=[],m={x:-999,y:-999},W,H;
  if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
