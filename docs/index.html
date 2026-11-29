@@ -537,7 +537,7 @@ function setRing(el,v){el.style.strokeDashoffset=276.5*(1-v)}
 var all=["Python","SQL","pandas","scikit-learn","XGBoost","statsmodels","PyTorch","Streamlit","Docker","MLflow","SMOTE","TF-IDF","Autoencoders"];
 $("mq").innerHTML=all.concat(all).map(function(x){return "<span>◆ "+x+"</span>"}).join("");
 // KPIs
-$("kp").innerHTML=[["Forecasting","R² 0.926","~40% lower RMSPE vs linear baseline"],["Fraud","85% @ 85%","precision at recall, fraud under 1%"],["NLP","+39%","macro F1 over rule-based baseline"],["Churn","AUC 0.789","threshold tuned for retention"]].map(function(k){return '<div class="t"><small>'+k[0]+'</small><div class="cu">'+k[1]+'</div><span>'+k[2]+'</span></div>'}).join("");
+$("kp").innerHTML=[["Forecasting","R² 0.926","~40% lower RMSPE vs linear baseline"],["Fraud","85% Precision @ 85% Recall","Fraud prevalence <1%"],["NLP","+39%","macro F1 over rule-based baseline"],["Churn","AUC 0.789","threshold tuned for retention"]].map(function(k){return '<div class="t"><small>'+k[0]+'</small><div class="cu">'+k[1]+'</div><span>'+k[2]+'</span></div>'}).join("");
 // cases
 D.forEach(function(d){
  var s=document.createElement("article");s.className="glass case rv";s.id="case-"+d.id;s.dataset.n=d.num;
@@ -561,6 +561,12 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isInter
 
 // Additional project case studies — clearly separated from benchmarked flagship work.
 var EXTRA=[
+{id:"sql",num:"08",name:"E-commerce SQL Analytics & Data Warehouse",type:"SQL Server · database design · analytics",role:"Data & analytics project",ctx:"E-commerce transactions, customers, products and orders",stack:["SQL Server","T-SQL","Normalization","Star Schema"],metric:"Relational → analytical model",
+problem:"How do you turn messy transactional e-commerce data into a reliable SQL Server foundation for analysis, reporting and machine learning?",
+stages:["Design the operational model with primary, foreign, unique, check and default constraints","Normalize customer, order, product, category and payment data to reduce duplication and update anomalies","Build staging and transformation layers for repeatable data loading","Create an analytical star schema with fact and dimension tables for sales analysis","Write reusable T-SQL for cohort, customer, product, revenue and retention analysis","Add targeted indexes and validate query plans around the highest-value analytical queries"],
+why:"A strong analytics project starts before the model. Clean relationships, consistent grain, constraints and a purposeful analytical schema make downstream reporting and ML more trustworthy. Microsoft recommends fact/dimension modeling for analytical workloads and emphasizes indexing based on real query patterns.",
+decision:"Create a dependable SQL layer where business questions can move from raw transactions → validated data → analytical queries → ML-ready features.",
+note:"SQL Server case study · focused on database design, normalization, dimensional modeling, T-SQL analytics and performance-aware foundations. No invented business KPI is presented as an achieved result."},
 {id:"ads",num:"05",name:"Advertising Click Prediction",type:"Marketing analytics · classification",role:"ML project",ctx:"Digital advertising engagement data",stack:["Python","pandas","scikit-learn","Logistic Regression"],metric:"ROC AUC · PR-AUC",
 problem:"Which visitors are most likely to click, and how can a campaign team evaluate the model beyond simple accuracy?",
 stages:["Inspect behavior, demographics and income signals","Build a leakage-safe preprocessing pipeline","Compare a DummyClassifier baseline with Logistic Regression","Evaluate ROC AUC, PR-AUC, log loss and Brier score","Use the probability threshold as a campaign decision lever"],
@@ -585,7 +591,7 @@ function renderExtraCases(){
   wrap.innerHTML='<div class="extra-head rv"><div><div class="tag">04 / Additional case studies</div><h2 style="margin-top:12px">More problems.<br><span class="g">More ways to think.</span></h2></div><p class="sub">A second layer of work showing breadth across marketing, risk and computer vision. Flagship benchmarks above remain the primary evidence of model performance.</p></div>';
   EXTRA.forEach(function(d){
     var s=document.createElement("article");s.className="glass case extra-case rv";s.id="case-"+d.id;s.dataset.n=d.num;
-    s.innerHTML='<div class="ch"><div class="extra-icon"><span>'+d.num+'</span><i></i><i></i><i></i></div><div><div class="tag">'+d.type+'</div><h3>'+d.name+'</h3><small style="color:var(--mute)">'+d.metric+'</small></div></div>'+
+    s.innerHTML='<div class="ch"><div class="extra-icon '+(d.id==="sql"?"sql-icon":"")+'"><span>'+d.num+'</span><i></i><i></i><i></i><b>'+ (d.id==="sql" ? "SQL" : "") +'</b><em>'+ (d.id==="sql" ? "DATA MODEL" : "") +'</em></div><div><div class="tag">'+d.type+'</div><h3>'+d.name+'</h3><small style="color:var(--mute)">'+d.metric+'</small></div></div>'+
     '<div class="meta"><div><small>Role</small>'+d.role+'</div><div><small>Context</small>'+d.ctx+'</div><div><small>Stack</small>'+d.stack.map(function(x){return '<span class="pill">'+x+'</span>'}).join("")+'</div></div>'+
     '<div class="lbl">Problem</div><p>'+d.problem+'</p><div class="lbl">Method</div><ol class="st">'+d.stages.map(function(x){return '<li>'+x+'</li>'}).join("")+'</ol>'+
     '<div class="lbl">Why this approach</div><p>'+d.why+'</p><div class="lbl">Decision it supports</div><p>'+d.decision+'</p>'+
