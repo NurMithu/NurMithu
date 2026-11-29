@@ -7,25 +7,25 @@
 <linearGradient id="line" x1="0" x2="1"><stop stop-color="#173136"/><stop offset=".55" stop-color="#176b68"/><stop offset="1" stop-color="#b58a52"/></linearGradient>
 </defs>
 <rect width="1600" height="620" rx="28" fill="#f8f6f1"/><rect x="18" y="18" width="1564" height="584" rx="24" fill="url(#g)"/>
-<text x="82" y="92" font-family="Arial,sans-serif" font-size="14" font-weight="700" letter-spacing="3" fill="#176b68">CUSTOMER &amp; GROWTH ANALYTICS</text>
-<text x="82" y="137" font-family="Arial,sans-serif" font-size="38" font-weight="700" fill="#173136">The questions behind profitable growth.</text>
+<text x="82" y="92" font-family="Arial,sans-serif" font-size="14" font-weight="600" letter-spacing="3" fill="#176b68">CUSTOMER &amp; GROWTH ANALYTICS</text>
+<text x="82" y="137" font-family="Arial,sans-serif" font-size="37" font-weight="600" fill="#173136">The questions behind profitable growth.</text>
 <text x="82" y="168" font-family="Arial,sans-serif" font-size="15" fill="#687678">Connect acquisition quality to repeat behavior, retention risk and customer value.</text>
 
 <g font-family="Arial,sans-serif">
 <g transform="translate(82 235)">
 <rect width="255" height="205" rx="20" fill="#fff" stroke="#173136" stroke-opacity=".11"/>
-<text x="24" y="35" font-size="11" font-weight="700" letter-spacing="2" fill="#8a9496">01 / ACQUISITION</text>
-<text x="24" y="70" font-size="20" font-weight="700" fill="#173136">Where customers</text><text x="24" y="96" font-size="20" font-weight="700" fill="#173136">come from</text>
+<text x="24" y="35" font-size="11" font-weight="600" letter-spacing="2" fill="#8a9496">01 / ACQUISITION</text>
+<text x="24" y="70" font-size="20" font-weight="600" fill="#173136">Where customers</text><text x="24" y="96" font-size="20" font-weight="600" fill="#173136">come from</text>
 <g fill="#e9f1ef"><rect x="24" y="125" width="88" height="34" rx="9"/><rect x="120" y="125" width="88" height="34" rx="9"/></g>
-<text x="37" y="147" font-size="10" font-weight="700" fill="#176b68">PAID MEDIA</text><text x="134" y="147" font-size="10" font-weight="700" fill="#176b68">ORGANIC</text>
+<text x="37" y="147" font-size="10" font-weight="600" fill="#176b68">PAID MEDIA</text><text x="134" y="147" font-size="10" font-weight="600" fill="#176b68">ORGANIC</text>
 <path d="M24 180h184" stroke="#dce3e1" stroke-width="7" stroke-linecap="round"/><path d="M24 180h126" stroke="#176b68" stroke-width="7" stroke-linecap="round"/>
 </g>
 <path d="M337 337h48" stroke="#176b68" stroke-width="4"/><path d="M373 326l14 11-14 11" fill="none" stroke="#176b68" stroke-width="4"/>
 
 <g transform="translate(390 235)">
 <rect width="255" height="205" rx="20" fill="#173136"/>
-<text x="24" y="35" font-size="11" font-weight="700" letter-spacing="2" fill="#9ecbc6">02 / CUSTOMER BEHAVIOR</text>
-<text x="24" y="70" font-size="20" font-weight="700" fill="#fff">What they buy</text><text x="24" y="96" font-size="20" font-weight="700" fill="#fff">and when</text>
+<text x="24" y="35" font-size="11" font-weight="600" letter-spacing="2" fill="#9ecbc6">02 / CUSTOMER BEHAVIOR</text>
+<text x="24" y="70" font-size="20" font-weight="600" fill="#fff">What they buy</text><text x="24" y="96" font-size="20" font-weight="600" fill="#fff">and when</text>
 <path d="M26 156 C65 132 88 165 121 140 S173 110 225 125" fill="none" stroke="#7fc2bb" stroke-width="5" stroke-linecap="round"/>
 <circle cx="121" cy="140" r="6" fill="#fff"/><circle cx="225" cy="125" r="6" fill="#b58a52"/>
 <text x="24" y="184" font-size="11" fill="#c8d5d3">Orders · frequency · cohorts · RFM</text>
@@ -34,19 +34,19 @@
 
 <g transform="translate(698 235)">
 <rect width="255" height="205" rx="20" fill="#fff" stroke="#173136" stroke-opacity=".11"/>
-<text x="24" y="35" font-size="11" font-weight="700" letter-spacing="2" fill="#8a9496">03 / RETENTION</text>
-<text x="24" y="70" font-size="20" font-weight="700" fill="#173136">Where repeat</text><text x="24" y="96" font-size="20" font-weight="700" fill="#173136">behavior leaks</text>
+<text x="24" y="35" font-size="11" font-weight="600" letter-spacing="2" fill="#8a9496">03 / RETENTION</text>
+<text x="24" y="70" font-size="20" font-weight="600" fill="#173136">Where repeat</text><text x="24" y="96" font-size="20" font-weight="600" fill="#173136">behavior leaks</text>
 <g transform="translate(24 120)"><circle cx="8" cy="8" r="8" fill="#c96a59"/><text x="26" y="12" font-size="12" fill="#536367">At-risk customers</text><circle cx="8" cy="38" r="8" fill="#176b68"/><text x="26" y="42" font-size="12" fill="#536367">Repeat customers</text><circle cx="8" cy="68" r="8" fill="#b58a52"/><text x="26" y="72" font-size="12" fill="#536367">High-value cohorts</text></g>
 </g>
 <path d="M953 337h48" stroke="#176b68" stroke-width="4"/><path d="M989 326l14 11-14 11" fill="none" stroke="#176b68" stroke-width="4"/>
 
 <g transform="translate(1006 235)">
 <rect width="360" height="205" rx="20" fill="#f0e9dd" stroke="#b58a52" stroke-opacity=".35"/>
-<text x="24" y="35" font-size="11" font-weight="700" letter-spacing="2" fill="#9a713d">04 / DECISION</text>
-<text x="24" y="70" font-size="20" font-weight="700" fill="#173136">What deserves</text><text x="24" y="96" font-size="20" font-weight="700" fill="#173136">more investment</text>
+<text x="24" y="35" font-size="11" font-weight="600" letter-spacing="2" fill="#9a713d">04 / DECISION</text>
+<text x="24" y="70" font-size="20" font-weight="600" fill="#173136">What deserves</text><text x="24" y="96" font-size="20" font-weight="600" fill="#173136">more investment</text>
 <g transform="translate(24 121)">
-<rect width="312" height="48" rx="12" fill="#fff" fill-opacity=".7"/><text x="16" y="21" font-size="10" font-weight="700" fill="#176b68">CUSTOMER VALUE</text><text x="16" y="39" font-size="12" font-weight="700" fill="#173136">LTV · repeat rate · cohort quality</text>
-<rect y="58" width="312" height="48" rx="12" fill="#fff" fill-opacity=".7"/><text x="16" y="79" font-size="10" font-weight="700" fill="#c96a59">RETENTION RISK</text><text x="16" y="97" font-size="12" font-weight="700" fill="#173136">Churn signals · lifecycle action</text>
+<rect width="312" height="48" rx="12" fill="#fff" fill-opacity=".7"/><text x="16" y="21" font-size="10" font-weight="600" fill="#176b68">CUSTOMER VALUE</text><text x="16" y="39" font-size="12" font-weight="600" fill="#173136">LTV · repeat rate · cohort quality</text>
+<rect y="58" width="312" height="48" rx="12" fill="#fff" fill-opacity=".7"/><text x="16" y="79" font-size="10" font-weight="600" fill="#c96a59">RETENTION RISK</text><text x="16" y="97" font-size="12" font-weight="600" fill="#173136">Churn signals · lifecycle action</text>
 </g>
 </g>
 </g>
