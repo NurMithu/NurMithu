@@ -2414,6 +2414,141 @@ html body{
  .first-project::after,.first-project-signal i,.first-project-signal b{animation:none!important}
 }
 </style>
+
+<style>
+/* LIGHTWEIGHT LIVE SIGNAL TELEMETRY */
+.signal-telemetry{
+  position:relative;
+  margin:18px 0 20px;
+  padding:15px 17px 16px;
+  border:1px solid rgba(23,49,54,.11);
+  border-radius:16px;
+  background:rgba(255,255,255,.62);
+  overflow:hidden;
+  box-shadow:0 16px 45px -40px rgba(23,49,54,.28);
+}
+.telemetry-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  color:#778486;
+  font:10px ui-monospace,Menlo,monospace;
+  letter-spacing:.09em;
+}
+.telemetry-live-dot{
+  display:inline-block;
+  width:6px;
+  height:6px;
+  margin-right:6px;
+  border-radius:50%;
+  background:var(--a1);
+  box-shadow:0 0 0 0 rgba(23,107,104,.4);
+  animation:telemetry-pulse 2s ease-out infinite;
+}
+.telemetry-flow{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 54px minmax(0,1fr) 54px minmax(0,1fr);
+  align-items:center;
+  gap:7px;
+  margin-top:12px;
+}
+.telemetry-node{
+  min-width:0;
+  padding:9px 11px;
+  border:1px solid rgba(23,49,54,.09);
+  border-radius:11px;
+  background:rgba(246,244,239,.72);
+  transition:transform .35s ease,border-color .35s ease,background .35s ease;
+}
+.telemetry-node.active{
+  border-color:rgba(23,107,104,.24);
+  background:var(--soft-teal);
+}
+.telemetry-node.decision{
+  border-color:rgba(181,138,82,.24);
+  background:var(--soft-gold);
+}
+.telemetry-node small{
+  display:block;
+  color:#7a8789;
+  font:9px ui-monospace,Menlo,monospace;
+  letter-spacing:.08em;
+}
+.telemetry-node b{
+  display:block;
+  margin-top:2px;
+  color:var(--deep);
+  font:700 13px ui-monospace,Menlo,monospace;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.telemetry-connector{
+  position:relative;
+  height:18px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  overflow:hidden;
+}
+.telemetry-connector:before{
+  content:"";
+  position:absolute;
+  left:0;right:0;
+  top:50%;
+  height:1px;
+  background:rgba(23,107,104,.16);
+}
+.telemetry-connector i{
+  position:relative;
+  z-index:1;
+  width:4px;height:4px;
+  border-radius:50%;
+  background:var(--a1);
+  opacity:.25;
+  animation:telemetry-travel 1.9s linear infinite;
+}
+.telemetry-connector i:nth-child(2){animation-delay:.63s}
+.telemetry-connector i:nth-child(3){animation-delay:1.26s}
+.telemetry-scan{
+  position:absolute;
+  left:-20%;
+  bottom:0;
+  width:22%;
+  height:1px;
+  background:linear-gradient(90deg,transparent,var(--a1),transparent);
+  opacity:.55;
+  animation:telemetry-scan 4.8s ease-in-out infinite;
+}
+@keyframes telemetry-travel{
+  0%{transform:translateX(-8px);opacity:0}
+  20%{opacity:.8}
+  80%{opacity:.8}
+  100%{transform:translateX(48px);opacity:0}
+}
+@keyframes telemetry-scan{
+  0%,15%{left:-20%;opacity:0}
+  35%{opacity:.6}
+  75%{opacity:.6}
+  100%{left:100%;opacity:0}
+}
+@keyframes telemetry-pulse{
+  0%{box-shadow:0 0 0 0 rgba(23,107,104,.35)}
+  70%{box-shadow:0 0 0 7px rgba(23,107,104,0)}
+  100%{box-shadow:0 0 0 0 rgba(23,107,104,0)}
+}
+@media(max-width:600px){
+  .signal-telemetry{margin:15px 0 17px;padding:13px 12px}
+  .telemetry-flow{grid-template-columns:1fr;gap:6px}
+  .telemetry-connector{height:18px;transform:rotate(90deg);width:38px;justify-self:center}
+  .telemetry-node b{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){
+  .telemetry-live-dot,.telemetry-connector i,.telemetry-scan{animation:none!important}
+}
+</style>
+
 </head>
 <body translate="no" class="notranslate">
 <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c5cff"/><stop offset="1" stop-color="#22d3ee"/></linearGradient><linearGradient id="benchmarkRainbow" gradientUnits="userSpaceOnUse" x1="5" y1="5" x2="95" y2="95"><stop offset="0" stop-color="#f05c79"/><stop offset=".17" stop-color="#f5a34d"/><stop offset=".34" stop-color="#e9cb4c"/><stop offset=".5" stop-color="#43b982"/><stop offset=".67" stop-color="#29b9ca"/><stop offset=".83" stop-color="#527cf0"/><stop offset="1" stop-color="#9562dc"/></linearGradient></defs></svg>
@@ -2440,6 +2575,21 @@ html body{
   <div class="signal-ribbon-pulse p1"></div>
   <div class="signal-ribbon-pulse p2"></div>
   <div class="signal-ribbon-caption">LIVE CUSTOMER SIGNAL · <b>DATA → DECISION</b></div>
+</div>
+
+<div class="signal-telemetry" aria-label="Animated customer signal telemetry">
+  <div class="telemetry-head">
+    <span><i class="telemetry-live-dot"></i> LIVE SIGNAL</span>
+    <span id="telemetryCustomer">CUSTOMER_001</span>
+  </div>
+  <div class="telemetry-flow">
+    <div class="telemetry-node active"><small>BEHAVIOR</small><b id="telemetryBehavior">R18 · F4 · M842</b></div>
+    <div class="telemetry-connector"><i></i><i></i><i></i></div>
+    <div class="telemetry-node"><small>MODEL</small><b id="telemetryModel">P(churn)=0.17</b></div>
+    <div class="telemetry-connector"><i></i><i></i><i></i></div>
+    <div class="telemetry-node decision"><small>NEXT ACTION</small><b id="telemetryAction">RETAIN</b></div>
+  </div>
+  <div class="telemetry-scan" aria-hidden="true"></div>
 </div>
 <div class="growth-panel glass" aria-label="Customer analytics workflow">
   <div class="growth-panel-head">
@@ -4602,6 +4752,43 @@ footer{
 })();
 </script>
 <script src="assets/chatbot.js" defer></script>
+
+
+<script>
+/* Rotating customer signal telemetry */
+(function(){
+  const customer=document.getElementById("telemetryCustomer");
+  const behavior=document.getElementById("telemetryBehavior");
+  const model=document.getElementById("telemetryModel");
+  const action=document.getElementById("telemetryAction");
+  if(!customer||!behavior||!model||!action)return;
+  const states=[
+    {c:"CUSTOMER_001",b:"R18 · F4 · M842",m:"P(churn)=0.17",a:"RETAIN"},
+    {c:"CUSTOMER_024",b:"R31 · F3 · M615",m:"P(churn)=0.29",a:"RE-ENGAGE"},
+    {c:"CUSTOMER_087",b:"R7 · F8 · M1260",m:"P(churn)=0.08",a:"GROW"},
+    {c:"CUSTOMER_143",b:"R54 · F2 · M388",m:"P(churn)=0.61",a:"WIN-BACK"}
+  ];
+  let i=0;
+  function update(){
+    const s=states[i++%states.length];
+    [customer,behavior,model,action].forEach(el=>{
+      el.style.opacity=".35";
+      el.style.transform="translateY(2px)";
+    });
+    setTimeout(()=>{
+      customer.textContent=s.c;
+      behavior.textContent=s.b;
+      model.textContent=s.m;
+      action.textContent=s.a;
+      [customer,behavior,model,action].forEach(el=>{
+        el.style.opacity="1";
+        el.style.transform="translateY(0)";
+      });
+    },180);
+  }
+  setInterval(update,3600);
+})();
+</script>
 
 <script>
 /* Animated customer-value / ML signal layer */
