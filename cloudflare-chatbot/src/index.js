@@ -72,7 +72,8 @@ async function submitLead(body, env, origin) {
   const requirements = typeof body.requirements === "string" ? body.requirements.trim().slice(0, 3000) : "";
   const conversation = Array.isArray(body.conversation) ? body.conversation
     .filter(item => item && ["user", "assistant"].includes(item.role) && typeof item.content === "string")
-    .slice(-8).map(item => ({ role: item.role, content: item.content.trim().slice(0, 1200) })) : [];\n  if (typeof body.website === "string" && body.website.trim()) return json({ success: true }, 200, origin);
+    .slice(-8).map(item => ({ role: item.role, content: item.content.trim().slice(0, 1200) })) : [];
+  if (typeof body.website === "string" && body.website.trim()) return json({ success: true }, 200, origin);
 
   if (name.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
       requirements.length < 15 || body.consent !== true) {
