@@ -769,6 +769,25 @@ footer{padding:34px 0 26px;font-size:11px}
   -webkit-box-decoration-break:clone;
 }
 </style>
+
+/* CLIENT EXPERIENCE STRIP — proof of working standards, not fabricated testimonials */
+.experience-section{margin:108px 0 34px;overflow:hidden;position:relative}
+.experience-head{display:flex;justify-content:space-between;align-items:end;gap:28px;margin-bottom:28px}
+.experience-head h2{margin:0 0 10px}
+.experience-kicker{font:10px ui-monospace,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--a2)}
+.experience-note{max-width:390px;color:var(--mute);font-size:12px;line-height:1.7;margin:0}
+.experience-track{display:flex;gap:14px;width:max-content;animation:experienceScroll 38s linear infinite;padding:4px 0 18px}
+.experience-section:hover .experience-track,.experience-section:focus-within .experience-track{animation-play-state:paused}
+.experience-rail{overflow:hidden;position:relative;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.experience-card{width:290px;min-height:190px;padding:22px;border:1px solid var(--bd);border-radius:20px;background:var(--glass);display:flex;flex-direction:column;justify-content:space-between}
+.experience-card .num{font:10px ui-monospace,Menlo,monospace;letter-spacing:.14em;color:var(--a2)}
+.experience-card h3{font-size:19px;line-height:1.2;letter-spacing:-.035em;margin:22px 0 8px}
+.experience-card p{font-size:12px;line-height:1.7;color:var(--mute);margin:0}
+.experience-foot{font:9px ui-monospace,Menlo,monospace;letter-spacing:.12em;color:var(--mute);text-transform:uppercase;margin-top:20px}
+@keyframes experienceScroll{to{transform:translateX(calc(-50% - 7px))}}
+@media(max-width:700px){.experience-section{margin:76px 0 24px}.experience-head{display:block}.experience-note{margin-top:14px}.experience-card{width:255px;min-height:180px}}
+@media(prefers-reduced-motion:reduce){.experience-track{animation:none}.experience-rail{overflow-x:auto;mask-image:none}}
+
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c5cff"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs></svg>
@@ -968,6 +987,31 @@ footer{padding:34px 0 26px;font-size:11px}
 <h2 class="rv">Baseline to better model</h2>
 <p class="sub rv">The goal is not a headline score. It is measurable improvement against a sensible starting point.</p>
 <div class="glass cmp rv" id="cmp"></div>
+
+
+<section class="experience-section rv" id="experience" aria-label="Client experience and working standards">
+  <div class="experience-head">
+    <div>
+      <div class="experience-kicker">The working standard</div>
+      <h2>Good work should feel<br>clear at every step.</h2>
+    </div>
+    <p class="experience-note">A transparent look at the experience I aim to create on every engagement. These are working principles, not client quotations or published testimonials.</p>
+  </div>
+  <div class="experience-rail" aria-label="Scrolling working principles">
+    <div class="experience-track">
+      <article class="experience-card"><div><span class="num">01 / CLARITY</span><h3>Start with the real question.</h3><p>Define the business decision, success measure and constraints before choosing a tool or model.</p></div><div class="experience-foot">Question before solution</div></article>
+      <article class="experience-card"><div><span class="num">02 / COMMUNICATION</span><h3>No black-box updates.</h3><p>Explain progress, trade-offs and findings in straightforward language throughout the work.</p></div><div class="experience-foot">Clear, consistent updates</div></article>
+      <article class="experience-card"><div><span class="num">03 / EVIDENCE</span><h3>Show the baseline.</h3><p>Use sensible comparisons, honest metrics and transparent limitations—not impressive numbers without context.</p></div><div class="experience-foot">Evidence over hype</div></article>
+      <article class="experience-card"><div><span class="num">04 / DELIVERY</span><h3>Make the output usable.</h3><p>Deliver organised code, documented methods and practical recommendations that support the next step.</p></div><div class="experience-foot">Built for handoff</div></article>
+      <article class="experience-card"><div><span class="num">05 / COLLABORATION</span><h3>Work as one team.</h3><p>Respect your context, ask focused questions and keep the work aligned with the people who will use it.</p></div><div class="experience-foot">Collaborative by design</div></article>
+      <article class="experience-card" aria-hidden="true"><div><span class="num">01 / CLARITY</span><h3>Start with the real question.</h3><p>Define the business decision, success measure and constraints before choosing a tool or model.</p></div><div class="experience-foot">Question before solution</div></article>
+      <article class="experience-card" aria-hidden="true"><div><span class="num">02 / COMMUNICATION</span><h3>No black-box updates.</h3><p>Explain progress, trade-offs and findings in straightforward language throughout the work.</p></div><div class="experience-foot">Clear, consistent updates</div></article>
+      <article class="experience-card" aria-hidden="true"><div><span class="num">03 / EVIDENCE</span><h3>Show the baseline.</h3><p>Use sensible comparisons, honest metrics and transparent limitations—not impressive numbers without context.</p></div><div class="experience-foot">Evidence over hype</div></article>
+      <article class="experience-card" aria-hidden="true"><div><span class="num">04 / DELIVERY</span><h3>Make the output usable.</h3><p>Deliver organised code, documented methods and practical recommendations that support the next step.</p></div><div class="experience-foot">Built for handoff</div></article>
+      <article class="experience-card" aria-hidden="true"><div><span class="num">05 / COLLABORATION</span><h3>Work as one team.</h3><p>Respect your context, ask focused questions and keep the work aligned with the people who will use it.</p></div><div class="experience-foot">Collaborative by design</div></article>
+    </div>
+  </div>
+</section>
 
 <h2 id="hire" class="rv">Where I can help</h2>
 <div class="grid rv">
