@@ -152,7 +152,7 @@ export default {
       if (!rate.success) return json({ error: "Too many messages. Please wait a minute and try again." }, 429, origin);
 
       const length = Number(request.headers.get("Content-Length") || "0");
-      if (length > 12000) return json({ error: "Message is too long." }, 413, origin);
+      if (length > 18000) return json({ error: "Message is too long." }, 413, origin);
 
       const body = await request.json();
       if (body && body.action === "lead") return await submitLead(body, env, origin);
