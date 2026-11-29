@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 700" role="img" aria-labelledby="title desc">
+<title id="title">Retention pattern visual</title>
+<desc id="desc">Abstract cohort retention curves showing how customer behavior changes over time.</desc>
+<defs>
+  <pattern id="grid" width="52" height="52" patternUnits="userSpaceOnUse"><path d="M52 0H0V52" fill="none" stroke="#10252a" stroke-opacity=".055"/></pattern>
+  <linearGradient id="teal" x1="0" x2="1"><stop stop-color="#10252a"/><stop offset=".65" stop-color="#0c7d84"/><stop offset="1" stop-color="#6aada8"/></linearGradient>
+  <linearGradient id="gold" x1="0" x2="1"><stop stop-color="#c39148" stop-opacity=".15"/><stop offset="1" stop-color="#c39148" stop-opacity=".75"/></linearGradient>
+</defs>
+<rect width="1600" height="700" rx="30" fill="#fbfaf7"/>
+<rect x="20" y="20" width="1560" height="660" rx="26" fill="url(#grid)"/>
+<text x="88" y="100" fill="#0c7d84" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="700" letter-spacing="3">RETENTION / COHORT PATTERN</text>
+<text x="88" y="146" fill="#10252a" font-family="Arial,Helvetica,sans-serif" font-size="40" font-weight="700">Retention is a pattern, not a single metric.</text>
+
+<g transform="translate(88 205)">
+  <rect width="1424" height="360" rx="24" fill="#fff" stroke="#10252a" stroke-opacity=".10"/>
+  <g stroke="#10252a" stroke-opacity=".09" stroke-width="1">
+    <path d="M90 55V310M90 310H1360"/>
+    <path d="M90 245H1360M90 180H1360M90 115H1360"/>
+  </g>
+  <g fill="#7b8787" font-family="Arial,Helvetica,sans-serif" font-size="12">
+    <text x="90" y="340">TIME / PURCHASE CYCLES</text>
+    <text x="22" y="62">HIGH</text><text x="25" y="316">LOW</text>
+  </g>
+  <path d="M90 84 C230 105 300 150 420 165 S650 188 790 212 S1050 235 1360 260" fill="none" stroke="url(#teal)" stroke-width="9" stroke-linecap="round"/>
+  <path d="M90 112 C230 130 340 175 470 185 S700 205 850 236 S1090 270 1360 294" fill="none" stroke="#7ea7a4" stroke-width="6" stroke-linecap="round" opacity=".85"/>
+  <path d="M90 145 C240 162 340 208 500 224 S760 250 920 273 S1130 302 1360 316" fill="none" stroke="url(#gold)" stroke-width="5" stroke-linecap="round"/>
+  <path d="M90 75 C260 120 360 128 520 145 S760 174 900 205 S1150 238 1360 248" fill="none" stroke="#e85c49" stroke-width="3" stroke-linecap="round" opacity=".75"/>
+  <g fill="#fff" stroke="#0c7d84" stroke-width="4">
+    <circle cx="420" cy="165" r="9"/><circle cx="790" cy="212" r="9"/><circle cx="1050" cy="235" r="9"/><circle cx="1360" cy="260" r="9"/>
+  </g>
+  <g font-family="Arial,Helvetica,sans-serif">
+    <rect x="1010" y="70" width="292" height="92" rx="16" fill="#f1f6f5"/>
+    <text x="1035" y="98" fill="#0c7d84" font-size="11" font-weight="700" letter-spacing="2">WHAT TO LOOK FOR</text>
+    <text x="1035" y="125" fill="#10252a" font-size="15" font-weight="700">Repeat behavior · cohort shape</text>
+    <text x="1035" y="147" fill="#657377" font-size="12">Where value persists or leaks away.</text>
+  </g>
+</g>
+<text x="88" y="625" fill="#7d8989" font-family="Arial,Helvetica,sans-serif" font-size="12">Illustrative analytical pattern · curves are conceptual, not client results.</text>
+</svg>
