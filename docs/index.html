@@ -689,12 +689,56 @@ footer{padding:34px 0 26px;font-size:11px}
 .lang-select option{background:#0b0d12;color:#fff}
 .lang-wrap:after{content:"⌄";position:absolute;right:10px;pointer-events:none;color:var(--mute);font-size:11px}
 @media(max-width:820px){.lang-wrap{margin-left:6px}.lang-select{padding:6px 25px 6px 9px;font-size:9px}}
-</style></head>
+</style>
+<style>
+/* INDUSTRIES & BUSINESS WORLDS — concept identities, never presented as clients */
+.industries-section{padding-top:6px}
+.industries-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,.72fr);gap:64px;align-items:end}
+.industries-head h2{margin-top:12px}
+.industries-head .sub{margin:0}
+.industries-head strong{color:var(--ink);font-weight:650}
+.concept-note{display:flex;align-items:center;gap:12px;margin-top:18px;padding-top:13px;border-top:1px solid var(--bd);font-size:9px;letter-spacing:.1em;text-transform:uppercase}
+.concept-note span{color:var(--a3);border:1px solid color-mix(in srgb,var(--a3) 38%,var(--bd));padding:4px 7px;border-radius:3px}
+.concept-note b{font-weight:500;color:var(--mute)}
+.industry-wall{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:30px}
+.industry-card{position:relative;min-height:290px;padding:23px;border:1px solid var(--bd);border-radius:14px;background:rgba(255,255,255,.022);overflow:hidden;transition:transform .3s ease,border-color .3s ease,background .3s ease}
+.industry-card:before{content:"";position:absolute;inset:auto -80px -100px auto;width:230px;height:230px;border-radius:50%;background:radial-gradient(circle,var(--industry-glow),transparent 68%);opacity:.7;pointer-events:none}
+.industry-card:hover{transform:translateY(-5px);border-color:color-mix(in srgb,var(--industry-accent) 48%,var(--bd));background:rgba(255,255,255,.035)}
+.industry-growth{--industry-accent:#9b87ff;--industry-glow:rgba(155,135,255,.16)}
+.industry-saas{--industry-accent:#58c7d9;--industry-glow:rgba(88,199,217,.15)}
+.industry-marketing{--industry-accent:#e39b75;--industry-glow:rgba(227,155,117,.15)}
+.industry-ops{--industry-accent:#6d9df5;--industry-glow:rgba(109,157,245,.15)}
+.industry-risk{--industry-accent:#e0ad58;--industry-glow:rgba(224,173,88,.16)}
+.industry-health{--industry-accent:#64c795;--industry-glow:rgba(100,199,149,.15)}
+.industry-research{--industry-accent:#6bc4bd;--industry-glow:rgba(107,196,189,.15)}
+.industry-education{--industry-accent:#c98be6;--industry-glow:rgba(201,139,230,.15)}
+.industry-mark{display:flex;align-items:center;gap:10px;color:var(--industry-accent);min-height:44px}
+.mark-symbol{width:32px;height:32px;border:1px solid color-mix(in srgb,var(--industry-accent) 52%,var(--bd));display:grid;place-items:center;border-radius:8px;font:700 14px/1 ui-monospace,Menlo,monospace}
+.mark-word{font:800 14px/1 ui-sans-serif,system-ui,sans-serif;letter-spacing:.12em}
+.mark-word span{display:block;font-size:7px;letter-spacing:.2em;color:var(--mute);margin-top:5px;font-weight:600}
+.industry-meta{display:flex;gap:7px;flex-wrap:wrap;margin:22px 0 13px}
+.industry-meta span{font:8px ui-monospace,Menlo,monospace;letter-spacing:.13em;color:var(--mute);border-bottom:1px solid var(--bd);padding-bottom:4px}
+.industry-card h3{font-size:18px;line-height:1.12;letter-spacing:-.035em;margin:0 0 8px}
+.industry-card p{font-size:12px;line-height:1.7;color:var(--mute);margin:0;max-width:320px}
+.industry-output{position:absolute;left:23px;right:23px;bottom:20px;padding-top:11px;border-top:1px solid var(--bd);font:8px ui-monospace,Menlo,monospace;letter-spacing:.13em;color:var(--mute)}
+.industry-output b{display:block;color:var(--industry-accent);font:600 10px/1.4 ui-sans-serif,system-ui,sans-serif;letter-spacing:.01em;margin-top:4px}
+.industry-bridge{display:flex;justify-content:center;align-items:center;gap:16px;margin:22px 0 0;padding:18px;border:1px solid var(--bd);border-radius:10px;background:rgba(255,255,255,.018);font:9px ui-monospace,Menlo,monospace;letter-spacing:.14em;color:var(--mute)}
+.industry-bridge i{font-style:normal;color:var(--a2);font-size:15px}
+@media(max-width:1000px){.industry-wall{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:820px){
+  .industries-head{grid-template-columns:1fr;gap:16px}
+  .industry-wall{grid-template-columns:1fr}
+  .industry-card{min-height:260px}
+  .industry-bridge{gap:8px;font-size:8px;flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:reduce){.industry-card:hover{transform:none}}
+</style>
+</head>
 <body>
 <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c5cff"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs></svg>
 <div id="ld"><b>Nur-A-Alam</b><i></i></div><div id="cg"></div>
 <div class="sp" id="sp"><a href="#top" data-t="Top"></a><a href="#about" data-t="About"></a><a href="#work" data-t="Case studies"></a><a href="#board" data-t="Benchmarks"></a><a href="#hire" data-t="Hire me"></a></div>
-<div id="pg"></div><nav class="top"><div class="w"><span class="logo"><span>Nur<i>-A-</i>Alam</span></span><span><a href="#services">Services</a><a href="#work">Case studies</a><a href="#board">Benchmarks</a><a href="#hire">Hire me</a><span class="lang-wrap"><select class="lang-select" id="lang" aria-label="Select language"></select></span><button class="chip" id="th" aria-label="Toggle theme">◐</button></span></div></nav>
+<div id="pg"></div><nav class="top"><div class="w"><span class="logo"><span>Nur<i>-A-</i>Alam</span></span><span><a href="#services">Services</a><a href="#industries">Industries</a><a href="#work">Case studies</a><a href="#board">Benchmarks</a><a href="#hire">Hire me</a><span class="lang-wrap"><select class="lang-select" id="lang" aria-label="Select language"></select></span><button class="chip" id="th" aria-label="Toggle theme">◐</button></span></div></nav>
 <div class="w">
 <section class="hero"><canvas id="net"></canvas>
 <div>
@@ -714,7 +758,92 @@ footer{padding:34px 0 26px;font-size:11px}
 <div><div class="tag">About</div><h2>Built for decisions, not dashboards alone.</h2><p class="sub" style="margin:0">My work brings together Python, SQL, statistics and machine learning to move from raw data to evidence, from evidence to insight, and from insight to an actionable decision.</p>
 <q>Rigorous analysis. Clear evidence. Practical action.</q>
 <p class="sub" style="margin:0">A strong model is only useful when its assumptions are clear, its evaluation is credible and its output can support a real decision.</p>
-<div class="chips"><span class="pill">Python · SQL</span><span class="pill">scikit-learn · XGBoost · PyTorch</span><span class="pill">Streamlit · Docker · MLflow</span><span class="pill">Exploring: MLOps · RAG · LLM apps · AI agents</span></div></div></section>
+<div class="chips"><span class="pill">Python · SQL</span><span class="pill">scikit-learn · XGBoost · PyTorch</span><span class="pill">Streamlit · Docker · MLflow</span><span class="pill">Exploring: MLOps · RAG · LLM apps · AI agents</span></div></div>
+</section>
+
+<section class="industries-section rv" id="industries">
+  <div class="industries-head">
+    <div>
+      <div class="tag">02 / Industries &amp; business problems</div>
+      <h2>Different business worlds.<br><span class="g">Same analytical rigor.</span></h2>
+    </div>
+    <div>
+      <p class="sub">A visual map of the business contexts I can support. These brand-style marks are <strong>fictional concept / demo identities</strong>, created to show the kinds of teams and problems this portfolio is built for. They are not client logos.</p>
+      <div class="concept-note"><span>CONCEPT / DEMO</span><b>Fictional identities · no client relationship implied</b></div>
+    </div>
+  </div>
+
+  <div class="industry-wall">
+    <article class="industry-card industry-growth">
+      <div class="industry-mark"><span class="mark-symbol">N</span><span class="mark-word">NORTHSTAR<span>COMMERCE</span></span></div>
+      <div class="industry-meta"><span>E-COMMERCE</span><span>CUSTOMER GROWTH</span></div>
+      <h3>Retention before revenue leaks.</h3>
+      <p>Churn, CLV, cohorts, customer health and segmentation for teams trying to understand who to retain and why.</p>
+      <div class="industry-output">OUTPUT <b>Risk × value × action</b></div>
+    </article>
+
+    <article class="industry-card industry-saas">
+      <div class="industry-mark"><span class="mark-symbol">V</span><span class="mark-word">VERTEX<span>SOFTWARE</span></span></div>
+      <div class="industry-meta"><span>SAAS</span><span>PRODUCT ANALYTICS</span></div>
+      <h3>Turn product data into adoption signals.</h3>
+      <p>Activation, engagement, cohort movement and customer behavior translated into measurable product questions.</p>
+      <div class="industry-output">OUTPUT <b>Funnel × cohort × insight</b></div>
+    </article>
+
+    <article class="industry-card industry-marketing">
+      <div class="industry-mark"><span class="mark-symbol">A</span><span class="mark-word">ARC<span>MEDIA LABS</span></span></div>
+      <div class="industry-meta"><span>DIGITAL MARKETING</span><span>ACQUISITION</span></div>
+      <h3>Know which signals deserve budget.</h3>
+      <p>Campaign performance, conversion modeling, audience scoring and marketing analytics built around economic decisions.</p>
+      <div class="industry-output">OUTPUT <b>Audience × probability × ROI</b></div>
+    </article>
+
+    <article class="industry-card industry-ops">
+      <div class="industry-mark"><span class="mark-symbol">O</span><span class="mark-word">ORBIT<span>OPERATIONS</span></span></div>
+      <div class="industry-meta"><span>RETAIL</span><span>OPERATIONS</span></div>
+      <h3>Forecast the next operating move.</h3>
+      <p>Demand forecasting, promotion effects, inventory signals and planning models designed around time-aware validation.</p>
+      <div class="industry-output">OUTPUT <b>Forecast × driver × scenario</b></div>
+    </article>
+
+    <article class="industry-card industry-risk">
+      <div class="industry-mark"><span class="mark-symbol">R</span><span class="mark-word">REDLINE<span>RISK</span></span></div>
+      <div class="industry-meta"><span>FINTECH</span><span>RISK &amp; CONTROLS</span></div>
+      <h3>Make rare events measurable.</h3>
+      <p>Fraud detection, anomaly analysis, threshold design and cost-sensitive evaluation where false alarms and missed cases both matter.</p>
+      <div class="industry-output">OUTPUT <b>Risk × threshold × capacity</b></div>
+    </article>
+
+    <article class="industry-card industry-health">
+      <div class="industry-mark"><span class="mark-symbol">H</span><span class="mark-word">HELIX<span>HEALTH</span></span></div>
+      <div class="industry-meta"><span>HEALTHCARE</span><span>RISK ANALYTICS</span></div>
+      <h3>Prioritize sensitivity where it matters.</h3>
+      <p>Clinical-style classification, recall-first evaluation and transparent model reasoning for high-consequence analytical questions.</p>
+      <div class="industry-output">OUTPUT <b>Signal × recall × review</b></div>
+    </article>
+
+    <article class="industry-card industry-research">
+      <div class="industry-mark"><span class="mark-symbol">Q</span><span class="mark-word">QUANT<span>RESEARCH</span></span></div>
+      <div class="industry-meta"><span>RESEARCH</span><span>STATISTICS</span></div>
+      <h3>Replace assumptions with evidence.</h3>
+      <p>Hypothesis testing, ANOVA, regression, effect sizes and research reporting that make statistical conclusions easier to defend.</p>
+      <div class="industry-output">OUTPUT <b>Question × evidence × interpretation</b></div>
+    </article>
+
+    <article class="industry-card industry-education">
+      <div class="industry-mark"><span class="mark-symbol">E</span><span class="mark-word">EDU<span>INSIGHT</span></span></div>
+      <div class="industry-meta"><span>EDUCATION</span><span>LEARNING ANALYTICS</span></div>
+      <h3>Find the learners who need attention.</h3>
+      <p>Student performance analysis, early-warning signals, segmentation and evidence-led intervention planning.</p>
+      <div class="industry-output">OUTPUT <b>Performance × risk × intervention</b></div>
+    </article>
+  </div>
+
+  <div class="industry-bridge">
+    <span>BUSINESS QUESTION</span><i>→</i><span>DATA</span><i>→</i><span>EVIDENCE</span><i>→</i><span>DECISION</span>
+  </div>
+</section>
+
 <h2 id="work" class="rv">Selected case studies</h2>
 <p class="sub rv">A concise view of how I approach real analytical problems: the context, the method, the evidence and the decision the work is designed to support.</p>
 <div id="cases"></div>
@@ -894,7 +1023,7 @@ document.addEventListener("mousemove",function(e){if(rm)return;var b=e.target.cl
  [].forEach.call(document.querySelectorAll(".btn.mg"),function(x){if(x!==b){x.style.transform="";x.classList.remove("mg")}});
  if(!b)return;var r=b.getBoundingClientRect();b.classList.add("mg");b.style.transform="translate("+((e.clientX-r.left-r.width/2)*.18)+"px,"+((e.clientY-r.top-r.height/2)*.3-2)+"px)"});
 // scroll-spy
-var ids=["top","about","services","work","board","hire"],sa=[].slice.call($("sp").children);
+var ids=["top","about","services","industries","work","board","hire"],sa=[].slice.call($("sp").children);
 function spy(){var cur=0;ids.forEach(function(id,i){var el=id=="top"?document.body:$(id);if(el&&(id=="top"||el.getBoundingClientRect().top<innerHeight*.45))cur=i});sa.forEach(function(a,i){a.classList.toggle("on",i==cur)})}
 addEventListener("scroll",spy,{passive:true});spy();
 </script>
