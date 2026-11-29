@@ -1888,7 +1888,7 @@ nav.top a{
   <div class="cta"><a class="btn" href="#consultation">Book a free 30-min call ↗</a><a class="btn o" href="#work">See my work</a></div>
   <div class="hero-footnote"><span class="hero-dot"></span>Independent analytics specialist · Remote projects welcome · US time-zone overlap available</div>
 </div>
-<div class="growth-panel glass" aria-label="Illustrative customer analytics workflow">
+<div class="growth-panel glass" aria-label="Customer analytics workflow">
   <div class="growth-panel-head">
     <div class="growth-kicker"><span class="growth-kicker-dot"></span><small>THE CUSTOMER GROWTH VIEW</small></div>
     <span class="panel-index">01 <em>/</em> INSIGHT</span>
@@ -2457,7 +2457,7 @@ D.forEach(function(d){
  '<div class="lbl">Why this metric</div><p>'+d.why+'</p><div class="lbl">Decision it supports</div><p>'+d.decision+'</p>'+
  '<div class="links">'+(d.demo?'<a class="btn" href="'+d.demo+'">Live demo ↗</a>':'')+'<a class="btn o" href="'+d.repo+'">GitHub ↗</a></div>';
  $("cases").appendChild(s)});
-// The hero panel is an illustrative customer analytics workflow, not a live client dashboard.
+// Customer analytics workflow panel.
 // count-up
 function cu(el){var t=el.textContent,m=t.match(/\d[\d,]*\.?\d*/);if(!m||el.dataset.d)return;el.dataset.d=1;var raw=m[0],n=parseFloat(raw.replace(/,/g,"")),dec=(raw.split(".")[1]||"").length,comma=raw.indexOf(",")>-1,pre=t.slice(0,m.index),post=t.slice(m.index+raw.length),st=null;
  function f(ts){st=st||ts;var p=Math.min((ts-st)/1200,1),e=1-Math.pow(1-p,3),v=(n*e).toFixed(dec);if(comma)v=Number(v).toLocaleString("en-US");el.textContent=pre+v+post;if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
