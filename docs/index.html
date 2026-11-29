@@ -874,7 +874,7 @@ footer{padding:34px 0 26px;font-size:11px}
 <p class="typ">Focused on <b id="tw"></b><span class="cur"></span></p>
 <div class="cta"><a class="btn" href="#work">Explore the work</a><a class="btn o" href="https://github.com/NurMithu">View GitHub ↗</a><a class="btn o" href="#hire">Start a project</a></div>
 </div>
-<div class="glass live"><small>Featured benchmark</small><div class="ring benchmark-ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="bg" cx="50" cy="50" r="44"/><circle class="fg" id="hfg" cx="50" cy="50" r="44"/></svg><svg class="shot-scene" viewBox="0 0 100 100" aria-hidden="true"><path class="shot-trail" d="M18 73 Q48 91 82 70"/><path class="bow" d="M17 61 Q3 73 17 85"/><path class="bow-string" d="M17 61 L17 85"/><g class="bullseye"><circle cx="82" cy="70" r="7"/><circle cx="82" cy="70" r="4.2"/><circle cx="82" cy="70" r="1.6"/><circle class="target-core" cx="82" cy="70" r=".85"/></g><g class="impact-flash"><path d="M82 59 V56 M82 81 V84 M71 70 H68 M93 70 H96 M74.2 62.2 L72 60 M89.8 77.8 L92 80 M89.8 62.2 L92 60 M74.2 77.8 L72 80"/></g><g class="moving-arrow"><path d="M18 73 H34"/><path d="M28 68 L35 73 L28 78"/></g></svg><b id="hv">0.926</b></div><h4 id="hn">Retail Sales Forecasting</h4><span id="hm">R² · XGBoost</span><div class="dots" id="hd"></div></div>
+<div class="glass live"><small>Featured benchmark</small><div class="benchmark-visual" role="img" aria-label="An archer releases an arrow that strikes a target, followed by the model benchmark score"><svg class="benchmark-story" viewBox="0 0 340 166" aria-hidden="true"><defs><linearGradient id="storyArrow" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8b72f4"/><stop offset="1" stop-color="#1598a8"/></linearGradient><linearGradient id="storyRing" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b72f4"/><stop offset=".48" stop-color="#25b9c5"/><stop offset="1" stop-color="#f2b75b"/></linearGradient></defs><path class="story-ground" d="M8 137 Q72 127 130 137 T246 137"/><g class="archer"><ellipse cx="38" cy="30" rx="10" ry="12" fill="#d6a17e"/><path d="M28 29 Q29 14 42 17 Q52 22 48 35 L43 30 L34 34Z" fill="#263348"/><path d="M31 43 Q40 38 49 45 L60 91 L34 111 L20 87Z" fill="#4f83d9"/><path d="M27 49 L13 75 L43 73 L51 57" fill="none" stroke="#4f83d9" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M43 49 Q63 57 104 68" fill="none" stroke="#4f83d9" stroke-width="9" stroke-linecap="round"/><path d="M34 106 L28 137 M48 96 L58 137" stroke="#25364d" stroke-width="12" stroke-linecap="round"/><path d="M19 137 H31 M53 137 H67" stroke="#263348" stroke-width="5" stroke-linecap="round"/><path d="M108 37 Q129 82 108 124" fill="none" stroke="#273d60" stroke-width="3.5" stroke-linecap="round"/><path d="M108 37 L108 124" stroke="#9aa7bc" stroke-width="1"/><circle cx="104" cy="68" r="4" fill="#d6a17e"/></g><path class="story-flight" d="M104 68 Q150 57 196 78" fill="none" stroke="#a9dbe1" stroke-width="1.3" stroke-dasharray="2 4"/><g class="story-target"><circle cx="198" cy="78" r="24" fill="#fff" stroke="#b9c4d2" stroke-width="1.2"/><circle cx="198" cy="78" r="18" fill="#dce7f6" stroke="#7d9fcf" stroke-width="1"/><circle cx="198" cy="78" r="12" fill="#e78b98"/><circle cx="198" cy="78" r="6" fill="#f3c96a"/><circle cx="198" cy="78" r="2" fill="#fff"/></g><g class="story-impact"><path d="M198 47 V41 M198 109 V115 M167 78 H161 M229 78 H235 M176 56 L171 51 M220 100 L225 105 M220 56 L225 51 M176 100 L171 105"/></g><g class="story-arrow"><path d="M104 68 L198 78" stroke="url(#storyArrow)" stroke-width="2.6" stroke-linecap="round"/><path d="M188 71 L200 78 L187 83Z" fill="#1598a8"/></g><circle class="score-halo" cx="285" cy="78" r="51"/><g class="score-ring"><circle cx="285" cy="78" r="43" fill="none" stroke="#e2e5eb" stroke-width="3.5"/><circle id="hfg" cx="285" cy="78" r="43" fill="none" stroke="url(#storyRing)" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="270.2" stroke-dashoffset="270.2"/></g><text id="hv" x="285" y="82" text-anchor="middle" class="story-score">0.926</text><text x="285" y="96" text-anchor="middle" class="story-label">MODEL SCORE</text></svg></div><h4 id="hn">Retail Sales Forecasting</h4><span id="hm">R² · XGBoost</span><div class="dots" id="hd"></div></div>
 </section>
 <div class="mq"><div id="mq"></div></div>
 <div class="kp rv" id="kp"></div>
@@ -1383,6 +1383,27 @@ footer{font-size:11px;font-weight:400;letter-spacing:.045em}
   .final{padding:38px 20px}
   .btn{font-size:13px}
 }
+
+/* Featured benchmark: archer → bullseye → measured score */
+.live{padding:20px 16px 18px;text-align:center;overflow:hidden}
+.benchmark-visual{width:100%;max-width:390px;margin:12px auto 4px;position:relative}
+.benchmark-story{display:block;width:100%;height:auto;overflow:visible}
+.story-ground{fill:none;stroke:color-mix(in srgb,var(--a2) 14%,transparent);stroke-width:1}
+.story-flight{opacity:.8;animation:flight-dash 3.6s linear infinite}
+.story-target{transform-origin:198px 78px;animation:target-react 3.6s ease-out infinite}
+.story-impact{fill:none;stroke:#c49a55;stroke-width:1.3;stroke-linecap:round;opacity:0;transform-origin:198px 78px;animation:impact-burst 3.6s ease-out infinite}
+.story-arrow{transform-box:view-box;transform-origin:104px 68px;animation:arrow-strike 3.6s cubic-bezier(.22,.68,.22,1) infinite}
+.score-halo{fill:color-mix(in srgb,var(--a2) 5%,transparent);stroke:color-mix(in srgb,var(--a2) 12%,transparent);stroke-width:1}
+.score-ring{transform-box:view-box;transform-origin:285px 78px;transform:rotate(-90deg);animation:score-arrive 3.6s ease-out infinite}
+.story-score{font:700 18px/1 ui-sans-serif,system-ui,sans-serif;letter-spacing:-.7px;fill:var(--ink)}
+.story-label{font:5.2px ui-monospace,Menlo,monospace;letter-spacing:1px;fill:var(--mute)}
+@keyframes arrow-strike{0%,13%{transform:translate(0,0);opacity:0}18%{opacity:1}60%{transform:translate(0,0);opacity:1}67%,84%{transform:translate(92px,10px);opacity:1}92%,100%{transform:translate(92px,10px);opacity:0}}
+@keyframes target-react{0%,64%{transform:scale(1)}70%{transform:scale(1.12)}80%,100%{transform:scale(1)}}
+@keyframes impact-burst{0%,65%,100%{opacity:0;transform:scale(.6)}71%{opacity:.9;transform:scale(1.2)}82%{opacity:0;transform:scale(1.7)}}
+@keyframes score-arrive{0%,70%{opacity:.5}80%,100%{opacity:1}}
+@keyframes flight-dash{to{stroke-dashoffset:-24}}
+@media(max-width:820px){.benchmark-visual{max-width:360px}}
+@media(prefers-reduced-motion:reduce){.story-flight,.story-target,.story-impact,.story-arrow,.score-ring{animation:none!important}.story-arrow{transform:translate(92px,10px);opacity:1}.story-target{transform:none}.story-impact{opacity:0}.score-ring{opacity:1}}
 </style>
 <div id="google_translate_element" aria-hidden="true"></div>
 <script>
