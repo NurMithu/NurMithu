@@ -771,6 +771,9 @@ footer{padding:34px 0 26px;font-size:11px}
 </style>
 
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&family=Manrope:wght@400;450;500;550;600;650;700&display=swap" rel="stylesheet">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c5cff"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs></svg>
@@ -1195,6 +1198,85 @@ body{top:0!important}
 html[dir="rtl"] nav.top .w{direction:rtl}
 html[dir="rtl"] .hero,html[dir="rtl"] .about,html[dir="rtl"] .case,html[dir="rtl"] .final{text-align:right}
 html[dir="rtl"] .cta,html[dir="rtl"] .chips,html[dir="rtl"] .links{justify-content:flex-start}
+</style>
+
+<style>
+/* Refined typography + lighter visual language */
+:root{--radius-xl:20px}
+body{
+  font-family:"DM Sans",Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:15px;
+  font-weight:400;
+  line-height:1.72;
+  letter-spacing:-.012em;
+}
+h1,h2,h3,h4,.logo,.ring b,.t div{
+  font-family:"Manrope","DM Sans",ui-sans-serif,sans-serif;
+  font-weight:550;
+}
+h1{
+  font-size:clamp(36px,5.8vw,62px);
+  line-height:1.12;
+  letter-spacing:-.055em;
+  font-weight:550;
+}
+h2{
+  font-size:clamp(27px,3.5vw,36px);
+  line-height:1.2;
+  letter-spacing:-.045em;
+  font-weight:550;
+  margin-top:72px;
+}
+h3,.case h3{
+  font-size:clamp(21px,2.6vw,29px);
+  line-height:1.28;
+  letter-spacing:-.04em;
+  font-weight:550;
+}
+h4{font-weight:550}
+.logo{font-size:16px;font-weight:650;letter-spacing:-.045em}
+nav.top a{font-size:13px;font-weight:450;letter-spacing:0}
+.tag,.lbl,th,.all{font-weight:500;letter-spacing:.12em}
+.lead{font-size:17px;line-height:1.8;font-weight:400;letter-spacing:-.015em}
+.sub{font-size:14px;line-height:1.8;font-weight:400}
+.btn{
+  padding:10px 17px;
+  border-radius:9px;
+  font-size:13px;
+  font-weight:550;
+  letter-spacing:-.005em;
+  box-shadow:0 7px 22px -13px var(--a1);
+}
+.chip{font-size:12px;font-weight:450;padding:5px 11px}
+.case{padding:25px;border-radius:19px}
+.case h3{font-weight:550}
+.case p,.box p{font-size:13px;line-height:1.8}
+.t div{font-size:27px;font-weight:550;letter-spacing:-.045em}
+.t span,.live span{font-size:12px}
+.box{padding:17px}
+.box b,.pf b{font-weight:550}
+.about{gap:32px;padding:30px;border-radius:20px}
+.about q{font-size:17px;font-weight:500;line-height:1.65}
+.pf b{font-size:16px}
+.final{padding:50px 30px;border-radius:22px}
+.final h2{font-size:clamp(30px,4.3vw,48px);font-weight:550}
+th,td{font-size:13px}
+th{font-weight:500}
+.rank,.up{font-weight:600}
+ol.st li{font-size:13px;line-height:1.75}
+ol.st li:before{font-weight:550}
+footer{font-size:11px;font-weight:400;letter-spacing:.045em}
+@media(max-width:820px){
+  h1{font-size:clamp(36px,10vw,58px);line-height:1.13}
+  h2{font-size:clamp(26px,7vw,33px);margin-top:58px}
+  .lead{font-size:16px}
+  .about{padding:24px}
+}
+@media(max-width:520px){
+  .case{padding:20px}
+  .final{padding:38px 20px}
+  .btn{font-size:13px}
+}
 </style>
 <div id="google_translate_element" aria-hidden="true"></div>
 <script>
