@@ -11,7 +11,13 @@
       }
     });
   }, {threshold: 0.12});
-  $$('.reveal').forEach(el => observer.observe(el));
+  $('.reveal').forEach(el => observer.observe(el));
+  // Hide reveal elements only after the observer is ready. This prevents
+  // content from disappearing if a browser blocks or delays the animation API.
+  document.documentElement.classList.add('js-reveal');
+  window.setTimeout(() => {
+    $('.reveal:not(.visible)').forEach(el => el.classList.add('visible'));
+  }, 2200);
 
   // Cursor light
   const glow = $('.cursor-glow');
