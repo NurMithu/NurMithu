@@ -754,82 +754,20 @@ footer{padding:34px 0 26px;font-size:11px}
 </style>
 
 <style>
-/* HEADLINE RENDER FIX — prevent gradient background rectangles from appearing behind text */
-.hero h1 .g{
+/* TEXT HIGHLIGHT FIX — never paint a rectangular background behind .g spans */
+.g,
+.hero h1 .g,
+.services-section h2 .g,
+.industries-section h2 .g{
   background:none!important;
   background-image:none!important;
   background-size:auto!important;
   -webkit-background-clip:border-box!important;
   background-clip:border-box!important;
-  color:var(--ink)!important;
-  -webkit-text-fill-color:var(--ink)!important;
+  color:var(--a2)!important;
+  -webkit-text-fill-color:var(--a2)!important;
   text-shadow:none!important;
-}
-/* HERO FINAL FIX — single visual flow, no panel can overlap the headline */
-.hero{
-  position:relative;
-  display:grid!important;
-  grid-template-columns:minmax(0,900px)!important;
-  justify-content:start!important;
-  gap:0!important;
-  align-items:start!important;
-  overflow:visible!important;
-  min-height:auto!important;
-  padding:64px 0 42px!important;
-}
-.hero>div:first-of-type{
-  position:relative!important;
-  z-index:5!important;
-  min-width:0!important;
-  width:100%!important;
-  max-width:900px!important;
-}
-.hero>div:last-child{
-  position:relative!important;
-  z-index:4!important;
-  min-width:0!important;
-  width:100%!important;
-  max-width:360px!important;
-  margin-top:30px!important;
-  justify-self:start!important;
-}
-.hero h1{
-  position:relative!important;
-  z-index:6!important;
-  max-width:820px!important;
-  overflow-wrap:normal!important;
-  word-break:normal!important;
-}
-.hero .lead{
-  position:relative!important;
-  z-index:6!important;
-  max-width:680px!important;
-}
-.hero .typ,.hero .cta{
-  position:relative!important;
-  z-index:6!important;
-}
-.hero .live{
-  position:relative!important;
-  z-index:4!important;
-  isolation:isolate!important;
-}
-@media(max-width:820px){
-  .hero{
-    grid-template-columns:1fr!important;
-    padding:46px 0 34px!important;
-  }
-  .hero>div:first-of-type{
-    max-width:100%!important;
-  }
-  .hero>div:last-child{
-    max-width:440px!important;
-    margin-top:28px!important;
-  }
-  .hero h1{
-    max-width:100%!important;
-    font-size:clamp(44px,13vw,68px)!important;
-  }
+  display:inline!important;
 }
 </style>
 </head>
