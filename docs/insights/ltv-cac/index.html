@@ -67,12 +67,114 @@ footer{border-top:1px solid var(--line);padding:27px 0 38px;color:var(--muted);f
 <p>Historical contribution is what customers have generated so far. Predicted lifetime value estimates what they may generate in the future. Keep these separate, document assumptions and validate predictions against later outcomes.</p>
 <h2 id="dashboard">A practical customer value scorecard</h2>
 <table><thead><tr><th>Measure</th><th>Question it answers</th></tr></thead><tbody><tr><td>New customers</td><td>How much acquisition volume did the channel produce?</td></tr><tr><td>CAC</td><td>What did it cost to acquire each new customer?</td></tr><tr><td>Repeat-purchase rate</td><td>How many customers returned within the chosen window?</td></tr><tr><td>Contribution per customer</td><td>What value remained after relevant variable costs?</td></tr><tr><td>Payback period</td><td>How long until contribution recovers acquisition cost?</td></tr><tr><td>Cohort value over time</td><td>How does customer value develop as the cohort matures?</td></tr></tbody></table>
-<p>Use LTV:CAC as one summary signal, not the whole strategy. A reliable customer value view makes the assumptions visible, compares like with like and gives marketing and retention teams a shared basis for deciding what to test next.</p></div>
+<p>Use LTV:CAC as one summary signal, not the whole strategy. A reliable customer value view makes the assumptions visible, compares like with like and gives marketing and retention teams a shared basis for deciding what to test next.</p><section id="worked-cohort">
+<h2>Worked example: same revenue, different customer economics</h2>
+<p>Imagine two acquisition channels that each generate an observed 180-day revenue of $180 per acquired customer. Their economics are not equivalent because contribution margin and acquisition cost differ.</p>
+<table><thead><tr><th>Per acquired customer</th><th>Channel A</th><th>Channel B</th></tr></thead><tbody>
+<tr><td>180-day revenue</td><td>$180</td><td>$180</td></tr>
+<tr><td>Variable costs</td><td>$126</td><td>$90</td></tr>
+<tr><td>180-day contribution</td><td>$54</td><td>$90</td></tr>
+<tr><td>CAC</td><td>$60</td><td>$45</td></tr>
+<tr><td>Observed contribution LTV:CAC</td><td>0.90×</td><td>2.00×</td></tr>
+<tr><td>Illustrative cumulative contribution</td><td>$16 / $28 / $38 / $46 / $54</td><td>$24 / $44 / $62 / $78 / $90</td></tr>
+<tr><td>Payback within 180 days?</td><td>No</td><td>Yes, during month 3</td></tr>
+</tbody></table>
+<p>Channel B produces the same revenue but more contribution, has a lower CAC and recovers acquisition cost sooner. Channel A may still deserve investigation, but its revenue figure alone does not justify scaling it.</p>
+<div class="note"><strong>Interpretation:</strong> The 0.90× and 2.00× figures are observed 180-day contribution-to-CAC ratios for this illustrative example, not predicted lifetime ratios or universal targets. The monthly contribution sequence is illustrative and sums to the 180-day contribution shown.</div>
+<h3>SQL Server: calculate observed 180-day contribution by cohort and channel</h3>
+<p>This template assumes <code>dbo.Customers(CustomerID, AcquisitionChannel)</code>, <code>dbo.Orders(OrderID, CustomerID, OrderDate, OrderStatus)</code>, <code>dbo.OrderItems(OrderID, Quantity, UnitPrice, UnitCost, DiscountAmount)</code> and <code>dbo.MarketingSpendMonthly(SpendMonth, AcquisitionChannel, AcquisitionSpend)</code>. It treats <code>UnitPrice</code> as the pre-discount selling price and <code>DiscountAmount</code> as the line-level discount. Adapt the names and cost definitions to your warehouse.</p>
+<pre><code>DECLARE @CohortStart date = '2025-01-01';
+DECLARE @CohortEnd   date = '2026-01-01';
+
+WITH valid_orders AS (
+    SELECT
+        o.OrderID,
+        o.CustomerID,
+        CAST(o.OrderDate AS date) AS OrderDate
+    FROM dbo.Orders AS o
+    WHERE o.OrderStatus = 'Completed'
+      AND o.CustomerID IS NOT NULL
+),
+first_order AS (
+    SELECT
+        CustomerID,
+        MIN(OrderDate) AS FirstOrderDate
+    FROM valid_orders
+    GROUP BY CustomerID
+),
+customer_cohorts AS (
+    SELECT
+        c.CustomerID,
+        COALESCE(c.AcquisitionChannel, 'Unknown') AS AcquisitionChannel,
+        f.FirstOrderDate,
+        DATEFROMPARTS(YEAR(f.FirstOrderDate), MONTH(f.FirstOrderDate), 1)
+            AS CohortMonth
+    FROM first_order AS f
+    JOIN dbo.Customers AS c
+      ON c.CustomerID = f.CustomerID
+    WHERE f.FirstOrderDate &gt;= @CohortStart
+      AND f.FirstOrderDate &lt;  @CohortEnd
+),
+customer_contribution AS (
+    SELECT
+        cc.CustomerID,
+        cc.AcquisitionChannel,
+        cc.CohortMonth,
+        COALESCE(SUM(
+            oi.Quantity * (oi.UnitPrice - COALESCE(oi.DiscountAmount, 0)
+                           - oi.UnitCost)
+        ), 0) AS Contribution180d
+    FROM customer_cohorts AS cc
+    LEFT JOIN valid_orders AS o
+      ON o.CustomerID = cc.CustomerID
+     AND o.OrderDate &gt;= cc.FirstOrderDate
+     AND o.OrderDate &lt; DATEADD(day, 180, cc.FirstOrderDate)
+    LEFT JOIN dbo.OrderItems AS oi
+      ON oi.OrderID = o.OrderID
+    GROUP BY cc.CustomerID, cc.AcquisitionChannel, cc.CohortMonth
+),
+cohort_value AS (
+    SELECT
+        CohortMonth,
+        AcquisitionChannel,
+        COUNT(*) AS NewCustomers,
+        AVG(Contribution180d) AS ContributionPerCustomer
+    FROM customer_contribution
+    GROUP BY CohortMonth, AcquisitionChannel
+),
+channel_spend AS (
+    SELECT
+        DATEFROMPARTS(YEAR(SpendMonth), MONTH(SpendMonth), 1) AS CohortMonth,
+        AcquisitionChannel,
+        SUM(AcquisitionSpend) AS AcquisitionSpend
+    FROM dbo.MarketingSpendMonthly
+    GROUP BY DATEFROMPARTS(YEAR(SpendMonth), MONTH(SpendMonth), 1),
+             AcquisitionChannel
+)
+SELECT
+    v.CohortMonth,
+    v.AcquisitionChannel,
+    v.NewCustomers,
+    s.AcquisitionSpend,
+    s.AcquisitionSpend / NULLIF(v.NewCustomers, 0) AS CAC,
+    v.ContributionPerCustomer AS ContributionLTV180d,
+    v.ContributionPerCustomer /
+        NULLIF(s.AcquisitionSpend / NULLIF(v.NewCustomers, 0), 0)
+        AS ObservedContributionLTV_CAC
+FROM cohort_value AS v
+LEFT JOIN channel_spend AS s
+  ON s.CohortMonth = v.CohortMonth
+ AND s.AcquisitionChannel = v.AcquisitionChannel
+ORDER BY v.CohortMonth, v.AcquisitionChannel;</code></pre>
+<div class="note"><strong>Before using this result:</strong> This simplified example excludes refunds, returns, payment fees, shipping subsidies and other variable costs unless you add them to the line contribution expression. Confirm that spend is attributable to the same acquisition channel and cohort month, that channel names reconcile, and that each cohort has a fully elapsed 180-day window. Do not divide total channel spend by all customers in the store.</div>
+<p>For payback, calculate contribution by customer age period and find the first period where cumulative contribution equals or exceeds CAC. A cohort-level average can hide customers who never pay back, so inspect the distribution as well as the average. Keep observed contribution, forecast LTV and cash payback as separate measures.</p>
+</section>
+</div>
 <div class="share"><a class="primary" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fnurmithu.github.io%2FNurMithu%2Finsights%2Fltv-cac%2F" target="_blank" rel="noopener">Share on LinkedIn ↗</a><a href="../">Explore more insights</a></div>
 <section class="cta"><div class="category" style="color:#9dd9e5">Put the insight to work</div><h2>Have a customer growth question?</h2><p>Let's discuss the decision you need to make, the data you already have and the analysis that could help.</p><a class="primary" href="../../#consultation">Book a free 30-minute call ↗</a></section>
 <div class="related"><div class="category">Keep exploring</div><a href="../cohort-retention/">Your repeat-purchase rate is hiding the real retention story ↗</a><a href="../rfm-segmentation/">RFM segmentation: turn order history into useful groups ↗</a></div>
 </article>
-<aside class="toc"><strong>In this article</strong><a href="#ratio">What the ratio misses</a><a href="#definitions">Define the economics</a><a href="#cohorts">Compare by cohort</a><a href="#decisions">Use it to decide</a><a href="#dashboard">A practical scorecard</a></aside>
+<aside class="toc"><strong>In this article</strong><a href="#ratio">What the ratio misses</a><a href="#definitions">Define the economics</a><a href="#cohorts">Compare by cohort</a><a href="#decisions">Use it to decide</a><a href="#dashboard">A practical scorecard</a><a href="#worked-cohort">Worked cohort example and SQL</a></aside>
 </main>
 <footer class="shell"><span>© 2026 Nur-A-Alam · Customer &amp; Growth Analytics</span><span><a href="../../">Portfolio</a> · <a href="../">Insights</a> · <a href="../../#consultation">Contact</a></span></footer>
 </body></html>
