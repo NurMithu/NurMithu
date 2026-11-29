@@ -2138,6 +2138,88 @@ html body{
 }
 </style>
 
+<style>
+/* SIGNAL → DECISION LOOP */
+.decision-loop{
+  margin-top:12px;
+  padding:10px 12px 9px;
+  border-top:1px solid rgba(23,49,54,.10);
+  border-bottom:1px solid rgba(23,49,54,.08);
+  background:linear-gradient(90deg,rgba(23,107,104,.025),rgba(255,255,255,.18),rgba(155,117,63,.025));
+}
+.decision-loop-head{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  color:#899294;
+  font:8px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;
+  letter-spacing:.09em;
+  margin-bottom:8px;
+}
+.decision-loop-head span:first-child{color:var(--a1);font-weight:700}
+.decision-loop-track{
+  display:grid;
+  grid-template-columns:1fr auto 1fr auto 1fr;
+  align-items:center;
+  gap:6px;
+}
+.loop-step{
+  min-width:0;
+  padding:7px 7px 6px;
+  border:1px solid rgba(23,49,54,.08);
+  border-radius:9px;
+  background:rgba(255,255,255,.58);
+}
+.loop-step span{
+  display:block;
+  color:#9b753f;
+  font:8px ui-monospace,SFMono-Regular,Menlo,monospace;
+  margin-bottom:2px;
+}
+.loop-step b{
+  display:block;
+  color:var(--deep);
+  font-size:10px;
+  line-height:1.2;
+}
+.loop-step small{
+  display:block;
+  margin-top:2px;
+  color:#7c888a;
+  font-size:8px;
+  line-height:1.2;
+}
+.decision-loop-track>i{
+  color:var(--a1);
+  font-style:normal;
+  font-family:ui-monospace,Menlo,monospace;
+  opacity:.65;
+  animation:loopArrow 2.6s ease-in-out infinite;
+}
+@keyframes loopArrow{50%{transform:translateX(3px);opacity:1}}
+.decision-loop-foot{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  margin-top:8px;
+  color:#899294;
+  font:7.5px ui-monospace,SFMono-Regular,Menlo,monospace;
+  letter-spacing:.06em;
+}
+.decision-loop-foot b{color:var(--a1);font-weight:700}
+@media(max-width:600px){
+  .decision-loop{padding-left:9px;padding-right:9px}
+  .decision-loop-head{font-size:7px}
+  .loop-step{padding:6px 5px}
+  .loop-step b{font-size:9px}
+  .loop-step small{font-size:7px}
+  .decision-loop-foot{font-size:6.5px;gap:3px}
+}
+@media(prefers-reduced-motion:reduce){
+  .decision-loop-track>i{animation:none!important}
+}
+</style>
 </head>
 <body translate="no" class="notranslate">
 <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c5cff"/><stop offset="1" stop-color="#22d3ee"/></linearGradient><linearGradient id="benchmarkRainbow" gradientUnits="userSpaceOnUse" x1="5" y1="5" x2="95" y2="95"><stop offset="0" stop-color="#f05c79"/><stop offset=".17" stop-color="#f5a34d"/><stop offset=".34" stop-color="#e9cb4c"/><stop offset=".5" stop-color="#43b982"/><stop offset=".67" stop-color="#29b9ca"/><stop offset=".83" stop-color="#527cf0"/><stop offset="1" stop-color="#9562dc"/></linearGradient></defs></svg>
@@ -2181,6 +2263,22 @@ html body{
           <div><small>CHURN RISK</small><b id="churnValue">17%</b></div>
           <div><small>PREDICTED LTV</small><b id="ltvValue">$2,840</b></div>
           <div><small>NEXT ACTION</small><b id="actionValue">RETAIN</b></div>
+        </div>
+      </div>
+      <div class="decision-loop" aria-label="Customer signal to business decision loop">
+        <div class="decision-loop-head">
+          <span>THE SIGNAL → DECISION LOOP</span>
+          <span>MODEL → ACTION</span>
+        </div>
+        <div class="decision-loop-track">
+          <div class="loop-step"><span>01</span><b>Signal</b><small>Customer behavior</small></div>
+          <i>→</i>
+          <div class="loop-step"><span>02</span><b>Predict</b><small>Risk + value</small></div>
+          <i>→</i>
+          <div class="loop-step"><span>03</span><b>Decide</b><small>Next best action</small></div>
+        </div>
+        <div class="decision-loop-foot">
+          <span>DATA</span><b>→</b><span>SIGNAL</span><b>→</b><span>PREDICTION</span><b>→</b><span>ACTION</span><b>→</b><span>VALUE</span>
         </div>
       </div>
     </div>
