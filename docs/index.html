@@ -1,561 +1,290 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Nur-A-Alam — Data Scientist, Machine Learning & Business Analytics. I turn messy business data into decisions, models and measurable outcomes.">
-  <meta name="theme-color" content="#07090d">
-  <title>Nur-A-Alam — Data Science, ML & Analytics</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nur-A-Alam — Data Scientist · Benchmarked ML Case Studies</title>
+<meta name="description" content="Remote data scientist. Churn, forecasting, fraud and NLP projects, each benchmarked against a baseline, with live demos and code.">
+<style>
+:root{--bg:#05060c;--ink:#eef1fb;--mute:#97a0b8;--glass:rgba(255,255,255,.045);--bd:rgba(255,255,255,.1);--a1:#7c5cff;--a2:#22d3ee;--a3:#f5c451;--good:#4ade80;--nav:rgba(5,6,12,.65)}
+:root[data-theme="light"]{--bg:#f5f6fb;--ink:#0d1220;--mute:#586078;--glass:rgba(255,255,255,.75);--bd:rgba(20,30,70,.12);--a1:#5b3df5;--a2:#0891b2;--a3:#b7791f;--good:#15803d;--nav:rgba(245,246,251,.75)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(60vw 50vh at 10% -5%,color-mix(in srgb,var(--a1) 38%,transparent),transparent),radial-gradient(50vw 45vh at 95% 10%,color-mix(in srgb,var(--a2) 28%,transparent),transparent),radial-gradient(45vw 40vh at 60% 105%,color-mix(in srgb,var(--a3) 16%,transparent),transparent)}
+body:after{content:"";position:fixed;inset:0;z-index:-1;background-image:linear-gradient(var(--bd) 1px,transparent 1px),linear-gradient(90deg,var(--bd) 1px,transparent 1px);background-size:56px 56px;opacity:.35;mask-image:radial-gradient(70% 60% at 50% 20%,#000,transparent)}
+.w{max-width:1080px;margin:0 auto;padding:0 20px}
+a{color:var(--a2)}button{font:inherit;color:inherit;cursor:pointer}
+nav.top{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:var(--nav);border-bottom:1px solid var(--bd)}
+nav.top .w{display:flex;justify-content:space-between;align-items:center;height:60px}
+.logo{font-weight:800;letter-spacing:-.02em}.logo i{font-style:normal;background:linear-gradient(90deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
+nav.top a{color:var(--mute);text-decoration:none;font-size:14px;margin-left:18px}nav.top a:hover{color:var(--ink)}
+.chip{background:var(--glass);border:1px solid var(--bd);border-radius:99px;padding:6px 14px;font-size:14px}
+.chip[aria-pressed="true"]{background:linear-gradient(90deg,var(--a1),var(--a2));border-color:transparent;color:#fff}
+.hero{position:relative;display:grid;grid-template-columns:1.25fr .85fr;gap:30px;align-items:center;padding:70px 0 40px;min-height:78vh}
+#net{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.7}
+.tag{font:12px ui-monospace,Menlo,monospace;color:var(--a3);letter-spacing:.12em;text-transform:uppercase;display:flex;gap:8px;align-items:center}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--good);box-shadow:0 0 0 0 var(--good);animation:pl 2s infinite}
+@keyframes pl{70%{box-shadow:0 0 0 10px transparent}}
+h1{font-size:clamp(36px,6.4vw,68px);line-height:1.04;margin:14px 0 16px;letter-spacing:-.035em;font-weight:800}
+.g{background:linear-gradient(100deg,var(--a1),var(--a2),var(--a3),var(--a1));background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 8s linear infinite}
+@keyframes sh{to{background-position:-250% 0}}
+.lead{color:var(--mute);font-size:18px;max-width:560px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn{display:inline-block;background:linear-gradient(100deg,var(--a1),var(--a2));color:#fff;text-decoration:none;padding:12px 20px;border-radius:12px;font-weight:700;font-size:15px;box-shadow:0 10px 30px -10px var(--a1);transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.o{background:var(--glass);color:var(--ink);border:1px solid var(--bd);box-shadow:none}
+.glass{background:var(--glass);border:1px solid var(--bd);border-radius:20px;backdrop-filter:blur(12px)}
+.live{padding:22px;text-align:center}
+.live small,.t small,.meta small{display:block;color:var(--mute);font:11px ui-monospace,Menlo,monospace;text-transform:uppercase;letter-spacing:.06em}
+.ring{position:relative;width:170px;height:170px;margin:10px auto}
+.ring svg{transform:rotate(-90deg);width:100%;height:100%}
+.ring circle{fill:none;stroke-width:9;stroke-linecap:round}
+.ring .bg{stroke:var(--bd)}.ring .fg{stroke:url(#gr);stroke-dasharray:276.5;stroke-dashoffset:276.5;transition:stroke-dashoffset 1.4s cubic-bezier(.2,.8,.2,1)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:34px;font-weight:800;letter-spacing:-.02em}
+.live h4{margin:4px 0 2px;font-size:17px}.live span{color:var(--mute);font-size:13px}
+.dots{display:flex;gap:6px;justify-content:center;margin-top:14px}.dots i{width:22px;height:4px;border-radius:4px;background:var(--bd);transition:.3s}.dots i.on{background:var(--a2);width:34px}
+.mq{overflow:hidden;border-block:1px solid var(--bd);margin:30px 0;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.mq div{display:flex;gap:44px;width:max-content;padding:14px 0;animation:mq 30s linear infinite;color:var(--mute);font:600 14px ui-monospace,Menlo,monospace}
+@keyframes mq{to{transform:translateX(-50%)}}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.t{padding:16px 18px;background:var(--glass);border:1px solid var(--bd);border-radius:16px;transition:transform .25s,border-color .25s}
+.t:hover{transform:translateY(-4px);border-color:var(--a2)}
+.t div{font-size:30px;font-weight:800;margin-top:2px;letter-spacing:-.02em}.t span{color:var(--mute);font-size:13px}
+h2{font-size:clamp(28px,4vw,40px);margin:84px 0 8px;letter-spacing:-.03em}
+.sub{color:var(--mute);margin:0 0 22px;max-width:640px}
+.case{position:relative;padding:28px;margin:26px 0;scroll-margin-top:80px;overflow:hidden}
+.case:before{content:attr(data-n);position:absolute;right:18px;top:-14px;font-size:130px;font-weight:900;color:transparent;-webkit-text-stroke:1px var(--bd);line-height:1}
+.case:after{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(var(--a1),var(--a2))}
+.ch{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.ch .ring{width:120px;height:120px;margin:0}.ch .ring b{font-size:24px}
+.case h3{font-size:28px;margin:4px 0;letter-spacing:-.02em}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:18px 0;padding:14px 0;border-block:1px solid var(--bd)}
+.pill{display:inline-block;border:1px solid var(--bd);background:var(--glass);border-radius:8px;padding:1px 9px;font-size:12px;margin:2px 4px 2px 0}
+.lbl{font:12px ui-monospace,Menlo,monospace;color:var(--a3);text-transform:uppercase;letter-spacing:.1em;margin:22px 0 6px}
+.case p{margin:0;color:var(--mute)}
+ol.st{list-style:none;margin:8px 0 0;padding:0 0 0 18px;border-left:2px solid var(--bd);counter-reset:s}
+ol.st li{counter-increment:s;position:relative;padding:4px 0 14px 22px;font-size:15px}
+ol.st li:before{content:counter(s);position:absolute;left:-31px;top:2px;width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,var(--a1),var(--a2));color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.tw{overflow-x:auto;border-radius:18px}
+table{border-collapse:collapse;width:100%;min-width:760px}
+th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--bd);font-size:15px}
+th{color:var(--mute);font:12px ui-monospace,Menlo,monospace;text-transform:uppercase;letter-spacing:.06em}
+th button{background:none;border:0;padding:0;font:inherit;text-transform:inherit;color:inherit}
+tr:last-child td{border:0}tbody tr:hover td{background:var(--glass)}
+.rank{font-weight:800;color:var(--a3)}.up{color:var(--good);font-weight:700}.na{color:var(--mute)}
+.sb{display:flex;align-items:center;gap:10px}.sb i{display:block;height:6px;border-radius:6px;background:linear-gradient(90deg,var(--a1),var(--a2))}
+.cmp{padding:24px}
+.row{display:grid;grid-template-columns:160px 1fr 56px;gap:12px;align-items:center;margin:14px 0;font-size:14px}
+.trk{background:var(--bd);border-radius:8px;height:22px;overflow:hidden}
+.fill{height:100%;width:0;border-radius:8px;background:linear-gradient(90deg,var(--a1),var(--a2));transition:width 1.2s cubic-bezier(.2,.8,.2,1)}.fill.b{background:var(--mute);opacity:.55}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.box{padding:20px}.box b{display:block;margin-bottom:4px}.box p{margin:0;color:var(--mute);font-size:14px}
+.final{margin-top:30px;padding:40px;text-align:center;background:linear-gradient(135deg,color-mix(in srgb,var(--a1) 30%,transparent),color-mix(in srgb,var(--a2) 22%,transparent));border:1px solid var(--bd);border-radius:24px}
+.final h2{margin:0 0 8px}.final .cta{justify-content:center}
+footer{color:var(--mute);font-size:13px;padding:40px 0 30px;text-align:center}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}.rv.in{opacity:1;transform:none}
+@media (max-width:820px){.hero{grid-template-columns:1fr;padding-top:40px}.row{grid-template-columns:100px 1fr 52px}nav.top a{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+#pg{position:fixed;top:0;left:0;height:3px;width:0;z-index:30;background:linear-gradient(90deg,var(--a1),var(--a2),var(--a3))}
+.av{position:relative;flex:none;border-radius:50%;padding:3px;background:conic-gradient(var(--a1),var(--a2),var(--a3),var(--a1));animation:sp 7s linear infinite;box-shadow:0 0 44px -8px var(--a1)}
+.av img{display:block;border-radius:50%;border:3px solid var(--bg);object-fit:cover;background:var(--bg);animation:sp 7s linear infinite reverse}
+@keyframes sp{to{transform:rotate(360deg)}}
+.av.s img{width:34px;height:34px;border-width:2px}.av.m img{width:60px;height:60px}.av.l img{width:210px;height:210px;border-width:5px}
+.logo{display:flex;align-items:center;gap:10px}
+.pf{display:flex;align-items:center;gap:14px;margin-bottom:20px}.pf b{display:block;font-size:18px}.pf span{color:var(--mute);font-size:14px}
+.about{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center;padding:36px}
+.about h2{margin:0 0 10px}.about q{display:block;margin:14px 0;padding-left:14px;border-left:3px solid var(--a2);font-size:19px;font-weight:600;quotes:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.glass,.t{background:radial-gradient(280px circle at var(--mx,-50%) var(--my,-50%),color-mix(in srgb,var(--a1) 24%,transparent),transparent 70%),var(--glass)}
+.live,.t{transition:transform .15s ease-out,border-color .25s}
+@media (max-width:820px){.about{grid-template-columns:1fr;justify-items:center;text-align:center;padding:28px}.about q{border:0;padding:0}.chips{justify-content:center}.av.l img{width:170px;height:170px}}
+body:before{animation:au 16s ease-in-out infinite alternate}
+@keyframes au{to{transform:scale(1.18) translate(3%,-2%)}}
+html:before{content:"";position:fixed;inset:0;z-index:40;pointer-events:none;opacity:.08;mix-blend-mode:overlay;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+#ld{position:fixed;inset:0;z-index:100;display:grid;place-content:center;justify-items:center;gap:14px;background:var(--bg);animation:ldo .7s ease 1.3s forwards}
+#ld b{font-size:22px;letter-spacing:-.02em}#ld i{display:block;width:140px;height:3px;border-radius:3px;background:var(--bd);overflow:hidden}
+#ld i:after{content:"";display:block;height:100%;width:0;background:linear-gradient(90deg,var(--a1),var(--a2));animation:ldb 1.2s ease forwards}
+@keyframes ldb{to{width:100%}}@keyframes ldo{to{opacity:0;visibility:hidden}}
+@media (prefers-reduced-motion:reduce){#ld{display:none}}
+#cg{position:fixed;left:0;top:0;width:420px;height:420px;margin:-210px 0 0 -210px;border-radius:50%;pointer-events:none;z-index:-1;background:radial-gradient(circle,color-mix(in srgb,var(--a2) 20%,transparent),transparent 65%);transition:opacity .3s}
+@media (hover:none){#cg{display:none}}
+.typ{margin:18px 0 0;font:600 18px ui-monospace,Menlo,monospace;color:var(--mute)}.typ b{color:var(--ink)}
+.cur{display:inline-block;width:2px;height:1.1em;margin-left:3px;vertical-align:-3px;background:var(--a2);animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+h2:after{content:"";display:block;width:0;height:4px;margin-top:12px;border-radius:4px;background:linear-gradient(90deg,var(--a1),var(--a2),var(--a3));transition:width 1s .3s}
+h2.in:after{width:84px}
+.sp{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:25;display:grid;gap:14px}
+.sp a{display:block;width:10px;height:10px;border-radius:50%;border:2px solid var(--mute);transition:.3s;position:relative}
+.sp a.on{background:var(--a2);border-color:var(--a2);transform:scale(1.35);box-shadow:0 0 14px var(--a2)}
+.sp a:hover:after{content:attr(data-t);position:absolute;right:20px;top:-6px;white-space:nowrap;font-size:12px;padding:2px 8px;border-radius:6px;background:var(--glass);border:1px solid var(--bd);color:var(--ink);backdrop-filter:blur(8px)}
+@media (max-width:1180px){.sp{display:none}}
+</style>
 </head>
 <body>
-  <div class="noise" aria-hidden="true"></div>
-  <div class="world-atmosphere" aria-hidden="true">
-    <span class="world-atmosphere-line"></span>
-    <span class="world-atmosphere-label">CUSTOMER GROWTH</span>
-    <span class="world-atmosphere-dot"></span>
-  </div>
-  <div class="cursor-glow" aria-hidden="true"></div><div class="cursor-ring" aria-hidden="true"></div><div class="scroll-progress" aria-hidden="true"></div>
-
-  <header class="nav">
-    <a class="brand" href="#top" aria-label="Nur-A-Alam home">
-      <span class="brand-mark">N</span>
-      <span>Nur-A-Alam<span class="dot">.</span></span>
-    </a>
-    <nav class="nav-links">
-      <a href="#work">Work</a><a href="#intelligence">Intelligence</a>
-      <a href="#services">Services</a>
-      <a href="#process">Process</a>
-      <a href="#about">About</a>
-    </nav>
-    <a class="nav-cta magnetic" href="#contact">Start a project <span>↗</span></a>
-    <button class="menu" aria-label="Open menu"><span></span><span></span></button>
-  </header>
-
-  <main id="top">
-    <div class="ambient-orb ambient-orb-a"></div><div class="ambient-orb ambient-orb-b"></div>
-    <section class="hero">
-      <canvas id="hero-canvas" aria-hidden="true"></canvas>
-      <div class="hero-grid" aria-hidden="true"></div><div class="hero-badge">01 <span>DATA / ML / ANALYTICS</span></div>
-
-      <div class="hero-copy reveal">
-        <div class="eyebrow"><span class="pulse"></span> Available for remote projects · UTC+6</div>
-        <h1>I turn <em>data</em><br>into decisions.</h1>
-        <p class="hero-lead">
-          Data Science, Machine Learning and Business Analytics for teams that need
-          clearer answers, smarter predictions and measurable outcomes.
-        </p>
-        <div class="hero-actions">
-          <a class="button button-primary magnetic" href="#work">Explore selected work <span>↓</span></a>
-          <a class="button button-ghost" href="https://github.com/NurMithu" target="_blank" rel="noreferrer">Open GitHub ↗</a>
-        </div>
-        <div class="hero-meta">
-          <span>Python</span><span>SQL</span><span>ML</span><span>Statistics</span><span>Analytics</span>
-        </div>
-      </div>
-
-      <div class="hero-visual reveal reveal-delay">
-        <div class="orb-wrap">
-          <div class="orb-halo"></div>
-          <div class="orb">
-            <div class="orb-ring ring-1"></div>
-            <div class="orb-ring ring-2"></div>
-            <div class="orb-core">
-              <span class="core-label">MODEL</span>
-              <span class="core-value">→ 0.789</span>
-              <span class="core-sub">ROC AUC</span>
-            </div>
-            <div class="orb-node node-a">CHURN</div>
-            <div class="orb-node node-b">CLV</div>
-            <div class="orb-node node-c">RISK</div>
-            <div class="orb-node node-d">FORECAST</div><div class="orb-scan"></div>
-          </div>
-        </div>
-        <div class="floating-card card-top">
-          <span>BASELINE</span><strong>FIRST</strong>
-        </div>
-        <div class="floating-card card-bottom">
-          <span>BUSINESS IMPACT</span><strong>ALWAYS</strong>
-        </div>
-      </div>
-
-      <div class="scroll-cue"><span>Scroll to explore</span><i></i></div>
-    </section>
-
-    <section class="signal-strip"><div><span>01</span> BUSINESS-FIRST</div><div><span>02</span> BASELINE-FIRST</div><div><span>03</span> NO-LEAKAGE</div><div><span>04</span> DECISION-READY</div></section>
-
-    <section class="proof section">
-      <div class="proof-line reveal"><span>CAPABILITY / 01</span><strong>Customer analytics</strong><b>Churn · CLV · Segmentation</b></div>
-      <div class="proof-line reveal"><span>CAPABILITY / 02</span><strong>Predictive modeling</strong><b>Forecasting · Risk · Classification</b></div>
-      <div class="proof-line reveal"><span>CAPABILITY / 03</span><strong>Statistical analysis</strong><b>Experiments · Inference · Research</b></div>
-    </section>
-
-    <section class="business-worlds section" id="worlds">
-      <div class="worlds-head reveal">
-        <div>
-          <div class="section-kicker">01 / Business worlds</div>
-          <h2>Different decisions.<br><em>Different visual language.</em></h2>
-        </div>
-        <p>Analytics does not look the same in every business. A retention team needs customer signals, an executive needs performance clarity, an operations team needs planning visibility, and a risk team needs controls.</p>
-      </div>
-
-      <div class="worlds-grid">
-        <article class="world-card world-growth reveal">
-          <div class="world-top"><span>01 / GROWTH</span><strong>CUSTOMER</strong></div>
-          <div class="world-visual">
-            <div class="growth-ring"></div>
-            <div class="growth-center"><small>HEALTH</small><b>82</b><span>↑ VALUE</span></div>
-            <div class="growth-pill gp1">RETENTION</div>
-            <div class="growth-pill gp2">CLV</div>
-            <div class="growth-pill gp3">SEGMENT</div>
-          </div>
-          <div class="world-copy"><h3>Customer Growth</h3><p>Who is valuable, who is drifting, and where should the team intervene?</p><div class="world-output"><span>OUTPUT</span><strong>Retention opportunity map</strong></div></div>
-        </article>
-
-        <article class="world-card world-executive reveal reveal-delay">
-          <div class="world-top"><span>02 / PERFORMANCE</span><strong>EXECUTIVE</strong></div>
-          <div class="world-visual executive-visual">
-            <div class="exec-card"><small>REVENUE</small><strong>+12.8%</strong><i></i></div>
-            <div class="exec-card"><small>CONVERSION</small><strong>4.82%</strong><i></i></div>
-            <div class="exec-card"><small>RETENTION</small><strong>91.4%</strong><i></i></div>
-            <div class="exec-trend"></div>
-          </div>
-          <div class="world-copy"><h3>Executive Performance</h3><p>Turn scattered metrics into a concise view of what changed, why it changed, and what deserves attention.</p><div class="world-output"><span>OUTPUT</span><strong>Decision-ready KPI story</strong></div></div>
-        </article>
-
-        <article class="world-card world-operations reveal">
-          <div class="world-top"><span>03 / OPERATIONS</span><strong>PLANNING</strong></div>
-          <div class="world-visual operations-visual">
-            <div class="ops-grid"></div>
-            <div class="ops-bars"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-            <div class="ops-line"></div>
-            <div class="ops-label"><span>DEMAND</span><b>PLAN RANGE</b></div>
-          </div>
-          <div class="world-copy"><h3>Operations & Planning</h3><p>Forecast demand, understand drivers, and make uncertainty visible before resources are committed.</p><div class="world-output"><span>OUTPUT</span><strong>Forecast + planning range</strong></div></div>
-        </article>
-
-        <article class="world-card world-risk reveal reveal-delay">
-          <div class="world-top"><span>04 / CONTROL</span><strong>RISK</strong></div>
-          <div class="world-visual risk-visual">
-            <div class="risk-grid"></div>
-            <div class="risk-axis"></div>
-            <div class="risk-cluster"><i></i><i></i><i></i><i></i><i></i></div>
-            <div class="risk-alert"><small>ALERT</small><strong>REVIEW</strong></div>
-          </div>
-          <div class="world-copy"><h3>Risk & Controls</h3><p>Find unusual behavior, set useful thresholds, and balance false alarms against missed risk.</p><div class="world-output"><span>OUTPUT</span><strong>Risk signal + action threshold</strong></div></div>
-        </article>
-
-        <article class="world-card world-research reveal">
-          <div class="world-top"><span>05 / EVIDENCE</span><strong>RESEARCH</strong></div>
-          <div class="world-visual research-visual">
-            <div class="research-paper"><span>HYPOTHESIS</span><b>H₀ → H₁</b><i></i><i></i><i></i></div>
-            <div class="research-stats"><span>p</span><strong>0.031</strong><span>CI</span><strong>95%</strong></div>
-          </div>
-          <div class="world-copy"><h3>Research & Statistics</h3><p>Move from raw observations to defensible evidence with appropriate tests, assumptions, and interpretation.</p><div class="world-output"><span>OUTPUT</span><strong>Statistical evidence brief</strong></div></div>
-        </article>
-
-        <article class="world-card world-marketing reveal">
-          <div class="world-top"><span>06 / ACQUISITION</span><strong>MARKETING</strong></div>
-          <div class="world-visual marketing-visual">
-            <div class="funnel"><i>REACH</i><i>ENGAGE</i><i>CONVERT</i><i>RETAIN</i></div>
-            <div class="marketing-signal"><span>CAMPAIGN SIGNAL</span><b>↑</b></div>
-          </div>
-          <div class="world-copy"><h3>Marketing Analytics</h3><p>Connect campaign behavior with conversion, customer value, and the next optimization opportunity.</p><div class="world-output"><span>OUTPUT</span><strong>Channel + conversion insight</strong></div></div>
-        </article>
-      </div>
-    </section>
-
-    <section class="statement section">
-      <div class="section-kicker reveal">01 / The difference</div>
-      <div class="statement-copy reveal">
-        <p class="huge">A model is only useful when someone can <span>act</span> on it.</p>
-        <p class="support">I combine statistical thinking, machine learning and business context to move from raw data → insight → decision → delivery.</p>
-      </div>
-    </section>
-
-    <section id="work" class="work section work-v3">
-      <div class="section-head reveal">
-        <div>
-          <div class="section-kicker">02 / Selected work</div>
-          <h2>Proof, not promises.</h2>
-        </div>
-        <a class="text-link" href="https://github.com/NurMithu" target="_blank" rel="noreferrer">View all repositories ↗</a>
-      </div>
-
-      <div class="project-grid" id="project-grid">
-        <article class="project project-large reveal tilt-card" data-project="churn">
-          <div class="project-art art-churn">
-            <div class="business-window">
-              <div class="window-bar"><span>RETENTION / CUSTOMER HEALTH</span><i></i><i></i><i></i></div>
-              <div class="retention-kpis"><div><small>AT-RISK</small><strong>Priority</strong></div><div><small>VALUE</small><strong>CLV</strong></div><div><small>ACTION</small><strong>Next best</strong></div></div>
-              <div class="retention-chart"><span></span><span></span><span></span><span></span><span></span><span></span></div>
-              <div class="retention-axis"><b>ENGAGEMENT</b><b>RISK</b><b>VALUE</b></div>
-            </div>
-            <div class="business-stamp">CUSTOMER / 01</div>
-            <div class="project-number">01</div>
-          </div>
-          <div class="project-info">
-            <div class="tags"><span>Churn</span><span>CLV</span><span>Scikit-learn</span></div>
-            <h3>Customer Churn & Lifetime Value</h3>
-            <p>Predict who is likely to leave and identify where retention outreach is worth the effort.</p>
-            <div class="result"><span>ROC AUC</span><strong>0.789</strong></div>
-            <button class="case-link" data-case="churn">Open interactive case study ↗</button>
-          </div>
-        </article>
-
-        <article class="project reveal reveal-delay tilt-card" data-project="forecast">
-          <div class="project-art art-forecast">
-            <div class="forecast-board">
-              <div class="window-bar"><span>RETAIL / DEMAND PLANNING</span><i></i><i></i><i></i></div>
-              <div class="forecast-main">
-                <div class="forecast-axis"><span>SALES</span><span>TIME</span></div>
-                <div class="forecast-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-                <div class="forecast-line"></div>
-              </div>
-              <div class="forecast-footer"><span>1,115+ STORES</span><strong>PLAN → STOCK → PROMOTION</strong></div>
-            </div>
-            <div class="business-stamp">RETAIL / 02</div>
-            <div class="project-number">02</div>
-          </div>
-          <div class="project-info">
-            <div class="tags"><span>Forecasting</span><span>XGBoost</span><span>Streamlit</span></div>
-            <h3>Retail Sales Forecasting</h3>
-            <p>Time-aware modeling across 1,115+ stores, with promotion impact analysis.</p>
-            <div class="result"><span>R²</span><strong>0.926</strong></div>
-            <button class="case-link" data-case="forecast">Open case study ↗</button>
-          </div>
-        </article>
-
-        <article class="project reveal tilt-card" data-project="fraud">
-          <div class="project-art art-fraud">
-            <div class="fraud-console">
-              <div class="window-bar"><span>RISK OPS / TRANSACTION MONITOR</span><i></i><i></i><i></i></div>
-              <div class="risk-map"><div class="risk-ring"></div><div class="risk-point p1"></div><div class="risk-point p2"></div><div class="risk-point p3"></div><div class="risk-sweep"></div></div>
-              <div class="risk-footer"><span>PRECISION</span><strong>85%</strong><span>RECALL</span><strong>85%</strong></div>
-            </div>
-            <div class="business-stamp">RISK OPS / 03</div>
-            <div class="project-number">03</div>
-          </div>
-          <div class="project-info">
-            <div class="tags"><span>Fraud</span><span>SMOTE</span><span>Autoencoder</span></div>
-            <h3>Credit Card Fraud Detection</h3>
-            <p>Rare-event detection where precision and recall matter more than headline accuracy.</p>
-            <div class="result"><span>Precision @ Recall</span><strong>85% @ 85%</strong></div>
-            <button class="case-link" data-case="fraud">Open case study ↗</button>
-          </div>
-        </article>
-
-        <article class="project project-wide reveal tilt-card" data-project="sentiment">
-          <div class="project-art art-nlp">
-            <div class="voice-board">
-              <div class="window-bar"><span>CUSTOMER VOICE / THEMES</span><i></i><i></i><i></i></div>
-              <div class="voice-grid">
-                <div class="voice-bubble large">WHY?</div><div class="voice-bubble">FRICTION</div><div class="voice-bubble hot">ROOT CAUSE</div><div class="voice-bubble">FEEDBACK</div><div class="voice-bubble">VOICE</div><div class="voice-bubble">PRIORITY</div>
-              </div>
-              <div class="voice-footer"><span>MACRO F1</span><strong>0.714</strong><span>BASELINE</span><strong>0.513</strong></div>
-            </div>
-            <div class="business-stamp">VOICE / 04</div>
-            <div class="project-number">04</div>
-          </div>
-          <div class="project-info">
-            <div class="tags"><span>NLP</span><span>TF-IDF</span><span>Customer insight</span></div>
-            <h3>Customer Sentiment Analysis</h3>
-            <p>Turn customer language into structured signals and actionable complaint themes.</p>
-            <div class="result"><span>Macro F1</span><strong>0.714</strong></div>
-            <button class="case-link" data-case="sentiment">Open case study ↗</button>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="business-bridge section">
-      <div class="bridge-inner reveal">
-        <div class="section-kicker">02 / One discipline, many contexts</div>
-        <h2>Same analytical rigor.<br><em>Different business language.</em></h2>
-        <div class="bridge-flow"><span>BUSINESS QUESTION</span><i>→</i><span>DATA</span><i>→</i><span>EVIDENCE</span><i>→</i><span>DECISION</span></div>
-      </div>
-    </section>
-
-    <section id="services" class="services section">
-      <div class="section-kicker reveal">03 / What I solve</div>
-      <div class="services-layout">
-        <div class="services-intro reveal">
-          <h2>From business question to working solution.</h2>
-          <p>Built for founders, agencies and teams that need a practical data partner, not another dashboard that nobody uses.</p>
-        </div>
-        <div class="service-list">
-          <div class="service reveal"><span class="service-no">01</span><div><h3>Retention & LTV</h3><p>Churn prediction, customer segmentation, CLV and retention opportunity analysis.</p></div><span class="arrow">↗</span></div>
-          <div class="service reveal"><span class="service-no">02</span><div><h3>Forecasting & Planning</h3><p>Demand and sales forecasting with time-aware validation and decision-ready outputs.</p></div><span class="arrow">↗</span></div>
-          <div class="service reveal"><span class="service-no">03</span><div><h3>Risk & Fraud</h3><p>Imbalanced classification, anomaly detection, calibration and business-focused thresholds.</p></div><span class="arrow">↗</span></div>
-          <div class="service reveal"><span class="service-no">04</span><div><h3>Analytics & Statistics</h3><p>EDA, hypothesis testing, segmentation, experiment analysis and executive-ready insight.</p></div><span class="arrow">↗</span></div>
-          <div class="service reveal"><span class="service-no">05</span><div><h3>ML Prototyping</h3><p>From notebook to Streamlit demo, API-ready model or production-style pipeline.</p></div><span class="arrow">↗</span></div>
-        </div>
-      </div>
-    </section>
-
-    <section id="process" class="process section">
-      <div class="section-head reveal">
-        <div><div class="section-kicker">04 / How I work</div><h2>No black-box handoffs.</h2></div>
-      </div>
-      <div class="process-track">
-        <div class="process-step reveal"><span>01</span><h3>Frame</h3><p>Define the business question, success metric and decision the model must support.</p></div>
-        <div class="process-step reveal"><span>02</span><h3>Understand</h3><p>Audit data quality, leakage, missingness, bias and the signals hiding in the raw data.</p></div>
-        <div class="process-step reveal"><span>03</span><h3>Model</h3><p>Build a baseline first, then compare models using the metric the business actually needs.</p></div>
-        <div class="process-step reveal"><span>04</span><h3>Deliver</h3><p>Package the result into a clear recommendation, app, dashboard or reusable pipeline.</p></div>
-      </div>
-    </section>
-
-    <section id="about" class="about section">
-      <div class="about-visual reveal">
-        <div class="monogram">N<span>/</span>A</div>
-        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-      </div>
-      <div class="about-copy reveal">
-        <div class="section-kicker">05 / About</div>
-        <h2>Technical depth. Business language.</h2>
-        <p>I’m Nur-A-Alam, a Data Scientist focused on machine learning, analytics and statistical problem solving. My work spans churn, forecasting, fraud, customer feedback and business analytics.</p>
-        <p>I believe the best data work is honest about uncertainty, beats a simple baseline and ends with a decision someone can actually make.</p>
-        <div class="about-stats">
-          <div><strong>Python</strong><span>Data & ML</span></div>
-          <div><strong>SQL</strong><span>Data systems</span></div>
-          <div><strong>ML</strong><span>Prediction</span></div>
-          <div><strong>Stats</strong><span>Evidence</span></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="availability section">
-      <div class="availability-inner reveal">
-        <span class="pulse"></span>
-        <div><small>Currently open</small><strong>Remote analytics & ML projects</strong></div>
-        <a class="button button-primary magnetic" href="#contact">Tell me what you're building ↗</a>
-      </div>
-    </section>
-
-    <section class="decision-engine section">
-      <div class="engine-head reveal"><div class="section-kicker">05 / Decision engine</div><h2>See the journey from <em>signal</em> to action.</h2><p>Scroll through the pipeline. Every stage changes the visual system.</p></div>
-      <div class="engine" id="engine"><div class="engine-sticky"><canvas id="engine-canvas"></canvas><div class="engine-stage-label" id="engine-stage-label">01 / FRAME</div><div class="engine-stage-copy" id="engine-stage-copy">Start with the business decision, not the algorithm.</div><div class="engine-metric"><span id="engine-metric-label">QUESTION</span><strong id="engine-metric-value">What should we predict?</strong></div><div class="engine-progress"><span></span></div></div><div class="engine-scroll"><div></div><div></div><div></div><div></div></div></div>
-    </section>
-
-    <section class="showcase section">
-      <div class="showcase-head reveal"><div class="section-kicker">06 / Capability in motion</div><h2>Numbers become <em>decisions.</em></h2></div>
-      <div class="showcase-grid"><div class="showcase-card reveal"><canvas class="mini-chart" data-type="line"></canvas><span>FORECAST SIGNAL</span><strong>Demand → planning</strong></div><div class="showcase-card reveal"><canvas class="mini-chart" data-type="bars"></canvas><span>RISK SIGNAL</span><strong>Probability → action</strong></div><div class="showcase-card reveal"><canvas class="mini-chart" data-type="scatter"></canvas><span>CUSTOMER SIGNAL</span><strong>Behavior → retention</strong></div></div>
-    </section>
-
-    <section class="lab section">
-      <div class="lab-header reveal">
-        <div class="section-kicker">05 / Interactive signal</div>
-        <h2>Watch the model think.</h2>
-        <p>Move across the field. The visualization responds like a living data system.</p>
-      </div>
-      <div class="lab-stage reveal" id="lab-stage">
-        <canvas id="lab-canvas" aria-label="Interactive machine learning visualization"></canvas>
-        <div class="lab-overlay"><span>LIVE MODEL FIELD</span><strong id="lab-value">0.789</strong><small>signal confidence</small></div>
-        <div class="lab-corner">MOVE YOUR CURSOR / TOUCH THE FIELD</div>
-      </div>
-    </section>
-
-
-    <section class="intelligence section" id="intelligence">
-      <div class="intelligence-head reveal">
-        <div>
-          <div class="section-kicker">07 / Intelligence interface</div>
-          <h2>Data → signal → model → <em>decision.</em></h2>
-        </div>
-        <p>Move through the system. The visual language follows the same logic I use to build analytical solutions: understand the data, isolate the signal, test the model, then make the output useful.</p>
-      </div>
-      <div class="intelligence-shell reveal" id="intelligence-shell">
-        <canvas id="intelligence-canvas" aria-hidden="true"></canvas>
-        <div class="intelligence-grid" aria-hidden="true"></div>
-        <div class="intelligence-topline">
-          <span>LIVE ANALYTICS SYSTEM</span>
-          <span id="intel-status">01 / DATA</span>
-        </div>
-        <div class="intel-node node-data"><small>01</small><strong>DATA</strong><span>raw signals</span></div>
-        <div class="intel-node node-signal"><small>02</small><strong>SIGNAL</strong><span>features</span></div>
-        <div class="intel-node node-model"><small>03</small><strong>MODEL</strong><span>prediction</span></div>
-        <div class="intel-node node-decision"><small>04</small><strong>DECISION</strong><span>action</span></div>
-        <div class="intel-core"><span>LIVE SCORE</span><strong id="intel-score">0.789</strong><small>confidence / response</small></div>
-        <div class="intel-readout">
-          <span id="intel-readout-label">DATA QUALITY</span>
-          <strong id="intel-readout-value">Clean → structured</strong>
-        </div>
-        <div class="intel-footer"><span>POINTER / SCROLL</span><span>BASELINE FIRST · NO LEAKAGE</span></div>
-      </div>
-    </section>
-
-    <section class="signature section">
-      <div class="signature-copy reveal">
-        <div class="section-kicker">08 / Signature principle</div>
-        <p>Good analytics does not end at <span>prediction.</span></p>
-        <p class="signature-small">It ends when the prediction changes a decision, improves a workflow or gives a team a clearer next move.</p>
-      </div>
-      <div class="signature-list reveal">
-        <div><span>01</span><strong>Question</strong><b>What decision are we trying to improve?</b></div>
-        <div><span>02</span><strong>Evidence</strong><b>What does the data actually support?</b></div>
-        <div><span>03</span><strong>Action</strong><b>What should happen differently because of the analysis?</b></div>
-      </div>
-    </section>
-
-
-    <section class="credibility section">
-      <div class="credibility-head reveal">
-        <div class="section-kicker">09 / Working standard</div>
-        <h2>What you get is more than a model.</h2>
-      </div>
-      <div class="credibility-grid">
-        <article class="cred-card reveal"><span>01</span><h3>Traceable</h3><p>Clear assumptions, validation logic, metrics and limitations so the result can be reviewed.</p><div class="cred-line">DATA → METHOD → EVIDENCE</div></article>
-        <article class="cred-card reveal"><span>02</span><h3>Decision-ready</h3><p>Outputs are translated into thresholds, segments, forecasts or workflows someone can use.</p><div class="cred-line">MODEL → SIGNAL → ACTION</div></article>
-        <article class="cred-card reveal"><span>03</span><h3>Reusable</h3><p>Clean notebooks, SQL logic, Python pipelines and deployable prototypes built for the next step.</p><div class="cred-line">PROTOTYPE → SYSTEM</div></article>
-      </div>
-    </section>
-
-
-    <section class="client-command section" id="start">
-      <div class="command-head reveal">
-        <div>
-          <div class="section-kicker">10 / Client command center</div>
-          <h2>Bring me the <em>problem.</em><br>Leave with a plan.</h2>
-        </div>
-        <p>Skip the generic “hire me” pitch. Tell me what is happening in the business, what data exists, and what decision needs to improve.</p>
-      </div>
-      <div class="command-grid">
-        <div class="command-panel reveal">
-          <div class="command-tabs" role="tablist">
-            <button class="command-tab active" data-mode="analysis">ANALYSIS</button>
-            <button class="command-tab" data-mode="ml">ML PROTOTYPE</button>
-            <button class="command-tab" data-mode="ongoing">ONGOING ANALYTICS</button>
-          </div>
-          <div class="command-body">
-            <span class="command-index" id="command-index">01</span>
-            <h3 id="command-title">Find the signal before building the model.</h3>
-            <p id="command-copy">EDA, statistical analysis, segmentation, experiment design and decision-ready reporting.</p>
-            <div class="command-tags" id="command-tags"><span>EDA</span><span>Statistics</span><span>Business insight</span></div>
-          </div>
-          <div class="command-foot"><span>BEST FOR</span><strong id="command-best">Unclear business questions</strong></div>
-        </div>
-        <div class="brief-panel reveal">
-          <div class="brief-top"><span>PROJECT BRIEF</span><span>~60 SEC</span></div>
-          <label>Your name<input id="brief-name" type="text" placeholder="Name"></label>
-          <label>Project type<select id="brief-type"><option>Data analysis / statistics</option><option>Machine learning</option><option>Forecasting</option><option>Customer analytics / churn / CLV</option><option>Other</option></select></label>
-          <label>What needs to improve?<textarea id="brief-problem" rows="4" placeholder="Example: We have customer data but don't know which customers are likely to churn."></textarea></label>
-          <div class="brief-actions">
-            <button class="button button-primary" id="copy-brief" type="button">Copy project brief ↗</button>
-            <span id="brief-status">No form submission. Your brief stays in your browser.</span>
-          </div>
-        </div>
-      </div>
-      <div class="next-steps reveal">
-        <div><span>01</span><strong>You send the context</strong><p>Problem, data, goal and constraints.</p></div>
-        <div><span>02</span><strong>I frame the opportunity</strong><p>Scope, method, deliverable and success metric.</p></div>
-        <div><span>03</span><strong>We build the useful version</strong><p>Analysis, prototype or workflow with a clear next step.</p></div>
-      </div>
-    </section>
-
-    <section class="outcome-map section" id="fit">
-      <div class="outcome-head reveal">
-        <div>
-          <div class="section-kicker">11 / Outcome map</div>
-          <h2>Choose the <em>problem.</em><br>See the path.</h2>
-        </div>
-        <p>Different problems need different analytical depth. Pick the situation that sounds closest to yours and see what I would build first.</p>
-      </div>
-      <div class="outcome-layout">
-        <div class="outcome-selector reveal" role="tablist">
-          <button class="outcome-option active" data-outcome="retention"><span>01</span><strong>Customers are leaving</strong><small>Churn · CLV · Segmentation</small></button>
-          <button class="outcome-option" data-outcome="forecast"><span>02</span><strong>We cannot plan demand</strong><small>Forecasting · Drivers · Scenarios</small></button>
-          <button class="outcome-option" data-outcome="analytics"><span>03</span><strong>We have data but no answer</strong><small>EDA · Statistics · Decision support</small></button>
-        </div>
-        <div class="outcome-result reveal">
-          <div class="outcome-result-top"><span id="outcome-kicker">CUSTOMER SIGNAL</span><span id="outcome-step">01 / 04</span></div>
-          <h3 id="outcome-title">Find who is at risk and why.</h3>
-          <p id="outcome-copy">Start with customer behavior, retention drivers and value. Build a defensible churn signal before deciding who should receive an intervention.</p>
-          <div class="outcome-flow" id="outcome-flow"><span>DATA</span><i>→</i><span>SIGNAL</span><i>→</i><span>MODEL</span><i>→</i><span>ACTION</span></div>
-          <div class="outcome-deliver"><span>FIRST DELIVERABLE</span><strong id="outcome-deliver">Customer health + churn analysis</strong></div>
-        </div>
-      </div>
-    </section>
-
-    <section id="contact" class="contact section">
-      <div class="contact-kicker reveal">06 / Start a conversation</div>
-      <div class="contact-title reveal">Have a data problem?<br><em>Let’s make it useful.</em></div>
-      <div class="contact-visual reveal" aria-hidden="true">
-  <div class="contact-visual-grid"></div>
-  <div class="contact-orbit orbit-a"></div>
-  <div class="contact-orbit orbit-b"></div>
-  <div class="contact-orbit orbit-c"></div>
-  <div class="contact-core">
-    <span>DATA → DECISION</span>
-    <strong>01</strong>
-    <small>next useful step</small>
-  </div>
-  <div class="contact-signal signal-a"><span>QUESTION</span><b>→</b></div>
-  <div class="contact-signal signal-b"><span>EVIDENCE</span><b>✓</b></div>
-  <div class="contact-signal signal-c"><span>ACTION</span><b>↗</b></div>
+<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c5cff"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs></svg>
+<div id="ld"><span class="av m"><img src="https://avatars.githubusercontent.com/u/140330782?v=4&s=200" alt="" width="60" height="60" onerror="this.parentNode.style.display='none'"></span><b>Nur-A-Alam</b><i></i></div><div id="cg"></div>
+<div class="sp" id="sp"><a href="#top" data-t="Top"></a><a href="#about" data-t="About"></a><a href="#work" data-t="Case studies"></a><a href="#board" data-t="Benchmarks"></a><a href="#hire" data-t="Hire me"></a></div>
+<div id="pg"></div><nav class="top"><div class="w"><span class="logo"><span class="av s"><img src="https://avatars.githubusercontent.com/u/140330782?v=4&s=120" alt="Nur-A-Alam" width="34" height="34" onerror="this.parentNode.style.display='none'"></span><span>Nur<i>-A-</i>Alam</span></span><span><a href="#work">Case studies</a><a href="#board">Benchmarks</a><a href="#hire">Hire me</a><button class="chip" id="th" aria-label="Toggle theme">◐</button></span></div></nav>
+<div class="w">
+<section class="hero"><canvas id="net"></canvas>
+<div>
+<div class="pf"><span class="av m"><img src="https://avatars.githubusercontent.com/u/140330782?v=4&s=200" alt="Nur-A-Alam, data scientist" width="60" height="60" onerror="this.parentNode.style.display='none'"></span><div><b>Nur-A-Alam</b><span>Data Scientist · ML · Business Analytics</span></div></div>
+<div class="tag"><span class="dot"></span>Available for remote projects · UTC+6</div>
+<h1>Models that beat the baseline <span class="g">and change the decision.</span></h1>
+<p class="lead">Data scientist building end-to-end ML in churn, forecasting, fraud and NLP. Every project has a baseline, the right metric, a live demo and open code.</p>
+<p class="typ">I build models for <b id="tw"></b><span class="cur"></span></p>
+<div class="cta"><a class="btn" href="#work">Explore case studies</a><a class="btn o" href="https://github.com/NurMithu">GitHub ↗</a><a class="btn o" href="#hire">Hire me</a></div>
 </div>
-<div class="contact-bottom reveal">
-        <p>Send the business question, the data you have, and what a useful outcome would look like. I’ll come back with a practical next step.</p>
-        <div class="contact-actions">
-          <a class="contact-email" href="mailto:YOUR-EMAIL@example.com">Email available on request ↗</a>
-          <a href="https://github.com/NurMithu" target="_blank" rel="noreferrer">GitHub ↗</a>
-          <a href="https://www.linkedin.com/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
-        </div>
-      </div>
-    </section>
-  </main>
+<div class="glass live"><small>Live benchmark</small><div class="ring"><svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="44"/><circle class="fg" id="hfg" cx="50" cy="50" r="44"/></svg><b id="hv">0.926</b></div><h4 id="hn">Retail Sales Forecasting</h4><span id="hm">R² · XGBoost</span><div class="dots" id="hd"></div></div>
+</section>
+<div class="mq"><div id="mq"></div></div>
+<div class="kp rv" id="kp"></div>
 
-  <div class="case-modal" id="case-modal" aria-hidden="true">
-    <div class="case-backdrop" data-close-case></div>
-    <div class="case-dialog" role="dialog" aria-modal="true" aria-labelledby="case-title">
-      <button class="case-close" data-close-case aria-label="Close case study">×</button>
-      <div class="case-hero">
-        <div class="case-hero-copy">
-          <div class="case-dialog-kicker">INTERACTIVE CASE STUDY / <span id="case-no">01</span></div>
-          <h2 id="case-title"></h2>
-          <p id="case-summary"></p>
-          <div class="case-hero-meta"><span id="case-stack">PYTHON · ML</span><span id="case-focus">DECISION SYSTEM</span></div>
-        </div>
-        <div class="case-visual">
-          <canvas id="case-canvas" aria-hidden="true"></canvas>
-          <div class="case-visual-core"><span id="case-visual-label">SIGNAL</span><strong id="case-visual-value">0.789</strong><small id="case-visual-sub">model score</small></div>
-          <div class="case-visual-scan"></div>
-        </div>
-      </div>
-      <div class="case-metrics" id="case-metrics"></div>
-      <div class="case-story">
-        <div class="case-story-nav">
-          <button class="case-story-tab active" data-story="problem">01 / PROBLEM</button>
-          <button class="case-story-tab" data-story="method">02 / METHOD</button>
-          <button class="case-story-tab" data-story="evidence">03 / EVIDENCE</button>
-          <button class="case-story-tab" data-story="decision">04 / DECISION</button>
-        </div>
-        <div class="case-story-panel">
-          <div class="case-story-kicker" id="case-story-kicker">BUSINESS PROBLEM</div>
-          <h3 id="case-story-title">Start with the decision.</h3>
-          <p id="case-story-copy"></p>
-          <div class="case-story-points" id="case-story-points"></div>
-        </div>
-      </div>
-      <div class="case-flow" id="case-flow"></div>
-      <div class="case-next">
-        <span>NEXT OPPORTUNITY</span>
-        <strong id="case-next"></strong>
-      </div>
-      <a class="case-repo" id="case-repo" href="#" target="_blank" rel="noreferrer">Open repository ↗</a>
-    </div>
-  </div>
+<section class="glass about rv" id="about" style="margin-top:70px"><span class="av l"><img src="https://avatars.githubusercontent.com/u/140330782?v=4&s=420" alt="Nur-A-Alam" width="210" height="210" onerror="this.parentNode.style.display='none'"></span>
+<div><div class="tag">About</div><h2>Hi, I’m Nur.</h2><p class="sub" style="margin:0">I build end-to-end, production-style ML projects, from raw data and statistics to modelling, evaluation and deployed apps.</p>
+<q>Baseline first. Business impact always.</q>
+<p class="sub" style="margin:0">A high score means nothing without a baseline, a business interpretation and honest limitations.</p>
+<div class="chips"><span class="pill">Python · SQL</span><span class="pill">scikit-learn · XGBoost · PyTorch</span><span class="pill">Streamlit · Docker · MLflow</span><span class="pill">Exploring: MLOps · RAG · LLM apps · AI agents</span></div></div></section>
+<h2 id="work" class="rv">Case studies</h2>
+<p class="sub rv">Every case study has the same shape: role and stack, results, problem, method, why that metric, and the decision it supports.</p>
+<div id="cases"></div>
 
-  <footer class="footer">
-    <span>© 2026 Nur-A-Alam</span>
-    <span>Data Science · Machine Learning · Analytics</span>
-    <a href="#top">Back to top ↑</a>
-  </footer>
+<h2 id="board" class="rv">Benchmark leaderboard</h2>
+<p class="sub rv">Sort by any column. Filter by task type.</p>
+<div class="bar" id="f"></div>
+<div class="glass tw"><table><thead><tr><th>#</th><th><button data-k="name">Project ↕</button></th><th><button data-k="task">Task ↕</button></th><th>Metric</th><th><button data-k="score">Score ↕</button></th><th><button data-k="base">Baseline ↕</button></th><th><button data-k="liftN">Lift ↕</button></th></tr></thead><tbody id="tb"></tbody></table></div>
 
-  <script src="https://unpkg.com/@rive-app/webgl"></script>
-  <script src="script.js"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Nur A. Alam","url":"https://nurmithu.github.io/NurMithu/","sameAs":["https://github.com/NurMithu"],"jobTitle":"Data Scientist & Machine Learning Consultant","knowsAbout":["Data Science","Machine Learning","Statistical Analysis","Business Analytics"]}</script>
+<h2 class="rv">Baseline vs model</h2>
+<p class="sub rv">Only comparisons I have published are shown.</p>
+<div class="glass cmp rv" id="cmp"></div>
+
+<h2 id="hire" class="rv">Work with me</h2>
+<div class="grid rv">
+<div class="glass box"><b>Retention &amp; CLV</b><p>Churn prediction, segmentation, lifetime value, retention thresholds.</p></div>
+<div class="glass box"><b>Forecasting</b><p>Demand and sales forecasting with time-aware validation.</p></div>
+<div class="glass box"><b>Risk &amp; fraud</b><p>Imbalanced classification, anomaly detection, business thresholds.</p></div>
+<div class="glass box"><b>NLP &amp; feedback</b><p>Sentiment and complaint root-cause analysis.</p></div>
+</div>
+<div class="final rv"><h2>Have a problem worth benchmarking?</h2><p class="sub" style="margin:0 auto 18px">Send the business question, the data you have and what a useful outcome looks like.</p><div class="cta"><a class="btn" href="https://github.com/NurMithu">Message via GitHub ↗</a><a class="btn o" href="https://www.linkedin.com/">LinkedIn ↗</a></div></div>
+<footer>Last updated November 2026 · © Nur-A-Alam · Data Science · Machine Learning · Analytics</footer>
+</div>
+
+<script>
+var D=[
+{id:"forecast",num:"01",name:"Retail Sales Forecasting",task:"Forecasting",metric:"R²",score:0.926,base:null,liftN:40,lift:"~40% lower RMSPE",hm:"R² · XGBoost",
+ type:"Forecasting · Streamlit app",role:"Data scientist, end to end",ctx:"Retail demand across 1,115+ stores",stack:["Python","XGBoost","Random Forest","Streamlit"],
+ tiles:[["R²","0.926","XGBoost"],["RMSPE","~40% lower","vs linear baseline"],["Stores","1,115+","one model"],["Promotions","~39%","avg sales lift linked"]],
+ problem:"Which model forecasts store sales best, and how much do promotions move them?",
+ stages:["Frame the forecast as a time-ordered problem","Split on time, not at random, to avoid leakage","Compare Linear Regression, Random Forest and XGBoost","Score with R² and RMSPE","Read the promotion effect from the winning model"],
+ why:"RMSPE measures error as a percentage, so large and small stores are judged fairly.",
+ decision:"Plan stock and promotions from the forecast and the measured promotion lift.",
+ repo:"https://github.com/NurMithu/sales-forecasting-rossmann",demo:"https://sales-forecasting-rossmann-2vkhappr8sgdidmbvkorvl.streamlit.app/"},
+{id:"fraud",num:"02",name:"Credit Card Fraud Detection",task:"Fraud / anomaly",metric:"Precision @ 85% recall",score:0.85,base:null,liftN:0,lift:"not published",hm:"Precision at 85% recall",
+ type:"Imbalanced classification · Streamlit app",role:"Data scientist, end to end",ctx:"Card transactions, fraud under 1%",stack:["scikit-learn","XGBoost","SMOTE","Autoencoder","Streamlit"],
+ tiles:[["Precision","85%","at 85% recall"],["Autoencoder","81%","fraud caught, no labels"],["Fraud rate","under 1%","of transactions"]],
+ problem:"Catch rare fraud without burying analysts in false alarms.",
+ stages:["Profile the class imbalance","Balance training data with SMOTE","Calibrate a Random Forest to a business threshold","Test an autoencoder trained with no fraud labels","Ship a Streamlit demo"],
+ why:"With fraud under 1% of transactions, a model that flags nothing is already over 99% accurate. Precision and recall show the real trade-off.",
+ decision:"Set the alert threshold by weighing false alarms against missed fraud.",
+ repo:"https://github.com/NurMithu/fraud-detection",demo:"https://fraud-detection-ywooiuryujcxw7q2ss5hsy.streamlit.app/"},
+{id:"sentiment",num:"03",name:"Customer Sentiment Analysis",task:"NLP",metric:"Macro F1",score:0.714,base:0.513,liftN:39,lift:"+39%",hm:"Macro F1 · TF-IDF",
+ type:"NLP · Streamlit app",role:"Data scientist, end to end",ctx:"Customer feedback text",stack:["NLTK","TF-IDF","scikit-learn","Streamlit"],
+ tiles:[["Macro F1","0.714","trained model"],["Baseline","0.513","rule-based"],["Lift","+39%","over baseline"]],
+ problem:"Turn customer language into structured signals, and find why customers are unhappy.",
+ stages:["Build a rule-based baseline","Extract TF-IDF features","Train and compare classifiers","Score on macro F1","Run complaint root-cause analysis"],
+ why:"Macro F1 gives each sentiment class equal weight, so a model cannot hide behind the biggest class.",
+ decision:"Prioritise the complaint themes that drive negative sentiment.",
+ repo:"https://github.com/NurMithu/sentiment-analysis",demo:"https://sentiment-analysis-ytcvdn7yhftrexed7yoczj.streamlit.app/"},
+{id:"churn",num:"04",name:"Customer Churn & Lifetime Value",task:"Classification",metric:"ROC AUC",score:0.789,base:null,liftN:0,lift:"not published",hm:"ROC AUC · churn",
+ type:"Customer analytics",role:"Data scientist, end to end",ctx:"Subscription retail business",stack:["Python","pandas","scikit-learn","statsmodels"],
+ tiles:[["ROC AUC","0.789","churn model"],["Models","2","churn + CLV"],["Threshold","tuned","not the default 0.5"]],
+ problem:"Who is likely to leave, and where is retention outreach worth the effort?",
+ stages:["Model churn with Logistic Regression","Estimate CLV with Multiple Linear Regression","Tune the threshold for early-warning outreach","Prioritise customers by risk and value"],
+ why:"The default 0.5 threshold ignores the cost of missing a leaver, so the threshold is tuned for the business goal.",
+ decision:"Target retention outreach at customers with high churn risk and high value.",
+ repo:"https://github.com/NurMithu/Zephyr_Retail_Churn_CLV_Analysis"}
+];
+var $=function(i){return document.getElementById(i)};
+function ringHTML(){return '<svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="44"/><circle class="fg" cx="50" cy="50" r="44"/></svg>'}
+function setRing(el,v){el.style.strokeDashoffset=276.5*(1-v)}
+// marquee
+var all=["Python","SQL","pandas","scikit-learn","XGBoost","statsmodels","PyTorch","Streamlit","Docker","MLflow","SMOTE","TF-IDF","Autoencoders"];
+$("mq").innerHTML=all.concat(all).map(function(x){return "<span>◆ "+x+"</span>"}).join("");
+// KPIs
+$("kp").innerHTML=[["Forecasting","R² 0.926","~40% lower RMSPE vs linear baseline"],["Fraud","85% @ 85%","precision at recall, fraud under 1%"],["NLP","+39%","macro F1 over rule-based baseline"],["Churn","AUC 0.789","threshold tuned for retention"]].map(function(k){return '<div class="t"><small>'+k[0]+'</small><div class="cu">'+k[1]+'</div><span>'+k[2]+'</span></div>'}).join("");
+// cases
+D.forEach(function(d){
+ var s=document.createElement("article");s.className="glass case rv";s.id="case-"+d.id;s.dataset.n=d.num;
+ s.innerHTML='<div class="ch"><div class="ring" data-v="'+d.score+'">'+ringHTML()+'<b class="cu">'+d.score+'</b></div><div><div class="tag">'+d.type+'</div><h3>'+d.name+'</h3><small style="color:var(--mute)">'+d.metric+'</small></div></div>'+
+ '<div class="meta"><div><small>Role</small>'+d.role+'</div><div><small>Context</small>'+d.ctx+'</div><div><small>Stack</small>'+d.stack.map(function(x){return '<span class="pill">'+x+'</span>'}).join("")+'</div></div>'+
+ '<div class="kp">'+d.tiles.map(function(t){return '<div class="t"><small>'+t[0]+'</small><div class="cu">'+t[1]+'</div><span>'+t[2]+'</span></div>'}).join("")+'</div>'+
+ '<div class="lbl">Problem</div><p>'+d.problem+'</p><div class="lbl">Method</div><ol class="st">'+d.stages.map(function(x){return '<li>'+x+'</li>'}).join("")+'</ol>'+
+ '<div class="lbl">Why this metric</div><p>'+d.why+'</p><div class="lbl">Decision it supports</div><p>'+d.decision+'</p>'+
+ '<div class="links">'+(d.demo?'<a class="btn" href="'+d.demo+'">Live demo ↗</a>':'')+'<a class="btn o" href="'+d.repo+'">GitHub ↗</a></div>';
+ $("cases").appendChild(s)});
+// hero ring cycle
+var hi=0,hd=$("hd");D.forEach(function(){hd.appendChild(document.createElement("i"))});
+function hero(){var d=D[hi];$("hn").textContent=d.name;$("hm").textContent=d.hm;$("hv").textContent=d.score;setRing($("hfg"),d.score);[].forEach.call(hd.children,function(c,i){c.className=i==hi?"on":""});hi=(hi+1)%D.length}
+hero();setInterval(hero,3200);
+// count-up
+function cu(el){var t=el.textContent,m=t.match(/\d[\d,]*\.?\d*/);if(!m||el.dataset.d)return;el.dataset.d=1;var raw=m[0],n=parseFloat(raw.replace(/,/g,"")),dec=(raw.split(".")[1]||"").length,comma=raw.indexOf(",")>-1,pre=t.slice(0,m.index),post=t.slice(m.index+raw.length),st=null;
+ function f(ts){st=st||ts;var p=Math.min((ts-st)/1200,1),e=1-Math.pow(1-p,3),v=(n*e).toFixed(dec);if(comma)v=Number(v).toLocaleString("en-US");el.textContent=pre+v+post;if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
+// reveal
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");[].forEach.call(e.target.querySelectorAll(".cu"),cu);[].forEach.call(e.target.querySelectorAll(".ring[data-v]"),function(r){setRing(r.querySelector(".fg"),+r.dataset.v)});[].forEach.call(e.target.querySelectorAll(".fill"),function(f){f.style.width=f.dataset.w+"%"});io.unobserve(e.target)}})},{threshold:.15});
+[].forEach.call(document.querySelectorAll(".rv"),function(e){io.observe(e)});
+// leaderboard
+var filt="All",sk="score",asc=false,tb=$("tb");
+function fm(v){return v==null?'<span class="na">—</span>':v.toFixed(3)}
+function render(){var r=D.filter(function(d){return filt=="All"||d.task==filt});
+ r.sort(function(a,b){var x=a[sk],y=b[sk];if(x==null)x=-1;if(y==null)y=-1;if(typeof x=="string")return asc?x.localeCompare(y):y.localeCompare(x);return asc?x-y:y-x});
+ tb.innerHTML=r.map(function(d,i){return '<tr><td class="rank">'+(i+1)+'</td><td><a href="#case-'+d.id+'"><b>'+d.name+'</b></a></td><td>'+d.task+'</td><td>'+d.metric+'</td><td><div class="sb"><i style="width:'+d.score*70+'px"></i><b>'+d.score.toFixed(3)+'</b></div></td><td>'+fm(d.base)+'</td><td class="'+(d.liftN?'up':'na')+'">'+d.lift+'</td></tr>'}).join("")}
+["All"].concat(D.map(function(d){return d.task})).forEach(function(t){var b=document.createElement("button");b.className="chip";b.textContent=t;b.setAttribute("aria-pressed",t==filt);
+ b.onclick=function(){filt=t;[].forEach.call($("f").children,function(c){c.setAttribute("aria-pressed",c.textContent==t)});render()};$("f").appendChild(b)});
+[].forEach.call(document.querySelectorAll("th button"),function(b){b.onclick=function(){var k=b.dataset.k;if(sk==k)asc=!asc;else{sk=k;asc=false}render()}});
+render();
+function bar(l,v,c){return '<div class="row"><span>'+l+'</span><div class="trk"><div class="fill '+c+'" data-w="'+v*100+'"></div></div><b>'+v.toFixed(3)+'</b></div>'}
+$("cmp").innerHTML='<b>Sentiment analysis · macro F1</b>'+bar("Rule-based baseline",0.513,"b")+bar("TF-IDF + classifier",0.714,"")+'<p class="sub" style="margin:14px 0 0">+39% over baseline. Forecasting cut RMSPE by about 40% against its linear baseline; absolute values are in the repo.</p>';
+io.observe($("cmp"));
+// theme
+$("th").onclick=function(){var r=document.documentElement;r.dataset.theme=r.dataset.theme=="light"?"dark":"light"};
+// live model field
+(function(){var c=$("net"),x=c.getContext("2d"),N=[],m={x:-999,y:-999},W,H;
+ if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+ function rs(){var r=c.getBoundingClientRect();W=c.width=r.width;H=c.height=r.height;N=[];for(var i=0;i<Math.min(70,W/14);i++)N.push({x:Math.random()*W,y:Math.random()*H,vx:Math.random()-.5,vy:Math.random()-.5})}
+ rs();addEventListener("resize",rs);c.parentNode.addEventListener("mousemove",function(e){var r=c.getBoundingClientRect();m.x=e.clientX-r.left;m.y=e.clientY-r.top});
+ (function loop(){x.clearRect(0,0,W,H);var col=getComputedStyle(document.documentElement).getPropertyValue("--a2").trim()||"#22d3ee";
+  N.forEach(function(p,i){p.x+=p.vx*.35;p.y+=p.vy*.35;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+   var dx=m.x-p.x,dy=m.y-p.y,d=Math.hypot(dx,dy);if(d<140){p.x+=dx*.01;p.y+=dy*.01}
+   x.fillStyle=col;x.globalAlpha=.8;x.beginPath();x.arc(p.x,p.y,1.6,0,6.3);x.fill();
+   for(var j=i+1;j<N.length;j++){var q=N[j],e=Math.hypot(p.x-q.x,p.y-q.y);if(e<110){x.globalAlpha=(1-e/110)*.35;x.strokeStyle=col;x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.stroke()}}});
+  requestAnimationFrame(loop)})()})();
+// progress bar
+addEventListener("scroll",function(){var h=document.documentElement;$("pg").style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+"%"},{passive:true});
+// cursor spotlight + 3D tilt
+var tl=null,rm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+document.addEventListener("mousemove",function(e){
+ var el=e.target.closest&&e.target.closest(".glass,.t");
+ if(tl&&tl!==el){tl.style.transform="";tl=null}
+ if(!el)return;var r=el.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+ el.style.setProperty("--mx",x+"px");el.style.setProperty("--my",y+"px");
+ if(!rm&&el.matches(".t,.live")){el.style.transform="perspective(700px) rotateX("+((y/r.height-.5)*-9)+"deg) rotateY("+((x/r.width-.5)*9)+"deg) translateY(-3px)";tl=el}});
+// typewriter
+(function(){var w=["customer churn","sales forecasting","fraud detection","customer sentiment","lifetime value"],i=0,j=0,del=false,el=$("tw");
+ if(rm){el.textContent=w[0];return}
+ (function tk(){var s=w[i];j+=del?-1:1;el.textContent=s.slice(0,j);var t=del?35:75;
+  if(!del&&j==s.length){del=true;t=1400}else if(del&&j==0){del=false;i=(i+1)%w.length;t=350}setTimeout(tk,t)})()})();
+// cursor glow
+addEventListener("mousemove",function(e){var g=$("cg");g.style.transform="translate("+e.clientX+"px,"+e.clientY+"px)"},{passive:true});
+// magnetic buttons
+document.addEventListener("mousemove",function(e){if(rm)return;var b=e.target.closest&&e.target.closest(".btn");
+ [].forEach.call(document.querySelectorAll(".btn.mg"),function(x){if(x!==b){x.style.transform="";x.classList.remove("mg")}});
+ if(!b)return;var r=b.getBoundingClientRect();b.classList.add("mg");b.style.transform="translate("+((e.clientX-r.left-r.width/2)*.18)+"px,"+((e.clientY-r.top-r.height/2)*.3-2)+"px)"});
+// scroll-spy
+var ids=["top","about","work","board","hire"],sa=[].slice.call($("sp").children);
+function spy(){var cur=0;ids.forEach(function(id,i){var el=id=="top"?document.body:$(id);if(el&&(id=="top"||el.getBoundingClientRect().top<innerHeight*.45))cur=i});sa.forEach(function(a,i){a.classList.toggle("on",i==cur)})}
+addEventListener("scroll",spy,{passive:true});spy();
+</script>
 </body>
 </html>
