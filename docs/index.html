@@ -774,6 +774,88 @@ footer{padding:34px 0 26px;font-size:11px}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&family=Manrope:wght@400;450;500;550;600;650;700&display=swap" rel="stylesheet">
+
+<style>
+/* Minimal animated industry wordmark rail */
+.industry-ribbon{
+  position:relative;
+  overflow:hidden;
+  margin:30px 0 12px;
+  padding:17px 0;
+  border-block:1px solid var(--bd);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);
+}
+.industry-ribbon-track{
+  display:flex;
+  width:max-content;
+  animation:industry-logo-drift 42s linear infinite;
+  will-change:transform;
+}
+.industry-ribbon:hover .industry-ribbon-track{animation-play-state:paused}
+.industry-ribbon-set{
+  display:flex;
+  align-items:center;
+  flex:none;
+  gap:clamp(34px,5vw,72px);
+  padding:0 clamp(17px,2.5vw,36px);
+}
+.ribbon-logo{
+  --logo-tone:var(--a2);
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  white-space:nowrap;
+  opacity:.78;
+  transition:opacity .25s ease,transform .25s ease;
+}
+.ribbon-logo:hover{opacity:1;transform:translateY(-2px)}
+.ribbon-logo i{
+  display:grid;
+  place-items:center;
+  width:34px;
+  height:34px;
+  border:1px solid color-mix(in srgb,var(--logo-tone) 55%,var(--bd));
+  border-radius:10px 3px 10px 3px;
+  color:var(--logo-tone);
+  font:600 13px/1 "Manrope",sans-serif;
+  font-style:normal;
+  letter-spacing:-.06em;
+}
+.ribbon-logo b{
+  color:var(--ink);
+  font:650 12px/1 "Manrope",sans-serif;
+  letter-spacing:.13em;
+}
+.ribbon-logo small{
+  color:var(--mute);
+  font:500 8px/1 "DM Sans",sans-serif;
+  letter-spacing:.16em;
+}
+.ribbon-logo.growth{--logo-tone:#9b87ff}
+.ribbon-logo.saas{--logo-tone:#58c7d9}
+.ribbon-logo.marketing{--logo-tone:#e39b75}
+.ribbon-logo.ops{--logo-tone:#6d9df5}
+.ribbon-logo.risk{--logo-tone:#e0ad58}
+.ribbon-logo.health{--logo-tone:#64c795}
+.ribbon-logo.research{--logo-tone:#6bc4bd}
+.ribbon-logo.education{--logo-tone:#c98be6}
+@keyframes industry-logo-drift{
+  from{transform:translateX(-50%)}
+  to{transform:translateX(0)}
+}
+@media(max-width:600px){
+  .industry-ribbon{margin:22px 0 8px;padding:14px 0}
+  .industry-ribbon-track{animation-duration:34s}
+  .industry-ribbon-set{gap:30px}
+  .ribbon-logo i{width:30px;height:30px}
+  .ribbon-logo b{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){
+  .industry-ribbon-track{animation:none;transform:none}
+  .industry-ribbon-set[aria-hidden="true"]{display:none}
+}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c5cff"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs></svg>
@@ -889,8 +971,32 @@ footer{padding:34px 0 26px;font-size:11px}
       <h2>Different business worlds.<br><span class="accent">Same analytical rigor.</span></h2>
     </div>
     <div>
-      <p class="sub">A visual map of the business contexts I can support. These brand-style marks are <strong>fictional concept / demo identities</strong>, created to show the kinds of teams and problems this portfolio is built for. They are not client logos.</p>
-      <div class="concept-note"><span>CONCEPT / DEMO</span><b>Fictional identities · no client relationship implied</b></div>
+      <p class="sub">Industry-focused analytics across commerce, SaaS, marketing, retail, finance, healthcare, research and education.</p>
+    </div>
+  </div>
+
+  <div class="industry-ribbon" aria-label="Industries and business areas">
+    <div class="industry-ribbon-track">
+      <div class="industry-ribbon-set">
+        <span class="ribbon-logo growth"><i>N</i><b>NORTHSTAR</b></span>
+        <span class="ribbon-logo saas"><i>V</i><b>VERTEX</b></span>
+        <span class="ribbon-logo marketing"><i>A</i><b>ARC <small>MEDIA</small></b></span>
+        <span class="ribbon-logo ops"><i>O</i><b>ORBIT</b></span>
+        <span class="ribbon-logo risk"><i>R</i><b>REDLINE</b></span>
+        <span class="ribbon-logo health"><i>H</i><b>HELIX</b></span>
+        <span class="ribbon-logo research"><i>Q</i><b>QUANT</b></span>
+        <span class="ribbon-logo education"><i>E</i><b>EDU <small>INSIGHT</small></b></span>
+      </div>
+      <div class="industry-ribbon-set" aria-hidden="true">
+        <span class="ribbon-logo growth"><i>N</i><b>NORTHSTAR</b></span>
+        <span class="ribbon-logo saas"><i>V</i><b>VERTEX</b></span>
+        <span class="ribbon-logo marketing"><i>A</i><b>ARC <small>MEDIA</small></b></span>
+        <span class="ribbon-logo ops"><i>O</i><b>ORBIT</b></span>
+        <span class="ribbon-logo risk"><i>R</i><b>REDLINE</b></span>
+        <span class="ribbon-logo health"><i>H</i><b>HELIX</b></span>
+        <span class="ribbon-logo research"><i>Q</i><b>QUANT</b></span>
+        <span class="ribbon-logo education"><i>E</i><b>EDU <small>INSIGHT</small></b></span>
+      </div>
     </div>
   </div>
 
