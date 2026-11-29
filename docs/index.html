@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Nur-A-Alam — Data Scientist, Machine Learning & Business Analytics. I turn messy business data into decisions, models and measurable outcomes.">
+  <meta name="theme-color" content="#07090d">
+  <title>Nur-A-Alam — Data Science, ML & Analytics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <div class="cursor-glow" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a class="brand" href="#top" aria-label="Nur-A-Alam home">
+      <span class="brand-mark">N</span>
+      <span>Nur-A-Alam<span class="dot">.</span></span>
+    </a>
+    <nav class="nav-links">
+      <a href="#work">Work</a>
+      <a href="#services">Services</a>
+      <a href="#process">Process</a>
+      <a href="#about">About</a>
+    </nav>
+    <a class="nav-cta magnetic" href="#contact">Start a project <span>↗</span></a>
+    <button class="menu" aria-label="Open menu"><span></span><span></span></button>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <canvas id="hero-canvas" aria-hidden="true"></canvas>
+      <div class="hero-grid" aria-hidden="true"></div>
+
+      <div class="hero-copy reveal">
+        <div class="eyebrow"><span class="pulse"></span> Available for remote projects · UTC+6</div>
+        <h1>I turn <em>data</em><br>into decisions.</h1>
+        <p class="hero-lead">
+          Data Science, Machine Learning and Business Analytics for teams that need
+          clearer answers, smarter predictions and measurable outcomes.
+        </p>
+        <div class="hero-actions">
+          <a class="button button-primary magnetic" href="#work">Explore selected work <span>↓</span></a>
+          <a class="button button-ghost" href="https://github.com/NurMithu" target="_blank" rel="noreferrer">Open GitHub ↗</a>
+        </div>
+        <div class="hero-meta">
+          <span>Python</span><span>SQL</span><span>ML</span><span>Statistics</span><span>Analytics</span>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal reveal-delay">
+        <div class="orb-wrap">
+          <div class="orb-halo"></div>
+          <div class="orb">
+            <div class="orb-ring ring-1"></div>
+            <div class="orb-ring ring-2"></div>
+            <div class="orb-core">
+              <span class="core-label">MODEL</span>
+              <span class="core-value">→ 0.789</span>
+              <span class="core-sub">ROC AUC</span>
+            </div>
+            <div class="orb-node node-a">CHURN</div>
+            <div class="orb-node node-b">CLV</div>
+            <div class="orb-node node-c">RISK</div>
+            <div class="orb-node node-d">FORECAST</div>
+          </div>
+        </div>
+        <div class="floating-card card-top">
+          <span>BASELINE</span><strong>FIRST</strong>
+        </div>
+        <div class="floating-card card-bottom">
+          <span>BUSINESS IMPACT</span><strong>ALWAYS</strong>
+        </div>
+      </div>
+
+      <div class="scroll-cue"><span>Scroll to explore</span><i></i></div>
+    </section>
+
+    <section class="statement section">
+      <div class="section-kicker reveal">01 / The difference</div>
+      <div class="statement-copy reveal">
+        <p class="huge">A model is only useful when someone can <span>act</span> on it.</p>
+        <p class="support">I combine statistical thinking, machine learning and business context to move from raw data → insight → decision → delivery.</p>
+      </div>
+    </section>
+
+    <section id="work" class="work section">
+      <div class="section-head reveal">
+        <div>
+          <div class="section-kicker">02 / Selected work</div>
+          <h2>Proof, not promises.</h2>
+        </div>
+        <a class="text-link" href="https://github.com/NurMithu" target="_blank" rel="noreferrer">View all repositories ↗</a>
+      </div>
+
+      <div class="project-grid">
+        <article class="project project-large reveal">
+          <div class="project-art art-churn">
+            <div class="chart-line"></div>
+            <div class="chart-dot d1"></div><div class="chart-dot d2"></div><div class="chart-dot d3"></div><div class="chart-dot d4"></div>
+            <div class="chart-label">RETENTION SIGNAL</div>
+            <div class="project-number">01</div>
+          </div>
+          <div class="project-info">
+            <div class="tags"><span>Churn</span><span>CLV</span><span>Scikit-learn</span></div>
+            <h3>Customer Churn & Lifetime Value</h3>
+            <p>Predict who is likely to leave and identify where retention outreach is worth the effort.</p>
+            <div class="result"><span>ROC AUC</span><strong>0.789</strong></div>
+            <a href="https://github.com/NurMithu/Zephyr_Retail_Churn_CLV_Analysis" target="_blank" rel="noreferrer">Read case study ↗</a>
+          </div>
+        </article>
+
+        <article class="project reveal reveal-delay">
+          <div class="project-art art-forecast">
+            <div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="project-number">02</div>
+          </div>
+          <div class="project-info">
+            <div class="tags"><span>Forecasting</span><span>XGBoost</span><span>Streamlit</span></div>
+            <h3>Retail Sales Forecasting</h3>
+            <p>Time-aware modeling across 1,115+ stores, with promotion impact analysis.</p>
+            <div class="result"><span>R²</span><strong>0.926</strong></div>
+            <a href="https://github.com/NurMithu/sales-forecasting-rossmann" target="_blank" rel="noreferrer">View project ↗</a>
+          </div>
+        </article>
+
+        <article class="project reveal">
+          <div class="project-art art-fraud">
+            <div class="radar"></div><div class="radar-sweep"></div>
+            <div class="project-number">03</div>
+          </div>
+          <div class="project-info">
+            <div class="tags"><span>Fraud</span><span>SMOTE</span><span>Autoencoder</span></div>
+            <h3>Credit Card Fraud Detection</h3>
+            <p>Rare-event detection where precision and recall matter more than headline accuracy.</p>
+            <div class="result"><span>Precision @ Recall</span><strong>85% @ 85%</strong></div>
+            <a href="https://github.com/NurMithu/fraud-detection" target="_blank" rel="noreferrer">View project ↗</a>
+          </div>
+        </article>
+
+        <article class="project project-wide reveal">
+          <div class="project-art art-nlp">
+            <div class="word-cloud"><span>WHY</span><span>FEEDBACK</span><span>VOICE</span><span>ROOT</span><span>CAUSE</span></div>
+            <div class="project-number">04</div>
+          </div>
+          <div class="project-info">
+            <div class="tags"><span>NLP</span><span>TF-IDF</span><span>Customer insight</span></div>
+            <h3>Customer Sentiment Analysis</h3>
+            <p>Turn customer language into structured signals and actionable complaint themes.</p>
+            <div class="result"><span>Macro F1</span><strong>0.714</strong></div>
+            <a href="https://github.com/NurMithu/sentiment-analysis" target="_blank" rel="noreferrer">View project ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="services" class="services section">
+      <div class="section-kicker reveal">03 / What I solve</div>
+      <div class="services-layout">
+        <div class="services-intro reveal">
+          <h2>From business question to working solution.</h2>
+          <p>Built for founders, agencies and teams that need a practical data partner, not another dashboard that nobody uses.</p>
+        </div>
+        <div class="service-list">
+          <div class="service reveal"><span class="service-no">01</span><div><h3>Retention & LTV</h3><p>Churn prediction, customer segmentation, CLV and retention opportunity analysis.</p></div><span class="arrow">↗</span></div>
+          <div class="service reveal"><span class="service-no">02</span><div><h3>Forecasting & Planning</h3><p>Demand and sales forecasting with time-aware validation and decision-ready outputs.</p></div><span class="arrow">↗</span></div>
+          <div class="service reveal"><span class="service-no">03</span><div><h3>Risk & Fraud</h3><p>Imbalanced classification, anomaly detection, calibration and business-focused thresholds.</p></div><span class="arrow">↗</span></div>
+          <div class="service reveal"><span class="service-no">04</span><div><h3>Analytics & Statistics</h3><p>EDA, hypothesis testing, segmentation, experiment analysis and executive-ready insight.</p></div><span class="arrow">↗</span></div>
+          <div class="service reveal"><span class="service-no">05</span><div><h3>ML Prototyping</h3><p>From notebook to Streamlit demo, API-ready model or production-style pipeline.</p></div><span class="arrow">↗</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="process" class="process section">
+      <div class="section-head reveal">
+        <div><div class="section-kicker">04 / How I work</div><h2>No black-box handoffs.</h2></div>
+      </div>
+      <div class="process-track">
+        <div class="process-step reveal"><span>01</span><h3>Frame</h3><p>Define the business question, success metric and decision the model must support.</p></div>
+        <div class="process-step reveal"><span>02</span><h3>Understand</h3><p>Audit data quality, leakage, missingness, bias and the signals hiding in the raw data.</p></div>
+        <div class="process-step reveal"><span>03</span><h3>Model</h3><p>Build a baseline first, then compare models using the metric the business actually needs.</p></div>
+        <div class="process-step reveal"><span>04</span><h3>Deliver</h3><p>Package the result into a clear recommendation, app, dashboard or reusable pipeline.</p></div>
+      </div>
+    </section>
+
+    <section id="about" class="about section">
+      <div class="about-visual reveal">
+        <div class="monogram">N<span>/</span>A</div>
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+      </div>
+      <div class="about-copy reveal">
+        <div class="section-kicker">05 / About</div>
+        <h2>Technical depth. Business language.</h2>
+        <p>I’m Nur-A-Alam, a Data Scientist focused on machine learning, analytics and statistical problem solving. My work spans churn, forecasting, fraud, customer feedback and business analytics.</p>
+        <p>I believe the best data work is honest about uncertainty, beats a simple baseline and ends with a decision someone can actually make.</p>
+        <div class="about-stats">
+          <div><strong>Python</strong><span>Data & ML</span></div>
+          <div><strong>SQL</strong><span>Data systems</span></div>
+          <div><strong>ML</strong><span>Prediction</span></div>
+          <div><strong>Stats</strong><span>Evidence</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="availability section">
+      <div class="availability-inner reveal">
+        <span class="pulse"></span>
+        <div><small>Currently open</small><strong>Remote analytics & ML projects</strong></div>
+        <a class="button button-primary magnetic" href="#contact">Tell me what you're building ↗</a>
+      </div>
+    </section>
+
+    <section id="contact" class="contact section">
+      <div class="contact-kicker reveal">06 / Start a conversation</div>
+      <div class="contact-title reveal">Have a data problem?<br><em>Let’s make it useful.</em></div>
+      <div class="contact-bottom reveal">
+        <p>Send the business question, the data you have, and what a useful outcome would look like. I’ll come back with a practical next step.</p>
+        <div class="contact-actions">
+          <a class="contact-email" href="mailto:YOUR-EMAIL@example.com">YOUR-EMAIL@example.com ↗</a>
+          <a href="https://github.com/NurMithu" target="_blank" rel="noreferrer">GitHub ↗</a>
+          <a href="https://www.linkedin.com/in/YOUR-LINKEDIN-USERNAME" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>© 2026 Nur-A-Alam</span>
+    <span>Data Science · Machine Learning · Analytics</span>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+
+  <script src="https://unpkg.com/@rive-app/webgl"></script>
+  <script src="script.js"></script>
+</body>
+</html>
