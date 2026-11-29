@@ -1910,33 +1910,35 @@ nav.top a{
 }
 </style>
 <style>
-/* Retention analysis dashboard */
+/* Cohort + repeat-purchase retention dashboard */
+.retention-visual{margin-top:72px}
 .retention-dashboard{
   display:grid;
-  grid-template-columns:minmax(0,1.35fr) minmax(280px,.85fr);
+  grid-template-columns:minmax(0,1.55fr) minmax(265px,.78fr);
   gap:16px;
   align-items:stretch;
-  margin-top:24px;
+  margin-top:22px;
 }
-.retention-heatmap-card,.retention-insights{
+.retention-analysis{display:grid;gap:12px;min-width:0}
+.retention-heatmap-card,.retention-trend-card,.retention-insights{
   min-width:0;
   border:1px solid rgba(23,49,54,.11);
-  border-radius:22px;
+  border-radius:19px;
   background:#fff;
-  box-shadow:0 24px 65px -48px rgba(23,49,54,.28);
+  box-shadow:0 18px 48px -42px rgba(23,49,54,.28);
 }
-.retention-heatmap-card{padding:26px 24px 20px}
-.retention-card-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;margin-bottom:26px}
-.retention-eyebrow{display:block;color:#8a7655;font:600 10px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.14em}
-.retention-card-heading h3,.retention-insight-heading h3{margin:7px 0 0!important;color:#173136;font-size:20px!important;letter-spacing:-.035em}
+.retention-heatmap-card{padding:22px 22px 17px}
+.retention-card-heading,.retention-trend-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;margin-bottom:20px}
+.retention-eyebrow{display:block;color:#8a7655;font:600 9px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.13em}
+.retention-card-heading h3,.retention-trend-heading h3,.retention-insight-heading h3{margin:6px 0 0!important;color:#173136;font-size:18px!important;letter-spacing:-.035em}
 .retention-key{display:flex;align-items:center;gap:7px;color:#687678;font-size:10px;white-space:nowrap}
-.retention-key i{width:9px;height:9px;border-radius:3px;background:#176b68;display:inline-block}
-.retention-heatmap{display:grid;gap:8px}
-.retention-heatmap-labels,.retention-heatmap-row{display:grid;grid-template-columns:62px repeat(6,minmax(0,1fr));gap:8px;align-items:center}
-.retention-heatmap-labels span{color:#899394;font:600 9px/1.3 ui-monospace,Menlo,monospace;text-align:center;white-space:nowrap}
+.retention-key i{width:8px;height:8px;border-radius:3px;background:#176b68;display:inline-block}
+.retention-heatmap{display:grid;gap:7px}
+.retention-heatmap-labels,.retention-heatmap-row{display:grid;grid-template-columns:62px repeat(6,minmax(0,1fr));gap:7px;align-items:center}
+.retention-heatmap-labels span{color:#899394;font:600 8px/1.3 ui-monospace,Menlo,monospace;text-align:center;white-space:nowrap}
 .retention-heatmap-labels span:first-child{text-align:left}
-.retention-heatmap-row b{color:#687678;font:600 10px/1 ui-monospace,Menlo,monospace}
-.retention-heatmap-row i{display:block;height:34px;border-radius:7px;background:#e8eeeb}
+.retention-heatmap-row b{color:#687678;font:600 9px/1 ui-monospace,Menlo,monospace}
+.retention-heatmap-row i{display:block;height:29px;border-radius:6px;background:#e8eeeb}
 .retention-heatmap-row .h1{background:#173136}
 .retention-heatmap-row .h3{background:#527c77}
 .retention-heatmap-row .h4{background:#3d706b}
@@ -1947,25 +1949,57 @@ nav.top a{
 .retention-heatmap-row .h9{background:#d1dcd7}
 .retention-heatmap-row .h10{background:#e1e8e4}
 .retention-heatmap-row .empty{background:transparent;border:1px dashed #e6ebe8}
-.retention-heatmap-foot{display:flex;justify-content:space-between;gap:12px;margin-top:18px;padding-top:13px;border-top:1px solid #edf0ed;color:#879191;font-size:10px}
-.retention-insights{padding:26px 24px;background:#173136;color:#fff}
-.retention-insight-heading{margin-bottom:20px}
+.retention-heatmap-foot{display:flex;justify-content:space-between;gap:12px;margin-top:14px;padding-top:11px;border-top:1px solid #edf0ed;color:#879191;font-size:9px}
+.retention-trend-card{padding:19px 22px 14px;background:linear-gradient(135deg,#fff 0%,#f8faf8 100%)}
+.retention-trend-heading{align-items:center;margin-bottom:9px}
+.retention-trend-heading h3{font-size:16px!important}
+.retention-illustrative{color:#9a825c;font:600 8px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.08em;white-space:nowrap}
+.retention-trend-chart{display:grid;grid-template-columns:48px minmax(0,1fr);align-items:stretch;gap:7px}
+.retention-trend-ylabels{display:flex;flex-direction:column;justify-content:space-between;padding:13px 0 8px;color:#98a2a0;font:8px/1.2 ui-monospace,Menlo,monospace;text-align:right}
+.retention-trend-chart svg{display:block;width:100%;height:122px;overflow:visible}
+.retention-gridline{fill:none;stroke:#e7ece9;stroke-width:1;stroke-dasharray:3 5}
+.retention-trend-area{fill:url(#retentionTrendFill)}
+.retention-trend-line{fill:none;stroke:#176b68;stroke-width:3;stroke-linecap:round}
+.retention-trend-point{fill:#fff;stroke:#176b68;stroke-width:3}
+.retention-point-risk{stroke:#c39148}
+.retention-chart-note{fill:#176b68;font:600 10px ui-monospace,Menlo,monospace}
+.retention-chart-note-risk{fill:#9a7540}
+.retention-trend-axis{display:flex;justify-content:space-between;gap:8px;padding-left:55px;color:#8b9694;font:8px/1.4 ui-monospace,Menlo,monospace}
+.retention-insights{padding:24px 22px;background:#173136;color:#fff;display:flex;flex-direction:column}
+.retention-insight-heading{margin-bottom:15px}
 .retention-insight-heading .retention-eyebrow{color:#a8c9c3}
 .retention-insight-heading h3{color:#fff}
-.retention-insights article{display:grid;grid-template-columns:30px 1fr;gap:12px;padding:17px 0;border-top:1px solid rgba(255,255,255,.13)}
-.retention-insight-no{color:#d6b47b;font:600 11px/1.5 ui-monospace,Menlo,monospace}
-.retention-insights article b{display:block;color:#fff;font-size:13px;font-weight:600}
-.retention-insights article p{margin:5px 0 0;color:rgba(255,255,255,.72);font-size:11px;line-height:1.65}
-@media(max-width:820px){.retention-dashboard{grid-template-columns:1fr}.retention-insights{padding:24px}}
-@media(max-width:520px){
-  .retention-heatmap-card{padding:20px 14px 16px;border-radius:17px}
-  .retention-card-heading{display:block;margin-bottom:20px}
-  .retention-key{margin-top:10px}
-  .retention-heatmap-labels,.retention-heatmap-row{grid-template-columns:42px repeat(6,minmax(0,1fr));gap:5px}
-  .retention-heatmap-labels span{font-size:7px;letter-spacing:-.04em}
-  .retention-heatmap-row i{height:27px;border-radius:5px}
-  .retention-heatmap-foot{font-size:9px}
-  .retention-insights{border-radius:17px}
+.retention-insights article{display:grid;grid-template-columns:26px 1fr;gap:10px;padding:16px 0;border-top:1px solid rgba(255,255,255,.13)}
+.retention-insight-no{color:#d6b47b;font:600 10px/1.5 ui-monospace,Menlo,monospace}
+.retention-insights article b{display:block;color:#fff;font-size:12px;font-weight:600}
+.retention-insights article p{margin:5px 0 0;color:rgba(255,255,255,.72);font-size:10px;line-height:1.6}
+.retention-dashboard-note{margin:11px 2px 0;color:#899493;font-size:9px;line-height:1.5}
+@media(max-width:900px){
+  .retention-dashboard{grid-template-columns:1fr}
+  .retention-insights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:18px;padding:20px}
+  .retention-insight-heading{grid-column:1/-1}
+}
+@media(max-width:600px){
+  .retention-visual{margin-top:54px}
+  .retention-dashboard{gap:11px;margin-top:17px}
+  .retention-analysis{gap:10px}
+  .retention-heatmap-card{padding:18px 13px 15px;border-radius:16px}
+  .retention-card-heading{display:block;margin-bottom:17px}
+  .retention-card-heading h3{font-size:16px!important}
+  .retention-key{margin-top:9px;font-size:9px}
+  .retention-heatmap-labels,.retention-heatmap-row{grid-template-columns:40px repeat(6,minmax(0,1fr));gap:4px}
+  .retention-heatmap-labels span{font-size:6.5px;letter-spacing:-.05em}
+  .retention-heatmap-row i{height:24px;border-radius:4px}
+  .retention-heatmap-foot{font-size:8px}
+  .retention-trend-card{padding:17px 13px 12px;border-radius:16px}
+  .retention-trend-heading{align-items:flex-start;gap:8px}
+  .retention-trend-heading h3{font-size:14px!important}
+  .retention-illustrative{font-size:7px}
+  .retention-trend-chart{grid-template-columns:37px minmax(0,1fr);gap:5px}
+  .retention-trend-chart svg{height:108px}
+  .retention-trend-axis{padding-left:42px;font-size:7px}
+  .retention-insights{display:block;padding:20px 18px;border-radius:16px}
+  .retention-insights article{padding:13px 0}
 }
 </style>
 <link rel="stylesheet" href="assets/chatbot.css">
@@ -3015,32 +3049,53 @@ html body{
       <div class="tag">Retention intelligence</div>
       <h2 id="retention-visual-title">See where repeat behavior strengthens or leaks.</h2>
     </div>
-    <p class="sub">Cohorts, repeat purchase patterns and customer value become more useful when they are read as behavior over time, not as isolated dashboard numbers.</p>
+    <p class="sub">Read customer cohorts alongside repeat-purchase behavior to see when momentum builds, where it fades and which moments deserve attention.</p>
   </div>
-  <div class="retention-dashboard" aria-label="Customer cohort retention analysis">
-    <div class="retention-heatmap-card">
-      <div class="retention-card-heading">
-        <div><span class="retention-eyebrow">COHORT COMPARISON</span><h3>Retention by acquisition month</h3></div>
-        <span class="retention-key"><i></i> Returning customer activity</span>
+  <div class="retention-dashboard" aria-label="Illustrative customer retention dashboard combining cohort comparison and repeat purchase trend">
+    <div class="retention-analysis">
+      <div class="retention-heatmap-card">
+        <div class="retention-card-heading">
+          <div><span class="retention-eyebrow">01 / COHORT COMPARISON</span><h3>Retention by acquisition month</h3></div>
+          <span class="retention-key"><i></i> Returning customer activity</span>
+        </div>
+        <div class="retention-heatmap">
+          <div class="retention-heatmap-labels"><span>COHORT</span><span>MONTH 0</span><span>MONTH 1</span><span>MONTH 2</span><span>MONTH 3</span><span>MONTH 4</span><span>MONTH 5</span></div>
+          <div class="retention-heatmap-row"><b>JAN</b><i class="h1"></i><i class="h4"></i><i class="h6"></i><i class="h8"></i><i class="h9"></i><i class="h10"></i></div>
+          <div class="retention-heatmap-row"><b>FEB</b><i class="h1"></i><i class="h3"></i><i class="h5"></i><i class="h7"></i><i class="h9"></i><i class="empty"></i></div>
+          <div class="retention-heatmap-row"><b>MAR</b><i class="h1"></i><i class="h5"></i><i class="h7"></i><i class="h8"></i><i class="empty"></i><i class="empty"></i></div>
+          <div class="retention-heatmap-row"><b>APR</b><i class="h1"></i><i class="h3"></i><i class="h5"></i><i class="empty"></i><i class="empty"></i><i class="empty"></i></div>
+          <div class="retention-heatmap-row"><b>MAY</b><i class="h1"></i><i class="h4"></i><i class="empty"></i><i class="empty"></i><i class="empty"></i><i class="empty"></i></div>
+          <div class="retention-heatmap-row"><b>JUN</b><i class="h1"></i><i class="h6"></i><i class="empty"></i><i class="empty"></i><i class="empty"></i><i class="empty"></i></div>
+        </div>
+        <div class="retention-heatmap-foot"><span>Earlier purchase periods</span><span>Later purchase periods →</span></div>
       </div>
-      <div class="retention-heatmap">
-        <div class="retention-heatmap-labels"><span>COHORT</span><span>MONTH 0</span><span>MONTH 1</span><span>MONTH 2</span><span>MONTH 3</span><span>MONTH 4</span><span>MONTH 5</span></div>
-        <div class="retention-heatmap-row"><b>JAN</b><i class="h1"></i><i class="h4"></i><i class="h6"></i><i class="h8"></i><i class="h9"></i><i class="h10"></i></div>
-        <div class="retention-heatmap-row"><b>FEB</b><i class="h1"></i><i class="h3"></i><i class="h5"></i><i class="h7"></i><i class="h9"></i><i class="empty"></i></div>
-        <div class="retention-heatmap-row"><b>MAR</b><i class="h1"></i><i class="h5"></i><i class="h7"></i><i class="h8"></i><i class="empty"></i><i class="empty"></i></div>
-        <div class="retention-heatmap-row"><b>APR</b><i class="h1"></i><i class="h3"></i><i class="h5"></i><i class="empty"></i><i class="empty"></i><i class="empty"></i></div>
-        <div class="retention-heatmap-row"><b>MAY</b><i class="h1"></i><i class="h4"></i><i class="empty"></i><i class="empty"></i><i class="empty"></i><i class="empty"></i></div>
-        <div class="retention-heatmap-row"><b>JUN</b><i class="h1"></i><i class="h6"></i><i class="empty"></i><i class="empty"></i><i class="empty"></i><i class="empty"></i></div>
+      <div class="retention-trend-card">
+        <div class="retention-trend-heading">
+          <div><span class="retention-eyebrow">02 / REPEAT-PURCHASE SIGNAL</span><h3>Behavior over the customer lifecycle</h3></div>
+          <span class="retention-illustrative">ILLUSTRATIVE PATTERN</span>
+        </div>
+        <div class="retention-trend-chart">
+          <div class="retention-trend-ylabels"><span>Higher</span><span>Activity</span><span>Lower</span></div>
+          <svg viewBox="0 0 640 150" role="img" aria-label="Illustrative repeat-purchase activity rises after the first purchase, weakens, then partially recovers">
+            <defs><linearGradient id="retentionTrendFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#176b68" stop-opacity=".20"/><stop offset="100%" stop-color="#176b68" stop-opacity="0"/></linearGradient></defs>
+            <path class="retention-gridline" d="M12 24H628 M12 70H628 M12 116H628"/>
+            <path class="retention-trend-area" d="M12 116 C55 105 75 62 128 54 S205 44 245 68 S325 112 370 100 S438 70 480 78 S555 92 628 54 L628 132 L12 132Z"/>
+            <path class="retention-trend-line" d="M12 116 C55 105 75 62 128 54 S205 44 245 68 S325 112 370 100 S438 70 480 78 S555 92 628 54"/>
+            <circle class="retention-trend-point" cx="128" cy="54" r="4.5"/><circle class="retention-trend-point retention-point-risk" cx="370" cy="100" r="4.5"/><circle class="retention-trend-point" cx="628" cy="54" r="4.5"/>
+            <text class="retention-chart-note" x="128" y="35" text-anchor="middle">Repeat lift</text><text class="retention-chart-note retention-chart-note-risk" x="370" y="124" text-anchor="middle">Drop-off window</text>
+          </svg>
+        </div>
+        <div class="retention-trend-axis"><span>First purchase</span><span>Time since first order</span><span>Later lifecycle</span></div>
       </div>
-      <div class="retention-heatmap-foot"><span>Earlier purchase periods</span><span>Later purchase periods →</span></div>
     </div>
-    <div class="retention-insights">
+    <aside class="retention-insights">
       <div class="retention-insight-heading"><span class="retention-eyebrow">FROM PATTERN TO ACTION</span><h3>Questions worth answering</h3></div>
       <article><span class="retention-insight-no">01</span><div><b>Compare cohort quality</b><p>Which acquisition periods bring customers who return more consistently?</p></div></article>
       <article><span class="retention-insight-no">02</span><div><b>Find the retention drop-off</b><p>When does repeat activity weaken, and which customer groups are affected?</p></div></article>
       <article><span class="retention-insight-no">03</span><div><b>Prioritise the next action</b><p>Where could onboarding, lifecycle messaging or a targeted retention offer make a difference?</p></div></article>
-    </div>
+    </aside>
   </div>
+  <p class="retention-dashboard-note">Conceptual illustration · Actual cohort and repeat-purchase patterns are calculated from each business's customer and order data.</p>
 </section>
 
 <section class="services-section rv" id="services">
