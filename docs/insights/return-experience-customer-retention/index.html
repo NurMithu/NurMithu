@@ -34,15 +34,24 @@ WITH valid_orders AS (
       AND CustomerID IS NOT NULL
       AND CAST(OrderDate AS date) &lt;= @AsOfDate
 ),
-first_orders AS (
+ranked_first_orders AS (
     SELECT
         CustomerID,
-        MIN(OrderDate) AS FirstOrderDate
+        OrderID AS FirstOrderID,
+        OrderDate AS FirstOrderDate,
+        ROW_NUMBER() OVER (
+            PARTITION BY CustomerID
+            ORDER BY OrderDate, OrderID
+        ) AS OrderRank
     FROM valid_orders
-    GROUP BY CustomerID
+),
+first_orders AS (
+    SELECT CustomerID, FirstOrderID, FirstOrderDate
+    FROM ranked_first_orders
+    WHERE OrderRank = 1
 ),
 cohort AS (
-    SELECT CustomerID, FirstOrderDate
+    SELECT CustomerID, FirstOrderID, FirstOrderDate
     FROM first_orders
     WHERE FirstOrderDate &gt;= @CohortStart
       AND FirstOrderDate &lt;  @CohortEnd
@@ -54,11 +63,10 @@ early_return AS (
         MIN(CAST(r.ResolvedAt AS date)) AS FirstReturnResolution
     FROM cohort AS c
     JOIN valid_orders AS o
-      ON o.CustomerID = c.CustomerID
-     AND o.OrderDate = c.FirstOrderDate
+      ON o.OrderID = c.FirstOrderID
     JOIN dbo.Returns AS r
       ON r.OrderID = o.OrderID
-    WHERE r.ReturnStatus IN ('refunded', 'exchanged', 'closed')
+    WHERE r.ReturnStatus IN ('refunded', 'exchanged')
       AND CAST(r.ResolvedAt AS date) &gt;= c.FirstOrderDate
       AND CAST(r.ResolvedAt AS date) &lt; DATEADD(day, 30, c.FirstOrderDate)
     GROUP BY c.CustomerID
