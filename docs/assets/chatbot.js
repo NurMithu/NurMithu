@@ -123,7 +123,8 @@
     wrap.className = "growth-chat-suggestions";
     [
       "How can you improve customer retention?",
-      "What does your CLV analysis include?",
+      "How would you analyze customer LTV?",
+      "How can I reduce churn or increase repeat purchases?",
       "Show me your machine learning projects",
       "Discuss a project"
     ].forEach(label => {
@@ -144,7 +145,7 @@
     panel.classList.add("is-open");
     launcher.setAttribute("aria-expanded", "true");
     if (!messagesEl.childElementCount) {
-      addMessage("assistant", "Let's grow your business with data. Looking to improve customer retention, increase customer lifetime value, or make smarter marketing decisions? Tell me what you're working on. I'd be happy to help.");
+      addMessage("assistant", "What business outcome are you trying to improve? I can help you think through retention, repeat purchases, customer lifetime value, churn, marketing performance, forecasting, or customer feedback and recommend the analytics approach that fits.");
       addSuggestions();
       if (!configured) {
         showError("The chat interface is installed. The AI service will become available after the website owner connects the free Cloudflare Worker.");
