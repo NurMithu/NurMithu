@@ -284,63 +284,75 @@
 })();
 
 
-/* V6 — richer case-study storytelling */
+/* V9 — immersive case study controller */
 (() => {
   const modal=document.getElementById('case-modal');
   if(!modal)return;
-  const title=document.getElementById('case-title');
-  const summary=document.getElementById('case-summary');
-  const metrics=document.getElementById('case-metrics');
-  const flow=document.getElementById('case-flow');
-  const repo=document.getElementById('case-repo');
-
-  const details={
-    churn:{
-      metricLabels:['Model performance','Business lens','Core stack'],
-      metricValues:['ROC AUC 0.789','Retention + CLV','Python · sklearn'],
-      evidence:'Probability is only the starting point. The useful layer is deciding which customers deserve attention and why.',
-      next:'Next step: connect churn probability + CLV to a retention campaign and measure incremental lift.'
-    },
-    forecast:{
-      metricLabels:['Model performance','Coverage','Validation'],
-      metricValues:['R² 0.926','1,115+ stores','Time-based holdout'],
-      evidence:'The key modeling decision is temporal integrity: the model must only learn from information available before the forecast date.',
-      next:'Next step: operationalize forecasts into planning cadence, inventory decisions and promotion scenarios.'
-    },
-    fraud:{
-      metricLabels:['Operating point','Class imbalance','Detection'],
-      metricValues:['85% / 85%','Fraud <1%','Supervised + anomaly'],
-      evidence:'For rare fraud, a headline accuracy score can hide failure. Precision and recall define the useful operating point.',
-      next:'Next step: calibrate alert volume against investigation capacity and the financial cost of missed fraud.'
-    },
-    sentiment:{
-      metricLabels:['Model performance','Baseline','Signal'],
-      metricValues:['Macro F1 0.714','0.513','Root-cause themes'],
-      evidence:'The value is not just sentiment classification. It is converting language into recurring themes that teams can prioritize.',
-      next:'Next step: connect themes to product, service or campaign owners and track changes over time.'
-    }
+  const title=document.getElementById('case-title'),summary=document.getElementById('case-summary');
+  const metrics=document.getElementById('case-metrics'),flow=document.getElementById('case-flow'),repo=document.getElementById('case-repo');
+  const storyTitle=document.getElementById('case-story-title'),storyCopy=document.getElementById('case-story-copy'),storyKicker=document.getElementById('case-story-kicker'),storyPoints=document.getElementById('case-story-points');
+  const next=document.getElementById('case-next'),no=document.getElementById('case-no'),stack=document.getElementById('case-stack'),focus=document.getElementById('case-focus');
+  const value=document.getElementById('case-visual-value'),label=document.getElementById('case-visual-label'),sub=document.getElementById('case-visual-sub');
+  const canvas=document.getElementById('case-canvas'),ctx=canvas?.getContext('2d');
+  const cases={
+    churn:{no:'01',title:'Customer Churn & Lifetime Value',summary:'Predict who is likely to leave, understand the drivers and connect risk with customer value so retention effort can be prioritized.',stack:'PYTHON · SCIKIT-LEARN · CLV',focus:'RETENTION DECISION',visual:['RISK','0.789','ROC AUC'],metrics:[['MODEL PERFORMANCE','ROC AUC 0.789'],['BUSINESS LENS','Retention + CLV'],['CORE STACK','Python · sklearn']],stories:{
+      problem:['BUSINESS PROBLEM','Which customers deserve attention before they leave?',['Churn risk','Customer value','Prioritization']],
+      method:['ANALYTICAL METHOD','Build a baseline, test the signal and keep the output interpretable enough to support action.',['EDA → features','Baseline → model','Risk ranking']],
+      evidence:['MODEL EVIDENCE','ROC AUC 0.789 is the reported model result. The important question is how that probability should be used, not simply whether a score is high.',['ROC AUC','Validation','Risk score']],
+      decision:['DECISION LAYER','Combine churn probability with customer value to identify where retention outreach may be worth the effort.',['Risk × value','Targeted outreach','Measure lift']]
+    },next:'Connect churn probability + CLV to a retention campaign and measure incremental lift.',flow:[['01','FRAME','Define the retention decision and success metric.'],['02','UNDERSTAND','Inspect customer behavior, value and potential leakage.'],['03','MODEL','Build and compare predictive churn models.'],['04','ACT','Prioritize customers using risk and business value.']],repo:'https://github.com/NurMithu/churn-prediction'}},
+    forecast:{no:'02',title:'Retail Sales Forecasting',summary:'Forecast demand across 1,115+ stores while preserving temporal integrity and making promotion effects useful for planning.',stack:'PYTHON · XGBOOST · STREAMLIT',focus:'PLANNING DECISION',visual:['FORECAST','0.926','R²'],metrics:[['MODEL PERFORMANCE','R² 0.926'],['COVERAGE','1,115+ stores'],['VALIDATION','Time-based holdout']],stories:{
+      problem:['BUSINESS PROBLEM','How much demand should the team plan for next?',['Demand','Store variation','Promotions']],
+      method:['ANALYTICAL METHOD','Use time-aware validation and compare a baseline with stronger tree-based and boosting approaches.',['Temporal split','Feature signals','Model comparison']],
+      evidence:['MODEL EVIDENCE','R² 0.926 is the reported result. The critical control is avoiding future information leaking into the training process.',['R² 0.926','Time holdout','No leakage']],
+      decision:['DECISION LAYER','Turn forecasts into a planning cadence with promotion and operational context visible to the team.',['Forecast range','Promotion effect','Planning']]
+    },next:'Operationalize forecasts into planning cadence, inventory decisions and promotion scenarios.',flow:[['01','FRAME','Define the forecast horizon and planning use case.'],['02','VALIDATE','Use a time-based holdout instead of random splitting.'],['03','MODEL','Compare baseline, tree-based and boosting approaches.'],['04','DELIVER','Surface forecasts and promotion insights in a usable app.']],repo:'https://github.com/NurMithu/sales-forecasting-rossmann'}},
+    fraud:{no:'03',title:'Credit Card Fraud Detection',summary:'Detect rare fraudulent transactions where false alarms are costly and accuracy alone can hide the real operating problem.',stack:'PYTHON · IMBALANCED ML · ANOMALY',focus:'RISK DECISION',visual:['FRAUD','85%','PRECISION'],metrics:[['OPERATING POINT','85% precision / 85% recall'],['CLASS IMBALANCE','Fraud <1%'],['DETECTION','Supervised + anomaly']],stories:{
+      problem:['BUSINESS PROBLEM','How do we catch rare fraud without overwhelming investigators?',['Rare events','False alarms','Missed fraud']],
+      method:['ANALYTICAL METHOD','Treat class imbalance explicitly and compare supervised detection with label-free anomaly approaches.',['Imbalance','SMOTE','Anomaly detection']],
+      evidence:['MODEL EVIDENCE','The reported operating point is 85% precision at 85% recall. This is more decision-relevant than headline accuracy for a rare-event problem.',['Precision','Recall','Operating point']],
+      decision:['DECISION LAYER','Set the alert threshold around investigation capacity and the financial cost of false negatives.',['Threshold','Alert volume','Cost of error']]
+    },next:'Calibrate alert volume against investigation capacity and the financial cost of missed fraud.',flow:[['01','FRAME','Define the cost of missed fraud and false alarms.'],['02','BALANCE','Handle extreme class imbalance explicitly.'],['03','MODEL','Compare supervised and anomaly detection approaches.'],['04','DECIDE','Optimize the operating point around precision and recall.']],repo:'https://github.com/NurMithu/fraud-detection'}},
+    sentiment:{no:'04',title:'Customer Sentiment Analysis',summary:'Turn unstructured customer language into measurable sentiment and recurring complaint themes that teams can act on.',stack:'PYTHON · TF-IDF · NLP',focus:'CUSTOMER VOICE',visual:['SENTIMENT','0.714','MACRO F1'],metrics:[['MODEL PERFORMANCE','Macro F1 0.714'],['BASELINE','0.513'],['SIGNAL','Root-cause themes']],stories:{
+      problem:['BUSINESS PROBLEM','What are customers telling us repeatedly, and where is the friction?',['Customer voice','Themes','Priorities']],
+      method:['ANALYTICAL METHOD','Transform language into measurable features, compare classification approaches and group recurring themes.',['TF-IDF','Classification','Themes']],
+      evidence:['MODEL EVIDENCE','Macro F1 0.714 is the reported result against a 0.513 baseline. The useful output is the structure behind the score.',['Macro F1','Baseline','Themes']],
+      decision:['DECISION LAYER','Connect recurring themes to product, service or campaign owners and track how those themes change.',['Root causes','Ownership','Trend']]
+    },next:'Connect themes to product, service or campaign owners and track changes over time.',flow:[['01','FRAME','Define what customer language needs to reveal.'],['02','TEXT','Transform language into machine-readable signals.'],['03','CLASSIFY','Compare a simple baseline with trained classifiers.'],['04','EXPLAIN','Group complaints into themes a business can act on.']],repo:'https://github.com/NurMithu/sentiment-analysis'}}
   };
-
-  document.querySelectorAll('[data-case]').forEach(button=>{
-    button.addEventListener('click',()=>{
-      const id=button.dataset.case, d=details[id];
-      if(!d)return;
-      const evidence=document.createElement('div');
-      evidence.className='case-evidence';
-      evidence.innerHTML='<span>WHY IT MATTERS</span><p>'+d.evidence+'</p><strong>'+d.next+'</strong>';
-      const old=modal.querySelector('.case-evidence'); old?.remove();
-      const flowEl=modal.querySelector('.case-flow');
-      flowEl?.after(evidence);
-
-      const base=metrics.innerHTML;
-      if(!metrics.dataset.v6){
-        metrics.dataset.v6='1';
-      }
-    });
-  });
+  let current=null,anim=0;
+  function resize(){if(!canvas)return;const d=Math.min(devicePixelRatio||1,2);canvas.width=canvas.clientWidth*d;canvas.height=canvas.clientHeight*d;ctx.setTransform(d,0,0,d,0,0)}
+  function draw(){
+    if(!ctx||!current||!modal.classList.contains('open'))return;
+    anim+=.012;const w=canvas.clientWidth,h=canvas.clientHeight;ctx.clearRect(0,0,w,h);
+    const cx=w*.5,cy=h*.5,r=Math.min(w,h)*.24;
+    for(let ring=0;ring<3;ring++){ctx.beginPath();ctx.arc(cx,cy,r+ring*28+Math.sin(anim*2+ring)*5,0,Math.PI*2);ctx.strokeStyle=ring===0?'rgba(183,255,60,.24)':'rgba(124,92,255,.13)';ctx.stroke()}
+    for(let i=0;i<36;i++){const a=i/36*Math.PI*2+anim*(i%2?.35:-.22),rr=r+18*Math.sin(i*1.7+anim);const x=cx+Math.cos(a)*rr,y=cy+Math.sin(a)*rr;ctx.beginPath();ctx.arc(x,y,1.5+(i%4===0?2:0),0,Math.PI*2);ctx.fillStyle=i%4===0?'rgba(183,255,60,.7)':'rgba(124,92,255,.35)';ctx.fill()}
+    requestAnimationFrame(draw);
+  }
+  function setStory(key){
+    const s=current.stories[key];if(!s)return;
+    document.querySelectorAll('.case-story-tab').forEach(t=>t.classList.toggle('active',t.dataset.story===key));
+    storyKicker.textContent=s[0];storyTitle.textContent=s[1];storyCopy.textContent=s[1].includes('?')?s[1]:s[1];
+    storyCopy.textContent=key==='problem'?s[1]:({method:'The modeling path is designed to make the result testable, traceable and useful.',evidence:'The reported metric is shown with the validation logic that makes it meaningful.',decision:'The final layer translates model output into a practical decision or workflow.'}[key]);
+    storyPoints.innerHTML=s[2].map(x=>'<span>'+x+'</span>').join('');
+  }
+  function openCase(id){
+    current=cases[id];if(!current)return;
+    no.textContent=current.no;title.textContent=current.title;summary.textContent=current.summary;stack.textContent=current.stack;focus.textContent=current.focus;
+    label.textContent=current.visual[0];value.textContent=current.visual[1];sub.textContent=current.visual[2];
+    metrics.innerHTML=current.metrics.map(x=>'<div class="case-metric"><span>'+x[0]+'</span><strong>'+x[1]+'</strong></div>').join('');
+    flow.innerHTML=current.flow.map(x=>'<div class="flow-row"><span>'+x[0]+'</span><div><strong>'+x[1]+'</strong><p>'+x[2]+'</p></div></div>').join('');
+    next.textContent=current.next;repo.href=current.repo;setStory('problem');
+    modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';resize();draw();
+  }
+  function closeCase(){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.style.overflow='';current=null}
+  document.querySelectorAll('[data-case]').forEach(b=>b.addEventListener('click',()=>openCase(b.dataset.case)));
+  document.querySelectorAll('[data-close-case]').forEach(b=>b.addEventListener('click',closeCase));
+  document.querySelectorAll('.case-story-tab').forEach(t=>t.addEventListener('click',()=>setStory(t.dataset.story)));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCase()});
+  addEventListener('resize',resize,{passive:true});
 })();
-
-
 /* V7 — client command center */
 (() => {
   const modes = {
