@@ -1,0 +1,21 @@
+{
+  "$schema": "https://schema  
+.cloudflare.com/wrangler/config-schema.json",
+  "name": "nur-growth-analytics-chatbot",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-29",
+  "workers_dev": true,
+  "ai": {
+    "binding": "AI"
+  },
+  "ratelimits": [
+    {
+      "name": "CHAT_LIMITER",
+      "namespace_id": "1001",
+      "simple": {
+        "limit": 8,
+        "period": 60
+      }
+    }
+  ]
+}
