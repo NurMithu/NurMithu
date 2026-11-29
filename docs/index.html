@@ -1154,7 +1154,7 @@ var D=[
 ];
 var $=function(i){return document.getElementById(i)};
 function ringHTML(){return '<svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="44"/><circle class="fg" cx="50" cy="50" r="44"/></svg>'}
-function setRing(el,v){el.style.strokeDashoffset=270.2*(1-v)}
+function setRing(el,v){el.style.strokeDashoffset=245.0*(1-v)}
 // marquee
 var all=["Python","SQL","pandas","scikit-learn","XGBoost","statsmodels","PyTorch","Streamlit","Docker","MLflow","SMOTE","TF-IDF","Autoencoders"];
 $("mq").innerHTML=all.concat(all).map(function(x){return "<span>◆ "+x+"</span>"}).join("");
