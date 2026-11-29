@@ -1,36 +1,80 @@
-/* Customer & Growth Analytics chatbot */
-#growth-chat-launcher{position:fixed;right:26px;bottom:26px;z-index:9998;display:flex;align-items:center;gap:11px;border:0;border-radius:999px;padding:12px 18px 12px 13px;background:#173136;color:#fff;box-shadow:0 12px 34px rgba(14,39,42,.24);font:600 14px/1.2 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;cursor:pointer;transition:transform .2s ease,box-shadow .2s ease}
-#growth-chat-launcher:hover{transform:translateY(-2px);box-shadow:0 16px 38px rgba(14,39,42,.3)}
-#growth-chat-launcher:focus-visible,#growth-chat-panel button:focus-visible,#growth-chat-panel textarea:focus-visible{outline:3px solid #c79a5b;outline-offset:3px}
-.growth-chat-launcher-icon{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#d7b37a;color:#173136}
+/* Premium Customer & Growth Analytics chatbot */
+#growth-chat-launcher{
+  position:fixed;right:26px;bottom:26px;z-index:9998;display:flex;align-items:center;gap:11px;
+  max-width:calc(100vw - 30px);border:1px solid rgba(255,255,255,.18);border-radius:999px;
+  padding:10px 19px 10px 10px;background:linear-gradient(135deg,#142d32 0%,#1b4142 100%);
+  color:#fff;box-shadow:0 14px 38px rgba(12,34,38,.25),inset 0 1px 0 rgba(255,255,255,.12);
+  font:650 13px/1.25 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  letter-spacing:.005em;cursor:pointer;transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease
+}
+#growth-chat-launcher:hover{transform:translateY(-3px);border-color:rgba(215,179,122,.65);box-shadow:0 20px 46px rgba(12,34,38,.3),0 0 0 5px rgba(215,179,122,.09)}
+#growth-chat-launcher:focus-visible,#growth-chat-panel button:focus-visible,#growth-chat-panel textarea:focus-visible{outline:3px solid #d7b37a;outline-offset:3px}
+.growth-chat-launcher-icon{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border:1px solid rgba(255,255,255,.35);border-radius:50%;background:linear-gradient(145deg,#f0d4a5,#c89d61);color:#173136;box-shadow:0 3px 12px rgba(0,0,0,.15)}
 .growth-chat-launcher-icon svg{width:19px;height:19px}
-#growth-chat-panel{position:fixed;right:26px;bottom:91px;z-index:9999;display:none;flex-direction:column;width:min(390px,calc(100vw - 28px));height:min(570px,calc(100dvh - 125px));min-height:390px;overflow:hidden;border:1px solid rgba(23,49,54,.14);border-radius:22px;background:#fbfaf7;box-shadow:0 22px 70px rgba(14,39,42,.24);color:#173136;font-family:inherit}
-#growth-chat-panel.is-open{display:flex;animation:growthChatIn .2s ease-out}
-@keyframes growthChatIn{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
-.growth-chat-header{display:flex;align-items:center;gap:11px;padding:17px 18px;background:#173136;color:#fff}
-.growth-chat-avatar{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border-radius:50%;background:#d7b37a;color:#173136;font-size:17px;font-weight:800}
+#growth-chat-panel{
+  position:fixed;right:26px;bottom:91px;z-index:9999;display:none;flex-direction:column;
+  width:min(410px,calc(100vw - 28px));height:min(610px,calc(100dvh - 125px));min-height:390px;
+  overflow:hidden;border:1px solid rgba(23,49,54,.13);border-radius:25px;
+  background:#fbfaf7;box-shadow:0 28px 90px rgba(11,30,34,.28),0 5px 18px rgba(11,30,34,.08);
+  color:#173136;font-family:inherit;isolation:isolate
+}
+#growth-chat-panel.is-open{display:flex;animation:growthChatIn .24s cubic-bezier(.2,.75,.25,1)}
+@keyframes growthChatIn{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+.growth-chat-header{
+  position:relative;display:flex;align-items:center;gap:12px;padding:19px 18px 18px;
+  background:radial-gradient(ellipse at 90% 0%,rgba(215,179,122,.2),transparent 48%),linear-gradient(125deg,#142d32,#1c4142);
+  color:#fff;border-bottom:1px solid rgba(255,255,255,.1)
+}
+.growth-chat-header:after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,#d7b37a,rgba(215,179,122,.08) 75%,transparent)}
+.growth-chat-avatar{
+  position:relative;display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;
+  border:1px solid rgba(255,255,255,.45);border-radius:15px;
+  background:linear-gradient(145deg,#f0d4a5,#c89d61);color:#173136;font-size:17px;font-weight:850;
+  box-shadow:0 5px 16px rgba(0,0,0,.16)
+}
 .growth-chat-heading{min-width:0;flex:1}
-.growth-chat-heading strong{display:block;font-size:14px;letter-spacing:-.01em}
-.growth-chat-heading span{display:block;margin-top:4px;color:rgba(255,255,255,.72);font-size:11px}
-.growth-chat-close{display:grid;place-items:center;width:34px;height:34px;border:0;border-radius:50%;background:rgba(255,255,255,.1);color:#fff;font-size:22px;cursor:pointer}
-.growth-chat-messages{flex:1;overflow:auto;padding:17px 14px 12px;scroll-behavior:smooth}
-.growth-chat-message{max-width:88%;margin:0 0 12px;padding:11px 13px;border-radius:15px;font-size:13px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
-.growth-chat-message.assistant{margin-right:auto;border:1px solid rgba(23,49,54,.08);border-bottom-left-radius:5px;background:#fff;color:#34474a}
-.growth-chat-message.user{margin-left:auto;border-bottom-right-radius:5px;background:#173136;color:#fff}
-.growth-chat-suggestions{display:flex;flex-wrap:wrap;gap:7px;margin:4px 0 14px}
-.growth-chat-suggestions button{border:1px solid rgba(23,49,54,.18);border-radius:999px;padding:7px 10px;background:#fff;color:#315457;font:600 11px system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;cursor:pointer}
-.growth-chat-suggestions button:hover{border-color:#176b68;background:#f0f5f2}
-.growth-chat-typing{display:flex;gap:4px;width:max-content;padding:12px 14px;border-radius:14px;background:#fff}
+.growth-chat-heading strong{display:block;font-size:14px;font-weight:750;letter-spacing:-.015em;line-height:1.35}
+.growth-chat-heading span{display:flex;align-items:center;gap:6px;margin-top:5px;color:rgba(255,255,255,.72);font-size:10px;letter-spacing:.025em}
+.growth-chat-heading span:before{content:"";width:6px;height:6px;flex:0 0 6px;border-radius:50%;background:#82c6a1;box-shadow:0 0 0 3px rgba(130,198,161,.13)}
+.growth-chat-close{display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;border:1px solid rgba(255,255,255,.16);border-radius:50%;background:rgba(255,255,255,.08);color:#fff;font-size:21px;line-height:1;cursor:pointer;transition:background .2s ease,transform .2s ease}
+.growth-chat-close:hover{background:rgba(255,255,255,.17);transform:rotate(90deg)}
+.growth-chat-messages{
+  flex:1;overflow:auto;padding:20px 16px 14px;scroll-behavior:smooth;
+  background:radial-gradient(ellipse at 0% 0%,rgba(215,179,122,.08),transparent 48%),#fbfaf7
+}
+.growth-chat-message{max-width:88%;margin:0 0 13px;padding:12px 14px;border-radius:17px;font-size:13px;line-height:1.62;white-space:pre-wrap;overflow-wrap:anywhere;box-shadow:0 2px 9px rgba(23,49,54,.035)}
+.growth-chat-message.assistant{margin-right:auto;border:1px solid rgba(23,49,54,.08);border-bottom-left-radius:6px;background:#fff;color:#34474a}
+.growth-chat-message.user{margin-left:auto;border:1px solid rgba(255,255,255,.08);border-bottom-right-radius:6px;background:linear-gradient(135deg,#17383b,#225354);color:#fff;box-shadow:0 5px 14px rgba(23,56,59,.12)}
+.growth-chat-suggestions{display:flex;flex-wrap:wrap;gap:8px;margin:5px 0 17px}
+.growth-chat-suggestions button{border:1px solid rgba(23,49,54,.15);border-radius:999px;padding:8px 11px;background:rgba(255,255,255,.88);color:#315457;font:600 11px/1.3 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;cursor:pointer;transition:all .18s ease}
+.growth-chat-suggestions button:hover{transform:translateY(-1px);border-color:#b9925e;background:#fff;color:#173136;box-shadow:0 4px 12px rgba(23,49,54,.08)}
+.growth-chat-typing{display:flex;gap:5px;width:max-content;margin:0 0 12px;padding:13px 15px;border:1px solid rgba(23,49,54,.08);border-radius:15px;border-bottom-left-radius:5px;background:#fff}
 .growth-chat-typing i{width:5px;height:5px;border-radius:50%;background:#748083;animation:growthChatPulse 1s infinite ease-in-out}
 .growth-chat-typing i:nth-child(2){animation-delay:.15s}.growth-chat-typing i:nth-child(3){animation-delay:.3s}
 @keyframes growthChatPulse{0%,60%,100%{opacity:.35;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
-.growth-chat-error{margin:0 14px 8px;padding:8px 10px;border-radius:9px;background:#fff2e9;color:#80512c;font-size:11px;line-height:1.45}
-.growth-chat-form{display:flex;align-items:flex-end;gap:8px;padding:12px;border-top:1px solid rgba(23,49,54,.1);background:#fff}
-.growth-chat-form textarea{flex:1;min-height:42px;max-height:100px;resize:none;border:1px solid rgba(23,49,54,.18);border-radius:13px;padding:11px 12px;background:#fbfaf7;color:#173136;font:13px/1.4 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-.growth-chat-form textarea::placeholder{color:#7d8989}
-.growth-chat-send{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;border:0;border-radius:13px;background:#176b68;color:#fff;cursor:pointer}
-.growth-chat-send:disabled{opacity:.45;cursor:not-allowed}
+.growth-chat-error{margin:0 14px 9px;padding:10px 12px;border:1px solid rgba(165,86,48,.16);border-radius:11px;background:#fff4ed;color:#80512c;font-size:11px;line-height:1.5}
+.growth-chat-form{display:flex;align-items:flex-end;gap:9px;padding:13px 13px 10px;border-top:1px solid rgba(23,49,54,.09);background:#fff}
+.growth-chat-form textarea{
+  flex:1;min-width:0;min-height:44px;max-height:100px;resize:none;border:1px solid rgba(23,49,54,.15);
+  border-radius:14px;padding:12px 13px;background:#fbfaf7;color:#173136;
+  font:13px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;transition:border-color .2s ease,box-shadow .2s ease
+}
+.growth-chat-form textarea:focus{border-color:#b9925e;box-shadow:0 0 0 3px rgba(185,146,94,.12);outline:0}
+.growth-chat-form textarea::placeholder{color:#899391}
+.growth-chat-send{display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;border:0;border-radius:14px;background:linear-gradient(145deg,#1b5553,#17383b);color:#fff;cursor:pointer;box-shadow:0 5px 13px rgba(23,56,59,.16);transition:transform .18s ease,box-shadow .18s ease}
+.growth-chat-send:hover{transform:translateY(-2px);box-shadow:0 8px 17px rgba(23,56,59,.22)}
+.growth-chat-send:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
 .growth-chat-send svg{width:18px;height:18px}
-.growth-chat-footnote{padding:0 14px 11px;background:#fff;color:#788484;font-size:10px;line-height:1.4}
-@media(max-width:600px){#growth-chat-launcher{right:15px;bottom:15px;padding:9px 14px 9px 10px}#growth-chat-panel{right:10px;bottom:77px;width:calc(100vw - 20px);height:min(570px,calc(100dvh - 100px));min-height:360px;border-radius:18px}}
-@media(prefers-reduced-motion:reduce){#growth-chat-panel.is-open{animation:none}#growth-chat-launcher{transition:none}.growth-chat-typing i{animation:none}}
+.growth-chat-footnote{padding:0 15px 12px;background:#fff;color:#899391;font-size:10px;line-height:1.45}
+@media(max-width:600px){
+  #growth-chat-launcher{right:15px;bottom:15px;gap:9px;padding:8px 14px 8px 8px;font-size:12px}
+  .growth-chat-launcher-icon{flex-basis:36px;width:36px;height:36px}
+  #growth-chat-panel{right:10px;bottom:77px;width:calc(100vw - 20px);height:min(640px,calc(100dvh - 100px));min-height:360px;border-radius:21px}
+  .growth-chat-header{padding:16px 15px}
+  .growth-chat-messages{padding:16px 13px 12px}
+}
+@media(prefers-reduced-motion:reduce){
+  #growth-chat-panel.is-open{animation:none}
+  #growth-chat-launcher,.growth-chat-close,.growth-chat-suggestions button,.growth-chat-send{transition:none}
+  .growth-chat-typing i{animation:none}
+}
