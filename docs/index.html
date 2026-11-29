@@ -429,6 +429,25 @@ footer{padding:55px 0 36px;font-size:10px;letter-spacing:.08em;text-transform:up
 @media(max-width:420px){.focus-grid{grid-template-columns:1fr}.focus-grid article{min-height:auto}.focus-grid h3{margin-top:12px}}
 @media(prefers-reduced-motion:reduce){.focus-grid article{transition:none}.focus-grid article:hover{transform:none}}
 
+
+/* Complimentary consultation interface */
+.consult-card{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:center;margin:72px 0 28px;padding:clamp(26px,4vw,46px);border:1px solid var(--bd);border-radius:26px;background:linear-gradient(120deg,rgba(255,255,255,.92),rgba(255,255,255,.64));box-shadow:0 22px 65px rgba(13,18,32,.07);overflow:hidden}
+.consult-card:after{content:"";position:absolute;width:270px;height:270px;right:-105px;top:-145px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--a2) 16%,transparent),transparent 68%);pointer-events:none}
+.consult-kicker{font:12px ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--a3)}
+.consult-card h2{margin:10px 0 12px;font-size:clamp(27px,3.5vw,38px)}
+.consult-card p{max-width:580px;color:var(--mute);margin:0}
+.consult-points{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.consult-point{padding:12px 14px;border:1px solid var(--bd);border-radius:13px;background:rgba(255,255,255,.56);font-size:13px;color:var(--mute)}
+.consult-point b{display:block;color:var(--ink);font-size:14px;margin-bottom:2px}
+.consult-side{position:relative;z-index:1;padding:24px;border:1px solid var(--bd);border-radius:20px;background:rgba(255,255,255,.72);text-align:center}
+.consult-duration{font-size:54px;line-height:1;font-weight:800;letter-spacing:-.055em;background:linear-gradient(100deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.consult-duration-label{font:12px ui-monospace,Menlo,monospace;color:var(--mute);letter-spacing:.1em;text-transform:uppercase;margin-top:8px}
+.consult-side .consult-note{font-size:13px;margin:14px auto 0;max-width:260px}
+.consult-status{display:inline-flex;align-items:center;gap:7px;margin-top:18px;padding:7px 11px;border-radius:99px;border:1px solid var(--bd);font-size:12px;color:var(--mute)}
+.consult-status i{width:7px;height:7px;border-radius:50%;background:var(--a3)}
+@media(max-width:720px){.consult-card{grid-template-columns:1fr;margin:52px 0 22px}.consult-points{grid-template-columns:1fr 1fr}.consult-side{padding:20px}}
+@media(max-width:420px){.consult-points{grid-template-columns:1fr}}
+
 </style>
 
 <style>
@@ -1153,6 +1172,25 @@ footer{padding:34px 0 26px;font-size:11px}
 <div class="glass box"><b>Risk &amp; fraud</b><p>Rare-event modelling, anomaly detection and operating thresholds built around the cost of error.</p></div>
 <div class="glass box"><b>Statistics &amp; customer voice</b><p>Statistical analysis, sentiment and recurring themes translated into clear evidence.</p></div>
 </div>
+<section class="consult-card rv" id="consultation" aria-labelledby="consult-title">
+  <div>
+    <div class="consult-kicker">A focused conversation · No obligation</div>
+    <h2 id="consult-title">Let’s find the right data opportunity.</h2>
+    <p>Book a complimentary one-to-one conversation to discuss your business challenge, the data available, and practical ways analytics or machine learning could help.</p>
+    <div class="consult-points">
+      <div class="consult-point"><b>Understand the challenge</b>Clarify the business question and desired outcome.</div>
+      <div class="consult-point"><b>Explore the data</b>Discuss what data you have and what may be missing.</div>
+      <div class="consult-point"><b>Identify opportunities</b>Consider analytics, automation or predictive modelling.</div>
+      <div class="consult-point"><b>Agree next steps</b>Leave with a practical direction, not a sales pitch.</div>
+    </div>
+  </div>
+  <div class="consult-side">
+    <div class="consult-duration">30</div>
+    <div class="consult-duration-label">Minutes · Complimentary</div>
+    <p class="consult-note">A dedicated session to understand your goals and explore where data can make a measurable difference.</p>
+    <div class="consult-status"><i></i> Online booking connection coming soon</div>
+  </div>
+</section>
 <div class="final rv"><h2>Have a data problem worth solving?</h2><p class="sub" style="margin:0 auto 18px">Tell me what you are trying to improve, what data you have and what a useful outcome would look like. We can start with the question, not the model.</p><div class="cta"><a class="btn" href="https://github.com/NurMithu">Start a conversation ↗</a><a class="btn o" href="https://www.linkedin.com/">Connect on LinkedIn ↗</a></div></div>
 <footer>© Nur-A-Alam · Data Science · Machine Learning · Business Analytics</footer>
 </div>
