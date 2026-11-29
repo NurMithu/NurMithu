@@ -1,0 +1,50 @@
+# Website AI chatbot (Cloudflare Workers AI)
+
+This backend powers the chatbot on the GitHub Pages website. The website UI is in `docs/assets/chatbot.js` and `docs/assets/chatbot.css`.
+
+## Free-plan design
+
+- Cloudflare Workers Free: up to 100,000 Worker requests/day.
+- Workers AI Free allocation: 10,000 Neurons/day, shared across Workers AI usage on the account.
+- The Worker uses `@cf/meta/llama-3.2-3b-instruct`, short conversation history and a 240-token output cap.
+- A Cloudflare rate-limit binding limits each IP to approximately 8 requests per minute per Cloudflare location.
+- When the free AI allocation is exhausted, the assistant returns an unavailable response. It does not intentionally switch models or enable paid usage.
+- **Keep the Cloudflare account on Workers Free. Do not upgrade to Workers Paid or enable paid AI usage if you require a strict $0 ceiling.** On a paid Workers plan, usage above the daily AI free allocation can be billed.
+
+Free allocation and plan limits can change. Confirm current limits in your Cloudflare dashboard before launch.
+
+## Deploy
+
+1. Create/sign in to a Cloudflare account: https://dash.cloudflare.com/
+2. Keep the account on the **Workers Free** plan.
+3. Install Node.js (LTS) on your computer.
+4. Open a terminal in this `cloudflare-chatbot` folder.
+5. Run:
+
+   ```bash
+   npx wrangler login
+   npx wrangler deploy
+   ```
+
+6. Wrangler will deploy the Worker and print a URL similar to:
+
+   `https://nur-growth-analytics-chatbot.YOUR-SUBDOMAIN.workers.dev`
+
+7. Open `docs/assets/chatbot.js` in the repository and replace:
+
+   `https://YOUR-WORKER-NAME.YOUR-SUBDOMAIN.workers.dev`
+
+   with the exact Worker URL from step 6. Commit the change to GitHub.
+8. Wait for GitHub Pages to deploy, then open the website and test the chat.
+
+No Gemini/OpenAI API key is needed. The AI binding is managed by Cloudflare and is not exposed in the browser.
+
+## Important configuration notes
+
+- The Worker accepts browser requests only from `https://nurmithu.github.io`.
+- It does not store chat transcripts.
+- The browser keeps the conversation only in page memory. Reloading clears it.
+- Do not ask visitors to submit passwords, payment information, or confidential customer records.
+- The rate limiter is approximate and operates per Cloudflare location. It is an abuse-control layer, not a strict global spending cap.
+- The Cloudflare Workers AI free allocation is an account-wide daily allowance, not a per-chat allowance. If it is exhausted, requests fail until the quota resets.
+- Do not run `wrangler dev` against the remote AI binding for casual testing if you want to conserve the free allowance; remote AI inference uses the account's quota.
