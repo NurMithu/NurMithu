@@ -111,6 +111,12 @@ export default {
       if (!reply) return json({ error: "The assistant couldn't generate a reply." }, 503, origin);
       return json({ reply: String(reply).slice(0, 1800) }, 200, origin);
     } catch (error) {
+      // Log the provider/runtime error for Wrangler tail. Never log visitor messages.
+      console.error("CHATBOT_BACKEND_ERROR", {
+        name: error?.name || "Error",
+        message: error?.message || String(error),
+        stack: error?.stack || null
+      });
       const message = String(error?.message || "");
       if (/rate|limit|quota|neurons|capacity|overload/i.test(message)) {
         return json({ error: "The free AI allowance is currently unavailable. Please try again later." }, 503, origin);
