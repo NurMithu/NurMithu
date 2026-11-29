@@ -67,12 +67,106 @@ footer{border-top:1px solid var(--line);padding:27px 0 38px;color:var(--muted);f
 <p>For an agency, this analysis can also improve client conversations. Instead of reporting only campaign-attributed revenue, show whether newly acquired customers return and how their value develops over time. That connects marketing performance with the longer customer relationship.</p>
 <h2 id="checklist">A practical retention analysis checklist</h2>
 <ul><li>One consistent customer identity across orders</li><li>A documented definition of a valid order and repeat purchase</li><li>First-order month assigned to each customer</li><li>Distinct customers counted by cohort age</li><li>Channel, campaign and first-product comparisons where data quality allows</li><li>Recent cohorts excluded from incomplete periods</li><li>Findings connected to a specific retention or acquisition decision</li></ul>
-<p>The goal is not to produce a more complicated dashboard. It is to see which customer relationships are strengthening, which are fading and what your team should investigate next.</p></div>
+<p>The goal is not to produce a more complicated dashboard. It is to see which customer relationships are strengthening, which are fading and what your team should investigate next.</p><section id="sql-retention-matrix">
+<h2>SQL Server workflow: build a monthly retention matrix</h2>
+<p>The query below returns one row per acquisition cohort and cohort age (Month 0 to Month 11). It counts <strong>distinct customers active in each calendar month</strong>, not orders. The output is in long format so Power BI, Excel or another reporting tool can pivot it into a retention heatmap.</p>
+<div class="formula">Assumed fields: dbo.Orders(CustomerID, OrderID, OrderDate, OrderStatus)</div>
+<pre><code>DECLARE @CohortStart date = '2025-01-01';
+DECLARE @CohortEnd   date = '2026-01-01';
+DECLARE @AsOfDate    date = '2026-11-29';
+
+-- Find each customer's first valid order using ALL available history.
+WITH first_order AS (
+    SELECT
+        CustomerID,
+        MIN(CAST(OrderDate AS date)) AS FirstOrderDate
+    FROM dbo.Orders
+    WHERE OrderStatus = 'Completed'
+      AND CustomerID IS NOT NULL
+    GROUP BY CustomerID
+),
+customer_cohorts AS (
+    SELECT
+        CustomerID,
+        DATEFROMPARTS(YEAR(FirstOrderDate), MONTH(FirstOrderDate), 1)
+            AS CohortMonth
+    FROM first_order
+    WHERE FirstOrderDate &gt;= @CohortStart
+      AND FirstOrderDate &lt;  @CohortEnd
+),
+cohort_sizes AS (
+    SELECT CohortMonth, COUNT(*) AS CohortSize
+    FROM customer_cohorts
+    GROUP BY CohortMonth
+),
+customer_activity_months AS (
+    -- One row per customer per active month, even with multiple orders.
+    SELECT DISTINCT
+        CustomerID,
+        DATEFROMPARTS(YEAR(OrderDate), MONTH(OrderDate), 1) AS ActivityMonth
+    FROM dbo.Orders
+    WHERE OrderStatus = 'Completed'
+      AND CustomerID IS NOT NULL
+),
+month_offsets AS (
+    SELECT MonthOffset
+    FROM (VALUES (0),(1),(2),(3),(4),(5),(6),(7),(8),(9),(10),(11)) AS n(MonthOffset)
+),
+cohort_grid AS (
+    SELECT
+        cs.CohortMonth,
+        cs.CohortSize,
+        mo.MonthOffset,
+        DATEADD(month, mo.MonthOffset, cs.CohortMonth) AS ActivityMonth
+    FROM cohort_sizes AS cs
+    CROSS JOIN month_offsets AS mo
+    -- Keep only calendar months that have fully elapsed.
+    WHERE EOMONTH(DATEADD(month, mo.MonthOffset, cs.CohortMonth))
+          &lt;= @AsOfDate
+),
+active_counts AS (
+    SELECT
+        cc.CohortMonth,
+        DATEDIFF(month, cc.CohortMonth, am.ActivityMonth) AS MonthOffset,
+        COUNT(DISTINCT cc.CustomerID) AS ActiveCustomers
+    FROM customer_cohorts AS cc
+    JOIN customer_activity_months AS am
+      ON am.CustomerID = cc.CustomerID
+    GROUP BY
+        cc.CohortMonth,
+        DATEDIFF(month, cc.CohortMonth, am.ActivityMonth)
+)
+SELECT
+    g.CohortMonth,
+    g.MonthOffset,
+    g.CohortSize,
+    COALESCE(a.ActiveCustomers, 0) AS ActiveCustomers,
+    CAST(
+        100.0 * COALESCE(a.ActiveCustomers, 0)
+        / NULLIF(g.CohortSize, 0)
+        AS decimal(6,2)
+    ) AS ActiveRetentionPct
+FROM cohort_grid AS g
+LEFT JOIN active_counts AS a
+  ON a.CohortMonth = g.CohortMonth
+ AND a.MonthOffset = g.MonthOffset
+ORDER BY g.CohortMonth, g.MonthOffset;</code></pre>
+<h3>How to read the output correctly</h3>
+<ul>
+<li><strong>Month 0:</strong> should be 100% because cohort membership is defined by a first completed order in that month. Treat this as a data-quality check.</li>
+<li><strong>Month 1, 2, 3:</strong> each cell asks what share of the original cohort placed at least one completed order in that calendar month.</li>
+<li><strong>A zero:</strong> the month has fully elapsed and no cohort customers were active.</li>
+<li><strong>A missing future month:</strong> the observation window has not fully elapsed. It is not zero retention and should not be included in averages.</li>
+</ul>
+<div class="note"><strong>Definition matters:</strong> This is “active in Month N” retention. A customer who skips Month 2 and buys again in Month 3 is counted in Month 3, so the percentage can rise. It is not a continuous-survival curve. If you need “purchased in every month since acquisition,” calculate that separately and label it clearly.</div>
+<p>For a channel comparison, add the customer's acquisition channel to the cohort table and group by it only after validating channel attribution. Always calculate the first order from full history before restricting the displayed cohort date range; otherwise older customers may be incorrectly classified as new.</p>
+</section>
+</div>
 <div class="share"><a class="primary" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fnurmithu.github.io%2FNurMithu%2Finsights%2Fcohort-retention%2F" target="_blank" rel="noopener">Share on LinkedIn ↗</a><a href="../">Explore more insights</a></div>
 <section class="cta"><div class="category" style="color:#9dd9e5">Put the insight to work</div><h2>Have a customer growth question?</h2><p>Let's discuss the decision you need to make, the data you already have and the analysis that could help.</p><a class="primary" href="../../#consultation">Book a free 30-minute call ↗</a></section>
 <div class="related"><div class="category">Keep exploring</div><a href="../ltv-cac/">LTV:CAC is not a strategy: build a customer value view ↗</a><a href="../rfm-segmentation/">RFM segmentation: turn order history into useful groups ↗</a></div>
 </article>
-<aside class="toc"><strong>In this article</strong><a href="#blended">Why blended rates mislead</a><a href="#cohort">Build a cohort view</a><a href="#read">Read the pattern</a><a href="#actions">Turn analysis into action</a><a href="#checklist">A practical checklist</a></aside>
+<aside class="toc"><strong>In this article</strong><a href="#blended">Why blended rates mislead</a><a href="#cohort">Build a cohort view</a><a href="#read">Read the pattern</a><a href="#actions">Turn analysis into action</a><a href="#checklist">A practical checklist</a><a href="#sql-retention-matrix">SQL Server retention matrix</a></aside>
 </main>
 <footer class="shell"><span>© 2026 Nur-A-Alam · Customer &amp; Growth Analytics</span><span><a href="../../">Portfolio</a> · <a href="../">Insights</a> · <a href="../../#consultation">Contact</a></span></footer>
 </body></html>
