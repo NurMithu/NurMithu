@@ -405,6 +405,45 @@ footer{padding:55px 0 36px;font-size:10px;letter-spacing:.08em;text-transform:up
 }
 </style>
 
+<style>
+/* MOTION SYSTEM */
+.case,.t,.box,.final,.about,.tw,.cmp{will-change:transform}
+.case{--rx:0deg;--ry:0deg;transform:perspective(1200px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(0)}
+.case:hover{transform:perspective(1200px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(-7px)}
+.extra-head{display:grid;grid-template-columns:1fr .72fr;gap:50px;align-items:end;margin-top:100px}
+.extra-head h2{margin-bottom:0}
+.extra-head .sub{margin:0}
+.extra-case{position:relative;overflow:hidden}
+.extra-case:after{background:linear-gradient(180deg,var(--a2),var(--a1),transparent);height:60%;top:20%}
+.extra-icon{
+ width:128px;height:128px;border-radius:32px;position:relative;flex:none;
+ border:1px solid rgba(255,255,255,.1);
+ background:
+ radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--a2) 14%,transparent),transparent 55%),
+ linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.015));
+ display:grid;place-items:center;overflow:hidden;
+ box-shadow:inset 0 0 50px rgba(124,92,255,.06);
+}
+.extra-icon span{font:800 34px/1 ui-monospace,Menlo,monospace;letter-spacing:-.08em;z-index:2}
+.extra-icon i{position:absolute;border:1px solid color-mix(in srgb,var(--a2) 35%,transparent);border-radius:50%;width:42px;height:42px;animation:orbit 7s linear infinite}
+.extra-icon i:nth-child(2){width:72px;height:72px;animation-duration:10s}
+.extra-icon i:nth-child(3){width:102px;height:102px;animation-duration:14s;border-color:color-mix(in srgb,var(--a1) 32%,transparent)}
+@keyframes orbit{to{transform:rotate(360deg) translateX(4px) rotate(-360deg)}}
+.extra-note{
+ margin-top:22px;padding:12px 14px;border-left:2px solid color-mix(in srgb,var(--a3) 55%,transparent);
+ background:rgba(245,196,81,.035);color:var(--mute);font-size:11px;line-height:1.6
+}
+@keyframes floatCase{0%,100%{translate:0 0}50%{translate:0 -3px}}
+.extra-case:nth-child(odd){animation:floatCase 7s ease-in-out infinite}
+.extra-case:nth-child(even){animation:floatCase 9s ease-in-out -2s infinite}
+@media(max-width:820px){
+ .extra-head{grid-template-columns:1fr;gap:18px;margin-top:72px}
+ .extra-icon{width:100px;height:100px;border-radius:26px}
+}
+@media(prefers-reduced-motion:reduce){
+ .extra-icon i,.extra-case{animation:none!important}
+}
+</style>
 </style>
 </head>
 <body>
@@ -519,6 +558,43 @@ function cu(el){var t=el.textContent,m=t.match(/\d[\d,]*\.?\d*/);if(!m||el.datas
 // reveal
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");[].forEach.call(e.target.querySelectorAll(".cu"),cu);[].forEach.call(e.target.querySelectorAll(".ring[data-v]"),function(r){setRing(r.querySelector(".fg"),+r.dataset.v)});[].forEach.call(e.target.querySelectorAll(".fill"),function(f){f.style.width=f.dataset.w+"%"});io.unobserve(e.target)}})},{threshold:.15});
 [].forEach.call(document.querySelectorAll(".rv"),function(e){io.observe(e)});
+
+// Additional project case studies — clearly separated from benchmarked flagship work.
+var EXTRA=[
+{id:"ads",num:"05",name:"Advertising Click Prediction",type:"Marketing analytics · classification",role:"ML project",ctx:"Digital advertising engagement data",stack:["Python","pandas","scikit-learn","Logistic Regression"],metric:"ROC AUC · PR-AUC",
+problem:"Which visitors are most likely to click, and how can a campaign team evaluate the model beyond simple accuracy?",
+stages:["Inspect behavior, demographics and income signals","Build a leakage-safe preprocessing pipeline","Compare a DummyClassifier baseline with Logistic Regression","Evaluate ROC AUC, PR-AUC, log loss and Brier score","Use the probability threshold as a campaign decision lever"],
+why:"Click data can be imbalanced, so ROC AUC and PR-AUC provide a more useful view than accuracy alone.",
+decision:"Rank audiences by predicted click probability and choose an operating threshold based on campaign economics.",
+note:"Benchmark project · reported metrics are kept in the project artifacts rather than presented as invented headline numbers."},
+{id:"heart",num:"06",name:"Heart Disease Risk Prediction",type:"Healthcare analytics · classification",role:"ML project",ctx:"Clinical risk classification",stack:["Python","pandas","scikit-learn","Logistic Regression"],metric:"Recall-first evaluation",
+problem:"How can a risk model prioritize sensitivity when missing a positive case is more costly than sending a patient for further review?",
+stages:["Audit clinical variables and target balance","Build a reproducible preprocessing and modelling pipeline","Train Logistic Regression as an interpretable baseline","Tune the operating threshold for high recall","Report classification metrics and inspect false negatives"],
+why:"When the business objective emphasizes catching positive cases, recall deserves explicit attention instead of optimizing accuracy alone.",
+decision:"Use the model as a risk-screening aid with a threshold aligned to the cost of missed cases.",
+note:"Benchmark project · recall target was set at ≥ 0.90; this site does not claim that target as an achieved result."},
+{id:"mnist",num:"07",name:"MNIST Digit Classification",type:"Computer vision · classification",role:"ML project",ctx:"Handwritten digit images",stack:["Python","scikit-learn","KNN","NumPy"],metric:"KNN classification",
+problem:"How can a simple distance-based model recognize handwritten digits reliably from pixel data?",
+stages:["Flatten the image matrix into model-ready features","Normalize pixel values to the 0–1 range","Train KNN with a small neighborhood size","Evaluate predictions on held-out images","Inspect errors to understand visually similar digits"],
+why:"KNN is a useful learning benchmark because its prediction depends directly on similarity between observations.",
+decision:"Use the benchmark to understand how feature representation, normalization and neighborhood size affect image classification.",
+note:"Foundational computer-vision project · included as a learning case study rather than a claimed production result."}
+];
+function renderExtraCases(){
+  var wrap=document.createElement("div");wrap.className="extra-cases";
+  wrap.innerHTML='<div class="extra-head rv"><div><div class="tag">04 / Additional case studies</div><h2 style="margin-top:12px">More problems.<br><span class="g">More ways to think.</span></h2></div><p class="sub">A second layer of work showing breadth across marketing, risk and computer vision. Flagship benchmarks above remain the primary evidence of model performance.</p></div>';
+  EXTRA.forEach(function(d){
+    var s=document.createElement("article");s.className="glass case extra-case rv";s.id="case-"+d.id;s.dataset.n=d.num;
+    s.innerHTML='<div class="ch"><div class="extra-icon"><span>'+d.num+'</span><i></i><i></i><i></i></div><div><div class="tag">'+d.type+'</div><h3>'+d.name+'</h3><small style="color:var(--mute)">'+d.metric+'</small></div></div>'+
+    '<div class="meta"><div><small>Role</small>'+d.role+'</div><div><small>Context</small>'+d.ctx+'</div><div><small>Stack</small>'+d.stack.map(function(x){return '<span class="pill">'+x+'</span>'}).join("")+'</div></div>'+
+    '<div class="lbl">Problem</div><p>'+d.problem+'</p><div class="lbl">Method</div><ol class="st">'+d.stages.map(function(x){return '<li>'+x+'</li>'}).join("")+'</ol>'+
+    '<div class="lbl">Why this approach</div><p>'+d.why+'</p><div class="lbl">Decision it supports</div><p>'+d.decision+'</p>'+
+    '<div class="extra-note">'+d.note+'</div>';
+    wrap.appendChild(s);
+  });
+  $("cases").after(wrap);
+  [].forEach.call(wrap.querySelectorAll(".rv"),function(e){io.observe(e)});
+}
 // leaderboard
 var filt="All",sk="score",asc=false,tb=$("tb");
 function fm(v){return v==null?'<span class="na">—</span>':v.toFixed(3)}
