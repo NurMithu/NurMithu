@@ -36,7 +36,7 @@ footer{border-top:1px solid var(--line);padding:27px 0 38px;color:var(--muted);f
 </header>
 <figure class="cover"><img src="../../assets/ecommerce-data-quality.svg" alt="SQL data quality checks validating e-commerce orders before dashboard reporting" loading="eager" decoding="async"></figure>
 <div class="prose">
-<p>A retention dashboard can look polished and still be wrong. Duplicate orders inflate revenue, missing customer IDs distort repeat-purchase rates, and cancelled orders can quietly appear as successful purchases.</p><p>Before building another chart, run a short data-quality review. The checks below use SQL Server and a simple assumed order table. They are designed to surface issues for investigation, not automatically rewrite source data.</p>
+<p>A retention dashboard can look polished and still be wrong. Duplicate orders inflate revenue, missing customer IDs distort repeat-purchase rates, and cancelled orders can quietly appear as successful purchases.</p><p>Before building another chart, run a short data-quality review. The checks below use SQL Server and assumed source/reporting tables. The final check performs a date-level reconciliation between the source orders and a reporting aggregate. They surface issues for investigation; they do not automatically rewrite source data.</p>
 <h2 id="schema">Assumed table and safe workflow</h2>
 <p>Assume <code>dbo.Orders</code> contains one row per order with <code>OrderID</code>, <code>CustomerID</code>, <code>OrderDate</code>, <code>OrderStatus</code>, <code>Subtotal</code>, <code>DiscountAmount</code>, <code>RefundAmount</code> and <code>NetRevenue</code>.</p><p>Run the checks in a read-only reporting environment first. Agree on valid statuses, refund treatment, timezone and the grain of each table with the business owner before changing any production pipeline.</p>
 <h2 id="duplicates">1. Find duplicate order IDs</h2>
@@ -79,14 +79,37 @@ LEFT JOIN dbo.Customers AS c
   ON c.CustomerID = o.CustomerID
 WHERE o.CustomerID IS NOT NULL
   AND c.CustomerID IS NULL;</code></pre><p>These are orphaned references. They may reflect late-arriving customer records, deleted profiles or inconsistent keys. Track the count and resolution path.</p>
-<h2 id="revenue">7. Compare source totals with reporting totals</h2>
-<pre><code>SELECT
-    CAST(OrderDate AS date) AS OrderDay,
-    COUNT(DISTINCT OrderID) AS DistinctOrders,
-    SUM(NetRevenue) AS NetRevenue
-FROM dbo.Orders
-WHERE OrderStatus IN ('Paid', 'Fulfilled', 'Completed')
-GROUP BY CAST(OrderDate AS date)
+<h2 id="revenue">7. Reconcile source totals with reporting totals</h2>
+<pre><code>-- Assumed reporting table:
+-- dbo.ReportingDailySales(report_date, order_count, net_revenue)
+WITH source_daily AS (
+    SELECT CAST(OrderDate AS date) AS OrderDay,
+           COUNT(DISTINCT OrderID) AS SourceOrders,
+           SUM(NetRevenue) AS SourceNetRevenue
+    FROM dbo.Orders
+    WHERE OrderStatus IN ('Paid', 'Fulfilled', 'Completed')
+    GROUP BY CAST(OrderDate AS date)
+),
+report_daily AS (
+    SELECT CAST(report_date AS date) AS OrderDay,
+           SUM(order_count) AS ReportOrders,
+           SUM(net_revenue) AS ReportNetRevenue
+    FROM dbo.ReportingDailySales
+    GROUP BY CAST(report_date AS date)
+)
+SELECT COALESCE(s.OrderDay, r.OrderDay) AS OrderDay,
+       s.SourceOrders, r.ReportOrders,
+       s.SourceNetRevenue, r.ReportNetRevenue,
+       COALESCE(s.SourceOrders, 0) - COALESCE(r.ReportOrders, 0)
+           AS OrderCountDifference,
+       COALESCE(s.SourceNetRevenue, 0) - COALESCE(r.ReportNetRevenue, 0)
+           AS RevenueDifference
+FROM source_daily s
+FULL OUTER JOIN report_daily r
+  ON r.OrderDay = s.OrderDay
+WHERE COALESCE(s.SourceOrders, 0) <> COALESCE(r.ReportOrders, 0)
+   OR ABS(COALESCE(s.SourceNetRevenue, 0)
+          - COALESCE(r.ReportNetRevenue, 0)) > 0.01
 ORDER BY OrderDay DESC;</code></pre><p>Compare the daily results with the commerce platform's order report using the same timezone, date range, status filters and refund definition. A difference is a reconciliation task, not automatically a bug in either system.</p>
 <h2 id="operationalize">Turn checks into a repeatable QA gate</h2>
 <p>Move the checks into a scheduled validation step and store the results with a run timestamp. For each check, record the affected row count, the threshold that triggers investigation, the owner and the resolution status.</p><ul><li><strong>Block the load:</strong> broken keys, impossible dates or duplicate primary identifiers that would corrupt downstream joins.</li><li><strong>Warn and continue:</strong> a small number of anonymous orders or late-arriving records, if the business has agreed how to handle them.</li><li><strong>Reconcile:</strong> financial differences that need comparison with the source system.</li></ul><p>Only after the data passes these checks should you calculate retention, LTV, CAC payback or customer segments. Reliable analytics starts with clear definitions and visible exceptions.</p>

@@ -48,9 +48,9 @@ SELECT COUNT(*) AS first_time_customers,
        SUM(mature_90) AS customers_matured_90d,
        CAST(SUM(CASE WHEN mature_90=1 AND days_to_second<=90 THEN 1.0 ELSE 0 END)
             / NULLIF(SUM(mature_90),0) AS decimal(8,4)) AS second_purchase_rate_90d,
-       AVG(CASE WHEN days_to_second IS NOT NULL
+       AVG(CASE WHEN mature_90=1 AND days_to_second BETWEEN 1 AND 90
                 THEN CAST(days_to_second AS decimal(10,2)) END)
-            AS avg_days_among_repeat_buyers
+            AS avg_days_to_second_among_90d_mature_repeaters
 FROM matured;</code></pre><p>Each rate uses only customers whose complete observation window has elapsed. The average days among repeat buyers excludes customers who have not returned; it is not the expected waiting time of the entire cohort.</p>
 <h2 id="segment">4. Segment timing by first purchase</h2><p>Repeat the analysis by first product, category, acquisition channel, discount exposure and geography. A replenishable product may have a natural cycle of 30 days, while furniture or electronics may have a much longer cycle. A universal 30-day target can be misleading.</p><ul><li>Compare like-for-like product categories.</li><li>Separate subscription renewals from discretionary repeat orders.</li><li>Look at medians and distributions, not only the mean.</li><li>Inspect one-time buyers separately from late repeaters.</li></ul>
 <h2 id="activate">5. Use timing to plan lifecycle messages</h2><p>Estimate the natural repurchase window from historical behavior, then test education, replenishment reminders or complementary-product recommendations before that window. Avoid sending a discount simply because a calendar says day 30. Measure incremental second orders and contribution against a holdout where possible.</p>

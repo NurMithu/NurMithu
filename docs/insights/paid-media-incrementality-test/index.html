@@ -15,47 +15,46 @@
 -- order_id, customer_id, order_date, net_revenue,
 -- contribution_margin, order_status</code></pre>
 <h2 id="sql">3. Measure outcomes with SQL Server</h2>
-<p>The query below assumes one experiment assignment per customer and an agreed order-status definition. It counts each assigned customer in the denominator, including customers who did not purchase. That is essential: comparing only purchasers would introduce selection bias.</p>
+<p>The query below assumes one randomized assignment per customer and an agreed order-status definition. It measures a fixed 30-day outcome window after each customer's assignment and excludes assignments that have not yet completed that window. It counts every assigned customer, including non-purchasers, in the denominator.</p>
 <pre><code>DECLARE @ExperimentId varchar(50) = 'PAID_SOCIAL_TEST';
 DECLARE @StartDate date = '2026-10-01';
-DECLARE @EndDate   date = '2026-10-29'; -- exclusive
+DECLARE @EndDate date = '2026-10-29'; -- assignment window, exclusive
+DECLARE @OutcomeDays int = 30;
+DECLARE @AsOfDate date = '2026-11-29';
 
 WITH assigned AS (
-    SELECT
-        customer_id,
-        group_name
+    -- Assumption: one randomized assignment per customer per experiment.
+    SELECT customer_id, group_name, assigned_at
     FROM dbo.ExperimentAssignment
     WHERE experiment_id = @ExperimentId
       AND assigned_at >= @StartDate
-      AND assigned_at <  @EndDate
+      AND assigned_at < @EndDate
+      AND assigned_at < DATEADD(day, -@OutcomeDays, @AsOfDate)
 ),
 outcomes AS (
-    SELECT
-        a.customer_id,
-        a.group_name,
-        COUNT(o.order_id) AS orders,
-        COALESCE(SUM(o.net_revenue), 0) AS net_revenue,
-        COALESCE(SUM(o.contribution_margin), 0) AS contribution
+    SELECT a.customer_id, a.group_name,
+           COUNT(o.order_id) AS orders,
+           COALESCE(SUM(o.net_revenue), 0) AS net_revenue,
+           COALESCE(SUM(o.contribution_margin), 0) AS contribution
     FROM assigned a
     LEFT JOIN dbo.Orders o
       ON o.customer_id = a.customer_id
-     AND o.order_date >= @StartDate
-     AND o.order_date <  @EndDate
+     AND o.order_date >= a.assigned_at
+     AND o.order_date < DATEADD(day, @OutcomeDays, a.assigned_at)
      AND o.order_status IN ('paid', 'fulfilled')
     GROUP BY a.customer_id, a.group_name
 )
-SELECT
-    group_name,
-    COUNT(*) AS assigned_customers,
-    SUM(orders) AS total_orders,
-    AVG(CAST(orders AS decimal(12,4))) AS orders_per_customer,
-    AVG(net_revenue) AS revenue_per_customer,
-    AVG(contribution) AS contribution_per_customer,
-    AVG(CASE WHEN orders > 0 THEN 1.0 ELSE 0.0 END)
-        AS customer_purchase_rate
+SELECT group_name,
+       COUNT(*) AS assigned_customers,
+       SUM(orders) AS total_orders,
+       AVG(CAST(orders AS decimal(12,4))) AS orders_per_customer,
+       AVG(net_revenue) AS revenue_per_customer,
+       AVG(contribution) AS contribution_per_customer,
+       AVG(CASE WHEN orders > 0 THEN 1.0 ELSE 0.0 END)
+           AS customer_purchase_rate
 FROM outcomes
 GROUP BY group_name;</code></pre>
-<p>Calculate the treatment-minus-control difference in the primary outcome. For revenue per customer, multiply that difference by the number of eligible treatment customers to estimate incremental revenue for the treated population. Apply the same logic to contribution per customer for an economic view.</p>
+<p>Calculate the treatment-minus-control difference in the primary outcome. Preserve the original randomized assignment (intent-to-treat), and do not reassign customers based on whether they opened or saw the ad. For revenue per customer, multiply that difference by the number of eligible treatment customers to estimate incremental revenue for the treated population. Apply the same logic to contribution per customer for an economic view.</p>
 <h2 id="interpret">4. Interpret the result without overclaiming</h2>
 <ul><li>Check that assignment was randomized and groups were balanced before treatment.</li><li>Use confidence intervals, not only a point estimate or p-value.</li><li>Check sample size and statistical power before treating a null result as proof of no effect.</li><li>Account for refunds, cancellations, delayed conversions and overlapping campaigns.</li><li>Do not add platform-attributed revenue across channels and call it incremental revenue.</li></ul>
 <div class="formula">Incremental contribution = (Treatment contribution/customer − Control contribution/customer) × Treatment customers</div>

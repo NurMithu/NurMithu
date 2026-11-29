@@ -40,7 +40,9 @@ footer{border-top:1px solid var(--line);padding:27px 0 38px;color:var(--muted);f
 <h2 id="grain">Start with a clear customer-level table</h2>
 <p>Assume <code>dbo.Orders</code> contains one row per valid order with <code>OrderID</code>, <code>CustomerID</code>, <code>OrderDate</code> and <code>NetRevenue</code>. Assume <code>dbo.Customers</code> contains <code>CustomerID</code>, <code>Email</code>, <code>EmailMarketingConsent</code> and <code>IsSuppressed</code>. Adapt the field names to your platform export.</p><p>Use completed orders only. Decide how refunds, cancellations, guest checkouts and merged customer profiles are treated. Monetary value below uses net revenue as an example; contribution margin is often a better measure for commercial prioritization when it is available.</p>
 <h2 id="score">Calculate R, F and M scores</h2>
-<p>Recency is the number of days since the last valid order. Frequency is the number of valid orders in the chosen lookback window. Monetary value is the sum of net revenue in that same window. The query uses full order history to calculate recency, while frequency and monetary value use the last 365 days. This keeps customers who have not purchased recently in the analysis. <code>NTILE(5)</code> creates relative quintile scores.</p><pre><code>DECLARE @AsOfDate date = CAST(GETDATE() AS date);
+<p>Recency is the number of days since the last valid order. Frequency is the number of valid orders in the chosen lookback window. Monetary value is the sum of net revenue in that same window. The query uses full order history to calculate recency, while frequency and monetary value use the last 365 days. This keeps customers who have not purchased recently in the analysis. <code>NTILE(5)</code> creates relative quintile scores.</p><pre><code>-- dbo.Customers(customer_id, email, email_marketing_consent)
+-- dbo.MarketingSuppressions(customer_id, channel, is_active)
+DECLARE @AsOfDate date = CAST(GETDATE() AS date);
 DECLARE @LookbackStart date = DATEADD(day, -365, @AsOfDate);
 
 WITH ValidOrders AS (
@@ -66,20 +68,35 @@ Scored AS (
        NTILE(5) OVER (ORDER BY Frequency ASC) AS FScore,
        NTILE(5) OVER (ORDER BY MonetaryValue ASC) AS MScore
     FROM CustomerRFM
+),
+Labeled AS (
+    SELECT *,
+       CASE
+         WHEN RScore >= 4 AND FScore >= 4 AND MScore >= 4
+           THEN 'High-value active'
+         WHEN RScore <= 2 AND FScore >= 3
+           THEN 'At risk'
+         WHEN RScore >= 4 AND FScore <= 2
+           THEN 'New or promising'
+         WHEN RScore <= 2 AND FScore <= 2
+           THEN 'Lapsed low-frequency'
+         ELSE 'Core customers'
+       END AS LifecycleSegment
+    FROM Scored
 )
-SELECT *,
-   CASE
-     WHEN RScore >= 4 AND FScore >= 4 AND MScore >= 4
-       THEN 'High-value active'
-     WHEN RScore <= 2 AND FScore >= 3
-       THEN 'At risk'
-     WHEN RScore >= 4 AND FScore <= 2
-       THEN 'New or promising'
-     WHEN RScore <= 2 AND FScore <= 2
-       THEN 'Lapsed low-frequency'
-     ELSE 'Core customers'
-   END AS LifecycleSegment
-FROM Scored;</code></pre><p>Because <code>NTILE</code> creates relative groups, scores depend on the population and lookback period. A score of 5 does not mean a customer meets a fixed business threshold. Store the as-of date and scoring version so results can be reproduced.</p>
+SELECT l.CustomerID, c.email, l.RecencyDays, l.Frequency,
+       l.MonetaryValue, l.LifecycleSegment
+FROM Labeled l
+JOIN dbo.Customers c ON c.customer_id = l.CustomerID
+WHERE c.email IS NOT NULL
+  AND c.email_marketing_consent = 1
+  AND NOT EXISTS (
+      SELECT 1
+      FROM dbo.MarketingSuppressions ms
+      WHERE ms.customer_id = l.CustomerID
+        AND ms.channel = 'email'
+        AND ms.is_active = 1
+  );</code></pre><p>Because <code>NTILE</code> creates relative groups, scores depend on the population and lookback period. A score of 5 does not mean a customer meets a fixed business threshold. Store the as-of date and scoring version so results can be reproduced.</p>
 <h2 id="translate">Translate scores into a campaign plan</h2>
 <table><thead><tr><th>Segment</th><th>Possible next action</th><th>Guardrail</th></tr></thead><tbody><tr><td>High-value active</td><td>Early access, useful recommendations, loyalty recognition</td><td>Do not over-discount customers who already buy regularly</td></tr><tr><td>At risk</td><td>Relevant product education, replenishment reminder or service check-in</td><td>Use category-specific timing; avoid blanket discounting</td></tr><tr><td>New or promising</td><td>Onboarding, product tips and a relevant second-order path</td><td>Do not label a recent first-time buyer as loyal too early</td></tr><tr><td>Lapsed low-frequency</td><td>Test a targeted reactivation message or suppress if unlikely to respond</td><td>Set frequency caps and monitor unsubscribe rates</td></tr><tr><td>Core customers</td><td>Cross-sell based on previous categories and purchase cadence</td><td>Check margin and relevance before recommending</td></tr></tbody></table><p>Segment names should describe observed behavior, not imply certainty about a customer's intent. The next action is a hypothesis to test.</p>
 <h2 id="export">Prepare a safe marketing handoff</h2>

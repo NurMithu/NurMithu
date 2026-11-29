@@ -52,7 +52,7 @@ product_summary AS (
       ON p.product_id = e.product_id
     JOIN dbo.Orders o
       ON o.order_id = e.order_id
-    WHERE o.order_status IN ('paid', 'fulfilled', 'partially_refunded')
+    WHERE o.order_status IN ('paid', 'fulfilled', 'partially_refunded', 'refunded')
     GROUP BY p.product_id, p.product_name, p.category
 )
 SELECT
@@ -70,7 +70,7 @@ SELECT
         AS product_contribution_before_fulfillment
 FROM product_summary
 ORDER BY refunds DESC;</code></pre>
-<p>The contribution shown here is deliberately partial. It excludes shipping, payment fees, return labels, handling, damaged inventory recovery and marketing. Add those costs only when reliable data is available, and label the result clearly.</p>
+<p>The contribution shown here is deliberately partial. It subtracts product cost on all units originally sold, even when returned units may later be restocked, so it is a conservative product-level view rather than a complete return-adjusted profit calculation. It also excludes shipping, payment fees, return labels, handling, damaged inventory recovery and marketing. Add recovery value and these costs only when reliable data is available, and label the result clearly.</p>
 <h2 id="diagnose">4. Find the reason, not just the rate</h2>
 <ul><li>Break returns down by product variant, size, category, supplier and reason code.</li><li>Compare first-time and returning customers, acquisition cohorts and promotional periods.</li><li>Separate fit or expectation issues from damage, fulfillment errors and changed minds.</li><li>Review the time between delivery and return to identify late-arriving cost.</li></ul>
 <p>A product with a high return rate but strong resale recovery may be healthier than a lower-return product with expensive damage. Pair return rate with refund value, recovery value and operational cost.</p>

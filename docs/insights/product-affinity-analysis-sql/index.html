@@ -5,7 +5,7 @@
 <ul><li><strong>Support:</strong> the share of eligible orders containing both products A and B.</li><li><strong>Confidence A → B:</strong> among orders containing A, the share that also contain B.</li><li><strong>Lift:</strong> confidence A → B divided by the overall share of orders containing B. Lift above 1 means B appears with A more often than its baseline frequency suggests.</li></ul>
 <div class="formula">Support(A,B) = Orders containing A and B ÷ All eligible orders<br>Confidence(A→B) = Orders containing A and B ÷ Orders containing A<br>Lift(A→B) = Confidence(A→B) ÷ Support(B)</div>
 <h2 id="prepare">2. Prepare one row per product per order</h2>
-<p>Use fulfilled or otherwise financially valid orders, remove canceled test orders and deduplicate product lines at the order-product level. Decide whether quantities matter. The query below treats a product as present in a basket regardless of quantity.</p>
+<p>Use fulfilled or otherwise financially valid orders, remove canceled test orders and deduplicate product lines at the order-product level. Decide whether quantities matter. The query below treats a product as present in a basket regardless of quantity. It reports both A-to-B and B-to-A confidence and lift because the direction of an association matters.</p>
 <pre><code>-- Expected tables:
 -- dbo.Orders(order_id, order_date, order_status)
 -- dbo.OrderItems(order_id, product_id)
@@ -54,7 +54,12 @@ SELECT TOP (100)
          AS decimal(10,4)) AS confidence_a_to_b,
     CAST((pc.pair_orders * 1.0 / ca.product_orders) /
          NULLIF(cb.product_orders * 1.0 / oc.total_orders, 0)
-         AS decimal(10,4)) AS lift_a_to_b
+         AS decimal(10,4)) AS lift_a_to_b,
+    CAST(pc.pair_orders * 1.0 / cb.product_orders
+         AS decimal(10,4)) AS confidence_b_to_a,
+    CAST((pc.pair_orders * 1.0 / cb.product_orders) /
+         NULLIF(ca.product_orders * 1.0 / oc.total_orders, 0)
+         AS decimal(10,4)) AS lift_b_to_a
 FROM pair_counts pc
 CROSS JOIN order_count oc
 JOIN product_counts ca ON ca.product_id = pc.product_a

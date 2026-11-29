@@ -4,6 +4,8 @@
 -- subscription_id, customer_id, start_date,
 -- cancel_effective_date, recurring_net_amount,
 -- recurring_contribution, billing_interval
+-- Supported intervals below: weekly, biweekly,
+-- monthly, quarterly and annual.
 -- cancel_effective_date is NULL while still active.
 -- Exclude test, employee and complimentary subscriptions.</code></pre><p>Use a consistent definition of active. A subscriber is active at a month-end snapshot when the subscription has started and its effective cancellation date is after that snapshot, or no cancellation has been recorded.</p>
 <h2 id="sql">3. Build monthly subscriber cohorts in SQL Server</h2><pre><code>DECLARE @AsOfDate date = '2026-11-29';
@@ -14,8 +16,22 @@ WITH subscribers AS (
     SELECT subscription_id, customer_id,
            CAST(start_date AS date) AS start_date,
            CAST(cancel_effective_date AS date) AS cancel_date,
-           recurring_net_amount,
-           recurring_contribution,
+           CASE LOWER(billing_interval)
+             WHEN 'weekly' THEN recurring_net_amount * 52.0 / 12
+             WHEN 'biweekly' THEN recurring_net_amount * 26.0 / 12
+             WHEN 'monthly' THEN recurring_net_amount
+             WHEN 'quarterly' THEN recurring_net_amount / 3.0
+             WHEN 'annual' THEN recurring_net_amount / 12.0
+             ELSE NULL
+           END AS monthly_recurring_revenue,
+           CASE LOWER(billing_interval)
+             WHEN 'weekly' THEN recurring_contribution * 52.0 / 12
+             WHEN 'biweekly' THEN recurring_contribution * 26.0 / 12
+             WHEN 'monthly' THEN recurring_contribution
+             WHEN 'quarterly' THEN recurring_contribution / 3.0
+             WHEN 'annual' THEN recurring_contribution / 12.0
+             ELSE NULL
+           END AS monthly_contribution,
            DATEFROMPARTS(YEAR(start_date), MONTH(start_date), 1) AS cohort_month
     FROM dbo.Subscriptions
     WHERE start_date &gt;= @CohortStart
@@ -37,8 +53,8 @@ cohort_sizes AS (
 snapshots AS (
     SELECT s.cohort_month, m.month_start,
            DATEDIFF(month, s.cohort_month, m.month_start) AS month_number,
-           s.subscription_id, s.recurring_net_amount,
-           s.recurring_contribution,
+           s.subscription_id, s.monthly_recurring_revenue,
+           s.monthly_contribution,
            CASE WHEN s.start_date &lt; DATEADD(month, 1, m.month_start)
                      AND (s.cancel_date IS NULL OR s.cancel_date &gt; EOMONTH(m.month_start))
                 THEN 1 ELSE 0 END AS is_active
@@ -52,14 +68,14 @@ SELECT x.cohort_month, x.month_number,
        CAST(SUM(x.is_active) * 1.0 / MAX(c.cohort_size) AS decimal(8,4))
            AS subscriber_retention,
        SUM(CASE WHEN x.is_active=1 THEN x.recurring_net_amount ELSE 0 END)
-           AS active_recurring_revenue,
+           AS monthly_recurring_revenue,
        SUM(CASE WHEN x.is_active=1 THEN x.recurring_contribution ELSE 0 END)
-           AS active_contribution
+           AS monthly_contribution
 FROM snapshots x
 JOIN cohort_sizes c ON c.cohort_month=x.cohort_month
 GROUP BY x.cohort_month,x.month_number
 ORDER BY x.cohort_month,x.month_number
-OPTION (MAXRECURSION 100);</code></pre><p>This is a simplified snapshot model. If subscription prices change, store effective-dated plan and price records so the revenue shown for each month reflects the price actually active at that time.</p>
+OPTION (MAXRECURSION 100);</code></pre><p>This is a simplified snapshot model. The query normalizes supported billing intervals to a monthly equivalent before summing. Add other billing intervals explicitly, and store effective-dated plan and price records so each month reflects the price actually active at that time. Unknown intervals return NULL and should be resolved before reporting.</p>
 <h2 id="interpret">4. Read the cohort pattern carefully</h2><ul><li>A sharp Month 1 decline can point to weak onboarding, product fit or first-renewal friction.</li><li>A later decline may coincide with replenishment timing, perceived value, pricing or delivery issues.</li><li>Stable subscriber counts with falling recurring contribution can signal discounts, plan downgrades or rising variable costs.</li><li>Compare cohorts with similar acquisition channels, products and billing intervals.</li></ul>
 <h2 id="actions">5. Turn the signal into a retention experiment</h2><p>Choose one specific friction point, such as failed payment recovery or unclear upcoming renewal communication. Define the eligible subscriber population, randomly assign a treatment and control where practical, then compare successful renewals and contribution per assigned subscriber. Track cancellations and complaints as guardrails.</p><p>Do not treat a pause as a cancellation or a failed payment as a voluntary churn event. Report voluntary cancellation, involuntary churn and temporary pauses separately so the team can choose the right intervention.</p>
 <h2 id="checklist">Implementation checklist</h2><ul><li>Document active, paused, canceled and failed-payment definitions.</li><li>Use original cohort size as the denominator at every tenure month.</li><li>Exclude immature months from cohort comparisons.</li><li>Track subscriber retention and recurring contribution together.</li><li>Keep new subscribers separate from revenue retained from existing subscribers.</li><li>Test interventions with a control group before claiming causal impact.</li></ul><p>Further reading: <a href="https://www.shopify.com/blog/customer-retention-strategies" target="_blank" rel="noopener">Shopify’s 2026 ecommerce retention guide</a> and <a href="https://www.chartica.co.uk/guides/subscription-analytics-dashboard" target="_blank" rel="noopener">Chartica’s subscription analytics dashboard guide</a>.</p><div class="share"><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fnurmithu.github.io%2FNurMithu%2Finsights%2Fsubscription-cohort-retention-analysis%2F" target="_blank" rel="noopener">Share on LinkedIn ↗</a><a href="../">Explore more insights</a></div><section class="cta"><div class="kicker">Turn analysis into action</div><h2>Need a clearer view of customer growth?</h2><p>Let's discuss the business question, the data available and a practical way to measure what matters.</p><a href="../../#consultation">Book a free 30-minute call ↗</a></section></div></article><aside class="toc"><b>In this guide</b><a href="#metrics">1. Measure the subscription lifecycle, not just MRR</a><a href="#schema">2. Prepare a consistent subscription table</a><a href="#sql">3. Build monthly subscriber cohorts in SQL Server</a><a href="#interpret">4. Read the cohort pattern carefully</a><a href="#actions">5. Turn the signal into a retention experiment</a><a href="#checklist">Implementation checklist</a></aside></main><footer class="shell"><span>© 2026 Nur-A-Alam · Customer &amp; Growth Analytics</span><span><a href="../../">Portfolio</a> · <a href="../">Insights</a></span></footer></body></html>
