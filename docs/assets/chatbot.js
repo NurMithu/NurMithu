@@ -2,7 +2,7 @@
   "use strict";
 
   // Replace this value after deploying the Cloudflare Worker.
-  const CHATBOT_API = "https://YOUR-WORKER-NAME.YOUR-SUBDOMAIN.workers.dev";
+  const CHATBOT_API = "https://nur-growth-analytics-chatbot.nurmithuanalytics.workers.dev";
   const configured = /^https:\/\/[a-z0-9-]+\.[a-z0-9-]+\.workers\.dev$/i.test(CHATBOT_API)
     && !CHATBOT_API.includes("YOUR-WORKER-NAME");
 
