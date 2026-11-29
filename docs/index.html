@@ -1825,6 +1825,52 @@ nav.top a{
 }
 </style>
 
+<style>
+/* Consolidated evidence results */
+.evidence-results{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:1px;
+  margin-top:16px;
+  overflow:hidden;
+  border:1px solid rgba(23,49,54,.10);
+  border-radius:15px;
+  background:rgba(23,49,54,.10);
+}
+.evidence-results>div{
+  min-height:104px;
+  padding:16px 18px;
+  background:#fbfaf7;
+}
+.evidence-results small{
+  display:block;
+  color:#b58a52;
+  font:10px/1.4 ui-monospace,Menlo,monospace;
+  letter-spacing:.09em;
+}
+.evidence-results strong{
+  display:block;
+  margin-top:6px;
+  color:#173136;
+  font-size:21px;
+  line-height:1.15;
+  letter-spacing:-.03em;
+}
+.evidence-results span{
+  display:block;
+  margin-top:4px;
+  color:#5f6d70;
+  font-size:11px;
+  line-height:1.45;
+}
+@media(max-width:820px){
+  .evidence-results{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+  .evidence-results{grid-template-columns:1fr}
+  .evidence-results>div{min-height:92px}
+}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c5cff"/><stop offset="1" stop-color="#22d3ee"/></linearGradient><linearGradient id="benchmarkRainbow" gradientUnits="userSpaceOnUse" x1="5" y1="5" x2="95" y2="95"><stop offset="0" stop-color="#f05c79"/><stop offset=".17" stop-color="#f5a34d"/><stop offset=".34" stop-color="#e9cb4c"/><stop offset=".5" stop-color="#43b982"/><stop offset=".67" stop-color="#29b9ca"/><stop offset=".83" stop-color="#527cf0"/><stop offset="1" stop-color="#9562dc"/></linearGradient></defs></svg>
