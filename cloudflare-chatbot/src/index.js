@@ -88,29 +88,23 @@ export default {
         return json({ error: "Please send a valid conversation." }, 400, origin);
       }
 
-      let totalCharacters = 0;
-      const messages = body.messages.map(item => {
-        if (!item || !["user", "assistant"].includes(item.role) || typeof item.content !== "string") {
-          throw new Error("Invalid message format.");
-        }
+      // Sanitize conversation history instead of rejecting the whole request.
+      // This prevents one oversized historical turn from blocking every later question.
+      const messages = body.messages
+        .filter(item => item && ["user", "assistant"].includes(item.role) && typeof item.content === "string")
+        .map(item => ({
+          role: item.role,
+          content: item.content.trim().slice(0, item.role === "user" ? 800 : 1800)
+        }))
+        .filter(item => item.content.length > 0)
+        .slice(-8);
 
-        const content = item.content.trim();
-        const maxLength = item.role === "user" ? 800 : 1800;
-        if (!content || content.length > maxLength) {
-          throw new Error(item.role === "user"
-            ? "Visitor messages must be between 1 and 800 characters."
-            : "Conversation history contains an invalid assistant message.");
-        }
-
-        totalCharacters += content.length;
-        return { role: item.role, content };
-      });
-
-      if (totalCharacters > 6000) {
-        return json({ error: "This conversation is too long. Please start a new chat and try again." }, 413, origin);
+      while (messages.length > 1 &&
+        messages.reduce((sum, item) => sum + item.content.length, 0) > 6000) {
+        messages.shift();
       }
 
-      if (messages[messages.length - 1].role !== "user") {
+      if (!messages.length || messages[messages.length - 1].role !== "user") {
         return json({ error: "The latest message must be from the visitor." }, 400, origin);
       }
 
