@@ -698,7 +698,7 @@ footer{padding:34px 0 26px;font-size:11px}
 .industry-research{--industry-accent:#6bc4bd;--industry-glow:rgba(107,196,189,.15)}
 .industry-education{--industry-accent:#c98be6;--industry-glow:rgba(201,139,230,.15)}
 .industry-mark{display:flex;align-items:center;gap:10px;color:var(--industry-accent);min-height:44px}
-.mark-symbol{width:38px;height:38px;flex:0 0 38px;border:1px solid color-mix(in srgb,var(--industry-accent) 42%,var(--bd));background:color-mix(in srgb,var(--industry-accent) 9%,transparent);display:grid;place-items:center;border-radius:11px;color:var(--industry-accent);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}.mark-symbol svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.mark-symbol{position:relative;width:40px;height:40px;flex:0 0 40px;display:grid;place-items:center;border:1px solid color-mix(in srgb,var(--industry-accent) 62%,var(--bd));border-radius:50%;color:var(--industry-accent);font:500 23px/1 Georgia,"Times New Roman",serif;letter-spacing:-.07em;background:transparent}.mark-symbol:after{content:"";position:absolute;inset:4px;border:1px solid color-mix(in srgb,var(--industry-accent) 25%,transparent);border-radius:50%}.mark-word{font:750 14px/1 ui-sans-serif,system-ui,sans-serif;letter-spacing:.075em;color:var(--ink)}.mark-word span{display:block;font-size:7px;letter-spacing:.22em;color:var(--mute);margin-top:5px;font-weight:650}
 .mark-word{font:800 14px/1 ui-sans-serif,system-ui,sans-serif;letter-spacing:.12em}
 .mark-word span{display:block;font-size:7px;letter-spacing:.2em;color:var(--mute);margin-top:5px;font-weight:600}
 .industry-meta{display:flex;gap:7px;flex-wrap:wrap;margin:22px 0 13px}
@@ -1004,7 +1004,7 @@ footer{padding:34px 0 26px;font-size:11px}
 
   <div class="industry-wall">
     <article class="industry-card industry-growth">
-      <div class="industry-mark"><span class="mark-symbol" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 3 19 13 29 16 19 19 16 29 13 19 3 16 13 13Z"/><circle cx="16" cy="16" r="3"/></svg></span><span class="mark-word">NORTHSTAR<span>COMMERCE</span></span></div>
+      <div class="industry-mark"><span class="mark-symbol" aria-hidden="true">N</span><span class="mark-word">NORTHSTAR<span>COMMERCE</span></span></div>
       <div class="industry-meta"><span>E-COMMERCE</span><span>CUSTOMER GROWTH</span></div>
       <h3>Retention before revenue leaks.</h3>
       <p>Churn, CLV, cohorts, customer health and segmentation for teams trying to understand who to retain and why.</p>
@@ -1012,7 +1012,7 @@ footer{padding:34px 0 26px;font-size:11px}
     </article>
 
     <article class="industry-card industry-saas">
-      <div class="industry-mark"><span class="mark-symbol" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M5 8 16 25 27 8M10 8h12M16 25V14"/></svg></span><span class="mark-word">VERTEX<span>SOFTWARE</span></span></div>
+      <div class="industry-mark"><span class="mark-symbol" aria-hidden="true">V</span><span class="mark-word">VERTEX<span>SOFTWARE</span></span></div>
       <div class="industry-meta"><span>SAAS</span><span>PRODUCT ANALYTICS</span></div>
       <h3>Turn product data into adoption signals.</h3>
       <p>Activation, engagement, cohort movement and customer behavior translated into measurable product questions.</p>
@@ -1020,7 +1020,7 @@ footer{padding:34px 0 26px;font-size:11px}
     </article>
 
     <article class="industry-card industry-marketing">
-      <div class="industry-mark"><span class="mark-symbol" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M5 23a12 12 0 0 1 22 0M9 23a8 8 0 0 1 14 0M16 7v7M16 14l6 4"/></svg></span><span class="mark-word">ARC<span>MEDIA LABS</span></span></div>
+      <div class="industry-mark"><span class="mark-symbol" aria-hidden="true">A</span><span class="mark-word">ARC<span>MEDIA LABS</span></span></div>
       <div class="industry-meta"><span>DIGITAL MARKETING</span><span>ACQUISITION</span></div>
       <h3>Know which signals deserve budget.</h3>
       <p>Campaign performance, conversion modeling, audience scoring and marketing analytics built around economic decisions.</p>
@@ -1028,7 +1028,7 @@ footer{padding:34px 0 26px;font-size:11px}
     </article>
 
     <article class="industry-card industry-ops">
-      <div class="industry-mark"><span class="mark-symbol" aria-hidden="true"><svg viewBox="0 0 32 32"><ellipse cx="16" cy="16" rx="12" ry="6" transform="rotate(-35 16 16)"/><ellipse cx="16" cy="16" rx="12" ry="6" transform="rotate(35 16 16)"/><circle cx="16" cy="16" r="2"/></svg></span><span class="mark-word">ORBIT<span>OPERATIONS</span></span></div>
+      <div class="industry-mark"><span class="mark-symbol" aria-hidden="true">O</span><span class="mark-word">ORBIT<span>OPERATIONS</span></span></div>
       <div class="industry-meta"><span>RETAIL</span><span>OPERATIONS</span></div>
       <h3>Forecast the next operating move.</h3>
       <p>Demand forecasting, promotion effects, inventory signals and planning models designed around time-aware validation.</p>
@@ -1036,7 +1036,7 @@ footer{padding:34px 0 26px;font-size:11px}
     </article>
 
     <article class="industry-card industry-risk">
-      <div class="industry-mark"><span class="mark-symbol" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 3 27 8v8c0 7-5 11-11 13C10 27 5 23 5 16V8Z"/><path d="M9 17h5l3-6 3 9 3-3"/></svg></span><span class="mark-word">REDLINE<span>RISK</span></span></div>
+      <div class="industry-mark"><span class="mark-symbol" aria-hidden="true">R</span><span class="mark-word">REDLINE<span>RISK</span></span></div>
       <div class="industry-meta"><span>FINTECH</span><span>RISK &amp; CONTROLS</span></div>
       <h3>Make rare events measurable.</h3>
       <p>Fraud detection, anomaly analysis, threshold design and cost-sensitive evaluation where false alarms and missed cases both matter.</p>
@@ -1044,7 +1044,7 @@ footer{padding:34px 0 26px;font-size:11px}
     </article>
 
     <article class="industry-card industry-health">
-      <div class="industry-mark"><span class="mark-symbol" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M9 5c14 5 14 17 0 22M23 5C9 10 9 22 23 27M9 11h14M9 21h14"/></svg></span><span class="mark-word">HELIX<span>HEALTH</span></span></div>
+      <div class="industry-mark"><span class="mark-symbol" aria-hidden="true">H</span><span class="mark-word">HELIX<span>HEALTH</span></span></div>
       <div class="industry-meta"><span>HEALTHCARE</span><span>RISK ANALYTICS</span></div>
       <h3>Prioritize sensitivity where it matters.</h3>
       <p>Clinical-style classification, recall-first evaluation and transparent model reasoning for high-consequence analytical questions.</p>
@@ -1052,7 +1052,7 @@ footer{padding:34px 0 26px;font-size:11px}
     </article>
 
     <article class="industry-card industry-research">
-      <div class="industry-mark"><span class="mark-symbol" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="14" cy="14" r="9"/><path d="m20.5 20.5 6 6M10 17l3-6 3 6M11 15h4"/></svg></span><span class="mark-word">QUANT<span>RESEARCH</span></span></div>
+      <div class="industry-mark"><span class="mark-symbol" aria-hidden="true">Q</span><span class="mark-word">QUANT<span>RESEARCH</span></span></div>
       <div class="industry-meta"><span>RESEARCH</span><span>STATISTICS</span></div>
       <h3>Replace assumptions with evidence.</h3>
       <p>Hypothesis testing, ANOVA, regression, effect sizes and research reporting that make statistical conclusions easier to defend.</p>
@@ -1060,7 +1060,7 @@ footer{padding:34px 0 26px;font-size:11px}
     </article>
 
     <article class="industry-card industry-education">
-      <div class="industry-mark"><span class="mark-symbol" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="m4 11 12-6 12 6-12 6Z"/><path d="M9 14v7c4 4 10 4 14 0v-7M28 12v9"/></svg></span><span class="mark-word">EDU<span>INSIGHT</span></span></div>
+      <div class="industry-mark"><span class="mark-symbol" aria-hidden="true">E</span><span class="mark-word">EDU<span>INSIGHT</span></span></div>
       <div class="industry-meta"><span>EDUCATION</span><span>LEARNING ANALYTICS</span></div>
       <h3>Find the learners who need attention.</h3>
       <p>Student performance analysis, early-warning signals, segmentation and evidence-led intervention planning.</p>
