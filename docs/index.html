@@ -754,12 +754,10 @@ footer{padding:34px 0 26px;font-size:11px}
 </style>
 
 <style>
-/* TEXT HIGHLIGHT FIX — never paint a rectangular background behind .g spans */
-.g,
-.hero h1 .g,
-.services-section h2 .g,
-.industries-section h2 .g{
-  background:none!important;
+/* ACCENT TEXT — plain inline text, never a painted rectangle */
+.accent{
+  display:inline!important;
+  background:transparent!important;
   background-image:none!important;
   background-size:auto!important;
   -webkit-background-clip:border-box!important;
@@ -767,7 +765,8 @@ footer{padding:34px 0 26px;font-size:11px}
   color:var(--a2)!important;
   -webkit-text-fill-color:var(--a2)!important;
   text-shadow:none!important;
-  display:inline!important;
+  box-decoration-break:clone;
+  -webkit-box-decoration-break:clone;
 }
 </style>
 </head>
@@ -781,7 +780,7 @@ footer{padding:34px 0 26px;font-size:11px}
 <div>
 <div class="pf"><span class="av m"><img src="https://avatars.githubusercontent.com/u/140330782?v=4&s=200" alt="Nur-A-Alam, data scientist" width="60" height="60" onerror="this.parentNode.style.display='none'"></span><div><b>Nur-A-Alam</b><span>Data Scientist · ML · Business Analytics</span></div></div>
 <div class="tag"><span class="dot"></span>Available for remote analytics &amp; ML projects · UTC+6</div>
-<h1>Turn complex data into <span class="g">clearer decisions.</span></h1>
+<h1>Turn complex data into <span class="accent">clearer decisions.</span></h1>
 <p class="lead">I build practical machine learning and analytics solutions that connect rigorous analysis with the decisions a business needs to make. From customer risk and demand forecasting to fraud and customer voice, every project is built around a clear question, defensible evaluation and useful next step.</p>
 <p class="typ">Focused on <b id="tw"></b><span class="cur"></span></p>
 <div class="cta"><a class="btn" href="#work">Explore the work</a><a class="btn o" href="https://github.com/NurMithu">View GitHub ↗</a><a class="btn o" href="#hire">Start a project</a></div>
@@ -803,7 +802,7 @@ footer{padding:34px 0 26px;font-size:11px}
   <div class="services-head">
     <div>
       <div class="tag">03 / Services</div>
-      <h2>Data work that connects<br><span class="g">analysis to action.</span></h2>
+      <h2>Data work that connects<br><span class="accent">analysis to action.</span></h2>
     </div>
     <div>
       <p class="sub">Practical analytics, statistical analysis and machine learning for teams that need clearer answers, better decisions and measurable operating insight.</p>
@@ -878,7 +877,7 @@ footer{padding:34px 0 26px;font-size:11px}
   <div class="industries-head">
     <div>
       <div class="tag">04 / Industries &amp; business problems</div>
-      <h2>Different business worlds.<br><span class="g">Same analytical rigor.</span></h2>
+      <h2>Different business worlds.<br><span class="accent">Same analytical rigor.</span></h2>
     </div>
     <div>
       <p class="sub">A visual map of the business contexts I can support. These brand-style marks are <strong>fictional concept / demo identities</strong>, created to show the kinds of teams and problems this portfolio is built for. They are not client logos.</p>
@@ -1074,7 +1073,7 @@ note:"Foundational computer-vision project · included as a learning case study 
 ];
 function renderExtraCases(){
   var wrap=document.createElement("div");wrap.className="extra-cases";
-  wrap.innerHTML='<div class="extra-head rv"><div><div class="tag">04 / Additional case studies</div><h2 style="margin-top:12px">More problems.<br><span class="g">More ways to think.</span></h2></div><p class="sub">A second layer of work showing breadth across marketing, risk and computer vision. Flagship benchmarks above remain the primary evidence of model performance.</p></div>';
+  wrap.innerHTML='<div class="extra-head rv"><div><div class="tag">04 / Additional case studies</div><h2 style="margin-top:12px">More problems.<br><span class="accent">More ways to think.</span></h2></div><p class="sub">A second layer of work showing breadth across marketing, risk and computer vision. Flagship benchmarks above remain the primary evidence of model performance.</p></div>';
   EXTRA.forEach(function(d){
     var s=document.createElement("article");s.className="glass case extra-case rv";s.id="case-"+d.id;s.dataset.n=d.num;
     s.innerHTML='<div class="ch"><div class="extra-icon '+(d.id==="sql"?"sql-icon":"")+'"><span>'+d.num+'</span><i></i><i></i><i></i><b>'+ (d.id==="sql" ? "SQL" : "") +'</b><em>'+ (d.id==="sql" ? "DATA MODEL" : "") +'</em></div><div><div class="tag">'+d.type+'</div><h3>'+d.name+'</h3><small style="color:var(--mute)">'+d.metric+'</small></div></div>'+
