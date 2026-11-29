@@ -31,7 +31,8 @@
   </header>
 
   <main id="top">
-    <div class="ambient-orb ambient-orb-a"></div><div class="ambient-orb ambient-orb-b"></div>\n    <section class="hero">
+    <div class="ambient-orb ambient-orb-a"></div><div class="ambient-orb ambient-orb-b"></div>
+    <section class="hero">
       <canvas id="hero-canvas" aria-hidden="true"></canvas>
       <div class="hero-grid" aria-hidden="true"></div><div class="hero-badge">01 <span>DATA / ML / ANALYTICS</span></div>
 
@@ -81,7 +82,13 @@
 
     <section class="signal-strip"><div><span>01</span> BUSINESS-FIRST</div><div><span>02</span> BASELINE-FIRST</div><div><span>03</span> NO-LEAKAGE</div><div><span>04</span> DECISION-READY</div></section>
 
-    <section class="proof section">\n      <div class="proof-line reveal"><span>CAPABILITY / 01</span><strong>Customer analytics</strong><b>Churn · CLV · Segmentation</b></div>\n      <div class="proof-line reveal"><span>CAPABILITY / 02</span><strong>Predictive modeling</strong><b>Forecasting · Risk · Classification</b></div>\n      <div class="proof-line reveal"><span>CAPABILITY / 03</span><strong>Statistical analysis</strong><b>Experiments · Inference · Research</b></div>\n    </section>\n\n    <section class="statement section">
+    <section class="proof section">
+      <div class="proof-line reveal"><span>CAPABILITY / 01</span><strong>Customer analytics</strong><b>Churn · CLV · Segmentation</b></div>
+      <div class="proof-line reveal"><span>CAPABILITY / 02</span><strong>Predictive modeling</strong><b>Forecasting · Risk · Classification</b></div>
+      <div class="proof-line reveal"><span>CAPABILITY / 03</span><strong>Statistical analysis</strong><b>Experiments · Inference · Research</b></div>
+    </section>
+
+    <section class="statement section">
       <div class="section-kicker reveal">01 / The difference</div>
       <div class="statement-copy reveal">
         <p class="huge">A model is only useful when someone can <span>act</span> on it.</p>
@@ -215,7 +222,17 @@
       </div>
     </section>
 
-    <section class="decision-engine section">\n      <div class="engine-head reveal"><div class="section-kicker">05 / Decision engine</div><h2>See the journey from <em>signal</em> to action.</h2><p>Scroll through the pipeline. Every stage changes the visual system.</p></div>\n      <div class="engine" id="engine"><div class="engine-sticky"><canvas id="engine-canvas"></canvas><div class="engine-stage-label" id="engine-stage-label">01 / FRAME</div><div class="engine-stage-copy" id="engine-stage-copy">Start with the business decision, not the algorithm.</div><div class="engine-metric"><span id="engine-metric-label">QUESTION</span><strong id="engine-metric-value">What should we predict?</strong></div><div class="engine-progress"><span></span></div></div><div class="engine-scroll"><div></div><div></div><div></div><div></div></div></div>\n    </section>\n\n    <section class="showcase section">\n      <div class="showcase-head reveal"><div class="section-kicker">06 / Capability in motion</div><h2>Numbers become <em>decisions.</em></h2></div>\n      <div class="showcase-grid"><div class="showcase-card reveal"><canvas class="mini-chart" data-type="line"></canvas><span>FORECAST SIGNAL</span><strong>Demand → planning</strong></div><div class="showcase-card reveal"><canvas class="mini-chart" data-type="bars"></canvas><span>RISK SIGNAL</span><strong>Probability → action</strong></div><div class="showcase-card reveal"><canvas class="mini-chart" data-type="scatter"></canvas><span>CUSTOMER SIGNAL</span><strong>Behavior → retention</strong></div></div>\n    </section>\n\n    <section class="lab section">
+    <section class="decision-engine section">
+      <div class="engine-head reveal"><div class="section-kicker">05 / Decision engine</div><h2>See the journey from <em>signal</em> to action.</h2><p>Scroll through the pipeline. Every stage changes the visual system.</p></div>
+      <div class="engine" id="engine"><div class="engine-sticky"><canvas id="engine-canvas"></canvas><div class="engine-stage-label" id="engine-stage-label">01 / FRAME</div><div class="engine-stage-copy" id="engine-stage-copy">Start with the business decision, not the algorithm.</div><div class="engine-metric"><span id="engine-metric-label">QUESTION</span><strong id="engine-metric-value">What should we predict?</strong></div><div class="engine-progress"><span></span></div></div><div class="engine-scroll"><div></div><div></div><div></div><div></div></div></div>
+    </section>
+
+    <section class="showcase section">
+      <div class="showcase-head reveal"><div class="section-kicker">06 / Capability in motion</div><h2>Numbers become <em>decisions.</em></h2></div>
+      <div class="showcase-grid"><div class="showcase-card reveal"><canvas class="mini-chart" data-type="line"></canvas><span>FORECAST SIGNAL</span><strong>Demand → planning</strong></div><div class="showcase-card reveal"><canvas class="mini-chart" data-type="bars"></canvas><span>RISK SIGNAL</span><strong>Probability → action</strong></div><div class="showcase-card reveal"><canvas class="mini-chart" data-type="scatter"></canvas><span>CUSTOMER SIGNAL</span><strong>Behavior → retention</strong></div></div>
+    </section>
+
+    <section class="lab section">
       <div class="lab-header reveal">
         <div class="section-kicker">05 / Interactive signal</div>
         <h2>Watch the model think.</h2>
@@ -283,15 +300,57 @@
       </div>
     </section>
 
+
+    <section class="client-command section" id="start">
+      <div class="command-head reveal">
+        <div>
+          <div class="section-kicker">10 / Client command center</div>
+          <h2>Bring me the <em>problem.</em><br>Leave with a plan.</h2>
+        </div>
+        <p>Skip the generic “hire me” pitch. Tell me what is happening in the business, what data exists, and what decision needs to improve.</p>
+      </div>
+      <div class="command-grid">
+        <div class="command-panel reveal">
+          <div class="command-tabs" role="tablist">
+            <button class="command-tab active" data-mode="analysis">ANALYSIS</button>
+            <button class="command-tab" data-mode="ml">ML PROTOTYPE</button>
+            <button class="command-tab" data-mode="ongoing">ONGOING ANALYTICS</button>
+          </div>
+          <div class="command-body">
+            <span class="command-index" id="command-index">01</span>
+            <h3 id="command-title">Find the signal before building the model.</h3>
+            <p id="command-copy">EDA, statistical analysis, segmentation, experiment design and decision-ready reporting.</p>
+            <div class="command-tags" id="command-tags"><span>EDA</span><span>Statistics</span><span>Business insight</span></div>
+          </div>
+          <div class="command-foot"><span>BEST FOR</span><strong id="command-best">Unclear business questions</strong></div>
+        </div>
+        <div class="brief-panel reveal">
+          <div class="brief-top"><span>PROJECT BRIEF</span><span>~60 SEC</span></div>
+          <label>Your name<input id="brief-name" type="text" placeholder="Name"></label>
+          <label>Project type<select id="brief-type"><option>Data analysis / statistics</option><option>Machine learning</option><option>Forecasting</option><option>Customer analytics / churn / CLV</option><option>Other</option></select></label>
+          <label>What needs to improve?<textarea id="brief-problem" rows="4" placeholder="Example: We have customer data but don't know which customers are likely to churn."></textarea></label>
+          <div class="brief-actions">
+            <button class="button button-primary" id="copy-brief" type="button">Copy project brief ↗</button>
+            <span id="brief-status">No form submission. Your brief stays in your browser.</span>
+          </div>
+        </div>
+      </div>
+      <div class="next-steps reveal">
+        <div><span>01</span><strong>You send the context</strong><p>Problem, data, goal and constraints.</p></div>
+        <div><span>02</span><strong>I frame the opportunity</strong><p>Scope, method, deliverable and success metric.</p></div>
+        <div><span>03</span><strong>We build the useful version</strong><p>Analysis, prototype or workflow with a clear next step.</p></div>
+      </div>
+    </section>
+
     <section id="contact" class="contact section">
       <div class="contact-kicker reveal">06 / Start a conversation</div>
       <div class="contact-title reveal">Have a data problem?<br><em>Let’s make it useful.</em></div>
       <div class="contact-bottom reveal">
         <p>Send the business question, the data you have, and what a useful outcome would look like. I’ll come back with a practical next step.</p>
         <div class="contact-actions">
-          <a class="contact-email" href="mailto:YOUR-EMAIL@example.com">YOUR-EMAIL@example.com ↗</a>
+          <a class="contact-email" href="mailto:YOUR-EMAIL@example.com">Email available on request ↗</a>
           <a href="https://github.com/NurMithu" target="_blank" rel="noreferrer">GitHub ↗</a>
-          <a href="https://www.linkedin.com/in/YOUR-LINKEDIN-USERNAME" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+          <a href="https://www.linkedin.com/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
         </div>
       </div>
     </section>
@@ -318,5 +377,6 @@
 
   <script src="https://unpkg.com/@rive-app/webgl"></script>
   <script src="script.js"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Nur A. Alam","url":"https://nurmithu.github.io/NurMithu/","sameAs":["https://github.com/NurMithu"],"jobTitle":"Data Scientist & Machine Learning Consultant","knowsAbout":["Data Science","Machine Learning","Statistical Analysis","Business Analytics"]}</script>\n</body>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Nur A. Alam","url":"https://nurmithu.github.io/NurMithu/","sameAs":["https://github.com/NurMithu"],"jobTitle":"Data Scientist & Machine Learning Consultant","knowsAbout":["Data Science","Machine Learning","Statistical Analysis","Business Analytics"]}</script>
+</body>
 </html>
