@@ -1476,6 +1476,24 @@ section{scroll-margin-top:84px}
   font-size:12px;
   line-height:1.8;
 }
+.evidence-principle{
+  display:flex;
+  gap:12px;
+  align-items:flex-start;
+  margin-top:14px;
+  padding-top:12px;
+  border-top:1px solid var(--bd);
+  color:var(--mute);
+  font-size:11px;
+  line-height:1.7;
+}
+.evidence-principle b{
+  color:var(--ink);
+  white-space:nowrap;
+  font-size:9px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+}
 .evidence-grid{
   display:grid;
   grid-template-columns:repeat(4,minmax(0,1fr));
@@ -1519,6 +1537,8 @@ section{scroll-margin-top:84px}
   .stack-flow article>span{margin-bottom:14px}
   .stack-note{display:block}
   .stack-note b{display:block;margin-bottom:6px}
+  .evidence-principle{display:block}
+  .evidence-principle b{display:block;margin-bottom:6px}
   .evidence-grid{grid-template-columns:1fr}
 }
 </style>
@@ -1701,10 +1721,16 @@ section{scroll-margin-top:84px}
   <div class="stack-note"><b>Principle</b><span>Use the simplest defensible method that answers the business question. Machine learning is an option, not the starting point.</span></div>
 </section>
 
-<section class="evidence-section rv" aria-label="Evidence standard">
+<section class="evidence-section rv" aria-labelledby="evidence-title">
   <div class="evidence-head">
-    <div class="tag">How the work is evidenced</div>
-    <p>Every flagship project is presented as an independent portfolio demonstration, with the evidence separated from the business interpretation.</p>
+    <div>
+      <div class="tag">Evidence standard</div>
+      <h2 id="evidence-title">Evidence before claims.</h2>
+    </div>
+    <div>
+      <p>Every flagship project is presented as an independent portfolio demonstration, with the evidence separated from the business interpretation.</p>
+      <div class="evidence-principle"><b>Principle</b><span>Use the simplest defensible method that answers the business question. Machine learning is an option, not the starting point.</span></div>
+    </div>
   </div>
   <div class="evidence-grid">
     <div><b>01 · BASELINE</b><span>Start with a sensible benchmark before claiming improvement.</span></div>
