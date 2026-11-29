@@ -53,12 +53,84 @@
 <p>The first 90 days should not become a rigid rule for every product. Use the natural buying cycle, compare like with like and let the customer data tell you where the next decision belongs.</p>
 <h2 id="sources">Research and further reading</h2>
 <ul><li><a href="https://www.shopify.com/enterprise/blog/ecommerce-customer-retention" target="_blank" rel="noopener">Shopify: Ecommerce Customer Retention Strategies (2026)</a> — repeat-purchase context, cohort analysis and retention metrics.</li><li><a href="https://www.shopify.com/blog/basic-ecommerce-metrics" target="_blank" rel="noopener">Shopify: 25 Key Ecommerce Metrics to Track in 2026</a> — definitions and category differences.</li><li><a href="https://www.klaviyo.com/wp-content/uploads/2025/06/MM-Q2-25-StateOfB2C-AMER-MainReport.pdf" target="_blank" rel="noopener">Klaviyo: 2025 State of B2C Marketing</a> — KPI priorities in the North American survey.</li><li><a href="https://www.triplewhale.com/blog/customer-retention-analytics" target="_blank" rel="noopener">Triple Whale: Customer Retention Analytics</a> — cohort and retrospective retention methods.</li></ul>
+<section id="operating-calendar">
+<h2>A practical 90-day operating calendar</h2>
+<p>Use the calendar as a measurement framework, not as a universal campaign schedule. The right message timing depends on delivery speed, product usage, replenishment cycle, consent and the customer's actual behavior.</p>
+<table><thead><tr><th>When</th><th>What to inspect or test</th><th>Primary measure</th><th>Guardrail</th></tr></thead><tbody>
+<tr><td>Order to delivery</td><td>Order confirmation, fulfillment delays, delivery problems and support contacts.</td><td>On-time delivery; issue rate</td><td>Do not send a replenishment prompt before the customer has received or used the product.</td></tr>
+<tr><td>Days 1–30</td><td>Product education, setup guidance, review request and first-use friction.</td><td>First-order experience; support and refund rate</td><td>Separate product categories and delivery cohorts.</td></tr>
+<tr><td>Days 31–60</td><td>Check whether customers are approaching their expected next-purchase window; test useful education or complementary products.</td><td>Time to second order; second-order rate</td><td>Use a holdout where feasible; do not assume message-attributed revenue is incremental.</td></tr>
+<tr><td>Days 61–90</td><td>Review mature customer cohorts, contribution and acquisition payback; test replenishment or win-back only where relevant.</td><td>90-day second-order rate; contribution per acquired customer</td><td>Only include customers with a complete 90-day observation window.</td></tr>
+</tbody></table>
+<h3>SQL Server: measure 30-, 60- and 90-day second-order rates</h3>
+<p>This query assumes <code>dbo.Orders(OrderID, CustomerID, OrderDate, OrderStatus)</code> and <code>dbo.Customers(CustomerID, AcquisitionChannel)</code>. It uses completed orders and counts each customer once. In this example, <code>OrderDate</code> is a date; adapt the cutoff logic if your warehouse stores timestamps or has a different valid-order definition.</p>
+<pre><code>DECLARE @AsOfDate date = '2026-11-29';
+
+WITH sequenced_orders AS (
+    SELECT
+        CustomerID,
+        OrderID,
+        CAST(OrderDate AS date) AS OrderDate,
+        ROW_NUMBER() OVER (
+            PARTITION BY CustomerID
+            ORDER BY OrderDate, OrderID
+        ) AS OrderNumber
+    FROM dbo.Orders
+    WHERE OrderStatus = 'Completed'
+      AND CustomerID IS NOT NULL
+),
+first_and_second_order AS (
+    SELECT
+        CustomerID,
+        MAX(CASE WHEN OrderNumber = 1 THEN OrderDate END) AS FirstOrderDate,
+        MAX(CASE WHEN OrderNumber = 2 THEN OrderDate END) AS SecondOrderDate
+    FROM sequenced_orders
+    WHERE OrderNumber IN (1, 2)
+    GROUP BY CustomerID
+),
+customer_windows AS (
+    SELECT
+        fs.CustomerID,
+        COALESCE(c.AcquisitionChannel, 'Unknown') AS AcquisitionChannel,
+        fs.FirstOrderDate,
+        fs.SecondOrderDate,
+        w.WindowDays
+    FROM first_and_second_order AS fs
+    LEFT JOIN dbo.Customers AS c
+      ON c.CustomerID = fs.CustomerID
+    CROSS JOIN (VALUES (30), (60), (90)) AS w(WindowDays)
+    -- Only customers whose full measurement window has elapsed.
+    WHERE DATEADD(day, w.WindowDays, fs.FirstOrderDate) &lt;= @AsOfDate
+)
+SELECT
+    AcquisitionChannel,
+    WindowDays,
+    COUNT(*) AS EligibleFirstTimeCustomers,
+    SUM(CASE
+        WHEN SecondOrderDate &lt; DATEADD(day, WindowDays + 1, FirstOrderDate)
+        THEN 1 ELSE 0
+    END) AS CustomersWithSecondOrder,
+    CAST(
+        100.0 * SUM(CASE
+            WHEN SecondOrderDate &lt; DATEADD(day, WindowDays + 1, FirstOrderDate)
+            THEN 1 ELSE 0
+        END) / NULLIF(COUNT(*), 0)
+        AS decimal(6,2)
+    ) AS SecondOrderRatePct
+FROM customer_windows
+GROUP BY AcquisitionChannel, WindowDays
+ORDER BY AcquisitionChannel, WindowDays;</code></pre>
+<div class="note"><strong>Interpretation:</strong> The denominator changes by window because only customers with a fully elapsed 30-, 60- or 90-day period are eligible for that measure. The query counts a second order by the end of each window, not activity in every intervening month. Validate whether cancelled, fully refunded or replacement orders should count as a repeat purchase for your business.</div>
+<h3>Turn each result into an experiment brief</h3>
+<ul><li><strong>Observation:</strong> name the cohort, channel and window where the rate differs.</li><li><strong>Hypothesis:</strong> state a plausible reason, such as product fit, delivery friction or offer mix.</li><li><strong>Intervention:</strong> change one meaningful element, such as education timing or product recommendation.</li><li><strong>Comparison:</strong> retain a randomized holdout when possible and check sample size before interpreting the result.</li><li><strong>Outcome:</strong> compare incremental repeat orders and contribution, not opens or attributed revenue alone.</li></ul>
+<p>That creates a repeatable operating loop: observe customer behavior, form a testable hypothesis, run a controlled intervention and review the commercial outcome. It is more useful than sending every first-time buyer the same sequence on fixed calendar days.</p>
+</section>
 </div>
 <div class="share"><a class="primary" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fnurmithu.github.io%2FNurMithu%2Finsights%2F90-day-retention-playbook%2F" target="_blank" rel="noopener">Share on LinkedIn ↗</a><a href="../">Explore more insights</a></div>
 <section class="cta"><div class="category" style="color:#9dd9e5">Put the insight to work</div><h2>Want to see where repeat revenue is leaking?</h2><p>We can map your customer data, define the right retention measures and identify the next analysis worth doing.</p><a class="primary" href="../../#consultation">Book a free 30-minute call ↗</a></section>
 <div class="related"><div class="category">Keep exploring</div><a href="../cohort-retention/">Your repeat-purchase rate is hiding the real retention story ↗</a><a href="../ltv-cac/">LTV:CAC is not a strategy: build a customer value view ↗</a><a href="../rfm-segmentation/">RFM segmentation: turn order history into useful groups ↗</a></div>
 </article>
-<aside class="toc"><strong>In this article</strong><a href="#market">Market benchmarks</a><a href="#measure">Five measures</a><a href="#days30">Days 0–30</a><a href="#days60">Days 31–60</a><a href="#days90">Days 61–90</a><a href="#agency">For agencies</a><a href="#checklist">Implementation checklist</a><a href="#sources">Sources</a></aside>
+<aside class="toc"><strong>In this article</strong><a href="#market">Market benchmarks</a><a href="#measure">Five measures</a><a href="#days30">Days 0–30</a><a href="#days60">Days 31–60</a><a href="#days90">Days 61–90</a><a href="#agency">For agencies</a><a href="#checklist">Implementation checklist</a><a href="#sources">Sources</a><a href="#operating-calendar">90-day operating calendar and SQL</a></aside>
 </main>
 <footer class="shell"><span>© 2026 Nur-A-Alam · Customer &amp; Growth Analytics</span><span><a href="../../">Portfolio</a> · <a href="../">Insights</a> · <a href="../../#consultation">Contact</a></span></footer>
 </body></html>
