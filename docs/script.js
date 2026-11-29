@@ -147,3 +147,67 @@
     addEventListener('resize',resize,{passive:true});resize();draw();
   }
 })();
+
+
+/* V3 — tilt, active navigation, counters and scroll-driven decision engine */
+(() => {
+  const cards=document.querySelectorAll('.tilt-card');
+  cards.forEach(card=>{
+    card.addEventListener('pointermove',e=>{
+      const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+      card.style.transform='perspective(1100px) rotateX('+(-y*3.5)+'deg) rotateY('+(x*4)+'deg) translateY(-3px)';
+    });
+    card.addEventListener('pointerleave',()=>card.style.transform='');
+  });
+
+  const sections=[...document.querySelectorAll('main section[id]')], nav=[...document.querySelectorAll('.nav-links a')];
+  const io=new IntersectionObserver(entries=>entries.forEach(e=>{
+    if(e.isIntersecting) nav.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id));
+  }),{rootMargin:'-40% 0px -45% 0px',threshold:0});
+  sections.forEach(s=>io.observe(s));
+
+  const engine=document.getElementById('engine');
+  if(engine){
+    const canvas=document.getElementById('engine-canvas'),ctx=canvas.getContext('2d');
+    const label=document.getElementById('engine-stage-label'),copy=document.getElementById('engine-stage-copy');
+    const ml=document.getElementById('engine-metric-label'),mv=document.getElementById('engine-metric-value'),bar=document.querySelector('.engine-progress span');
+    const stages=[
+      ['01 / FRAME','Start with the business decision, not the algorithm.','QUESTION','What should we predict?'],
+      ['02 / UNDERSTAND','Turn messy raw data into reliable signals without leaking the future.','DATA QUALITY','Leakage · Missingness · Bias'],
+      ['03 / MODEL','Build a baseline, then prove the improvement.','MODEL','Baseline → Challenger'],
+      ['04 / EVALUATE','Choose the metric and threshold that match the cost of being wrong.','METRIC','ROC AUC · Recall · Precision'],
+      ['05 / ACT','Deliver a result someone can actually use.','OUTCOME','Decision → Workflow']
+    ];
+    const particles=Array.from({length:90},()=>({x:Math.random(),y:Math.random(),vx:(Math.random()-.5)*.00035,vy:(Math.random()-.5)*.00035}));
+    let last=-1;
+    function resize(){const d=Math.min(devicePixelRatio||1,2),w=canvas.clientWidth,h=canvas.clientHeight;canvas.width=w*d;canvas.height=h*d;ctx.setTransform(d,0,0,d,0,0)}
+    function render(progress){
+      const w=canvas.clientWidth,h=canvas.clientHeight;ctx.clearRect(0,0,w,h);
+      const cx=w*.5,cy=h*.48;
+      const radius=Math.min(w,h)*(.14+.13*progress);
+      ctx.beginPath();ctx.arc(cx,cy,radius,0,Math.PI*2);ctx.strokeStyle='rgba(183,255,60,.22)';ctx.lineWidth=1;ctx.stroke();
+      for(let i=0;i<particles.length;i++){
+        const p=particles[i];p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>1)p.vx*=-1;if(p.y<0||p.y>1)p.vy*=-1;
+        const px=p.x*w,py=p.y*h,d=Math.hypot(px-cx,py-cy);
+        if(d<radius*2.3){
+          ctx.beginPath();ctx.arc(px,py,1.2+(1-progress)*.7,0,Math.PI*2);ctx.fillStyle='rgba(183,255,60,'+(.22+.35*(1-d/(radius*2.3)))+')';ctx.fill();
+        }
+      }
+      const nodes=5;
+      for(let i=0;i<nodes;i++){
+        const a=(i/nodes)*Math.PI*2+progress*1.4,rx=radius*1.35,ry=radius*.58;
+        const x=cx+Math.cos(a)*rx,y=cy+Math.sin(a)*ry;
+        ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(x,y);ctx.strokeStyle='rgba(124,92,255,.18)';ctx.stroke();
+        ctx.beginPath();ctx.arc(x,y,4,0,Math.PI*2);ctx.fillStyle='#b7ff3c';ctx.fill();
+      }
+    }
+    function update(){
+      const r=engine.getBoundingClientRect(), total=engine.offsetHeight-innerHeight;
+      const p=Math.max(0,Math.min(1,-r.top/total)), raw=p*5, idx=Math.min(4,Math.floor(raw)), local=raw-idx;
+      const s=stages[idx];
+      if(idx!==last){label.textContent=s[0];copy.style.opacity='0';mv.style.opacity='0';setTimeout(()=>{copy.textContent=s[1];ml.textContent=s[2];mv.textContent=s[3];copy.style.opacity='1';mv.style.opacity='1'},120);last=idx}
+      bar.style.width=((p)*100)+'%';render(p);
+    }
+    resize();update();addEventListener('resize',()=>{resize();update()},{passive:true});addEventListener('scroll',update,{passive:true});
+  }
+})();
