@@ -384,11 +384,39 @@
     <div class="case-backdrop" data-close-case></div>
     <div class="case-dialog" role="dialog" aria-modal="true" aria-labelledby="case-title">
       <button class="case-close" data-close-case aria-label="Close case study">×</button>
-      <div class="case-dialog-kicker">INTERACTIVE CASE STUDY</div>
-      <h2 id="case-title"></h2>
-      <p id="case-summary"></p>
+      <div class="case-hero">
+        <div class="case-hero-copy">
+          <div class="case-dialog-kicker">INTERACTIVE CASE STUDY / <span id="case-no">01</span></div>
+          <h2 id="case-title"></h2>
+          <p id="case-summary"></p>
+          <div class="case-hero-meta"><span id="case-stack">PYTHON · ML</span><span id="case-focus">DECISION SYSTEM</span></div>
+        </div>
+        <div class="case-visual">
+          <canvas id="case-canvas" aria-hidden="true"></canvas>
+          <div class="case-visual-core"><span id="case-visual-label">SIGNAL</span><strong id="case-visual-value">0.789</strong><small id="case-visual-sub">model score</small></div>
+          <div class="case-visual-scan"></div>
+        </div>
+      </div>
       <div class="case-metrics" id="case-metrics"></div>
+      <div class="case-story">
+        <div class="case-story-nav">
+          <button class="case-story-tab active" data-story="problem">01 / PROBLEM</button>
+          <button class="case-story-tab" data-story="method">02 / METHOD</button>
+          <button class="case-story-tab" data-story="evidence">03 / EVIDENCE</button>
+          <button class="case-story-tab" data-story="decision">04 / DECISION</button>
+        </div>
+        <div class="case-story-panel">
+          <div class="case-story-kicker" id="case-story-kicker">BUSINESS PROBLEM</div>
+          <h3 id="case-story-title">Start with the decision.</h3>
+          <p id="case-story-copy"></p>
+          <div class="case-story-points" id="case-story-points"></div>
+        </div>
+      </div>
       <div class="case-flow" id="case-flow"></div>
+      <div class="case-next">
+        <span>NEXT OPPORTUNITY</span>
+        <strong id="case-next"></strong>
+      </div>
       <a class="case-repo" id="case-repo" href="#" target="_blank" rel="noreferrer">Open repository ↗</a>
     </div>
   </div>
