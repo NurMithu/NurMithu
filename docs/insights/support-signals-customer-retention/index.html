@@ -19,17 +19,25 @@ WITH valid_tickets AS (
       AND created_at &lt; @EndDate
       AND customer_id IS NOT NULL
 ),
-customer_signals AS (
-    SELECT customer_id,
-           MIN(created_at) AS first_ticket_at,
-           COUNT(*) AS ticket_count,
-           COUNT(DISTINCT issue_category) AS issue_categories,
-           MAX(unresolved) AS has_unresolved_ticket,
-           AVG(CASE WHEN resolved_at IS NOT NULL
-                    THEN DATEDIFF(hour, created_at, resolved_at) * 1.0
-               END) AS avg_resolution_hours
+first_ticket AS (
+    SELECT customer_id, MIN(created_at) AS first_ticket_at
     FROM valid_tickets
     GROUP BY customer_id
+),
+customer_signals AS (
+    SELECT f.customer_id, f.first_ticket_at,
+           COUNT(t.ticket_id) AS ticket_count,
+           COUNT(DISTINCT t.issue_category) AS issue_categories,
+           MAX(t.unresolved) AS has_unresolved_ticket,
+           AVG(CASE WHEN t.resolved_at IS NOT NULL
+                    THEN DATEDIFF(hour, t.created_at, t.resolved_at) * 1.0
+               END) AS avg_resolution_hours
+    FROM first_ticket f
+    JOIN valid_tickets t
+      ON t.customer_id=f.customer_id
+     AND t.created_at &gt;= f.first_ticket_at
+     AND t.created_at &lt; DATEADD(day,90,f.first_ticket_at)
+    GROUP BY f.customer_id,f.first_ticket_at
 ),
 eligible AS (
     SELECT *
@@ -58,7 +66,7 @@ SELECT CASE WHEN has_unresolved_ticket=1
 FROM outcomes
 GROUP BY CASE WHEN has_unresolved_ticket=1
               THEN 'At least one unresolved ticket'
-              ELSE 'No unresolved tickets' END;</code></pre><p>This is a directional comparison, not a causal estimate. The example uses the first observed ticket as the index event and a 90-day outcome window. If you have multiple tickets per customer, consider a separate ticket-level analysis and account for repeated observations.</p>
+              ELSE 'No unresolved tickets' END;</code></pre><p>This is a directional comparison, not a causal estimate. The example uses the first observed ticket as the index event and counts support activity only during the following 90 days, matching the repeat-purchase outcome window. For a ticket-level analysis, account for repeated observations from the same customer.</p>
 <h2 id="diagnose">4. Find the issues behind the pattern</h2><ul><li>Break results down by issue category, product, fulfillment method and delivery region.</li><li>Separate pre-sale questions from post-purchase problems.</li><li>Review repeat contacts about the same order separately from unrelated new issues.</li><li>Compare resolution time distributions, not only averages.</li><li>Check whether high-value or high-frequency customers receive different support treatment.</li></ul>
 <h2 id="intervene">5. Build a practical service recovery loop</h2><p>Prioritize repeatable problems that are both frequent and actionable: inaccurate product descriptions, delivery delays, damaged goods, refund confusion or recurring setup questions. Assign an operational owner, define a resolution target and monitor the relevant ticket and customer outcomes.</p><p>For a retention intervention, define the eligible customer group before outreach. A controlled service-recovery test can help determine whether proactive contact improves customer outcomes beyond what would have happened anyway.</p>
 <h2 id="checklist">Implementation checklist</h2><ul><li>Match support and order records using a stable customer identifier.</li><li>Document ticket status, duplicate and resolution-time rules.</li><li>Use a consistent post-ticket observation window.</li><li>Compare similar products, order values and customer tenure where possible.</li><li>Report association as association, not proof of churn causation.</li><li>Turn recurring issue categories into operational improvement owners.</li></ul><p>Further reading: <a href="https://www.shopify.com/enterprise/blog/ecommerce-customer-retention" target="_blank" rel="noopener">Shopify on proactive customer support and retention</a> and <a href="https://www.shopify.com/blog/customer-attrition" target="_blank" rel="noopener">Shopify on early warning signs of customer attrition</a>.</p><div class="share"><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fnurmithu.github.io%2FNurMithu%2Finsights%2Fsupport-signals-customer-retention%2F" target="_blank" rel="noopener">Share on LinkedIn ↗</a><a href="../">Explore more insights</a></div><section class="cta"><div class="kicker">Turn analysis into action</div><h2>Need a clearer view of customer growth?</h2><p>Let's discuss the business question, the data available and a practical way to measure what matters.</p><a href="../../#consultation">Book a free 30-minute call ↗</a></section></div></article><aside class="toc"><b>In this guide</b><a href="#metrics">1. Start with operationally meaningful signals</a><a href="#schema">2. Define the support and order data</a><a href="#sql">3. Compare post-ticket purchase behavior in SQL Server</a><a href="#diagnose">4. Find the issues behind the pattern</a><a href="#intervene">5. Build a practical service recovery loop</a><a href="#checklist">Implementation checklist</a></aside></main><footer class="shell"><span>© 2026 Nur-A-Alam · Customer &amp; Growth Analytics</span><span><a href="../../">Portfolio</a> · <a href="../">Insights</a></span></footer></body></html>
