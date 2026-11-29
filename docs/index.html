@@ -2220,6 +2220,65 @@ html body{
   .decision-loop-track>i{animation:none!important}
 }
 </style>
+<style>
+/* ANALYTICS ENGINE SYNTAX */
+.syntax-strip{
+  margin-top:10px;
+  padding:9px 12px 10px;
+  border:1px solid rgba(23,49,54,.08);
+  border-radius:10px;
+  background:rgba(248,249,247,.72);
+}
+.syntax-strip-head{
+  display:flex;
+  justify-content:space-between;
+  color:#899294;
+  font:7.5px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;
+  letter-spacing:.09em;
+  margin-bottom:7px;
+}
+.syntax-strip-head span:first-child{color:var(--a1);font-weight:700}
+.syntax-grid{
+  display:grid;
+  grid-template-columns:1.25fr .75fr;
+  gap:7px;
+}
+.syntax-card{
+  min-width:0;
+  padding:7px 8px;
+  border:1px solid rgba(23,49,54,.07);
+  border-radius:7px;
+  background:rgba(255,255,255,.72);
+}
+.syntax-card small{
+  display:block;
+  color:#9b753f;
+  font:7px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;
+  letter-spacing:.06em;
+  margin-bottom:5px;
+}
+.syntax-card code{
+  display:block;
+  color:#526063;
+  font:8px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace;
+  white-space:pre-wrap;
+}
+.sql-key{color:var(--a1);font-weight:700}
+.py-fn{color:#9b753f;font-weight:700}
+.syntax-caption{
+  margin-top:7px;
+  text-align:right;
+  color:#899294;
+  font-size:7.5px;
+  letter-spacing:.03em;
+}
+@media(max-width:600px){
+  .syntax-grid{grid-template-columns:1fr}
+  .syntax-strip{padding:8px 9px}
+  .syntax-card code{font-size:7.5px}
+  .syntax-caption{text-align:left;font-size:7px}
+}
+</style>
 </head>
 <body translate="no" class="notranslate">
 <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c5cff"/><stop offset="1" stop-color="#22d3ee"/></linearGradient><linearGradient id="benchmarkRainbow" gradientUnits="userSpaceOnUse" x1="5" y1="5" x2="95" y2="95"><stop offset="0" stop-color="#f05c79"/><stop offset=".17" stop-color="#f5a34d"/><stop offset=".34" stop-color="#e9cb4c"/><stop offset=".5" stop-color="#43b982"/><stop offset=".67" stop-color="#29b9ca"/><stop offset=".83" stop-color="#527cf0"/><stop offset="1" stop-color="#9562dc"/></linearGradient></defs></svg>
@@ -2280,6 +2339,26 @@ html body{
         <div class="decision-loop-foot">
           <span>DATA</span><b>→</b><span>SIGNAL</span><b>→</b><span>PREDICTION</span><b>→</b><span>ACTION</span><b>→</b><span>VALUE</span>
         </div>
+      </div>
+      <div class="syntax-strip" aria-label="Analytics syntax preview">
+        <div class="syntax-strip-head">
+          <span>ANALYTICS ENGINE</span>
+          <span>PYTHON · SQL · ML</span>
+        </div>
+        <div class="syntax-grid">
+          <div class="syntax-card">
+            <small>SQL / CUSTOMER SIGNAL</small>
+            <code><span class="sql-key">SELECT</span> customer_id, <span class="sql-key">COUNT</span>(order_id) <span class="sql-key">AS</span> orders
+<span class="sql-key">FROM</span> orders
+<span class="sql-key">GROUP BY</span> customer_id;</code>
+          </div>
+          <div class="syntax-card">
+            <small>PYTHON / MODEL SIGNAL</small>
+            <code><span class="py-fn">model.predict</span>(X)
+→ churn_risk, predicted_ltv</code>
+          </div>
+        </div>
+        <div class="syntax-caption">Query the behavior. Model the signal. Act on the customer.</div>
       </div>
     </div>
   </div>
