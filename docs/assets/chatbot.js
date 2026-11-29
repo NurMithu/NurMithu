@@ -62,18 +62,75 @@
     errorBox.textContent = "";
   }
 
+
+  function showLeadForm() {
+    if (messagesEl.querySelector(".growth-chat-lead-card")) return;
+    const card = document.createElement("div");
+    card.className = "growth-chat-lead-card";
+    card.innerHTML = '<div class="growth-chat-lead-intro"><strong>Tell me about your project</strong><span>Share a few details and I will send your inquiry directly to Nur.</span></div>' +
+      '<form class="growth-chat-lead-form">' +
+      '<label>Your name<input name="name" type="text" maxlength="100" autocomplete="name" required placeholder="Full name"></label>' +
+      '<label>Business email<input name="email" type="email" maxlength="254" autocomplete="email" required placeholder="you@company.com"></label>' +
+      '<label>Company <span class="growth-chat-optional">(optional)</span><input name="company" type="text" maxlength="120" autocomplete="organization" placeholder="Company name"></label>' +
+      '<label>What would you like help with?<textarea name="requirements" rows="4" maxlength="3000" required placeholder="Describe your business challenge, goals, and what you need help with..."></textarea></label>' +
+      '<div class="growth-chat-honeypot" aria-hidden="true"><label>Leave this field empty<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>' +
+      '<label class="growth-chat-consent"><input name="consent" type="checkbox" required><span>I agree to share these details so Nur can respond to my project inquiry.</span></label>' +
+      '<button class="growth-chat-lead-submit" type="submit">Send project inquiry</button>' +
+      '<p class="growth-chat-lead-privacy">Your details will only be used to respond to this inquiry.</p>' +
+      '</form>';
+    messagesEl.appendChild(card);
+    messagesEl.scrollTop = messagesEl.scrollHeight;
+
+    const leadForm = card.querySelector("form");
+    const submit = card.querySelector(".growth-chat-lead-submit");
+    leadForm.addEventListener("submit", async event => {
+      event.preventDefault();
+      if (submit.disabled) return;
+      const values = new FormData(leadForm);
+      const payload = {
+        action: "lead",
+        name: String(values.get("name") || "").trim(),
+        email: String(values.get("email") || "").trim(),
+        company: String(values.get("company") || "").trim(),
+        requirements: String(values.get("requirements") || "").trim(),
+        website: String(values.get("website") || ""),
+        consent: values.get("consent") === "on"
+      };
+      submit.disabled = true;
+      submit.textContent = "Sending...";
+      hideError();
+      try {
+        const response = await fetch(CHATBOT_API, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(data.error || "Your inquiry couldn't be sent. Please try again.");
+        card.remove();
+        addMessage("assistant", "Thank you for sharing your project details. Your inquiry has been sent successfully. Nur will review it and follow up using the email address you provided.");
+      } catch (error) {
+        showError(error.message || "We couldn't send your inquiry. Please try again.");
+        submit.disabled = false;
+        submit.textContent = "Send project inquiry";
+      }
+    });
+  }
+
   function addSuggestions() {
     const wrap = document.createElement("div");
     wrap.className = "growth-chat-suggestions";
     [
       "How can you improve customer retention?",
       "What does your CLV analysis include?",
-      "Show me your machine learning projects"
+      "Show me your machine learning projects",
+      "Discuss a project"
     ].forEach(label => {
       const button = document.createElement("button");
       button.type = "button";
       button.textContent = label;
       button.addEventListener("click", () => {
+        if (label === "Discuss a project") { showLeadForm(); return; }
         input.value = label;
         form.requestSubmit();
       });
