@@ -11,7 +11,7 @@
   launcher.type = "button";
   launcher.setAttribute("aria-label", "Open Growth Analytics Assistant");
   launcher.setAttribute("aria-expanded", "false");
-  launcher.innerHTML = '<span class="growth-chat-launcher-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-6.5A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8 11h8M8 14h5"/></svg></span><span>Ask an analytics question</span>';
+  launcher.innerHTML = '<span class="growth-chat-launcher-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-6.5A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8 11h8M8 14h5"/></svg></span><span>Let's grow your business with data.</span>';
 
   const panel = document.createElement("section");
   panel.id = "growth-chat-panel";
@@ -86,7 +86,7 @@
     panel.classList.add("is-open");
     launcher.setAttribute("aria-expanded", "true");
     if (!messagesEl.childElementCount) {
-      addMessage("assistant", "Hello! I'm the Growth Analytics Assistant. I can help you explore customer retention, lifetime value, churn prediction, marketing analytics and the projects on this website.");
+      addMessage("assistant", "Let's grow your business with data. Looking to improve customer retention, increase customer lifetime value, or make smarter marketing decisions? Tell me what you're working on. I'd be happy to help.");
       addSuggestions();
       if (!configured) {
         showError("The chat interface is installed. The AI service will become available after the website owner connects the free Cloudflare Worker.");
