@@ -1999,6 +1999,21 @@ nav.top a{
   .retention-insights{display:block;padding:20px 18px;border-radius:16px}
   .retention-insights article{padding:13px 0}
 }
+/* Cohesive project preview panels */
+.project-preview{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(180px,.8fr);gap:18px;align-items:center;margin:20px 0;padding:16px 18px;border:1px solid rgba(23,49,54,.12);border-radius:17px;background:linear-gradient(120deg,#f8f7f2,#f0f5f2);overflow:hidden}
+.preview-canvas{min-width:0;padding:13px 15px;border:1px solid #e5ebe6;border-radius:12px;background:#fff}
+.preview-top{display:flex;justify-content:space-between;gap:10px;color:#82908b;font:8px ui-monospace,Menlo,monospace;letter-spacing:.1em}
+.preview-top b{color:#176b68;font-weight:700}
+.preview-bars{display:flex;align-items:end;gap:8px;height:70px;margin-top:13px;padding:0 5px;border-bottom:1px solid #e8eeea;background:repeating-linear-gradient(to bottom,transparent 0 22px,#edf1ed 23px 24px)}
+.preview-bars i{display:block;flex:1;min-width:7px;border-radius:4px 4px 0 0;background:linear-gradient(180deg,#4b9185,#176b68);height:var(--h)}
+.preview-bars i:nth-child(3n){background:linear-gradient(180deg,#dfc18e,#c39148)}
+.preview-foot{display:flex;justify-content:space-between;gap:8px;margin-top:8px;color:#899692;font:8px ui-monospace,Menlo,monospace}
+.preview-side{border-left:1px solid rgba(23,49,54,.13);padding-left:17px}
+.preview-kicker{display:block;margin-bottom:7px;color:#9a8057;font:700 8px ui-monospace,Menlo,monospace;letter-spacing:.13em}
+.preview-side strong{display:block;color:#173136;font-size:14px;line-height:1.3}
+.preview-side p{margin:6px 0 0;color:#68777a;font-size:10px;line-height:1.55}
+@media(max-width:620px){.project-preview{grid-template-columns:1fr;gap:12px;padding:13px}.preview-side{border-left:0;border-top:1px solid rgba(23,49,54,.13);padding:11px 0 0}}
+
 </style>
 <link rel="stylesheet" href="assets/chatbot.css">
 <style>
@@ -3393,11 +3408,3447 @@ var all=["Python","SQL","pandas","scikit-learn","XGBoost","statsmodels","PyTorch
 $("mq").innerHTML=all.concat(all).map(function(x){return "<span>"+x+"</span>"}).join("");
 // KPIs
 $("kp").innerHTML=[["Forecasting","R² 0.926","~40% lower RMSPE vs linear baseline"],["Fraud","85% Precision @ 85% Recall","Fraud prevalence <1%"],["NLP","+39%","macro F1 over rule-based baseline"],["Churn","AUC 0.789","threshold tuned for retention"]].map(function(k){return '<div class="t"><small>'+k[0]+'</small><div class="cu">'+k[1]+'</div><span>'+k[2]+'</span></div>'}).join("");
+function projectPreview(d){
+ var config={
+ churn:{label:"CUSTOMER VALUE MATRIX",badge:"RISK × VALUE",bars:[48,82,65,94,55,76,38],title:"Find the customers worth retaining.",copy:"Connect churn risk with customer value to focus retention effort.",left:"LOW → HIGH RISK",right:"CUSTOMER VALUE"},
+ forecast:{label:"RETAIL DEMAND FORECAST",badge:"TIME SERIES",bars:[35,49,42,68,58,79,67,91],title:"Plan with a time-aware forecast.",copy:"Compare modelled demand with observed sales and promotion patterns.",left:"OBSERVED",right:"FORECAST HORIZON"},
+ fraud:{label:"FRAUD ALERT REVIEW",badge:"THRESHOLD TRADE-OFF",bars:[88,70,82,48,65,37,54,27],title:"Balance fraud capture and false alarms.",copy:"Evaluate alert thresholds against missed cases and unnecessary review.",left:"DETECTION",right:"ALERT QUALITY"},
+ sentiment:{label:"CUSTOMER VOICE ANALYSIS",badge:"FEEDBACK THEMES",bars:[91,73,61,45,82,54,34],title:"Turn customer feedback into themes.",copy:"Structure unstructured feedback and identify the drivers of negative sentiment.",left:"THEME FREQUENCY",right:"MODEL QUALITY"}
+ };
+ var c=config[d.id];if(!c)return "";
+ return '<div class="project-preview"><div class="preview-canvas"><div class="preview-top"><span>'+c.label+'</span><b>'+c.badge+'</b></div><div class="preview-bars">'+c.bars.map(function(v){return '<i style="--h:'+v+'%"></i>'}).join("")+'</div><div class="preview-foot"><span>'+c.left+'</span><span>'+c.right+'</span></div></div><div class="preview-side"><span class="preview-kicker">PROJECT SNAPSHOT</span><strong>'+c.title+'</strong><p>'+c.copy+'</p></div></div>';
+}
+
 // cases
 D.sort(function(a,b){var order={churn:0,forecast:1,sentiment:2,fraud:3};return (order[a.id]??99)-(order[b.id]??99)});
 D.forEach(function(d){
  var s=document.createElement("article");s.className="glass case rv";s.id="case-"+d.id;s.dataset.n=d.num;
- s.innerHTML='<div class="ch"><div class="ring" data-v="'+d.score+'">'+ringHTML()+'<b class="cu">'+d.score+'</b></div><div><div class="tag">'+d.type+'</div><h3>'+d.name+'</h3><small style="color:var(--mute)">'+d.metric+'</small></div></div>'+
+ <!DOCTYPE html>
+<html lang="en-US" data-theme="light" translate="no" class="notranslate">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E-commerce Customer Analytics | LTV, Retention & Churn | Nur A Alam</title>
+<meta name="description" content="Customer analytics for e-commerce brands and growth agencies. Improve LTV, retention, churn and marketing decisions with Python, SQL and machine learning.">
+<meta name="author" content="Nur A Alam">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="google" content="notranslate">
+<meta name="googlebot" content="notranslate">
+<meta name="language" content="English">
+<meta http-equiv="Content-Language" content="en-US">
+<meta http-equiv="X-Content-Language" content="en-US">
+<link rel="canonical" href="https://nurmithu.github.io/NurMithu/">
+<meta name="theme-color" content="#f5f6fb">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="Nur A Alam | Customer & Growth Analytics">
+<meta property="og:title" content="E-commerce Customer Analytics | LTV, Retention & Churn">
+<meta property="og:description" content="Customer analytics for e-commerce brands and growth agencies. Make better decisions about lifetime value, retention, churn and marketing performance.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nurmithu.github.io/NurMithu/">
+<meta property="og:image" content="https://nurmithu.github.io/NurMithu/assets/customer-growth-visual.svg">
+<meta property="og:image:alt" content="Customer analytics journey from acquisition through retention, value and growth">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="E-commerce Customer Analytics | LTV, Retention & Churn">
+<meta name="twitter:description" content="Customer analytics for e-commerce brands and growth agencies.">
+<meta name="twitter:image" content="https://nurmithu.github.io/NurMithu/assets/customer-growth-visual.svg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://nurmithu.github.io/NurMithu/#person","name":"Nur A Alam","url":"https://nurmithu.github.io/NurMithu/","jobTitle":"Freelance Data Scientist | Customer & Growth Analytics","description":"Data scientist specializing in customer lifetime value, retention, churn prediction, cohort analysis and marketing analytics for e-commerce businesses and growth agencies.","image":"https://avatars.githubusercontent.com/u/140330782?v=4&s=400","sameAs":["https://github.com/NurMithu"],"knowsAbout":["E-commerce analytics","Customer lifetime value","Customer retention analysis","Customer churn prediction","Cohort analysis","RFM segmentation","Marketing analytics","Python","SQL","Machine learning","Statistical analysis"]},{"@type":"WebSite","@id":"https://nurmithu.github.io/NurMithu/#website","url":"https://nurmithu.github.io/NurMithu/","name":"Nur A Alam | Customer & Growth Analytics","description":"Customer analytics, retention, lifetime value and marketing analytics for e-commerce brands and growth agencies.","publisher":{"@id":"https://nurmithu.github.io/NurMithu/#person"},"inLanguage":"en-US"}]}
+</script>
+<style>
+:root{--bg:#f5f6fb;--ink:#0d1220;--mute:#586078;--glass:rgba(255,255,255,.75);--bd:rgba(20,30,70,.12);--a1:#5b3df5;--a2:#0891b2;--a3:#b7791f;--good:#15803d;--nav:rgba(245,246,251,.75)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(60vw 50vh at 10% -5%,color-mix(in srgb,var(--a1) 38%,transparent),transparent),radial-gradient(50vw 45vh at 95% 10%,color-mix(in srgb,var(--a2) 28%,transparent),transparent),radial-gradient(45vw 40vh at 60% 105%,color-mix(in srgb,var(--a3) 16%,transparent),transparent)}
+body:after{content:"";position:fixed;inset:0;z-index:-1;background-image:linear-gradient(var(--bd) 1px,transparent 1px),linear-gradient(90deg,var(--bd) 1px,transparent 1px);background-size:56px 56px;opacity:.35;mask-image:radial-gradient(70% 60% at 50% 20%,#000,transparent)}
+.w{max-width:1080px;margin:0 auto;padding:0 20px}
+a{color:var(--a2)}button{font:inherit;color:inherit;cursor:pointer}
+nav.top{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:var(--nav);border-bottom:1px solid var(--bd)}
+nav.top .w{display:flex;justify-content:space-between;align-items:center;height:60px}
+.logo{font-weight:800;letter-spacing:-.02em}.logo i{font-style:normal;background:linear-gradient(90deg,var(--a2),var(--a1));-webkit-background-clip:text;background-clip:text;color:transparent}
+nav.top a{color:var(--mute);text-decoration:none;font-size:14px;margin-left:18px}nav.top a:hover{color:var(--ink)}
+.chip{background:var(--glass);border:1px solid var(--bd);border-radius:99px;padding:6px 14px;font-size:14px}
+.chip[aria-pressed="true"]{background:linear-gradient(90deg,var(--a1),var(--a2));border-color:transparent;color:#fff}
+.hero{position:relative;display:grid;grid-template-columns:1.25fr .85fr;gap:30px;align-items:center;padding:70px 0 40px;min-height:78vh}
+#net{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.7}
+.tag{font:12px ui-monospace,Menlo,monospace;color:var(--a3);letter-spacing:.12em;text-transform:uppercase;display:flex;gap:8px;align-items:center}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--good);box-shadow:0 0 0 0 var(--good);animation:pl 2s infinite}
+@keyframes pl{70%{box-shadow:0 0 0 10px transparent}}
+h1{font-size:clamp(36px,6.4vw,68px);line-height:1.04;margin:14px 0 16px;letter-spacing:-.035em;font-weight:800}
+.g{background:linear-gradient(100deg,var(--a2),var(--a1),var(--a3),var(--a2));background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 8s linear infinite}
+@keyframes sh{to{background-position:-250% 0}}
+.lead{color:var(--mute);font-size:18px;max-width:560px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn{display:inline-block;background:linear-gradient(100deg,var(--a1),var(--a2));color:#fff;text-decoration:none;padding:12px 20px;border-radius:12px;font-weight:700;font-size:15px;box-shadow:0 10px 30px -10px var(--a1);transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.o{background:var(--glass);color:var(--ink);border:1px solid var(--bd);box-shadow:none}
+.glass{background:var(--glass);border:1px solid var(--bd);border-radius:20px;backdrop-filter:blur(12px)}
+.live{padding:22px;text-align:center}
+.live small,.t small,.meta small{display:block;color:var(--mute);font:11px ui-monospace,Menlo,monospace;text-transform:uppercase;letter-spacing:.06em}
+.ring{position:relative;width:170px;height:170px;margin:10px auto}
+.ring svg{transform:rotate(-90deg);width:100%;height:100%}
+.ring circle{fill:none;stroke-width:9;stroke-linecap:round}.benchmark-ring circle{stroke-width:3.8}
+.ring .bg{stroke:var(--bd)}.ring .fg{stroke:url(#gr);stroke-dasharray:276.5;stroke-dashoffset:276.5;transition:stroke-dashoffset 1.4s cubic-bezier(.2,.8,.2,1)}.benchmark-ring .fg{stroke:url(#benchmarkRainbow);stroke-width:3.8;animation:benchmark-spectrum 8s linear infinite;filter:drop-shadow(0 1px 1px color-mix(in srgb,var(--a2) 12%,transparent))}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:34px;font-weight:800;letter-spacing:-.02em}.benchmark-ring{isolation:isolate}.benchmark-ring .shot-scene{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:2;transform:none!important}.shot-trail{fill:none;stroke:color-mix(in srgb,var(--a2) 22%,transparent);stroke-width:.65;stroke-dasharray:1.5 3.2}.shot-scene .bow{fill:none;stroke:#FF3621;stroke-width:1.05;stroke-linecap:round;opacity:.92}.bow-string{fill:none;stroke:color-mix(in srgb,#7868e8 55%,transparent);stroke-width:.65}.moving-arrow{fill:none;stroke:#0B2026;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round;animation:benchmark-shot 3.6s cubic-bezier(.2,.7,.25,1) infinite;transform-box:view-box;transform-origin:0 0}.moving-arrow path:last-child{fill:#168d9d;stroke:none}.bullseye{fill:none;stroke:#CC850A;stroke-width:1.05;transform-origin:82px 70px;animation:benchmark-hit 3.6s ease-out infinite}.bullseye .target-core{fill:#c49a55;stroke:none}.impact-flash{fill:none;stroke:#c49a55;stroke-width:.9;stroke-linecap:round;opacity:0;transform-origin:82px 70px;animation:benchmark-flash 3.6s ease-out infinite}@keyframes benchmark-spectrum{to{filter:hue-rotate(360deg) drop-shadow(0 1px 1px color-mix(in srgb,var(--a2) 12%,transparent))}}@keyframes benchmark-shot{0%,10%{transform:translate(0,0);opacity:0}16%{opacity:1}65%{transform:translate(47px,-3px);opacity:1}90%{transform:translate(47px,-3px);opacity:1}100%{transform:translate(47px,-3px);opacity:0}}@keyframes benchmark-hit{0%,63%{opacity:.5;transform:scale(.85)}69%{opacity:1;transform:scale(1.16)}78%,100%{opacity:.9;transform:scale(1)}}@keyframes benchmark-flash{0%,64%,100%{opacity:0;transform:scale(.5)}69%{opacity:.85;transform:scale(1.35)}78%{opacity:0;transform:scale(1.8)}}@media(prefers-reduced-motion:reduce){.moving-arrow,.bullseye,.impact-flash{animation:none!important}.moving-arrow{transform:translate(47px,-3px);opacity:1}.bullseye{opacity:1;transform:scale(1)}.impact-flash{opacity:0}}
+.live h4{margin:4px 0 2px;font-size:17px}.live span{color:var(--mute);font-size:13px}
+.dots{display:flex;gap:6px;justify-content:center;margin-top:14px}.dots i{width:22px;height:4px;border-radius:4px;background:var(--bd);transition:.3s}.dots i.on{background:var(--a2);width:34px}
+.mq{overflow:hidden;border-block:1px solid var(--bd);margin:34px 0;background:linear-gradient(90deg,rgba(255,255,255,.42),rgba(255,255,255,.72),rgba(255,255,255,.42));mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.mq div{display:flex;align-items:center;gap:16px;width:max-content;padding:18px 0;animation:mq 34s linear infinite;font:700 17px ui-monospace,Menlo,monospace}
+.mq div span{display:inline-flex;align-items:center;gap:10px;padding:10px 17px;border:1px solid currentColor;border-radius:999px;background:rgba(255,255,255,.76);box-shadow:0 5px 18px rgba(13,18,32,.045);letter-spacing:-.025em}
+.mq div span:before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.85}
+.mq div span:nth-child(13n+1){color:#3776AB;background:#edf5fc}
+.mq div span:nth-child(13n+2){color:#087E8B;background:#e8f7f8}
+.mq div span:nth-child(13n+3){color:#B56A16;background:#fff5e8}
+.mq div span:nth-child(13n+4){color:#D85B45;background:#fff0ec}
+.mq div span:nth-child(13n+5){color:#7256C8;background:#f2efff}
+.mq div span:nth-child(13n+6){color:#267A55;background:#eaf6ef}
+.mq div span:nth-child(13n+7){color:#C05A91;background:#fff0f7}
+.mq div span:nth-child(13n+8){color:#2475A8;background:#edf6fc}
+.mq div span:nth-child(13n+9){color:#53627B;background:#eef1f6}
+.mq div span:nth-child(13n+10){color:#B7791F;background:#fff7e8}
+.mq div span:nth-child(13n+11){color:#6D65B5;background:#f1f0ff}
+.mq div span:nth-child(13n+12){color:#287A50;background:#edf7ef}
+.mq div span:nth-child(13n+13){color:#A34C75;background:#fff0f5}
+@media(max-width:600px){.mq div{font-size:15px;gap:11px;padding:15px 0}.mq div span{padding:9px 13px}}
+@keyframes mq{to{transform:translateX(-50%)}}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.t{padding:16px 18px;background:var(--glass);border:1px solid var(--bd);border-radius:16px;transition:transform .25s,border-color .25s}
+.t:hover{transform:translateY(-4px);border-color:var(--a2)}
+.t div{font-size:30px;font-weight:800;margin-top:2px;letter-spacing:-.02em}.t span{color:var(--mute);font-size:13px}
+h2{font-size:clamp(28px,4vw,40px);margin:84px 0 8px;letter-spacing:-.03em}
+.sub{color:var(--mute);margin:0 0 22px;max-width:640px}
+.case{position:relative;padding:28px;margin:26px 0;scroll-margin-top:80px;overflow:hidden}
+.case:before{content:attr(data-n);position:absolute;right:18px;top:-14px;font-size:130px;font-weight:900;color:transparent;-webkit-text-stroke:1px var(--bd);line-height:1}
+.case:after{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(var(--a1),var(--a2))}
+.ch{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.ch .ring{width:120px;height:120px;margin:0}.ch .ring b{font-size:24px}
+.case h3{font-size:28px;margin:4px 0;letter-spacing:-.02em}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:18px 0;padding:14px 0;border-block:1px solid var(--bd)}
+.pill{display:inline-block;border:1px solid var(--bd);background:var(--glass);border-radius:8px;padding:1px 9px;font-size:12px;margin:2px 4px 2px 0}
+.lbl{font:12px ui-monospace,Menlo,monospace;color:var(--a3);text-transform:uppercase;letter-spacing:.1em;margin:22px 0 6px}
+.case p{margin:0;color:var(--mute)}
+ol.st{list-style:none;margin:8px 0 0;padding:0 0 0 18px;border-left:2px solid var(--bd);counter-reset:s}
+ol.st li{counter-increment:s;position:relative;padding:4px 0 14px 22px;font-size:15px}
+ol.st li:before{content:counter(s);position:absolute;left:-31px;top:2px;width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,var(--a2),var(--a1));color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.tw{overflow-x:auto;border-radius:18px}
+table{border-collapse:collapse;width:100%;min-width:760px}
+th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--bd);font-size:15px}
+th{color:var(--mute);font:12px ui-monospace,Menlo,monospace;text-transform:uppercase;letter-spacing:.06em}
+th button{background:none;border:0;padding:0;font:inherit;text-transform:inherit;color:inherit}
+tr:last-child td{border:0}tbody tr:hover td{background:var(--glass)}
+.rank{font-weight:800;color:var(--a3)}.up{color:var(--good);font-weight:700}.na{color:var(--mute)}
+.sb{display:flex;align-items:center;gap:10px}.sb i{display:block;height:6px;border-radius:6px;background:linear-gradient(90deg,var(--a1),var(--a2))}
+.cmp{padding:24px}
+.row{display:grid;grid-template-columns:160px 1fr 56px;gap:12px;align-items:center;margin:14px 0;font-size:14px}
+.trk{background:var(--bd);border-radius:8px;height:22px;overflow:hidden}
+.fill{height:100%;width:0;border-radius:8px;background:linear-gradient(90deg,var(--a1),var(--a2));transition:width 1.2s cubic-bezier(.2,.8,.2,1)}.fill.b{background:var(--mute);opacity:.55}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.box{padding:20px}.box b{display:block;margin-bottom:4px}.box p{margin:0;color:var(--mute);font-size:14px}
+.final{margin-top:30px;padding:40px;text-align:center;background:linear-gradient(135deg,color-mix(in srgb,var(--a1) 30%,transparent),color-mix(in srgb,var(--a2) 22%,transparent));border:1px solid var(--bd);border-radius:24px}
+.final h2{margin:0 0 8px}.final .cta{justify-content:center}
+footer{color:var(--mute);font-size:13px;padding:40px 0 30px;text-align:center}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}.rv.in{opacity:1;transform:none}
+@media (max-width:820px){.hero{grid-template-columns:1fr;padding-top:40px}.row{grid-template-columns:100px 1fr 52px}nav.top a{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+#pg{position:fixed;top:0;left:0;height:3px;width:0;z-index:30;background:linear-gradient(90deg,var(--a2),var(--a1),var(--a3))}
+.av{position:relative;flex:none;border-radius:50%;padding:3px;background:conic-gradient(var(--a1),var(--a2),var(--a3),var(--a1));animation:sp 7s linear infinite;box-shadow:0 0 44px -8px var(--a1)}
+.av img{display:block;border-radius:50%;border:3px solid var(--bg);object-fit:cover;background:var(--bg);animation:sp 7s linear infinite reverse}
+@keyframes sp{to{transform:rotate(360deg)}}
+.av.s img{width:34px;height:34px;border-width:2px}.av.m img{width:60px;height:60px}.av.l img{width:210px;height:210px;border-width:5px}
+.logo{display:flex;align-items:center;gap:10px}
+.pf{display:flex;align-items:center;gap:14px;margin-bottom:20px}.pf b{display:block;font-size:18px}.pf span{color:var(--mute);font-size:14px}
+.about{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center;padding:36px}
+.about h2{margin:0 0 10px}.about q{display:block;margin:14px 0;padding-left:14px;border-left:3px solid var(--a2);font-size:19px;font-weight:600;quotes:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.glass,.t{background:radial-gradient(280px circle at var(--mx,-50%) var(--my,-50%),color-mix(in srgb,var(--a1) 24%,transparent),transparent 70%),var(--glass)}
+.live,.t{transition:transform .15s ease-out,border-color .25s}
+@media (max-width:820px){.about{grid-template-columns:1fr;justify-items:center;text-align:center;padding:28px}.about q{border:0;padding:0}.chips{justify-content:center}.av.l img{width:170px;height:170px}}
+body:before{animation:au 16s ease-in-out infinite alternate}
+@keyframes au{to{transform:scale(1.18) translate(3%,-2%)}}
+html:before{content:"";position:fixed;inset:0;z-index:40;pointer-events:none;opacity:.08;mix-blend-mode:overlay;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+#ld{position:fixed;inset:0;z-index:100;display:grid;place-content:center;justify-items:center;gap:14px;background:var(--bg);animation:ldo .7s ease 1.3s forwards}
+#ld b{font-size:22px;letter-spacing:-.02em}#ld i{display:block;width:140px;height:3px;border-radius:3px;background:var(--bd);overflow:hidden}
+#ld i:after{content:"";display:block;height:100%;width:0;background:linear-gradient(90deg,var(--a1),var(--a2));animation:ldb 1.2s ease forwards}
+@keyframes ldb{to{width:100%}}@keyframes ldo{to{opacity:0;visibility:hidden}}
+@media (prefers-reduced-motion:reduce){#ld{display:none}}
+#cg{position:fixed;left:0;top:0;width:420px;height:420px;margin:-210px 0 0 -210px;border-radius:50%;pointer-events:none;z-index:-1;background:radial-gradient(circle,color-mix(in srgb,var(--a2) 20%,transparent),transparent 65%);transition:opacity .3s}
+@media (hover:none){#cg{display:none}}
+.typ{margin:18px 0 0;font:600 18px ui-monospace,Menlo,monospace;color:var(--mute)}.typ b{color:var(--ink)}
+.cur{display:inline-block;width:2px;height:1.1em;margin-left:3px;vertical-align:-3px;background:var(--a2);animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+h2:after{content:"";display:block;width:0;height:4px;margin-top:12px;border-radius:4px;background:linear-gradient(90deg,var(--a1),var(--a2),var(--a3));transition:width 1s .3s}
+h2.in:after{width:84px}
+.sp{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:25;display:grid;gap:14px}
+.sp a{display:block;width:10px;height:10px;border-radius:50%;border:2px solid var(--mute);transition:.3s;position:relative}
+.sp a.on{background:var(--a2);border-color:var(--a2);transform:scale(1.35);box-shadow:0 0 14px var(--a2)}
+.sp a:hover:after{content:attr(data-t);position:absolute;right:20px;top:-6px;white-space:nowrap;font-size:12px;padding:2px 8px;border-radius:6px;background:var(--glass);border:1px solid var(--bd);color:var(--ink);backdrop-filter:blur(8px)}
+@media (max-width:1180px){.sp{display:none}}
+
+/* SINGLE SIGNATURE PORTRAIT — intentionally used only once */
+.pf{align-items:center;gap:22px;margin-bottom:28px}
+.pf .av.m{
+  width:118px;height:118px;padding:4px;
+  background:conic-gradient(from 210deg,var(--a1),var(--a2),var(--a3),var(--a1));
+  box-shadow:
+    0 0 0 1px color-mix(in srgb,var(--a2) 35%,transparent),
+    0 18px 55px -18px var(--a1),
+    0 0 80px -35px var(--a2);
+  animation:portraitFloat 5s ease-in-out infinite;
+}
+.pf .av.m img{
+  width:110px;height:110px;
+  border:3px solid var(--bg);
+  object-fit:cover;
+  animation:none;
+}
+.pf .av.m:before{
+  content:"";
+  position:absolute;inset:-10px;border-radius:50%;
+  border:1px solid color-mix(in srgb,var(--a2) 38%,transparent);
+  opacity:.65;
+  animation:portraitPulse 3.8s ease-in-out infinite;
+}
+.pf .av.m:after{
+  content:"";
+  position:absolute;width:9px;height:9px;border-radius:50%;
+  right:8px;bottom:14px;background:var(--good);
+  box-shadow:0 0 0 5px color-mix(in srgb,var(--good) 16%,transparent),0 0 20px var(--good);
+}
+@keyframes portraitFloat{
+  0%,100%{transform:translateY(0) rotate(-1deg)}
+  50%{transform:translateY(-6px) rotate(1deg)}
+}
+@keyframes portraitPulse{
+  0%,100%{transform:scale(.96);opacity:.35}
+  50%{transform:scale(1.04);opacity:.8}
+}
+@media(max-width:820px){
+  .pf{flex-direction:column;align-items:flex-start}
+  .pf .av.m{width:104px;height:104px}
+  .pf .av.m img{width:96px;height:96px}
+}
+@media(prefers-reduced-motion:reduce){
+  .pf .av.m,.pf .av.m:before{animation:none}
+}
+
+
+/* =========================================================
+   SIGNATURE SLEEK PASS — editorial / analytical / premium
+   ========================================================= */
+:root{
+  --radius-xl:28px;
+  --radius-lg:22px;
+  --hair:rgba(255,255,255,.085);
+  --soft:rgba(255,255,255,.035);
+}
+::selection{background:color-mix(in srgb,var(--a2) 35%,transparent);color:#fff}
+body{
+  letter-spacing:-.008em;
+  background:
+    radial-gradient(900px 600px at 7% 4%,color-mix(in srgb,var(--a1) 13%,transparent),transparent 62%),
+    radial-gradient(800px 520px at 94% 12%,color-mix(in srgb,var(--a2) 10%,transparent),transparent 62%),
+    var(--bg);
+}
+body:before{
+  opacity:.58;
+  filter:saturate(.85);
+}
+body:after{
+  background-size:72px 72px;
+  opacity:.18;
+  mask-image:linear-gradient(to bottom,rgba(0,0,0,.7),transparent 58%);
+}
+.w{max-width:1160px;padding:0 28px}
+nav.top{
+  background:color-mix(in srgb,var(--bg) 72%,transparent);
+  border-bottom:1px solid rgba(255,255,255,.065);
+}
+nav.top .w{height:66px}
+.logo{font-size:15px;letter-spacing:-.025em}
+.logo:after{
+  content:"DATA / ML";
+  font:9px ui-monospace,Menlo,monospace;
+  letter-spacing:.14em;
+  color:var(--mute);
+  padding-left:10px;
+  border-left:1px solid var(--bd);
+}
+nav.top a{font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-left:24px}
+.chip{padding:7px 12px;background:transparent}
+.hero{
+  min-height:calc(88vh - 66px);
+  padding:82px 0 56px;
+  grid-template-columns:minmax(0,1.35fr) minmax(300px,.65fr);
+  gap:72px;
+}
+.hero>div:first-of-type{position:relative;z-index:2}
+.tag{
+  font-size:10px;
+  letter-spacing:.18em;
+  color:color-mix(in srgb,var(--a2) 85%,var(--ink));
+}
+.pf{margin-bottom:34px}
+.pf .av.m{
+  width:112px;height:112px;
+  box-shadow:0 0 0 1px rgba(255,255,255,.09),0 22px 70px -28px var(--a1);
+}
+.pf .av.m img{width:104px;height:104px}
+.pf b{font-size:16px;letter-spacing:-.02em}
+.pf span{font-size:12px}
+h1{
+  max-width:820px;
+  font-size:clamp(48px,7.4vw,88px);
+  line-height:.98;
+  letter-spacing:-.065em;
+  margin:18px 0 22px;
+}
+.g{
+  background:linear-gradient(105deg,#fff 5%,var(--a2) 42%,var(--a1) 78%,var(--a3));
+  -webkit-background-clip:text;background-clip:text;
+}
+.lead{
+  max-width:620px;
+  font-size:17px;
+  line-height:1.75;
+}
+.typ{font-size:14px;margin-top:24px}
+.cta{margin-top:28px}
+.btn{
+  border-radius:999px;
+  padding:12px 18px;
+  font-size:12px;
+  letter-spacing:.02em;
+}
+.btn.o{background:rgba(255,255,255,.025)}
+.glass{
+  background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018));
+  border:1px solid rgba(255,255,255,.085);
+  border-radius:var(--radius-lg);
+  box-shadow:0 30px 90px -55px rgba(0,0,0,.9);
+}
+.live{
+  align-self:center;
+  padding:26px;
+  position:relative;
+  overflow:hidden;
+  text-align:left;
+}
+.live:before{
+  content:"";
+  position:absolute;inset:0;
+  background:
+    linear-gradient(115deg,transparent 30%,color-mix(in srgb,var(--a2) 8%,transparent) 50%,transparent 70%),
+    radial-gradient(300px 200px at 50% 42%,color-mix(in srgb,var(--a1) 12%,transparent),transparent 72%);
+  pointer-events:none;
+}
+.live small{position:relative;font-size:9px;letter-spacing:.18em}
+.live .ring{width:190px;height:190px;margin:28px auto 18px}
+.live .ring b{font-size:38px;letter-spacing:-.06em}
+.live h4{font-size:15px;margin-top:10px}
+.live span{font-size:11px}
+.dots{justify-content:flex-start}
+.mq{margin:12px 0 18px;border-block:1px solid rgba(255,255,255,.065)}
+.mq div{padding:11px 0;font-size:10px;letter-spacing:.1em;gap:54px}
+.kp{gap:10px}
+.t{
+  padding:18px 19px;
+  border-radius:18px;
+  background:rgba(255,255,255,.025);
+}
+.t small{font-size:9px;letter-spacing:.14em}
+.t div{font-size:26px;letter-spacing:-.045em}
+.t span{font-size:11px}
+h2{
+  font-size:clamp(34px,4.5vw,52px);
+  line-height:1;
+  letter-spacing:-.055em;
+  margin:118px 0 12px;
+}
+h2:after{height:3px;margin-top:16px}
+.sub{font-size:14px;line-height:1.75}
+.about{
+  margin-top:96px!important;
+  padding:46px;
+  border-radius:var(--radius-xl);
+  position:relative;
+  overflow:hidden;
+}
+.about:after{
+  content:"01";
+  position:absolute;right:28px;top:-24px;
+  font-size:170px;font-weight:900;line-height:1;
+  color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.055);
+}
+.about q{font-size:18px;letter-spacing:-.02em}
+.chips{gap:6px}
+.pill{border-radius:999px;font-size:10px;padding:3px 9px}
+.case{
+  padding:34px;
+  margin:18px 0;
+  border-radius:var(--radius-xl);
+  background:
+    linear-gradient(145deg,rgba(255,255,255,.052),rgba(255,255,255,.018) 55%,rgba(124,92,255,.025));
+  border-color:rgba(255,255,255,.075);
+  transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease;
+}
+.case:hover{
+  transform:translateY(-5px);
+  border-color:color-mix(in srgb,var(--a2) 28%,rgba(255,255,255,.1));
+  box-shadow:0 36px 100px -55px color-mix(in srgb,var(--a2) 40%,transparent);
+}
+.case:before{font-size:150px;opacity:.7}
+.case:after{width:2px;opacity:.8}
+.ch{gap:30px}
+.ch .ring{width:128px;height:128px}
+.case h3{
+  font-size:clamp(25px,3vw,34px);
+  letter-spacing:-.045em;
+  margin:5px 0;
+}
+.meta{
+  margin:24px 0;
+  padding:18px 0;
+  grid-template-columns:1fr 1.1fr 1.3fr;
+}
+.meta small{font-size:9px;letter-spacing:.14em;margin-bottom:4px}
+.case p{font-size:14px;line-height:1.8}
+.lbl{
+  font-size:9px;
+  letter-spacing:.18em;
+  margin:25px 0 7px;
+  color:var(--a2);
+}
+ol.st li{font-size:13px;line-height:1.65;padding-bottom:12px}
+ol.st li:before{background:var(--ink);color:var(--bg);width:21px;height:21px}
+.links{margin-top:25px}
+#board + .sub{max-width:560px}
+.tw{
+  border-radius:var(--radius-xl);
+  border:1px solid rgba(255,255,255,.075);
+  background:rgba(255,255,255,.018);
+}
+th,td{padding:15px 18px}
+th{font-size:9px;letter-spacing:.13em}
+tbody tr{transition:background .2s}
+tbody tr:hover td{background:rgba(255,255,255,.035)}
+.cmp{
+  padding:28px;
+  border-radius:var(--radius-xl);
+  background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.018));
+}
+.row{font-size:12px}
+.final{
+  margin-top:38px;
+  padding:64px 36px;
+  border-radius:var(--radius-xl);
+  background:
+    radial-gradient(500px 260px at 50% 0%,color-mix(in srgb,var(--a1) 18%,transparent),transparent 70%),
+    linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.015));
+  border:1px solid rgba(255,255,255,.08);
+}
+.final h2{font-size:clamp(38px,5vw,58px)}
+footer{padding:55px 0 36px;font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+.sp a{width:7px;height:7px;border-width:1px}
+#pg{height:2px}
+#cg{width:520px;height:520px;opacity:.55}
+@media(max-width:820px){
+  .w{padding:0 18px}
+  .hero{padding:54px 0 38px;gap:38px}
+  h1{font-size:clamp(44px,13vw,68px)}
+  .live{max-width:440px;width:100%;margin:auto}
+  .about{padding:30px;margin-top:64px!important}
+  .case{padding:24px}
+  .meta{grid-template-columns:1fr}
+  .case:before{font-size:100px}
+}
+@media(prefers-reduced-motion:reduce){
+  body:before{animation:none}
+  .case:hover{transform:none}
+}
+/* Client-focused sections inspired by outcome-led analytics consulting */
+.client-focus{margin:86px 0 30px;padding:clamp(26px,4vw,48px);border:1px solid var(--bd);border-radius:28px;background:linear-gradient(135deg,rgba(255,255,255,.94),rgba(249,247,244,.72));box-shadow:0 24px 70px rgba(11,32,38,.055);overflow:hidden}
+.client-focus-top{display:grid;grid-template-columns:1.05fr .75fr;gap:38px;align-items:end}
+.client-focus .focus-kicker{font-size:9px;letter-spacing:.18em;font-weight:750;color:var(--mute);margin:18px 0 0}
+.client-focus h2,.delivery-path h2{margin:14px 0 0;font-size:clamp(36px,5vw,58px);line-height:.98;letter-spacing:-.06em}
+.client-focus h2:after,.delivery-path h2:after{display:none}
+.client-focus h2 span{color:var(--a1)}
+.focus-intro{max-width:470px;margin:0 0 5px;color:var(--mute);font-size:14px;line-height:1.85}
+.focus-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:38px}
+.focus-grid article{min-height:190px;padding:22px 18px;border:1px solid var(--bd);border-radius:17px;background:rgba(255,255,255,.78);transition:transform .25s ease,border-color .25s ease}
+.focus-grid article:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--a1) 40%,var(--bd))}
+.focus-grid article>span,.focus-foot>span{font-size:9px;letter-spacing:.14em;font-weight:750;color:var(--a1)}
+.focus-grid h3{font-size:17px;letter-spacing:-.035em;margin:25px 0 8px;color:var(--ink)}
+.focus-grid p{font-size:12px;line-height:1.75;color:var(--mute);margin:0}
+.focus-foot{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:20px;padding-top:19px;border-top:1px solid var(--bd)}
+.focus-foot b{font-size:12px;font-weight:650;color:var(--ink);flex:1}
+.focus-foot a{font-size:11px;font-weight:750;color:var(--a1);text-decoration:none}
+.delivery-path{margin:80px 0 35px}
+.delivery-path .tag{margin-bottom:12px}
+.path-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:34px}
+.path-grid>div{border-top:1px solid var(--bd);padding-top:17px}
+.path-grid>div>b{font-size:11px;color:var(--a1);letter-spacing:.12em}
+.path-grid h3{font-size:16px;letter-spacing:-.03em;margin:18px 0 7px;color:var(--ink)}
+.path-grid p{font-size:12px;line-height:1.75;color:var(--mute);margin:0;max-width:250px}
+@media(max-width:760px){.client-focus{margin:58px 0 20px;padding:24px}.client-focus-top{grid-template-columns:1fr;gap:18px}.focus-grid{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:25px}.focus-grid article{min-height:165px;padding:17px 14px}.focus-grid h3{margin-top:18px}.path-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 16px}.delivery-path{margin:58px 0 25px}}
+@media(max-width:420px){.focus-grid{grid-template-columns:1fr}.focus-grid article{min-height:auto}.focus-grid h3{margin-top:12px}}
+@media(prefers-reduced-motion:reduce){.focus-grid article{transition:none}.focus-grid article:hover{transform:none}}
+
+
+/* Direct contact + project inquiry */
+.contact-card{display:grid;grid-template-columns:1fr 1.05fr;gap:28px;margin:52px 0 24px;padding:clamp(24px,4vw,42px);border:1px solid var(--bd);border-radius:26px;background:linear-gradient(135deg,rgba(255,255,255,.96),rgba(246,249,251,.82));box-shadow:0 20px 60px rgba(13,18,32,.06)}
+.contact-kicker{font:700 10px ui-monospace,Menlo,monospace;letter-spacing:.13em;text-transform:uppercase;color:var(--a3)}
+.contact-card h2{margin:9px 0 10px;font-size:clamp(28px,3.5vw,40px);letter-spacing:-.045em}
+.contact-card p{color:var(--mute);line-height:1.7;margin:0;max-width:520px}
+.contact-email{display:inline-flex;align-items:center;gap:9px;margin-top:20px;color:var(--ink);font-weight:750;text-decoration:none;border-bottom:1px solid var(--bd);padding-bottom:5px}
+.contact-links{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
+.contact-form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.contact-form label{display:grid;gap:6px;font-size:11px;font-weight:700;color:var(--ink)}
+.contact-form label.full{grid-column:1/-1}
+.contact-form input,.contact-form textarea{width:100%;box-sizing:border-box;border:1px solid var(--bd);border-radius:12px;background:rgba(255,255,255,.9);padding:11px 12px;font:inherit;font-size:13px;color:var(--ink);outline:none}
+.contact-form input:focus,.contact-form textarea:focus{border-color:var(--a2);box-shadow:0 0 0 3px rgba(8,127,140,.08)}
+.contact-form textarea{min-height:125px;resize:vertical}
+.contact-form .consent{display:flex;grid-column:1/-1;gap:8px;align-items:flex-start;font-weight:500;color:var(--mute);line-height:1.45}
+.contact-form .consent input{width:auto;margin-top:2px}
+.contact-submit{grid-column:1/-1;border:0;cursor:pointer}
+.contact-status{grid-column:1/-1;margin:0;font-size:12px;color:var(--mute);min-height:18px}
+.contact-status.success{color:#1f7a58}.contact-status.error{color:#a43d3d}
+@media(max-width:760px){.contact-card{grid-template-columns:1fr}.contact-form{grid-template-columns:1fr}.contact-form label.full,.contact-form .consent,.contact-submit,.contact-status{grid-column:1}}
+
+/* Complimentary consultation interface */
+.consult-card{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:center;margin:72px 0 28px;padding:clamp(26px,4vw,46px);border:1px solid var(--bd);border-radius:26px;background:linear-gradient(120deg,rgba(255,255,255,.92),rgba(255,255,255,.64));box-shadow:0 22px 65px rgba(13,18,32,.07);overflow:hidden}
+.consult-card:after{content:"";position:absolute;width:270px;height:270px;right:-105px;top:-145px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--a2) 16%,transparent),transparent 68%);pointer-events:none}
+.consult-kicker{font:12px ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--a3)}
+.consult-card h2{margin:10px 0 12px;font-size:clamp(27px,3.5vw,38px)}
+.consult-card p{max-width:580px;color:var(--mute);margin:0}
+.consult-points{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.consult-point{padding:12px 14px;border:1px solid var(--bd);border-radius:13px;background:rgba(255,255,255,.56);font-size:13px;color:var(--mute)}
+.consult-point b{display:block;color:var(--ink);font-size:14px;margin-bottom:2px}
+.consult-side{position:relative;z-index:1;padding:24px;border:1px solid var(--bd);border-radius:20px;background:rgba(255,255,255,.72);text-align:center}
+.consult-duration{font-size:54px;line-height:1;font-weight:800;letter-spacing:-.055em;background:linear-gradient(100deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.consult-duration-label{font:12px ui-monospace,Menlo,monospace;color:var(--mute);letter-spacing:.1em;text-transform:uppercase;margin-top:8px}
+.consult-side .consult-note{font-size:13px;margin:14px auto 0;max-width:260px}
+.consult-status{display:inline-flex;align-items:center;gap:7px;margin-top:18px;padding:7px 11px;border-radius:99px;border:1px solid var(--bd);font-size:12px;color:var(--mute)}
+.consult-status i{width:7px;height:7px;border-radius:50%;background:var(--a3)}
+@media(max-width:720px){.consult-card{grid-template-columns:1fr;margin:52px 0 22px}.consult-points{grid-template-columns:1fr 1fr}.consult-side{padding:20px}}
+@media(max-width:420px){.consult-points{grid-template-columns:1fr}}
+
+
+/* Commercial positioning refresh */
+:root{--bg:#f7f8fb;--ink:#111827;--mute:#596579;--a1:#5145cd;--a2:#087f8c;--a3:#b7791f;--bd:rgba(24,36,58,.13);--glass:rgba(255,255,255,.84);--nav:rgba(247,248,251,.88)}
+nav.top .w{gap:18px}
+nav.top .logo{color:var(--ink);text-decoration:none;white-space:nowrap}
+nav.top .nav-links{display:flex;align-items:center;gap:clamp(9px,1.5vw,19px);min-width:0}
+nav.top .nav-links>a{margin:0;white-space:nowrap;font-size:12px;font-weight:650}
+nav.top .nav-links>a.nav-book{padding:8px 13px;border-radius:999px;background:var(--ink);color:#fff}
+nav.top .nav-links>a.nav-book:hover{background:var(--a1);color:#fff}
+.hero{grid-template-columns:1.05fr .95fr;gap:clamp(28px,4vw,54px);min-height:680px;padding:70px 0 48px}
+.hero-copy{position:relative;z-index:1}
+.hero .pf{margin-bottom:24px}
+.hero .pf .av.m{width:76px;height:76px;box-shadow:0 0 0 1px var(--bd),0 15px 40px -25px var(--a1)}
+.hero .pf .av.m img{width:70px;height:70px}
+.hero h1{max-width:650px;font-size:clamp(48px,6.1vw,76px);line-height:.99;letter-spacing:-.065em;margin:20px 0 19px}
+.hero .lead{max-width:600px;font-size:16px;line-height:1.8}
+.hero .tag{font-size:10px;letter-spacing:.1em}
+.hero-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:21px}
+.hero-pills span{padding:7px 11px;border:1px solid var(--bd);border-radius:999px;background:rgba(255,255,255,.68);font-size:11px;font-weight:650;color:#46546a}
+.hero .cta{margin-top:24px}
+.hero .btn{font-size:12px;padding:13px 17px}
+.hero-footnote{display:flex;align-items:center;gap:9px;margin-top:21px;color:var(--mute);font-size:11px}
+.hero-dot{width:7px;height:7px;border-radius:50%;background:#27966b;box-shadow:0 0 0 4px rgba(39,150,107,.1)}
+.growth-panel{position:relative;overflow:hidden;padding:clamp(23px,3vw,34px);border:1px solid rgba(30,45,75,.12);border-radius:26px;background:linear-gradient(145deg,rgba(255,255,255,.97),rgba(241,246,250,.94));box-shadow:0 28px 80px rgba(26,40,70,.10);isolation:isolate}
+.growth-panel:before{content:"";position:absolute;inset:0;background:radial-gradient(400px 240px at 95% 0%,rgba(8,127,140,.10),transparent 68%),radial-gradient(330px 220px at 0% 100%,rgba(81,69,205,.08),transparent 70%);z-index:-1}
+.growth-panel-head{display:flex;justify-content:space-between;gap:15px;align-items:flex-start}
+.growth-panel-head small,.signal-board-head,.growth-panel-foot,.panel-index{font:700 9px ui-monospace,Menlo,monospace;letter-spacing:.13em;color:#778397}
+.growth-panel-head h3{font-size:clamp(26px,3vw,36px);line-height:1.05;letter-spacing:-.055em;margin:13px 0 0;color:var(--ink)}
+.panel-index{padding:7px 9px;border:1px solid var(--bd);border-radius:999px;white-space:nowrap}
+.growth-flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:8px;margin:30px 0 25px}
+.growth-node{padding:12px 9px;border:1px solid var(--bd);border-radius:13px;background:rgba(255,255,255,.8);min-width:0}
+.growth-node span{display:block;color:var(--a1);font:700 9px ui-monospace,Menlo,monospace;margin-bottom:7px}
+.growth-node b{display:block;font-size:12px;color:var(--ink)}
+.growth-node small{display:block;font-size:9px;color:var(--mute);margin-top:3px}
+.growth-flow>i{font-style:normal;color:var(--a2);font-size:17px}
+.signal-board{border:1px solid rgba(30,45,75,.10);border-radius:17px;background:rgba(255,255,255,.78);padding:16px 17px}
+.signal-board-head{display:flex;justify-content:space-between;gap:10px;padding-bottom:13px;border-bottom:1px solid var(--bd);font-size:8px}
+.signal-board-head span:last-child{color:var(--a3)}
+.signal-row{display:grid;grid-template-columns:1.05fr 1fr 20px;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid rgba(24,36,58,.07)}
+.signal-row:last-child{border:0;padding-bottom:2px}
+.signal-name b{display:block;font-size:11px;color:var(--ink)}
+.signal-name small{display:block;color:var(--mute);font-size:9px;margin-top:2px}
+.signal-track{height:6px;border-radius:99px;background:#e8edf2;overflow:hidden}
+.signal-track i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--a1),var(--a2))}
+.signal-row:nth-child(3) .signal-track i{background:linear-gradient(90deg,#c18a35,#e2b45c)}
+.signal-row:nth-child(4) .signal-track i{background:linear-gradient(90deg,#208c73,#64b99d)}
+.signal-row:nth-child(5) .signal-track i{background:linear-gradient(90deg,#bd6384,#dc9ab1)}
+.signal-mark{font:700 9px ui-monospace,Menlo,monospace;color:#8792a2;text-align:right}
+.growth-panel-foot{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.growth-panel-foot span{padding:6px 8px;border:1px solid var(--bd);border-radius:6px;background:rgba(255,255,255,.65);font-size:8px}
+.growth-disclaimer{font-size:9px;color:#7a8595;margin:12px 0 0}
+.evidence-note{margin:12px 0 0;color:var(--mute);font-size:10px;line-height:1.6}
+.about{background:linear-gradient(135deg,rgba(255,255,255,.94),rgba(245,247,251,.82));border:1px solid var(--bd);box-shadow:0 18px 55px rgba(22,35,62,.045)}
+.about:after{color:transparent;-webkit-text-stroke:1px rgba(81,69,205,.12)}
+.about q{display:block;margin:20px 0 15px;color:var(--a1);font-weight:700}
+.services-section{margin-top:88px}
+.services-head{align-items:end}
+.services-head h2{margin-top:15px}
+.service-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.service-card{position:relative;padding:26px;min-height:270px;background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(248,250,252,.9));border:1px solid var(--bd);box-shadow:0 12px 35px rgba(22,35,62,.035);transition:transform .25s,border-color .25s,box-shadow .25s}
+.service-card:hover{transform:translateY(-5px);border-color:color-mix(in srgb,var(--a2) 40%,var(--bd));box-shadow:0 22px 45px rgba(22,35,62,.075)}
+.service-icon{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,rgba(81,69,205,.12),rgba(8,127,140,.12));color:var(--a1);font:700 11px ui-monospace,Menlo,monospace}
+.service-card h3{margin:20px 0 9px;font-size:21px;letter-spacing:-.04em}
+.service-card p{font-size:13px;line-height:1.75;color:var(--mute);max-width:520px}
+.service-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:17px}
+.service-list span{font-size:9px;padding:5px 8px;border:1px solid var(--bd);border-radius:99px;background:#fff;color:#536176}
+.service-deliverable{display:grid;grid-template-columns:100px 1fr;gap:12px;margin-top:20px;padding-top:14px;border-top:1px solid var(--bd);font-size:11px;line-height:1.6}
+.service-deliverable b{color:var(--a1)}
+.service-deliverable span{color:var(--mute)}
+.service-bottom{margin-top:15px;padding:20px 24px;background:rgba(255,255,255,.75);border:1px solid var(--bd)}
+.service-bottom h3{font-size:15px;margin:0 0 5px}
+.service-bottom p{font-size:12px;color:var(--mute);margin:0}
+.client-focus{margin:76px 0 24px;background:linear-gradient(135deg,#fff,rgba(239,247,248,.9));border-color:rgba(8,127,140,.16)}
+.client-focus h2 span{color:var(--a2)}
+.focus-grid article{background:rgba(255,255,255,.84);border-color:rgba(24,36,58,.1)}
+.focus-grid article>span,.focus-foot>span{color:var(--a2)}
+.focus-foot a{color:var(--a1)}
+.delivery-path{margin:76px 0 32px}
+.delivery-path h2{font-size:clamp(34px,4.8vw,54px)}
+.path-grid>div{border-color:var(--bd)}
+.path-grid>div>b{color:var(--a2)}
+.market-ribbon{overflow:hidden;margin:25px 0 22px;border-block:1px solid var(--bd);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.market-ribbon-track{display:flex;align-items:center;gap:12px;width:max-content;padding:14px 0;animation:market-scroll 32s linear infinite}
+.market-ribbon-track span{display:inline-flex;align-items:center;gap:10px;padding:10px 15px;border:1px solid var(--bd);border-radius:999px;background:rgba(255,255,255,.82);font:700 10px ui-monospace,Menlo,monospace;letter-spacing:.08em;color:#536176;white-space:nowrap}
+.market-ribbon-track span:nth-child(4n+1){color:#5145cd;background:#f1efff}
+.market-ribbon-track span:nth-child(4n+2){color:#087f8c;background:#eaf7f7}
+.market-ribbon-track span:nth-child(4n+3){color:#b7791f;background:#fff6e9}
+.market-ribbon-track span:nth-child(4n){color:#267a55;background:#edf7ef}
+.market-ribbon-track b{font-size:9px;opacity:.6}
+@keyframes market-scroll{to{transform:translateX(-50%)}}
+.market-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.market-card{position:relative;min-height:240px;padding:25px;border:1px solid var(--bd);border-radius:20px;background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(247,249,252,.86));overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s}
+.market-card:after{content:"";position:absolute;width:160px;height:160px;right:-65px;top:-75px;border-radius:50%;background:radial-gradient(circle,var(--market-glow),transparent 70%);pointer-events:none}
+.market-card:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--market-color) 40%,var(--bd));box-shadow:0 20px 45px rgba(22,35,62,.06)}
+.market-commerce{--market-color:#5145cd;--market-glow:rgba(81,69,205,.15)}
+.market-agency{--market-color:#087f8c;--market-glow:rgba(8,127,140,.16)}
+.market-saas{--market-color:#b7791f;--market-glow:rgba(183,121,31,.16)}
+.market-retail{--market-color:#267a55;--market-glow:rgba(38,122,85,.15)}
+.market-code{font:700 10px ui-monospace,Menlo,monospace;color:var(--market-color);letter-spacing:.12em}
+.market-label{font:700 9px ui-monospace,Menlo,monospace;letter-spacing:.13em;color:var(--mute);margin-top:20px}
+.market-card h3{font-size:22px;line-height:1.15;letter-spacing:-.045em;max-width:440px;margin:10px 0}
+.market-card p{font-size:12px;line-height:1.8;color:var(--mute);max-width:490px}
+.market-output{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-top:20px;padding-top:13px;border-top:1px solid var(--bd);font-size:10px}
+.market-output span{font:700 8px ui-monospace,Menlo,monospace;letter-spacing:.13em;color:var(--market-color)}
+.market-output b{font-size:10px;color:var(--ink);text-align:right}
+.case-origin{display:inline-flex;margin-bottom:15px;padding:6px 9px;border:1px solid rgba(81,69,205,.18);border-radius:999px;background:rgba(81,69,205,.06);color:var(--a1);font:700 8px ui-monospace,Menlo,monospace;letter-spacing:.11em}
+.extra-note{border-left:2px solid var(--a2);background:rgba(8,127,140,.05);padding:11px 14px;margin-top:20px;color:var(--mute);font-size:11px;line-height:1.7}
+.final{background:radial-gradient(500px 260px at 50% 0%,rgba(81,69,205,.12),transparent 70%),linear-gradient(145deg,rgba(255,255,255,.96),rgba(246,248,251,.9));border:1px solid var(--bd);box-shadow:0 22px 65px rgba(22,35,62,.06)}
+.final-kicker{font:700 9px ui-monospace,Menlo,monospace;letter-spacing:.17em;color:var(--a2)}
+.final h2 .accent{color:var(--a1)}
+.consult-card{background:linear-gradient(125deg,rgba(255,255,255,.98),rgba(241,247,249,.9));border-color:rgba(8,127,140,.17)}
+.consult-status i{background:#c18a35}
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;min-height:auto;padding-top:55px}
+  .hero-copy{max-width:760px}
+  .growth-panel{max-width:680px;width:100%;margin:5px auto 0}
+  nav.top .nav-links{gap:10px}
+  nav.top .nav-links>a{font-size:10px}
+}
+@media(max-width:680px){
+  nav.top .w{height:auto;min-height:58px;align-items:flex-start;flex-direction:column;gap:7px;padding-top:10px;padding-bottom:10px}
+  nav.top .nav-links{width:100%;overflow-x:auto;padding-bottom:3px;scrollbar-width:none}
+  nav.top .nav-links::-webkit-scrollbar{display:none}
+  nav.top .nav-links>a{font-size:10px}
+  .hero{padding-top:38px}
+  .hero h1{font-size:clamp(43px,12vw,62px)}
+  .growth-flow{gap:5px}
+  .growth-node{padding:10px 6px}
+  .growth-node b{font-size:10px}
+  .growth-node small{font-size:8px}
+  .signal-board{padding:13px 11px}
+  .signal-row{grid-template-columns:1fr .85fr 16px;gap:8px}
+  .service-grid,.market-grid{grid-template-columns:1fr}
+  .service-card{min-height:auto;padding:22px}
+  .market-card{min-height:220px;padding:22px}
+  .service-deliverable{grid-template-columns:90px 1fr}
+  .focus-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .path-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:420px){
+  .hero-pills span{font-size:9px}
+  .growth-panel{padding:19px 14px}
+  .growth-flow{grid-template-columns:1fr;gap:7px}
+  .growth-flow>i{transform:rotate(90deg);justify-self:center;font-size:14px}
+  .growth-node{display:grid;grid-template-columns:24px 1fr;align-items:center;column-gap:7px;padding:8px 10px}
+  .growth-node span{grid-row:span 2;margin:0}
+  .growth-node small{margin:0}
+  .focus-grid{grid-template-columns:1fr}
+  .market-output{align-items:flex-start;flex-direction:column}
+  .market-output b{text-align:left}
+}
+@media(prefers-reduced-motion:reduce){
+  .market-ribbon-track{animation:none}
+  .service-card:hover,.market-card:hover{transform:none}
+}
+
+
+/* CASE-STUDY PROOF PASS */
+.proof-section{
+  margin-top:82px;
+  padding:34px 0 8px;
+}
+.proof-head{
+  display:grid;
+  grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);
+  gap:42px;
+  align-items:end;
+  margin-bottom:24px;
+}
+.proof-head h2{margin:0}
+.proof-head .sub{margin:0}
+.proof-grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:12px;
+}
+.proof-card{
+  min-height:178px;
+  padding:22px 20px;
+  border:1px solid rgba(23,49,54,.11);
+  border-radius:18px;
+  background:rgba(255,255,255,.54);
+  box-shadow:0 22px 55px -46px rgba(23,49,54,.30);
+}
+.proof-no{
+  display:block;
+  margin-bottom:24px;
+  color:#b58a52;
+  font:11px ui-monospace,Menlo,monospace;
+  letter-spacing:.12em;
+}
+.proof-card b{
+  display:block;
+  color:#173136;
+  font-size:17px;
+  letter-spacing:-.015em;
+}
+.proof-card p{
+  margin:7px 0 0;
+  color:#68777a;
+  font-size:14px;
+  line-height:1.62;
+}
+.proof-results{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:1px;
+  margin-top:18px;
+  overflow:hidden;
+  border:1px solid rgba(23,49,54,.10);
+  border-radius:18px;
+  background:rgba(23,49,54,.09);
+}
+.proof-results>div{
+  min-height:112px;
+  padding:18px 20px;
+  background:#fbfaf7;
+}
+.proof-results small{
+  display:block;
+  color:#b58a52;
+  font:10px ui-monospace,Menlo,monospace;
+  letter-spacing:.09em;
+}
+.proof-results strong{
+  display:block;
+  margin-top:7px;
+  color:#173136;
+  font-size:23px;
+  letter-spacing:-.035em;
+}
+.proof-results span{
+  display:block;
+  margin-top:3px;
+  color:#68777a;
+  font-size:12px;
+  line-height:1.45;
+}
+@media(max-width:820px){
+  .proof-section{margin-top:64px}
+  .proof-head{grid-template-columns:1fr;gap:12px}
+  .proof-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .proof-results{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+  .proof-section{margin-top:52px}
+  .proof-grid,.proof-results{grid-template-columns:1fr}
+  .proof-card{min-height:auto}
+  .proof-results>div{min-height:96px}
+}
+</style>
+
+<style>
+/* MOTION SYSTEM */
+.case,.t,.box,.final,.about,.tw,.cmp{will-change:transform}
+.case{--rx:0deg;--ry:0deg;transform:perspective(1200px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(0)}
+.case:hover{transform:perspective(1200px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(-7px)}
+.extra-head{display:grid;grid-template-columns:1fr .72fr;gap:50px;align-items:end;margin-top:100px}
+.extra-head h2{margin-bottom:0}
+.extra-head .sub{margin:0}
+.extra-case{position:relative;overflow:hidden}
+.extra-case:after{background:linear-gradient(180deg,var(--a2),var(--a1),transparent);height:60%;top:20%}
+.extra-icon{
+ width:128px;height:128px;border-radius:32px;position:relative;flex:none;
+ border:1px solid rgba(255,255,255,.1);
+ background:
+ radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--a2) 14%,transparent),transparent 55%),
+ linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.015));
+ display:grid;place-items:center;overflow:hidden;
+ box-shadow:inset 0 0 50px rgba(124,92,255,.06);
+}
+.extra-icon span{font:800 34px/1 ui-monospace,Menlo,monospace;letter-spacing:-.08em;z-index:2}
+.extra-icon i{position:absolute;border:1px solid color-mix(in srgb,var(--a2) 35%,transparent);border-radius:50%;width:42px;height:42px;animation:orbit 7s linear infinite}
+.extra-icon i:nth-child(2){width:72px;height:72px;animation-duration:10s}
+.extra-icon i:nth-child(3){width:102px;height:102px;animation-duration:14s;border-color:color-mix(in srgb,var(--a1) 32%,transparent)}
+@keyframes orbit{to{transform:rotate(360deg) translateX(4px) rotate(-360deg)}}
+.extra-note{
+ margin-top:22px;padding:12px 14px;border-left:2px solid color-mix(in srgb,var(--a3) 55%,transparent);
+ background:rgba(245,196,81,.035);color:var(--mute);font-size:11px;line-height:1.6
+}
+@keyframes floatCase{0%,100%{translate:0 0}50%{translate:0 -3px}}
+.extra-case:nth-child(odd){animation:floatCase 7s ease-in-out infinite}
+.extra-case:nth-child(even){animation:floatCase 9s ease-in-out -2s infinite}
+@media(max-width:820px){
+ .extra-head{grid-template-columns:1fr;gap:18px;margin-top:72px}
+ .extra-icon{width:100px;height:100px;border-radius:26px}
+}
+@media(prefers-reduced-motion:reduce){
+ .extra-icon i,.extra-case{animation:none!important}
+}
+</style>
+
+<style>
+/* 2026 EDITORIAL REFINEMENT — restrained, human, premium */
+:root{
+  --bg:#F9F7F4;
+  --ink:#0B2026;
+  --mute:#59666B;
+  --bd:rgba(11,32,38,.13);
+  --glass:rgba(255,255,255,.78);
+  --a1:#FF3621;
+  --a2:#0B2026;
+  --a3:#CC850A;
+  --good:#287A50;
+}
+body{
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  background:var(--bg);
+  letter-spacing:-.006em;
+}
+body:before{
+  opacity:.16!important;
+  filter:none!important;
+  animation:none!important;
+  background:
+    radial-gradient(720px 420px at 12% 0%,color-mix(in srgb,var(--a1) 10%,transparent),transparent 70%),
+    radial-gradient(620px 420px at 90% 18%,color-mix(in srgb,var(--a2) 7%,transparent),transparent 72%)!important;
+}
+body:after{
+  opacity:.07!important;
+  background-size:64px 64px!important;
+  mask-image:linear-gradient(to bottom,rgba(0,0,0,.5),transparent 52%)!important;
+}
+html:before{opacity:.035!important}
+.w{max-width:1180px;padding-left:30px;padding-right:30px}
+nav.top{
+  background:color-mix(in srgb,var(--bg) 88%,transparent)!important;
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--bd);
+}
+nav.top .w{height:64px}
+.logo{font-size:14px}
+.logo:after{font-size:8px;letter-spacing:.16em}
+nav.top a{font-size:11px;letter-spacing:.1em;color:var(--mute);margin-left:26px}
+nav.top a:hover{color:var(--ink)}
+.chip{border-color:var(--bd);background:transparent}
+.hero{
+  min-height:calc(91vh - 64px);
+  padding:74px 0 48px;
+  grid-template-columns:minmax(0,1.42fr) minmax(300px,.58fr);
+  gap:80px;
+}
+#net{opacity:.18!important}
+.pf{margin-bottom:30px}
+.pf .av.m{
+  width:106px!important;height:106px!important;
+  padding:3px!important;
+  box-shadow:0 12px 45px -25px var(--a1)!important;
+  animation:portraitFloat 7s ease-in-out infinite!important;
+}
+.pf .av.m img{width:100px!important;height:100px!important}
+.pf .av.m:before{opacity:.3!important;animation:portraitPulse 6s ease-in-out infinite!important}
+.pf .av.m:after{opacity:.75}
+.pf b{font-size:15px}.pf span{font-size:12px}
+h1{
+  max-width:900px;
+  font-size:clamp(50px,7.5vw,86px);
+  line-height:.99;
+  letter-spacing:-.065em;
+  font-weight:760;
+  margin:16px 0 22px;
+}
+.g{
+  background:linear-gradient(100deg,var(--ink) 0%,var(--a2) 52%,var(--a1) 100%)!important;
+  background-size:100% 100%!important;
+  animation:none!important;
+}
+.lead{max-width:650px;font-size:16px;line-height:1.78;color:var(--mute)}
+.typ{font-size:13px;margin-top:22px}
+.cta{margin-top:26px}
+.btn{
+  border-radius:7px!important;
+  padding:11px 17px!important;
+  font-size:11px!important;
+  font-weight:700!important;
+  letter-spacing:.06em!important;
+  text-transform:uppercase;
+  box-shadow:none!important;
+  transition:transform .2s ease,border-color .2s ease,background .2s ease!important;
+}
+.btn:hover{transform:translateY(-2px)!important}
+.btn.o{border-color:var(--bd)!important;background:transparent!important}
+.live{
+  padding:24px!important;
+  border-radius:16px!important;
+  background:rgba(255,255,255,.025)!important;
+  box-shadow:none!important;
+}
+.live:before{opacity:.45}
+.live .ring{width:174px;height:174px;margin:24px auto 16px}
+.live .ring b{font-size:34px}
+.live h4{font-size:14px}.live span{font-size:11px}
+.mq{margin:0 0 20px!important}
+.mq div{font-size:9px;letter-spacing:.14em;gap:52px}
+.kp{gap:8px}
+.t{
+  border-radius:12px!important;
+  padding:17px 18px!important;
+  background:rgba(255,255,255,.025)!important;
+  box-shadow:none!important;
+}
+.t:hover{transform:translateY(-2px)!important;border-color:color-mix(in srgb,var(--a2) 38%,var(--bd))!important}
+.t small,.meta small{font-size:8px;letter-spacing:.14em}
+.t div{font-size:25px}
+h2{
+  font-size:clamp(34px,4.4vw,50px);
+  letter-spacing:-.055em;
+  margin-top:108px;
+}
+h2:after{width:54px!important;height:2px!important;background:var(--a2)!important}
+.sub{font-size:13px;line-height:1.8}
+.about{
+  margin-top:82px!important;
+  padding:42px!important;
+  border-radius:16px!important;
+  background:rgba(255,255,255,.025)!important;
+  box-shadow:none!important;
+}
+.about:after{font-size:150px;opacity:.6}
+.about q{font-size:17px;line-height:1.55}
+.pill{
+  border-radius:4px!important;
+  font-size:9px!important;
+  letter-spacing:.06em;
+  padding:3px 8px!important;
+}
+.case{
+  padding:32px!important;
+  margin:14px 0!important;
+  border-radius:16px!important;
+  background:rgba(255,255,255,.025)!important;
+  box-shadow:none!important;
+  transition:transform .28s ease,border-color .28s ease!important;
+}
+.case:before{font-size:112px;opacity:.7}
+.case:after{width:1px!important;opacity:.65}
+.case:hover{
+  transform:translateY(-3px)!important;
+  border-color:color-mix(in srgb,var(--a2) 32%,var(--bd))!important;
+}
+.case h3{font-size:25px;letter-spacing:-.035em}
+.meta{margin:17px 0!important;padding:13px 0!important}
+.lbl{font-size:9px;letter-spacing:.16em;margin:20px 0 7px}
+.case p{font-size:14px;line-height:1.75}
+ol.st{border-left:1px solid var(--bd)}
+ol.st li{font-size:13px;padding-bottom:12px}
+ol.st li:before{width:19px;height:19px;left:-29px;font-size:9px;background:var(--a2)}
+.links{margin-top:18px}
+.grid{gap:10px}
+.box{padding:18px;border-radius:12px}
+.final{
+  margin-top:24px!important;
+  padding:52px 32px!important;
+  border-radius:16px!important;
+  background:linear-gradient(110deg,color-mix(in srgb,var(--a1) 8%,transparent),color-mix(in srgb,var(--a2) 6%,transparent))!important;
+  box-shadow:none!important;
+}
+.final h2{font-size:clamp(34px,5vw,58px)}
+footer{padding:34px 0 26px;font-size:11px}
+.services-section{padding-top:0!important}
+.services-head{grid-template-columns:1.1fr .9fr;gap:70px}
+.service-grid{gap:10px;margin-top:24px}
+.service-card{
+  min-height:245px!important;
+  padding:24px!important;
+  border-radius:14px!important;
+  background:rgba(255,255,255,.025)!important;
+  box-shadow:none!important;
+  transition:transform .28s ease,border-color .28s ease!important;
+}
+.service-card:before{opacity:.22!important}
+.service-card:hover{
+  transform:translateY(-4px)!important;
+  box-shadow:none!important;
+}
+.service-icon{
+  width:36px!important;height:36px!important;
+  border-radius:7px!important;
+  font-size:17px!important;
+  margin-bottom:17px!important;
+}
+.service-card h3{font-size:19px!important;letter-spacing:-.025em}
+.service-card p{font-size:13px!important;line-height:1.72!important}
+.service-list{margin-top:16px!important}
+.service-list span{border-radius:4px!important;font-size:8px!important;padding:4px 7px!important}
+.service-bottom{
+  margin-top:10px!important;
+  padding:22px!important;
+  border-radius:14px!important;
+  background:rgba(255,255,255,.025)!important;
+}
+.service-bottom h3{font-size:20px!important}
+.service-bottom p{font-size:13px!important;line-height:1.7}
+.extra-head{max-width:900px}
+.extra-case{background:rgba(255,255,255,.02)!important}
+.extra-icon{filter:saturate(.75);opacity:.88}
+#board table{font-size:13px}
+#board th{font-size:9px;letter-spacing:.14em}
+#board td{font-size:12px;padding:13px 14px}
+.cmp{border-radius:14px!important;background:rgba(255,255,255,.025)!important;box-shadow:none!important}
+.row{font-size:12px}
+.sp{opacity:.6}
+#cg{opacity:.18!important}
+#pg{height:2px!important;opacity:.7}
+@media(max-width:820px){
+  .w{padding-left:20px;padding-right:20px}
+  .hero{grid-template-columns:1fr;gap:34px;padding-top:48px}
+  h1{font-size:clamp(44px,14vw,70px)}
+  .live{max-width:440px}
+  .services-head{grid-template-columns:1fr;gap:16px}
+  .service-grid{grid-template-columns:1fr}
+  .about{padding:28px!important}
+  .case{padding:24px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .pf .av.m,.pf .av.m:before{animation:none!important}
+}
+</style>
+<style>
+/* Professional language switcher */
+.lang-wrap{position:relative;display:inline-flex;align-items:center;margin-left:12px}
+.lang-select{appearance:none;-webkit-appearance:none;background:transparent;border:1px solid var(--bd);color:var(--ink);border-radius:999px;padding:7px 28px 7px 11px;font:10px ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;outline:0;cursor:pointer}
+.lang-select option{background:#0b0d12;color:#fff}
+.lang-wrap:after{content:"⌄";position:absolute;right:10px;pointer-events:none;color:var(--mute);font-size:11px}
+@media(max-width:820px){.lang-wrap{margin-left:6px}.lang-select{padding:6px 25px 6px 9px;font-size:9px}}
+</style>
+<style>
+/* INDUSTRIES & BUSINESS WORLDS */
+.industries-section{padding-top:6px}
+.industries-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,.72fr);gap:64px;align-items:end}
+.industries-head h2{margin-top:12px}
+.industries-head .sub{margin:0}
+.industries-head strong{color:var(--ink);font-weight:650}
+.industry-wall{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:30px}
+.industry-card{position:relative;min-height:290px;padding:23px;border:1px solid var(--bd);border-radius:14px;background:rgba(255,255,255,.022);overflow:hidden;transition:transform .3s ease,border-color .3s ease,background .3s ease}
+.industry-card:before{content:"";position:absolute;inset:auto -80px -100px auto;width:230px;height:230px;border-radius:50%;background:radial-gradient(circle,var(--industry-glow),transparent 68%);opacity:.7;pointer-events:none}
+.industry-card:hover{transform:translateY(-5px);border-color:color-mix(in srgb,var(--industry-accent) 48%,var(--bd));background:rgba(255,255,255,.035)}
+.industry-growth{--industry-accent:#FF6A52;--industry-glow:rgba(155,135,255,.16)}
+.industry-saas{--industry-accent:#58c7d9;--industry-glow:rgba(88,199,217,.15)}
+.industry-marketing{--industry-accent:#e39b75;--industry-glow:rgba(227,155,117,.15)}
+.industry-ops{--industry-accent:#6d9df5;--industry-glow:rgba(109,157,245,.15)}
+.industry-risk{--industry-accent:#e0ad58;--industry-glow:rgba(224,173,88,.16)}
+.industry-health{--industry-accent:#64c795;--industry-glow:rgba(100,199,149,.15)}
+.industry-research{--industry-accent:#6bc4bd;--industry-glow:rgba(107,196,189,.15)}
+.industry-education{--industry-accent:#c98be6;--industry-glow:rgba(201,139,230,.15)}
+.industry-mark{display:flex;align-items:center;gap:10px;color:var(--industry-accent);min-height:44px}
+.mark-symbol{position:relative;width:40px;height:40px;flex:0 0 40px;display:grid;place-items:center;border:1px solid color-mix(in srgb,var(--industry-accent) 62%,var(--bd));border-radius:50%;color:var(--industry-accent);font:500 23px/1 Georgia,"Times New Roman",serif;letter-spacing:-.07em;background:transparent}.mark-symbol:after{content:"";position:absolute;inset:4px;border:1px solid color-mix(in srgb,var(--industry-accent) 25%,transparent);border-radius:50%}.mark-word{font:750 14px/1 ui-sans-serif,system-ui,sans-serif;letter-spacing:.075em;color:var(--ink)}.mark-word span{display:block;font-size:7px;letter-spacing:.22em;color:var(--mute);margin-top:5px;font-weight:650}
+.mark-word{font:800 14px/1 ui-sans-serif,system-ui,sans-serif;letter-spacing:.12em}
+.mark-word span{display:block;font-size:7px;letter-spacing:.2em;color:var(--mute);margin-top:5px;font-weight:600}
+.industry-meta{display:flex;gap:7px;flex-wrap:wrap;margin:22px 0 13px}
+.industry-meta span{font:8px ui-monospace,Menlo,monospace;letter-spacing:.13em;color:var(--mute);border-bottom:1px solid var(--bd);padding-bottom:4px}
+.industry-card h3{font-size:18px;line-height:1.12;letter-spacing:-.035em;margin:0 0 8px}
+.industry-card p{font-size:12px;line-height:1.7;color:var(--mute);margin:0;max-width:320px}
+.industry-output{position:absolute;left:23px;right:23px;bottom:20px;padding-top:11px;border-top:1px solid var(--bd);font:8px ui-monospace,Menlo,monospace;letter-spacing:.13em;color:var(--mute)}
+.industry-output b{display:block;color:var(--industry-accent);font:600 10px/1.4 ui-sans-serif,system-ui,sans-serif;letter-spacing:.01em;margin-top:4px}
+.industry-bridge{display:flex;justify-content:center;align-items:center;gap:16px;margin:22px 0 0;padding:18px;border:1px solid var(--bd);border-radius:10px;background:rgba(255,255,255,.018);font:9px ui-monospace,Menlo,monospace;letter-spacing:.14em;color:var(--mute)}
+.industry-bridge i{font-style:normal;color:var(--a2);font-size:15px}
+@media(max-width:1000px){.industry-wall{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:820px){
+  .industries-head{grid-template-columns:1fr;gap:16px}
+  .industry-wall{grid-template-columns:1fr}
+  .industry-card{min-height:260px}
+  .industry-bridge{gap:8px;font-size:8px;flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:reduce){.industry-card:hover{transform:none}}
+</style>
+
+<style>
+/* INDUSTRIES OVERLAP FIX — isolate cards from absolute output labels */
+.industry-card{display:flex;flex-direction:column;min-height:0;height:100%;box-sizing:border-box}
+.industry-card .industry-mark{flex:0 0 auto}
+.industry-card .industry-meta{flex:0 0 auto}
+.industry-card h3{position:relative;z-index:1}
+.industry-card p{position:relative;z-index:1;margin-bottom:0}
+.industry-output{position:static!important;left:auto!important;right:auto!important;bottom:auto!important;margin-top:auto;padding-top:12px!important;padding-bottom:0!important}
+.industry-wall{align-items:stretch}
+@media(max-width:1000px){
+  .industry-card{min-height:300px}
+}
+@media(max-width:820px){
+  .industry-card{min-height:0;height:auto}
+  .industry-card p{max-width:none}
+  .industry-output{margin-top:22px}
+}
+</style>
+
+<style>
+/* ACCENT TEXT — plain inline text, never a painted rectangle */
+.accent{
+  display:inline!important;
+  background:transparent!important;
+  background-image:none!important;
+  background-size:auto!important;
+  -webkit-background-clip:border-box!important;
+  background-clip:border-box!important;
+  color:var(--a2)!important;
+  -webkit-text-fill-color:var(--a2)!important;
+  text-shadow:none!important;
+  box-decoration-break:clone;
+  -webkit-box-decoration-break:clone;
+}
+</style>
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&family=Manrope:wght@400;450;500;550;600;650;700&display=swap" rel="stylesheet">
+
+<style>
+/* Minimal animated industry wordmark rail */
+.industry-ribbon{
+  position:relative;
+  overflow:hidden;
+  margin:30px 0 12px;
+  padding:17px 0;
+  border-block:1px solid var(--bd);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);
+}
+.industry-ribbon-track{
+  display:flex;
+  width:max-content;
+  animation:industry-logo-drift 42s linear infinite;
+  will-change:transform;
+}
+.industry-ribbon:hover .industry-ribbon-track{animation-play-state:paused}
+.industry-ribbon-set{
+  display:flex;
+  align-items:center;
+  justify-content:space-around;
+  gap:34px;
+  flex:none;
+  width:max-content;
+  min-width:max-content;
+  padding:0 22px;
+}
+.industry-logo-img{
+  display:block;
+  width:250px;
+  height:64px;
+  max-width:none;
+  object-fit:contain;
+  flex:0 0 auto;
+  opacity:.94;
+  transition:opacity .25s ease,transform .25s ease;
+}
+.industry-logo-img:hover{opacity:1;transform:translateY(-2px)}
+@media(max-width:600px){
+  .industry-ribbon-set{gap:22px;padding:0 14px}
+  .industry-logo-img{width:210px;height:54px}
+}
+.ribbon-logo{
+  --logo-tone:var(--a2);
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  white-space:nowrap;
+  opacity:.78;
+  transition:opacity .25s ease,transform .25s ease;
+}
+.ribbon-logo:hover{opacity:1;transform:translateY(-2px)}
+.ribbon-logo i{
+  display:grid;
+  place-items:center;
+  width:34px;
+  height:34px;
+  border:1px solid color-mix(in srgb,var(--logo-tone) 55%,var(--bd));
+  border-radius:10px 3px 10px 3px;
+  color:var(--logo-tone);
+  font:600 13px/1 "Manrope",sans-serif;
+  font-style:normal;
+  letter-spacing:-.06em;
+}
+.ribbon-logo b{
+  color:var(--ink);
+  font:650 12px/1 "Manrope",sans-serif;
+  letter-spacing:.13em;
+}
+.ribbon-logo small{
+  color:var(--mute);
+  font:500 8px/1 "DM Sans",sans-serif;
+  letter-spacing:.16em;
+}
+.ribbon-logo.growth{--logo-tone:#9b87ff}
+.ribbon-logo.saas{--logo-tone:#58c7d9}
+.ribbon-logo.marketing{--logo-tone:#e39b75}
+.ribbon-logo.ops{--logo-tone:#6d9df5}
+.ribbon-logo.risk{--logo-tone:#e0ad58}
+.ribbon-logo.health{--logo-tone:#64c795}
+.ribbon-logo.research{--logo-tone:#6bc4bd}
+.ribbon-logo.education{--logo-tone:#c98be6}
+@keyframes industry-logo-drift{
+  from{transform:translateX(-50%)}
+  to{transform:translateX(0)}
+}
+@media(max-width:600px){
+  .industry-ribbon{margin:22px 0 8px;padding:14px 0}
+  .industry-ribbon-track{animation-duration:34s}
+  .industry-ribbon-set{width:max-content;min-width:max-content}
+  .industry-logo-img{width:210px;height:54px}
+}
+@media(prefers-reduced-motion:reduce){
+  .industry-ribbon-track{animation:none;transform:none}
+  .industry-ribbon-set[aria-hidden="true"]{display:none}
+}
+</style>
+
+<style>
+/* ALIGNMENT FIX — customer growth view */
+.growth-panel-head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:18px}
+.growth-panel-head>div{min-width:0}
+.growth-panel-head h3{font-size:clamp(24px,2.7vw,34px);line-height:1.08;overflow-wrap:normal;word-break:normal}
+.panel-index{white-space:nowrap;align-self:start;padding-top:2px}
+.growth-flow{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);align-items:stretch}
+.growth-node{min-width:0;height:100%;display:flex;flex-direction:column;justify-content:center}
+.growth-node b,.growth-node small{overflow-wrap:normal;word-break:normal}
+.signal-row{grid-template-columns:minmax(0,1.15fr) minmax(70px,1fr) 20px}
+.signal-name{min-width:0}
+.signal-name b,.signal-name small{display:block;overflow-wrap:normal;word-break:normal}
+.signal-track{min-width:0}
+@media(max-width:900px){
+  .growth-panel-head{gap:14px}
+  .growth-panel-head h3{font-size:clamp(25px,5vw,32px)}
+}
+@media(max-width:680px){
+  .growth-panel-head{grid-template-columns:minmax(0,1fr) auto;gap:10px}
+  .growth-panel-head h3{font-size:28px}
+  .growth-flow{grid-template-columns:1fr;gap:7px}
+  .growth-flow>i{justify-self:center}
+  .growth-node{height:auto}
+  .signal-row{grid-template-columns:minmax(0,1fr) minmax(60px,.85fr) 16px;gap:8px}
+}
+@media(max-width:420px){
+  .growth-panel-head{grid-template-columns:1fr;gap:7px}
+  .panel-index{justify-self:start}
+  .growth-panel-head h3{font-size:26px}
+  .signal-row{grid-template-columns:minmax(0,1fr) minmax(50px,.75fr) 16px}
+}
+</style>
+
+<style>
+/* FINAL STRUCTURAL ALIGNMENT PASS — premium grid discipline */
+.hero-copy,.growth-panel,.client-focus-top>*,.services-head>*,.industries-head>*,.case,.service-card,.industry-card,.consult-card{min-width:0}
+.hero{grid-template-columns:minmax(0,1.25fr) minmax(360px,.85fr);align-items:center}
+.growth-panel{width:100%;min-width:0}
+.growth-panel-head{display:grid;grid-template-columns:minmax(0,1fr) max-content;align-items:start;column-gap:20px;row-gap:10px}
+.growth-panel-head>div{min-width:0}
+.growth-panel-head h3{max-width:15ch;margin:12px 0 0;line-height:1.04;overflow-wrap:normal;word-break:normal}
+.panel-index{align-self:start;justify-self:end;white-space:nowrap;line-height:1;padding:8px 10px}
+.growth-flow{grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr) 28px minmax(0,1fr);gap:8px;align-items:stretch;margin:28px 0 24px}
+.growth-flow>i{display:grid;place-items:center;line-height:1}
+.growth-node{min-height:88px;height:100%;padding:13px 12px;display:flex;flex-direction:column;justify-content:center}
+.growth-node span{margin-bottom:6px}
+.growth-node b{line-height:1.25}
+.growth-node small{line-height:1.35}
+.signal-board{padding:16px 17px}
+.signal-board-head{display:grid;grid-template-columns:minmax(0,1fr) max-content;align-items:center;gap:14px}
+.signal-row{grid-template-columns:minmax(150px,1.15fr) minmax(90px,.9fr) 24px;column-gap:14px;min-height:53px;padding:11px 0}
+.signal-name{min-width:0}
+.signal-name b,.signal-name small{white-space:normal;overflow-wrap:normal;word-break:normal}
+.signal-track{width:100%;min-width:0}
+.signal-mark{line-height:1}
+.growth-panel-foot{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:18px}
+.growth-panel-foot span{text-align:center;white-space:nowrap}
+.growth-disclaimer{line-height:1.5}
+/* Keep the whole page on one consistent content grid */
+.client-focus,.services-section,.delivery-path,.industries-section,.consult-card{width:100%;min-width:0}
+.client-focus-top{grid-template-columns:minmax(0,1.05fr) minmax(300px,.75fr)}
+.focus-grid,.path-grid,.industry-wall{grid-template-columns:repeat(4,minmax(0,1fr))}
+.service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.meta{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1.3fr)}
+section{scroll-margin-top:84px}
+@media(max-width:900px){
+  .hero{grid-template-columns:minmax(0,1.15fr) minmax(330px,.85fr)}
+  .client-focus-top,.industries-head{grid-template-columns:minmax(0,1fr) minmax(280px,.8fr)}
+  .focus-grid,.path-grid,.industry-wall{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:820px){
+  .hero{grid-template-columns:1fr}
+  .growth-panel{max-width:680px;margin-inline:auto}
+  .client-focus-top,.industries-head{grid-template-columns:1fr;gap:18px}
+  .service-grid{grid-template-columns:1fr}
+  .growth-panel-head h3{max-width:16ch}
+}
+@media(max-width:680px){
+  .growth-panel{padding:22px 18px}
+  .growth-panel-head{grid-template-columns:minmax(0,1fr) max-content;column-gap:10px}
+  .growth-panel-head h3{font-size:28px;max-width:13ch}
+  .growth-flow{grid-template-columns:1fr;gap:7px;margin:24px 0 20px}
+  .growth-flow>i{height:18px;transform:rotate(90deg)}
+  .growth-node{min-height:76px}
+  .signal-board-head{grid-template-columns:1fr;gap:5px}
+  .signal-row{grid-template-columns:minmax(0,1fr) minmax(65px,.8fr) 18px;column-gap:9px;min-height:56px}
+  .growth-panel-foot{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .focus-grid,.path-grid,.industry-wall{grid-template-columns:1fr}
+}
+@media(max-width:420px){
+  .growth-panel{padding:20px 15px}
+  .growth-panel-head{grid-template-columns:1fr;row-gap:8px}
+  .panel-index{justify-self:start}
+  .growth-panel-head h3{max-width:100%;font-size:26px}
+  .signal-row{grid-template-columns:minmax(0,1fr) minmax(54px,.72fr) 18px}
+  .signal-name b{font-size:10px}
+  .signal-name small{font-size:8px}
+  .growth-panel-foot span{font-size:7px}
+}
+</style>
+
+<style id="alignment-final-v2">
+/* Structural alignment v2: customer growth panel */
+.growth-panel{
+  box-sizing:border-box;
+  width:100%;
+  min-width:0;
+}
+.growth-panel-head{
+  display:block;
+  width:100%;
+  min-width:0;
+}
+.growth-panel-head>div{
+  display:block;
+  width:100%;
+  min-width:0;
+}
+.growth-panel-head small{
+  display:block;
+}
+.growth-panel-head h3{
+  display:block;
+  width:100%;
+  max-width:none;
+  margin:12px 0 0;
+  line-height:1.08;
+  overflow-wrap:normal;
+  word-break:normal;
+}
+.panel-index{
+  display:inline-flex;
+  align-items:center;
+  margin-top:13px;
+  line-height:1;
+  white-space:nowrap;
+}
+.growth-flow{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 30px minmax(0,1fr) 30px minmax(0,1fr);
+  align-items:stretch;
+  gap:8px;
+  width:100%;
+  margin:26px 0 24px;
+}
+.growth-node{
+  box-sizing:border-box;
+  width:100%;
+  min-width:0;
+  min-height:92px;
+  height:100%;
+  padding:14px 13px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+.growth-flow>i{
+  width:30px;
+  display:grid;
+  place-items:center;
+  align-self:stretch;
+}
+.signal-board{
+  width:100%;
+  box-sizing:border-box;
+}
+.signal-board-head{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) max-content;
+  align-items:center;
+  width:100%;
+  box-sizing:border-box;
+}
+.signal-board-head span:last-child{
+  justify-self:end;
+  text-align:right;
+}
+.signal-row{
+  display:grid;
+  grid-template-columns:minmax(155px,1.15fr) minmax(100px,1fr) 24px;
+  align-items:center;
+  width:100%;
+  box-sizing:border-box;
+  column-gap:14px;
+}
+.signal-name{
+  min-width:0;
+}
+.signal-name b,
+.signal-name small{
+  display:block;
+  overflow:visible;
+  white-space:normal;
+}
+.signal-track{
+  width:100%;
+  min-width:0;
+}
+.signal-mark{
+  width:24px;
+  text-align:right;
+}
+.growth-panel-foot{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  width:100%;
+  gap:8px;
+}
+.growth-panel-foot span{
+  min-width:0;
+  text-align:center;
+  white-space:nowrap;
+}
+.growth-disclaimer{
+  width:100%;
+  box-sizing:border-box;
+  line-height:1.5;
+}
+
+/* Desktop hero: never allow the two main columns to squeeze each other */
+.hero{
+  grid-template-columns:minmax(0,1.05fr) minmax(420px,.95fr);
+}
+.hero-copy{
+  min-width:0;
+}
+
+/* Tablet */
+@media(max-width:980px){
+  .hero{
+    grid-template-columns:minmax(0,1fr) minmax(380px,.9fr);
+    gap:28px;
+  }
+}
+@media(max-width:820px){
+  .hero{
+    grid-template-columns:1fr;
+  }
+  .growth-panel{
+    width:100%;
+    max-width:720px;
+    margin-inline:auto;
+  }
+  .growth-panel-head h3{
+    max-width:100%;
+  }
+}
+/* Mobile */
+@media(max-width:600px){
+  .growth-panel{
+    padding:22px 18px;
+  }
+  .growth-flow{
+    grid-template-columns:1fr;
+    gap:7px;
+    margin:23px 0 20px;
+  }
+  .growth-flow>i{
+    width:100%;
+    height:16px;
+    transform:rotate(90deg);
+  }
+  .growth-node{
+    min-height:76px;
+  }
+  .signal-board-head{
+    grid-template-columns:1fr;
+    gap:6px;
+  }
+  .signal-board-head span:last-child{
+    justify-self:start;
+    text-align:left;
+  }
+  .signal-row{
+    grid-template-columns:minmax(0,1fr) minmax(70px,.8fr) 20px;
+    column-gap:9px;
+    min-height:56px;
+  }
+  .signal-mark{
+    width:20px;
+  }
+  .growth-panel-foot{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+}
+@media(max-width:420px){
+  .growth-panel{
+    padding:20px 15px;
+  }
+  .growth-panel-head h3{
+    font-size:27px;
+  }
+  .panel-index{
+    margin-top:11px;
+  }
+  .signal-row{
+    grid-template-columns:minmax(0,1fr) minmax(58px,.72fr) 18px;
+  }
+  .signal-mark{
+    width:18px;
+  }
+}
+</style>
+
+<style id="commercial-credibility-pass">
+/* Commercial credibility layer: data stack + evidence standard */
+.stack-section{
+  margin:88px 0 26px;
+  padding:0;
+}
+.stack-head{
+  display:grid;
+  grid-template-columns:minmax(0,1.05fr) minmax(300px,.75fr);
+  gap:64px;
+  align-items:end;
+}
+.stack-head h2{
+  margin:14px 0 0;
+  font-size:clamp(34px,4.5vw,52px);
+  line-height:.99;
+  letter-spacing:-.055em;
+}
+.stack-head .sub{margin:0;max-width:510px}
+.stack-flow{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 20px minmax(0,1fr) 20px minmax(0,1fr) 20px minmax(0,1fr) 20px minmax(0,1fr);
+  gap:8px;
+  align-items:stretch;
+  margin-top:32px;
+}
+.stack-flow article{
+  min-width:0;
+  min-height:178px;
+  padding:19px 16px;
+  border:1px solid var(--bd);
+  border-radius:12px;
+  background:rgba(255,255,255,.025);
+}
+.stack-flow article>span{
+  display:block;
+  font:700 9px ui-monospace,Menlo,monospace;
+  letter-spacing:.15em;
+  color:var(--a1);
+  margin-bottom:25px;
+}
+.stack-flow article b{
+  display:block;
+  font-size:15px;
+  letter-spacing:-.025em;
+}
+.stack-flow article p{
+  margin:8px 0 0;
+  color:var(--mute);
+  font-size:11px;
+  line-height:1.75;
+}
+.stack-flow>i{
+  display:grid;
+  place-items:center;
+  color:var(--a2);
+  font-style:normal;
+  font-size:15px;
+}
+.stack-note{
+  display:flex;
+  gap:14px;
+  align-items:flex-start;
+  margin-top:12px;
+  padding:14px 16px;
+  border-top:1px solid var(--bd);
+  color:var(--mute);
+  font-size:11px;
+  line-height:1.7;
+}
+.stack-note b{
+  color:var(--ink);
+  white-space:nowrap;
+  font-size:9px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+}
+.evidence-section{
+  margin:54px 0 18px;
+  padding:24px 0 0;
+  border-top:1px solid var(--bd);
+}
+.evidence-head{
+  display:grid;
+  grid-template-columns:minmax(0,.7fr) minmax(300px,1fr);
+  gap:48px;
+  align-items:start;
+}
+.evidence-head p{
+  margin:0;
+  color:var(--mute);
+  font-size:12px;
+  line-height:1.8;
+}
+.evidence-principle{
+  display:flex;
+  gap:12px;
+  align-items:flex-start;
+  margin-top:14px;
+  padding-top:12px;
+  border-top:1px solid var(--bd);
+  color:var(--mute);
+  font-size:11px;
+  line-height:1.7;
+}
+.evidence-principle b{
+  color:var(--ink);
+  white-space:nowrap;
+  font-size:9px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+}
+.evidence-grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:10px;
+  margin-top:22px;
+}
+.evidence-grid div{
+  min-height:112px;
+  padding:16px;
+  border:1px solid var(--bd);
+  border-radius:10px;
+  background:rgba(255,255,255,.018);
+}
+.evidence-grid b{
+  display:block;
+  color:var(--a2);
+  font:700 8px ui-monospace,Menlo,monospace;
+  letter-spacing:.12em;
+}
+.evidence-grid span{
+  display:block;
+  margin-top:13px;
+  color:var(--mute);
+  font-size:11px;
+  line-height:1.7;
+}
+@media(max-width:1000px){
+  .stack-head{grid-template-columns:minmax(0,1fr) minmax(280px,.8fr);gap:38px}
+  .stack-flow{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .stack-flow>i{display:none}
+  .evidence-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:820px){
+  .stack-head,.evidence-head{grid-template-columns:1fr;gap:16px}
+  .stack-flow{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:520px){
+  .stack-section{margin-top:64px}
+  .stack-flow{grid-template-columns:1fr}
+  .stack-flow article{min-height:auto}
+  .stack-flow article>span{margin-bottom:14px}
+  .stack-note{display:block}
+  .stack-note b{display:block;margin-bottom:6px}
+  .evidence-principle{display:block}
+  .evidence-principle b{display:block;margin-bottom:6px}
+  .evidence-grid{grid-template-columns:1fr}
+}
+</style>
+
+<style>
+/* FAQ / CONVERSION SUPPORT */
+.faq-section{
+  margin-top:88px;
+  padding:0;
+}
+.faq-head{
+  display:grid;
+  grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);
+  gap:58px;
+  align-items:end;
+  margin-bottom:22px;
+}
+.faq-head h2{
+  margin:0!important;
+  max-width:500px;
+}
+.faq-head .sub{
+  margin:0!important;
+  max-width:620px;
+}
+.faq-list{
+  border-top:1px solid rgba(23,49,54,.12);
+}
+.faq-list details{
+  border-bottom:1px solid rgba(23,49,54,.12);
+}
+.faq-list summary{
+  list-style:none;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:28px;
+  padding:22px 4px;
+  color:var(--deep);
+  font-size:16px;
+  font-weight:650;
+}
+.faq-list summary::-webkit-details-marker{display:none}
+.faq-list summary:after{
+  content:"+";
+  flex:0 0 auto;
+  width:28px;
+  height:28px;
+  display:grid;
+  place-items:center;
+  border:1px solid rgba(23,49,54,.14);
+  border-radius:50%;
+  color:var(--a1);
+  font-size:19px;
+  font-weight:400;
+  line-height:1;
+  transition:transform .2s ease,background .2s ease,color .2s ease;
+}
+.faq-list details[open] summary:after{
+  content:"−";
+  background:var(--soft-teal);
+  transform:rotate(180deg);
+}
+.faq-list summary:hover{color:var(--a1)}
+.faq-list summary:focus-visible{
+  outline:2px solid rgba(23,107,104,.32);
+  outline-offset:4px;
+  border-radius:4px;
+}
+.faq-list details p{
+  max-width:820px;
+  margin:0 52px 22px 4px;
+  color:#68777a;
+  font-size:14px;
+  line-height:1.75;
+}
+@media(max-width:820px){
+  .faq-section{margin-top:66px}
+  .faq-head{
+    grid-template-columns:1fr;
+    gap:12px;
+    margin-bottom:18px;
+  }
+  .faq-list summary{padding:19px 2px;font-size:15px}
+  .faq-list details p{margin-right:42px}
+}
+@media(max-width:600px){
+  .faq-section{margin-top:54px}
+  .faq-list summary{gap:16px}
+  .faq-list details p{font-size:13px;margin:0 40px 20px 2px}
+}
+</style>
+<style>
+/* FINAL BOOK 30 MIN CTA CONTRAST */
+nav.top .nav-links>a.nav-book{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  color:#fff!important;
+  background:#173136!important;
+  border:1px solid #173136!important;
+  padding:8px 13px!important;
+  border-radius:8px!important;
+  margin-left:10px!important;
+  font-weight:700!important;
+  opacity:1!important;
+  box-shadow:0 8px 22px -16px rgba(23,49,54,.55)!important;
+}
+nav.top .nav-links>a.nav-book:hover,
+nav.top .nav-links>a.nav-book:focus-visible{
+  color:#fff!important;
+  background:#176b68!important;
+  border-color:#176b68!important;
+  transform:translateY(-1px)!important;
+}
+@media(max-width:820px){
+  nav.top .nav-links>a.nav-book{display:none!important}
+}
+</style>
+
+<style>
+/* FINAL TYPOGRAPHY REFINEMENT */
+:root{
+  --type-body:"Inter","Avenir Next","Segoe UI",Roboto,Arial,sans-serif;
+  --type-display:"Avenir Next","Inter","Segoe UI",Roboto,Arial,sans-serif;
+}
+body{
+  font-family:var(--type-body)!important;
+  font-size:15.5px!important;
+  line-height:1.68!important;
+  color:#173136!important;
+  -webkit-font-smoothing:antialiased!important;
+  text-rendering:optimizeLegibility!important;
+}
+h1,h2,h3,h4,.logo,.t div,.ring b{
+  font-family:var(--type-display)!important;
+  font-weight:650!important;
+  color:#173136!important;
+}
+h1{
+  letter-spacing:-.055em!important;
+  line-height:1.02!important;
+}
+h2{
+  letter-spacing:-.045em!important;
+  line-height:1.08!important;
+}
+h3{
+  letter-spacing:-.025em!important;
+}
+.lead{
+  font-size:17px!important;
+  line-height:1.72!important;
+  color:#68777a!important;
+}
+.sub,.box p,.case p{
+  line-height:1.65!important;
+}
+nav.top a{
+  font-family:var(--type-body)!important;
+  font-weight:650!important;
+  letter-spacing:.005em!important;
+}
+.tag,.lbl,.meta small,.live small,.t small,.growth-kicker small,
+.evidence-grid b,.faq-list summary{
+  font-family:var(--type-body)!important;
+}
+.tag,.lbl,.meta small,.live small,.t small,.growth-kicker small,
+.evidence-grid b{
+  letter-spacing:.075em!important;
+}
+.btn{
+  font-family:var(--type-body)!important;
+  font-weight:650!important;
+  letter-spacing:-.005em!important;
+}
+.logo{
+  letter-spacing:-.025em!important;
+}
+@media(max-width:600px){
+  body{font-size:15px!important}
+  h1{letter-spacing:-.05em!important}
+  .lead{font-size:16px!important}
+}
+</style>
+
+<style>
+/* Consolidated evidence results */
+.evidence-results{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:1px;
+  margin-top:16px;
+  overflow:hidden;
+  border:1px solid rgba(23,49,54,.10);
+  border-radius:15px;
+  background:rgba(23,49,54,.10);
+}
+.evidence-results>div{
+  min-height:104px;
+  padding:16px 18px;
+  background:#fbfaf7;
+}
+.evidence-results small{
+  display:block;
+  color:#b58a52;
+  font:10px/1.4 ui-monospace,Menlo,monospace;
+  letter-spacing:.09em;
+}
+.evidence-results strong{
+  display:block;
+  margin-top:6px;
+  color:#173136;
+  font-size:21px;
+  line-height:1.15;
+  letter-spacing:-.03em;
+}
+.evidence-results span{
+  display:block;
+  margin-top:4px;
+  color:#5f6d70;
+  font-size:11px;
+  line-height:1.45;
+}
+@media(max-width:820px){
+  .evidence-results{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+  .evidence-results{grid-template-columns:1fr}
+  .evidence-results>div{min-height:92px}
+}
+</style>
+<style>
+/* Cohort + repeat-purchase retention dashboard */
+.retention-visual{margin-top:72px}
+.retention-dashboard{
+  display:grid;
+  grid-template-columns:minmax(0,1.55fr) minmax(265px,.78fr);
+  gap:16px;
+  align-items:stretch;
+  margin-top:22px;
+}
+.retention-analysis{display:grid;gap:12px;min-width:0}
+.retention-heatmap-card,.retention-trend-card,.retention-insights{
+  min-width:0;
+  border:1px solid rgba(23,49,54,.11);
+  border-radius:19px;
+  background:#fff;
+  box-shadow:0 18px 48px -42px rgba(23,49,54,.28);
+}
+.retention-heatmap-card{padding:22px 22px 17px}
+.retention-card-heading,.retention-trend-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;margin-bottom:20px}
+.retention-eyebrow{display:block;color:#8a7655;font:600 9px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.13em}
+.retention-card-heading h3,.retention-trend-heading h3,.retention-insight-heading h3{margin:6px 0 0!important;color:#173136;font-size:18px!important;letter-spacing:-.035em}
+.retention-key{display:flex;align-items:center;gap:7px;color:#687678;font-size:10px;white-space:nowrap}
+.retention-key i{width:8px;height:8px;border-radius:3px;background:#176b68;display:inline-block}
+.retention-heatmap{display:grid;gap:7px}
+.retention-heatmap-labels,.retention-heatmap-row{display:grid;grid-template-columns:62px repeat(6,minmax(0,1fr));gap:7px;align-items:center}
+.retention-heatmap-labels span{color:#899394;font:600 8px/1.3 ui-monospace,Menlo,monospace;text-align:center;white-space:nowrap}
+.retention-heatmap-labels span:first-child{text-align:left}
+.retention-heatmap-row b{color:#687678;font:600 9px/1 ui-monospace,Menlo,monospace}
+.retention-heatmap-row i{display:block;height:29px;border-radius:6px;background:#e8eeeb}
+.retention-heatmap-row .h1{background:#173136}
+.retention-heatmap-row .h3{background:#527c77}
+.retention-heatmap-row .h4{background:#3d706b}
+.retention-heatmap-row .h5{background:#72958f}
+.retention-heatmap-row .h6{background:#8da9a3}
+.retention-heatmap-row .h7{background:#a5bbb5}
+.retention-heatmap-row .h8{background:#bdccc7}
+.retention-heatmap-row .h9{background:#d1dcd7}
+.retention-heatmap-row .h10{background:#e1e8e4}
+.retention-heatmap-row .empty{background:transparent;border:1px dashed #e6ebe8}
+.retention-heatmap-foot{display:flex;justify-content:space-between;gap:12px;margin-top:14px;padding-top:11px;border-top:1px solid #edf0ed;color:#879191;font-size:9px}
+.retention-trend-card{padding:19px 22px 14px;background:linear-gradient(135deg,#fff 0%,#f8faf8 100%)}
+.retention-trend-heading{align-items:center;margin-bottom:9px}
+.retention-trend-heading h3{font-size:16px!important}
+.retention-trend-chart{display:grid;grid-template-columns:48px minmax(0,1fr);align-items:stretch;gap:7px}
+.retention-trend-ylabels{display:flex;flex-direction:column;justify-content:space-between;padding:13px 0 8px;color:#98a2a0;font:8px/1.2 ui-monospace,Menlo,monospace;text-align:right}
+.retention-trend-chart svg{display:block;width:100%;height:122px;overflow:visible}
+.retention-gridline{fill:none;stroke:#e7ece9;stroke-width:1;stroke-dasharray:3 5}
+.retention-trend-area{fill:url(#retentionTrendFill)}
+.retention-trend-line{fill:none;stroke:#176b68;stroke-width:3;stroke-linecap:round}
+.retention-trend-point{fill:#fff;stroke:#176b68;stroke-width:3}
+.retention-point-risk{stroke:#c39148}
+.retention-chart-note{fill:#176b68;font:600 10px ui-monospace,Menlo,monospace}
+.retention-chart-note-risk{fill:#9a7540}
+.retention-trend-axis{display:flex;justify-content:space-between;gap:8px;padding-left:55px;color:#8b9694;font:8px/1.4 ui-monospace,Menlo,monospace}
+.retention-insights{padding:24px 22px;background:#173136;color:#fff;display:flex;flex-direction:column}
+.retention-insight-heading{margin-bottom:15px}
+.retention-insight-heading .retention-eyebrow{color:#a8c9c3}
+.retention-insight-heading h3{color:#fff}
+.retention-insights article{display:grid;grid-template-columns:26px 1fr;gap:10px;padding:16px 0;border-top:1px solid rgba(255,255,255,.13)}
+.retention-insight-no{color:#d6b47b;font:600 10px/1.5 ui-monospace,Menlo,monospace}
+.retention-insights article b{display:block;color:#fff;font-size:12px;font-weight:600}
+.retention-insights article p{margin:5px 0 0;color:rgba(255,255,255,.72);font-size:10px;line-height:1.6}
+@media(max-width:900px){
+  .retention-dashboard{grid-template-columns:1fr}
+  .retention-insights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:18px;padding:20px}
+  .retention-insight-heading{grid-column:1/-1}
+}
+@media(max-width:600px){
+  .retention-visual{margin-top:54px}
+  .retention-dashboard{gap:11px;margin-top:17px}
+  .retention-analysis{gap:10px}
+  .retention-heatmap-card{padding:18px 13px 15px;border-radius:16px}
+  .retention-card-heading{display:block;margin-bottom:17px}
+  .retention-card-heading h3{font-size:16px!important}
+  .retention-key{margin-top:9px;font-size:9px}
+  .retention-heatmap-labels,.retention-heatmap-row{grid-template-columns:40px repeat(6,minmax(0,1fr));gap:4px}
+  .retention-heatmap-labels span{font-size:6.5px;letter-spacing:-.05em}
+  .retention-heatmap-row i{height:24px;border-radius:4px}
+  .retention-heatmap-foot{font-size:8px}
+  .retention-trend-card{padding:17px 13px 12px;border-radius:16px}
+  .retention-trend-heading{align-items:flex-start;gap:8px}
+  .retention-trend-heading h3{font-size:14px!important}
+  .retention-illustrative{font-size:7px}
+  .retention-trend-chart{grid-template-columns:37px minmax(0,1fr);gap:5px}
+  .retention-trend-chart svg{height:108px}
+  .retention-trend-axis{padding-left:42px;font-size:7px}
+  .retention-insights{display:block;padding:20px 18px;border-radius:16px}
+  .retention-insights article{padding:13px 0}
+}
+/* Cohesive project preview panels */
+.project-preview{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(180px,.8fr);gap:18px;align-items:center;margin:20px 0;padding:16px 18px;border:1px solid rgba(23,49,54,.12);border-radius:17px;background:linear-gradient(120deg,#f8f7f2,#f0f5f2);overflow:hidden}
+.preview-canvas{min-width:0;padding:13px 15px;border:1px solid #e5ebe6;border-radius:12px;background:#fff}
+.preview-top{display:flex;justify-content:space-between;gap:10px;color:#82908b;font:8px ui-monospace,Menlo,monospace;letter-spacing:.1em}
+.preview-top b{color:#176b68;font-weight:700}
+.preview-bars{display:flex;align-items:end;gap:8px;height:70px;margin-top:13px;padding:0 5px;border-bottom:1px solid #e8eeea;background:repeating-linear-gradient(to bottom,transparent 0 22px,#edf1ed 23px 24px)}
+.preview-bars i{display:block;flex:1;min-width:7px;border-radius:4px 4px 0 0;background:linear-gradient(180deg,#4b9185,#176b68);height:var(--h)}
+.preview-bars i:nth-child(3n){background:linear-gradient(180deg,#dfc18e,#c39148)}
+.preview-foot{display:flex;justify-content:space-between;gap:8px;margin-top:8px;color:#899692;font:8px ui-monospace,Menlo,monospace}
+.preview-side{border-left:1px solid rgba(23,49,54,.13);padding-left:17px}
+.preview-kicker{display:block;margin-bottom:7px;color:#9a8057;font:700 8px ui-monospace,Menlo,monospace;letter-spacing:.13em}
+.preview-side strong{display:block;color:#173136;font-size:14px;line-height:1.3}
+.preview-side p{margin:6px 0 0;color:#68777a;font-size:10px;line-height:1.55}
+@media(max-width:620px){.project-preview{grid-template-columns:1fr;gap:12px;padding:13px}.preview-side{border-left:0;border-top:1px solid rgba(23,49,54,.13);padding:11px 0 0}}
+
+</style>
+<link rel="stylesheet" href="assets/chatbot.css">
+<style>
+/* Google Translate banner/toolbar: keep the custom language selector,
+   but never allow Google's generated page banner to occupy the page. */
+body > .skiptranslate,
+.goog-te-banner-frame,
+.goog-te-balloon-frame,
+iframe.goog-te-banner-frame{
+  display:none!important;
+  visibility:hidden!important;
+  opacity:0!important;
+  height:0!important;
+  width:0!important;
+  max-height:0!important;
+  max-width:0!important;
+  pointer-events:none!important;
+}
+html,body{
+  top:0!important;
+  margin-top:0!important;
+}
+</style>
+<style>
+/* HARD STOP FOR GOOGLE TRANSLATE PAGE BANNER */
+html body .goog-te-banner-frame,
+html body iframe.goog-te-banner-frame,
+html body .goog-te-balloon-frame,
+html body .goog-te-banner-frame.skiptranslate,
+html body > .skiptranslate{
+  display:none!important;
+  visibility:hidden!important;
+  opacity:0!important;
+  position:fixed!important;
+  left:-10000px!important;
+  top:-10000px!important;
+  width:1px!important;
+  height:1px!important;
+  max-width:1px!important;
+  max-height:1px!important;
+  overflow:hidden!important;
+  pointer-events:none!important;
+  z-index:-2147483647!important;
+}
+html body{
+  top:0!important;
+  margin-top:0!important;
+}
+</style>
+<style>
+/* ML VALUE JOURNEY HERO */
+.value-journey-title{
+  display:flex!important;
+  flex-wrap:wrap;
+  align-items:baseline;
+  gap:.28em;
+  margin:4px 0 8px!important;
+  font-size:clamp(25px,3.8vw,39px)!important;
+  line-height:1.05!important;
+  letter-spacing:-.035em!important;
+}
+.value-journey-title .journey-static{color:var(--deep)!important}
+.value-journey-title .journey-arrow{
+  color:var(--a3)!important;
+  font-family:ui-monospace,Menlo,monospace;
+  opacity:.75;
+  animation:journeyArrowPulse 2.8s ease-in-out infinite;
+}
+.value-journey-title .journey-highlight{
+  color:var(--a1)!important;
+  display:inline-block;
+  min-width:7.2ch;
+  animation:valueWordIn 4.8s cubic-bezier(.2,.8,.2,1) infinite;
+}
+@keyframes journeyArrowPulse{0%,100%{transform:translateX(0);opacity:.55}50%{transform:translateX(5px);opacity:1}}
+@keyframes valueWordIn{0%,15%{opacity:0;transform:translateY(9px);filter:blur(5px)}25%,75%{opacity:1;transform:none;filter:none}88%,100%{opacity:0;transform:translateY(-6px);filter:blur(4px)}}
+.value-journey-sub{
+  margin:0 0 15px!important;
+  color:#667579!important;
+  font-size:13px!important;
+  line-height:1.55!important;
+}
+.ml-console{
+  position:relative;
+  overflow:hidden;
+  margin-top:14px;
+  padding:13px 14px 12px;
+  border:1px solid rgba(23,107,104,.17);
+  border-radius:15px;
+  background:
+    radial-gradient(420px 130px at 10% 0%,rgba(23,107,104,.075),transparent 62%),
+    rgba(246,244,239,.76);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.75);
+}
+.ml-console:after{
+  content:"";
+  position:absolute;
+  left:-30%;
+  top:0;
+  width:25%;
+  height:1px;
+  background:linear-gradient(90deg,transparent,var(--a1),transparent);
+  animation:mlScan 4.8s linear infinite;
+}
+@keyframes mlScan{to{left:115%}}
+.ml-console-top{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:9px;
+  font:9px ui-monospace,Menlo,monospace;
+  letter-spacing:.08em;
+}
+.ml-status{color:var(--a1);font-weight:700}
+.ml-status i{
+  display:inline-block;width:5px;height:5px;margin-right:5px;border-radius:50%;
+  background:var(--a1);vertical-align:1px;box-shadow:0 0 0 0 rgba(23,107,104,.35);
+  animation:mlPulse 1.8s infinite;
+}
+@keyframes mlPulse{70%{box-shadow:0 0 0 7px rgba(23,107,104,0)}}
+.ml-live{color:#8a9496}
+.ml-code{
+  font:10px/1.8 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  color:#607074;
+  white-space:nowrap;
+}
+.ml-code .code-key,.ml-code .code-fn{color:var(--a1);font-weight:700}
+.ml-code .code-num{color:#9b753f;font-weight:700}
+.ml-code .code-arrow{color:var(--a3);padding:0 3px}
+.ml-code .code-result{color:var(--deep);font-weight:700}
+.ml-metrics{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:7px;
+  margin-top:10px;
+}
+.ml-metrics>div{
+  padding:8px 9px;
+  border:1px solid rgba(23,49,54,.08);
+  border-radius:9px;
+  background:rgba(255,255,255,.68);
+}
+.ml-metrics small{
+  display:block;
+  color:#879194;
+  font:8px ui-monospace,Menlo,monospace;
+  letter-spacing:.07em;
+}
+.ml-metrics b{
+  display:block;
+  margin-top:2px;
+  color:var(--deep)!important;
+  font:800 15px/1.15 ui-monospace,Menlo,monospace;
+  letter-spacing:-.03em;
+}
+#churnValue,#ltvValue,#actionValue{transition:opacity .18s,transform .18s}
+.ml-metrics .value-flash{animation:valueFlash .45s ease}
+@keyframes valueFlash{50%{opacity:.35;transform:translateY(2px)}}
+@media(max-width:600px){
+  .value-journey-title{font-size:29px!important}
+  .ml-console{padding:11px}
+  .ml-code{font-size:9px}
+  .ml-metrics b{font-size:13px}
+  .ml-console-top{font-size:8px}
+}
+@media(prefers-reduced-motion:reduce){
+  .journey-arrow,.journey-highlight,.ml-console:after,.ml-status i{animation:none!important}
+  .journey-highlight{opacity:1!important;transform:none!important;filter:none!important}
+}
+</style>
+
+<style>
+/* SIGNAL → DECISION LOOP */
+.decision-loop{
+  margin-top:12px;
+  padding:10px 12px 9px;
+  border-top:1px solid rgba(23,49,54,.10);
+  border-bottom:1px solid rgba(23,49,54,.08);
+  background:linear-gradient(90deg,rgba(23,107,104,.025),rgba(255,255,255,.18),rgba(155,117,63,.025));
+}
+.decision-loop-head{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  color:#899294;
+  font:8px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;
+  letter-spacing:.09em;
+  margin-bottom:8px;
+}
+.decision-loop-head span:first-child{color:var(--a1);font-weight:700}
+.decision-loop-track{
+  display:grid;
+  grid-template-columns:1fr auto 1fr auto 1fr;
+  align-items:center;
+  gap:6px;
+}
+.loop-step{
+  min-width:0;
+  padding:7px 7px 6px;
+  border:1px solid rgba(23,49,54,.08);
+  border-radius:9px;
+  background:rgba(255,255,255,.58);
+}
+.loop-step span{
+  display:block;
+  color:#9b753f;
+  font:8px ui-monospace,SFMono-Regular,Menlo,monospace;
+  margin-bottom:2px;
+}
+.loop-step b{
+  display:block;
+  color:var(--deep);
+  font-size:10px;
+  line-height:1.2;
+}
+.loop-step small{
+  display:block;
+  margin-top:2px;
+  color:#7c888a;
+  font-size:8px;
+  line-height:1.2;
+}
+.decision-loop-track>i{
+  color:var(--a1);
+  font-style:normal;
+  font-family:ui-monospace,Menlo,monospace;
+  opacity:.65;
+  animation:loopArrow 2.6s ease-in-out infinite;
+}
+@keyframes loopArrow{50%{transform:translateX(3px);opacity:1}}
+.decision-loop-foot{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  margin-top:8px;
+  color:#899294;
+  font:7.5px ui-monospace,SFMono-Regular,Menlo,monospace;
+  letter-spacing:.06em;
+}
+.decision-loop-foot b{color:var(--a1);font-weight:700}
+@media(max-width:600px){
+  .decision-loop{padding-left:9px;padding-right:9px}
+  .decision-loop-head{font-size:7px}
+  .loop-step{padding:6px 5px}
+  .loop-step b{font-size:9px}
+  .loop-step small{font-size:7px}
+  .decision-loop-foot{font-size:6.5px;gap:3px}
+}
+@media(prefers-reduced-motion:reduce){
+  .decision-loop-track>i{animation:none!important}
+}
+</style>
+<style>
+/* ANALYTICS ENGINE SYNTAX */
+.syntax-strip{
+  margin-top:10px;
+  padding:9px 12px 10px;
+  border:1px solid rgba(23,49,54,.08);
+  border-radius:10px;
+  background:rgba(248,249,247,.72);
+}
+.syntax-strip-head{
+  display:flex;
+  justify-content:space-between;
+  color:#899294;
+  font:7.5px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;
+  letter-spacing:.09em;
+  margin-bottom:7px;
+}
+.syntax-strip-head span:first-child{color:var(--a1);font-weight:700}
+.syntax-grid{
+  display:grid;
+  grid-template-columns:1.25fr .75fr;
+  gap:7px;
+}
+.syntax-card{
+  min-width:0;
+  padding:7px 8px;
+  border:1px solid rgba(23,49,54,.07);
+  border-radius:7px;
+  background:rgba(255,255,255,.72);
+}
+.syntax-card small{
+  display:block;
+  color:#9b753f;
+  font:7px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;
+  letter-spacing:.06em;
+  margin-bottom:5px;
+}
+.syntax-card code{
+  display:block;
+  color:#526063;
+  font:8px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace;
+  white-space:pre-wrap;
+}
+.sql-key{color:var(--a1);font-weight:700}
+.py-fn{color:#9b753f;font-weight:700}
+.syntax-caption{
+  margin-top:7px;
+  text-align:right;
+  color:#899294;
+  font-size:7.5px;
+  letter-spacing:.03em;
+}
+@media(max-width:600px){
+  .syntax-grid{grid-template-columns:1fr}
+  .syntax-strip{padding:8px 9px}
+  .syntax-card code{font-size:7.5px}
+  .syntax-caption{text-align:left;font-size:7px}
+}
+</style>
+<style>
+/* PREMIUM DATA SIGNAL RIBBON */
+.signal-ribbon{
+  position:relative;
+  width:min(520px,100%);
+  height:48px;
+  margin:0 0 10px auto;
+  overflow:hidden;
+  border:1px solid rgba(23,49,54,.08);
+  border-radius:14px;
+  background:linear-gradient(110deg,rgba(255,255,255,.72),rgba(239,245,243,.46),rgba(255,255,255,.68));
+  box-shadow:0 12px 34px rgba(23,49,54,.06);
+  backdrop-filter:blur(10px);
+}
+.signal-ribbon-line{
+  position:absolute;
+  left:7%;
+  right:7%;
+  top:21px;
+  height:1px;
+  background:linear-gradient(90deg,transparent,rgba(23,107,104,.25),rgba(155,117,63,.32),rgba(23,107,104,.25),transparent);
+}
+.signal-ribbon-node{
+  position:absolute;
+  top:12px;
+  display:flex;
+  align-items:center;
+  gap:5px;
+  z-index:2;
+  color:#7f898b;
+  font:7px/1 ui-monospace,SFMono-Regular,Menlo,monospace;
+  letter-spacing:.07em;
+}
+.signal-ribbon-node i{
+  width:7px;
+  height:7px;
+  border:1px solid rgba(23,107,104,.45);
+  border-radius:50%;
+  background:#fff;
+  box-shadow:0 0 0 3px rgba(23,107,104,.05);
+}
+.signal-ribbon-node.n1{left:7%}
+.signal-ribbon-node.n2{left:31%}
+.signal-ribbon-node.n3{left:56%}
+.signal-ribbon-node.n4{left:81%}
+.signal-ribbon-node.n3 i{
+  border-color:rgba(155,117,63,.65);
+  box-shadow:0 0 0 3px rgba(155,117,63,.07);
+}
+.signal-ribbon-node.n4 i{
+  background:var(--a1);
+  border-color:var(--a1);
+  box-shadow:0 0 0 3px rgba(23,107,104,.09);
+}
+.signal-ribbon-pulse{
+  position:absolute;
+  top:19px;
+  width:5px;
+  height:5px;
+  border-radius:50%;
+  background:var(--a1);
+  box-shadow:0 0 10px rgba(23,107,104,.55);
+  z-index:3;
+  animation:ribbonTravel 4.4s cubic-bezier(.4,0,.2,1) infinite;
+}
+.signal-ribbon-pulse.p2{
+  background:#9b753f;
+  box-shadow:0 0 10px rgba(155,117,63,.5);
+  animation-delay:2.2s;
+}
+@keyframes ribbonTravel{
+  0%{left:7%;opacity:0;transform:scale(.6)}
+  8%{opacity:1}
+  44%{left:56%;transform:scale(1)}
+  50%{left:56%;transform:scale(1.35)}
+  92%{left:81%;opacity:1}
+  100%{left:88%;opacity:0;transform:scale(.7)}
+}
+.signal-ribbon-caption{
+  position:absolute;
+  right:10px;
+  bottom:6px;
+  color:#9aa2a3;
+  font:6.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace;
+  letter-spacing:.06em;
+}
+.signal-ribbon-caption b{color:var(--a1);font-weight:700}
+@media(max-width:800px){
+  .signal-ribbon{margin-left:0;margin-right:0;width:100%;height:44px}
+  .signal-ribbon-node{font-size:6px}
+  .signal-ribbon-caption{font-size:6px}
+}
+@media(prefers-reduced-motion:reduce){
+  .signal-ribbon-pulse{animation:none!important;opacity:1}
+}
+</style>
+<style>
+/* FIRST PROJECT: LIGHT SIGNAL MOTION */
+.first-project{position:relative;overflow:hidden}
+.first-project::after{
+ content:"";position:absolute;top:0;left:-28%;width:24%;height:1px;
+ background:linear-gradient(90deg,transparent,rgba(23,107,104,.5),transparent);
+ animation:firstProjectSweep 5.5s ease-in-out infinite;
+}
+.first-project-item{position:relative;z-index:1}
+.first-project-signal{
+ display:flex;align-items:center;justify-content:flex-end;gap:7px;
+ color:#899294;font:7px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;
+ letter-spacing:.07em;white-space:nowrap
+}
+.first-project-signal i{
+ width:6px;height:6px;border-radius:50%;background:var(--a1);
+ box-shadow:0 0 0 0 rgba(23,107,104,.35);
+ animation:firstProjectPulse 2.4s ease-out infinite
+}
+.first-project-signal b{
+ color:var(--a1);font-size:11px;font-weight:500;
+ animation:firstProjectArrow 2.4s ease-in-out infinite
+}
+@keyframes firstProjectSweep{
+ 0%,35%{left:-28%;opacity:0}48%{opacity:1}72%{left:104%;opacity:0}100%{left:104%;opacity:0}
+}
+@keyframes firstProjectPulse{
+ 0%{box-shadow:0 0 0 0 rgba(23,107,104,.32)}
+ 60%{box-shadow:0 0 0 7px rgba(23,107,104,0)}
+ 100%{box-shadow:0 0 0 7px rgba(23,107,104,0)}
+}
+@keyframes firstProjectArrow{50%{transform:translateX(3px)}}
+@media(max-width:700px){
+ .first-project-signal{grid-column:1 / -1;justify-content:flex-start;padding-top:2px}
+}
+@media(prefers-reduced-motion:reduce){
+ .first-project::after,.first-project-signal i,.first-project-signal b{animation:none!important}
+}
+</style>
+
+<style>
+/* LIGHTWEIGHT LIVE SIGNAL TELEMETRY */
+.signal-telemetry{
+  position:relative;
+  margin:18px 0 20px;
+  padding:15px 17px 16px;
+  border:1px solid rgba(23,49,54,.11);
+  border-radius:16px;
+  background:rgba(255,255,255,.62);
+  overflow:hidden;
+  box-shadow:0 16px 45px -40px rgba(23,49,54,.28);
+}
+.telemetry-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  color:#778486;
+  font:10px ui-monospace,Menlo,monospace;
+  letter-spacing:.09em;
+}
+.telemetry-live-dot{
+  display:inline-block;
+  width:6px;
+  height:6px;
+  margin-right:6px;
+  border-radius:50%;
+  background:var(--a1);
+  box-shadow:0 0 0 0 rgba(23,107,104,.4);
+  animation:telemetry-pulse 2s ease-out infinite;
+}
+.telemetry-flow{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 54px minmax(0,1fr) 54px minmax(0,1fr);
+  align-items:center;
+  gap:7px;
+  margin-top:12px;
+}
+.telemetry-node{
+  min-width:0;
+  padding:9px 11px;
+  border:1px solid rgba(23,49,54,.09);
+  border-radius:11px;
+  background:rgba(246,244,239,.72);
+  transition:transform .35s ease,border-color .35s ease,background .35s ease;
+}
+.telemetry-node.active{
+  border-color:rgba(23,107,104,.24);
+  background:var(--soft-teal);
+}
+.telemetry-node.decision{
+  border-color:rgba(181,138,82,.24);
+  background:var(--soft-gold);
+}
+.telemetry-node small{
+  display:block;
+  color:#7a8789;
+  font:9px ui-monospace,Menlo,monospace;
+  letter-spacing:.08em;
+}
+.telemetry-node b{
+  display:block;
+  margin-top:2px;
+  color:var(--deep);
+  font:700 13px ui-monospace,Menlo,monospace;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.telemetry-connector{
+  position:relative;
+  height:18px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  overflow:hidden;
+}
+.telemetry-connector:before{
+  content:"";
+  position:absolute;
+  left:0;right:0;
+  top:50%;
+  height:1px;
+  background:rgba(23,107,104,.16);
+}
+.telemetry-connector i{
+  position:relative;
+  z-index:1;
+  width:4px;height:4px;
+  border-radius:50%;
+  background:var(--a1);
+  opacity:.25;
+  animation:telemetry-travel 1.9s linear infinite;
+}
+.telemetry-connector i:nth-child(2){animation-delay:.63s}
+.telemetry-connector i:nth-child(3){animation-delay:1.26s}
+.telemetry-scan{
+  position:absolute;
+  left:-20%;
+  bottom:0;
+  width:22%;
+  height:1px;
+  background:linear-gradient(90deg,transparent,var(--a1),transparent);
+  opacity:.55;
+  animation:telemetry-scan 4.8s ease-in-out infinite;
+}
+@keyframes telemetry-travel{
+  0%{transform:translateX(-8px);opacity:0}
+  20%{opacity:.8}
+  80%{opacity:.8}
+  100%{transform:translateX(48px);opacity:0}
+}
+@keyframes telemetry-scan{
+  0%,15%{left:-20%;opacity:0}
+  35%{opacity:.6}
+  75%{opacity:.6}
+  100%{left:100%;opacity:0}
+}
+@keyframes telemetry-pulse{
+  0%{box-shadow:0 0 0 0 rgba(23,107,104,.35)}
+  70%{box-shadow:0 0 0 7px rgba(23,107,104,0)}
+  100%{box-shadow:0 0 0 0 rgba(23,107,104,0)}
+}
+@media(max-width:600px){
+  .signal-telemetry{margin:15px 0 17px;padding:13px 12px}
+  .telemetry-flow{grid-template-columns:1fr;gap:6px}
+  .telemetry-connector{height:18px;transform:rotate(90deg);width:38px;justify-self:center}
+  .telemetry-node b{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){
+  .telemetry-live-dot,.telemetry-connector i,.telemetry-scan{animation:none!important}
+}
+</style>
+
+
+<style>
+/* Balanced hero visual stack: keep all right-side analytics elements in one aligned column */
+.hero-visual-stack{
+  min-width:0;
+  width:100%;
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  gap:12px;
+}
+.hero-visual-stack .signal-ribbon{
+  width:100%;
+  max-width:none;
+  margin:0;
+}
+.hero-visual-stack .signal-telemetry{
+  width:100%;
+  max-width:none;
+  margin:0;
+}
+.hero-visual-stack .growth-panel{
+  width:100%;
+  min-width:0;
+  margin:0;
+}
+@media(max-width:900px){
+  .hero-visual-stack{
+    gap:10px;
+  }
+}
+</style>
+
+
+<style>
+/* FINAL HERO COMPOSITION: one compact, continuous analytics interface */
+.hero-visual-stack{
+  display:grid!important;
+  grid-template-columns:1fr!important;
+  gap:8px!important;
+  width:100%!important;
+  align-content:start!important;
+}
+.hero-visual-stack .signal-ribbon,
+.hero-visual-stack .signal-telemetry,
+.hero-visual-stack .growth-panel{
+  width:100%!important;
+  max-width:none!important;
+  margin:0!important;
+}
+.hero-visual-stack .signal-ribbon{
+  height:40px!important;
+  border-radius:12px!important;
+}
+.hero-visual-stack .signal-telemetry{
+  padding:10px 13px 11px!important;
+  border-radius:13px!important;
+}
+.hero-visual-stack .telemetry-head{
+  line-height:1!important;
+}
+.hero-visual-stack .telemetry-flow{
+  margin-top:8px!important;
+}
+.hero-visual-stack .growth-panel{
+  padding:20px!important;
+  border-radius:20px!important;
+}
+.hero-visual-stack .growth-panel-head{
+  margin-bottom:2px!important;
+}
+.hero-visual-stack .growth-title-row{
+  margin-bottom:15px!important;
+}
+.hero-visual-stack .growth-title-row h3{
+  font-size:clamp(27px,2.8vw,38px)!important;
+}
+.hero-visual-stack .growth-title-row p{
+  margin-top:9px!important;
+}
+.hero-visual-stack .ml-console{
+  margin-top:13px!important;
+}
+.hero-visual-stack .decision-loop{
+  margin-top:10px!important;
+}
+.hero-visual-stack .syntax-strip{
+  margin-top:10px!important;
+}
+.hero-visual-stack .growth-flow{
+  margin-top:14px!important;
+  margin-bottom:14px!important;
+}
+.hero-visual-stack .signal-board{
+  margin-top:0!important;
+}
+.hero-visual-stack .growth-panel-foot{
+  margin-top:12px!important;
+}
+@media(max-width:900px){
+  .hero-visual-stack{gap:7px!important}
+  .hero-visual-stack .growth-panel{padding:17px!important}
+}
+@media(max-width:600px){
+  .hero-visual-stack{gap:6px!important}
+  .hero-visual-stack .signal-ribbon{height:38px!important}
+}
+</style>
+
+<style>
+
+</style>
+</head>
+<body translate="no" class="notranslate">
+<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c5cff"/><stop offset="1" stop-color="#22d3ee"/></linearGradient><linearGradient id="benchmarkRainbow" gradientUnits="userSpaceOnUse" x1="5" y1="5" x2="95" y2="95"><stop offset="0" stop-color="#f05c79"/><stop offset=".17" stop-color="#f5a34d"/><stop offset=".34" stop-color="#e9cb4c"/><stop offset=".5" stop-color="#43b982"/><stop offset=".67" stop-color="#29b9ca"/><stop offset=".83" stop-color="#527cf0"/><stop offset="1" stop-color="#9562dc"/></linearGradient></defs></svg>
+<div id="ld"><b>Nur-A-Alam</b><i></i></div><div id="cg"></div>
+<div class="sp" id="sp"><a href="#top" data-t="Top"></a><a href="#about" data-t="About"></a><a href="#services" data-t="Services"></a><a href="#industries" data-t="Industries"></a><a href="#work" data-t="Case studies"></a><a href="#board" data-t="Benchmarks"></a><a href="#hire" data-t="Hire me"></a></div>
+<div id="pg"></div><nav class="top"><div class="w"><a class="logo" href="#top"><span>Nur<i>-A-</i>Alam</span></a><span class="nav-links"><a href="#client-focus">Solutions</a><a href="#services">Services</a><a href="#industries">Markets</a><a href="#work">Case studies</a><a href="insights/">Insights</a><a href="#board">Results</a><a class="nav-book" href="#consultation">Book 30 min ↗</a><span class="lang-wrap"><select class="lang-select" id="lang" aria-label="Select language"></select></span></span></div></nav>
+<div class="w">
+<section class="hero" id="top"><canvas id="net"></canvas>
+<div class="hero-copy">
+  <div class="pf"><span class="av m"><img src="https://avatars.githubusercontent.com/u/140330782?v=4&s=200" alt="Nur-A-Alam, data scientist" width="60" height="60" onerror="this.parentNode.style.display='none'"></span><div><b>Nur-A-Alam</b><span>Customer &amp; Growth Analytics · Data Science</span></div></div>
+  <div class="tag"><span class="dot"></span>Customer &amp; growth analytics for e-commerce, DTC &amp; subscription teams · UTC+6</div>
+  <h1>Turn customer data into <span class="accent">better decisions.</span></h1>
+  <p class="lead">I help e-commerce and subscription businesses understand customer value, reduce churn and make better retention decisions. I combine Python, SQL, statistics and machine learning to turn fragmented customer data into evidence your team can act on.</p>
+  <div class="hero-pills"><span>Churn &amp; customer LTV</span><span>Retention &amp; cohorts</span><span>Marketing analytics</span></div>
+  <div class="cta"><a class="btn" href="#consultation">Book a free 30-min call ↗</a><a class="btn o" href="#work">See my work</a></div>
+  <div class="hero-footnote"><span class="hero-dot"></span>Independent analytics specialist · Remote projects welcome · US time-zone overlap available</div>
+</div>
+<div class="growth-panel glass" aria-label="Customer analytics workflow">
+  <div class="growth-panel-head">
+    <div class="growth-kicker"><span class="growth-kicker-dot"></span><small>THE CUSTOMER GROWTH VIEW</small></div>
+    <span class="panel-index">01 <em>/</em> INSIGHT</span>
+  </div>
+  <div class="growth-title-row">
+    <div>
+      <h3 class="value-journey-title">
+        <span class="journey-static">From first order</span>
+        <span class="journey-arrow" aria-hidden="true">→</span>
+        <span class="journey-highlight" id="journeyHighlight">lasting value.</span>
+      </h3>
+      <p class="value-journey-sub">Turn customer behavior into a prediction, then turn the prediction into a retention decision.</p>
+      <div class="ml-console" aria-label="Animated machine learning customer value workflow">
+        <div class="ml-console-top">
+          <span class="ml-status"><i></i> MODEL SIGNAL</span>
+          <span class="ml-live">LIVE · CUSTOMER_001</span>
+        </div>
+        <div class="ml-code" aria-hidden="true">
+          <div><span class="code-key">X</span> = [<span class="code-num" id="featureRecency">18</span>, <span class="code-num" id="featureFrequency">4</span>, <span class="code-num" id="featureMonetary">842</span>]</div>
+          <div><span class="code-fn">model.predict</span>(X) <span class="code-arrow">→</span> <span class="code-result" id="modelResult">LTV = $2,840</span></div>
+        </div>
+        <div class="ml-metrics">
+          <div><small>CHURN RISK</small><b id="churnValue">17%</b></div>
+          <div><small>PREDICTED LTV</small><b id="ltvValue">$2,840</b></div>
+          <div><small>NEXT ACTION</small><b id="actionValue">RETAIN</b></div>
+        </div>
+      </div>
+      <div class="decision-loop" aria-label="Customer signal to business decision loop">
+        <div class="decision-loop-head">
+          <span>THE SIGNAL → DECISION LOOP</span>
+          <span>MODEL → ACTION</span>
+        </div>
+        <div class="decision-loop-track">
+          <div class="loop-step"><span>01</span><b>Signal</b><small>Customer behavior</small></div>
+          <i>→</i>
+          <div class="loop-step"><span>02</span><b>Predict</b><small>Risk + value</small></div>
+          <i>→</i>
+          <div class="loop-step"><span>03</span><b>Decide</b><small>Next best action</small></div>
+        </div>
+        <div class="decision-loop-foot">
+          <span>DATA</span><b>→</b><span>SIGNAL</span><b>→</b><span>PREDICTION</span><b>→</b><span>ACTION</span><b>→</b><span>VALUE</span>
+        </div>
+      </div>
+      <div class="syntax-strip" aria-label="Analytics syntax preview">
+        <div class="syntax-strip-head">
+          <span>ANALYTICS ENGINE</span>
+          <span>PYTHON · SQL · ML</span>
+        </div>
+        <div class="syntax-grid">
+          <div class="syntax-card">
+            <small>SQL / CUSTOMER SIGNAL</small>
+            <code><span class="sql-key">SELECT</span> customer_id, <span class="sql-key">COUNT</span>(order_id) <span class="sql-key">AS</span> orders
+<span class="sql-key">FROM</span> orders
+<span class="sql-key">GROUP BY</span> customer_id;</code>
+          </div>
+          <div class="syntax-card">
+            <small>PYTHON / MODEL SIGNAL</small>
+            <code><span class="py-fn">model.predict</span>(X)
+→ churn_risk, predicted_ltv</code>
+          </div>
+        </div>
+        <div class="syntax-caption">Query the behavior. Model the signal. Act on the customer.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="growth-flow">
+    <div class="growth-node">
+      <div class="growth-node-top"><span>01</span><i>↗</i></div>
+      <b>Acquire</b>
+      <small>Channel &amp; source</small>
+    </div>
+    <div class="growth-connector"><span></span></div>
+    <div class="growth-node">
+      <div class="growth-node-top"><span>02</span><i>◌</i></div>
+      <b>Understand</b>
+      <small>Value &amp; behavior</small>
+    </div>
+    <div class="growth-connector"><span></span></div>
+    <div class="growth-node">
+      <div class="growth-node-top"><span>03</span><i>✓</i></div>
+      <b>Retain</b>
+      <small>Risk &amp; action</small>
+    </div>
+  </div>
+
+  <div class="signal-board">
+    <div class="signal-board-head">
+      <span>DECISION SIGNALS</span>
+      
+    </div>
+    <div class="signal-row"><div class="signal-name"><b>Repeat purchase</b><small>Who comes back?</small></div><div class="signal-track"><i style="width:82%"></i></div><span class="signal-mark">01</span></div>
+    <div class="signal-row"><div class="signal-name"><b>Customer value</b><small>Who is most valuable?</small></div><div class="signal-track"><i style="width:68%"></i></div><span class="signal-mark">02</span></div>
+    <div class="signal-row"><div class="signal-name"><b>Retention risk</b><small>Who needs attention?</small></div><div class="signal-track"><i style="width:76%"></i></div><span class="signal-mark">03</span></div>
+    <div class="signal-row"><div class="signal-name"><b>Channel quality</b><small>Which acquisition pays back?</small></div><div class="signal-track"><i style="width:58%"></i></div><span class="signal-mark">04</span></div>
+  </div>
+
+  <div class="growth-panel-foot">
+    <span>PYTHON</span><span>SQL</span><span>STATISTICS</span><span>MACHINE LEARNING</span>
+  </div>
+</div>
+</div>
+</section>
+<div class="mq"><div id="mq"></div></div>
+<div class="kp rv" id="kp"></div>
+
+
+
+<section class="glass about rv" id="about" style="margin-top:70px">
+<div>
+  <div class="tag">How I think</div>
+  <h2>Business question first. Data science second.</h2>
+  <p class="sub" style="margin:0">I bring together customer analytics, statistical reasoning and practical machine learning to help teams understand what is happening, why it is happening and what they can do next.</p>
+  <q>Clear evidence. Useful decisions. Work your team can use.</q>
+  <p class="sub" style="margin:0">The process starts with data quality and a well-defined business question, not a complicated model. Every recommendation should be explainable, every metric should have context, and every handoff should be practical.</p>
+  <div class="chips"><span class="pill">Python · pandas</span><span class="pill">SQL Server · T-SQL</span><span class="pill">Statistics · SPSS</span><span class="pill">scikit-learn · XGBoost</span><span class="pill">Streamlit · Reporting</span></div>
+</div>
+</section>
+
+<section class="customer-journey-visual rv" aria-labelledby="journey-visual-title">
+  <div class="journey-visual-wrap">
+    <div class="journey-visual-copy">
+      <div class="tag">The customer journey</div>
+      <h2 id="journey-visual-title">See the path from acquisition to value.</h2>
+      <p class="sub">A visual shorthand for the questions behind customer and growth analytics: where customers come from, how they behave, what keeps them, and where value compounds.</p>
+    </div>
+    <figure class="journey-visual-figure">
+      <img src="assets/customer-growth-visual.svg" alt="Abstract customer analytics journey from acquisition through understanding, retention, value and growth" loading="lazy">
+    </figure>
+  </div>
+</section>
+<style>
+/* PREMIUM EDITORIAL IMAGE STRIP */
+.editorial-photo-section{
+  margin-top:74px;
+  padding:0;
+}
+.editorial-photo-head{
+  display:grid;
+  grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);
+  gap:44px;
+  align-items:end;
+  margin-bottom:22px;
+}
+.editorial-photo-head h2{
+  margin:0!important;
+  max-width:520px;
+  font-size:clamp(29px,4vw,43px)!important;
+}
+.editorial-photo-head .sub{
+  margin:0!important;
+  max-width:620px;
+}
+.editorial-photo-grid{
+  display:grid;
+  grid-template-columns:1.18fr .91fr .91fr;
+  gap:14px;
+}
+.editorial-photo-card{
+  position:relative;
+  min-width:0;
+  overflow:hidden;
+  border:1px solid rgba(23,49,54,.11);
+  border-radius:22px;
+  background:#fbfaf7;
+  box-shadow:0 28px 72px -54px rgba(23,49,54,.32);
+}
+.editorial-photo-card:first-child{
+  min-height:430px;
+}
+.editorial-photo-card:not(:first-child){
+  min-height:430px;
+}
+.editorial-photo-card img{
+  display:block;
+  width:100%;
+  height:100%;
+  min-height:430px;
+  object-fit:cover;
+  filter:saturate(.82) contrast(.98);
+  transition:transform .7s cubic-bezier(.2,.8,.2,1),filter .5s ease;
+}
+.editorial-photo-card:after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(180deg,rgba(16,37,42,0) 42%,rgba(16,37,42,.70) 100%);
+  pointer-events:none;
+}
+.editorial-photo-card:hover img{
+  transform:scale(1.035);
+  filter:saturate(.9) contrast(1);
+}
+.editorial-photo-caption{
+  position:absolute;
+  z-index:2;
+  left:20px;
+  right:20px;
+  bottom:18px;
+  color:#fff;
+}
+.editorial-photo-caption small{
+  display:block;
+  margin-bottom:5px;
+  color:#d9b878;
+  font:10px/1.4 ui-monospace,Menlo,monospace;
+  letter-spacing:.11em;
+  text-transform:uppercase;
+}
+.editorial-photo-caption b{
+  display:block;
+  font-size:18px;
+  line-height:1.2;
+  letter-spacing:-.02em;
+  font-weight:600;
+}
+.editorial-photo-caption span{
+  display:block;
+  margin-top:5px;
+  color:rgba(255,255,255,.78);
+  font-size:12px;
+  line-height:1.45;
+}
+@media(max-width:820px){
+  .editorial-photo-section{margin-top:60px}
+  .editorial-photo-head{
+    grid-template-columns:1fr;
+    gap:12px;
+  }
+  .editorial-photo-grid{
+    grid-template-columns:1fr 1fr;
+  }
+  .editorial-photo-card:first-child,
+  .editorial-photo-card:not(:first-child){
+    min-height:340px;
+  }
+  .editorial-photo-card img{min-height:340px}
+}
+@media(max-width:600px){
+  .editorial-photo-section{margin-top:50px}
+  .editorial-photo-head h2{font-size:32px!important}
+  .editorial-photo-grid{grid-template-columns:1fr}
+  .editorial-photo-card:first-child,
+  .editorial-photo-card:not(:first-child),
+  .editorial-photo-card img{min-height:300px}
+  .editorial-photo-card{border-radius:18px}
+}
+</style>
+
+<section class="editorial-photo-section rv" aria-labelledby="editorial-photo-title">
+  <div class="editorial-photo-head">
+    <div>
+      <div class="tag">Business in context</div>
+      <h2 id="editorial-photo-title">Analytics should live close to the decision.</h2>
+    </div>
+    <p class="sub">A small set of editorial images adds human context to the analytical work: commerce, customer behavior, and the teams turning evidence into action.</p>
+  </div>
+
+  <div class="editorial-photo-grid">
+    <figure class="editorial-photo-card">
+      <img src="https://images.pexels.com/photos/7693250/pexels-photo-7693250.jpeg?auto=compress&dpr=1&w=1600" alt="Business professionals analyzing financial data with graphs and devices in a modern office" loading="lazy">
+      <figcaption class="editorial-photo-caption">
+        <small>DECISION MAKING</small>
+        <b>From analysis to action.</b>
+        <span>Evidence is most useful when the people making the decision can understand it.</span>
+      </figcaption>
+    </figure>
+
+    <figure class="editorial-photo-card">
+      <img src="https://images.pexels.com/photos/6930432/pexels-photo-6930432.jpeg?auto=compress&dpr=1&w=1400" alt="Business professionals analyzing data on a laptop and tablet in a modern office" loading="lazy">
+      <figcaption class="editorial-photo-caption">
+        <small>DATA → INSIGHT</small>
+        <b>Make the signal visible.</b>
+        <span>Clear analysis starts with the right question, not a crowded dashboard.</span>
+      </figcaption>
+    </figure>
+
+    <figure class="editorial-photo-card">
+      <img src="https://images.pexels.com/photos/6801643/pexels-photo-6801643.jpeg?auto=compress&dpr=1&w=1400" alt="Professional analyzing business reports with charts on a laptop in a modern office" loading="lazy">
+      <figcaption class="editorial-photo-caption">
+        <small>COMMERCE</small>
+        <b>Follow the customer.</b>
+        <span>Orders, behavior, retention and value are connected parts of the same story.</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+
+<section class="editorial-visual-section rv" aria-labelledby="systems-visual-title">
+  <div class="editorial-visual-head">
+    <div>
+      <div class="tag">The analytics layer</div>
+      <h2 id="systems-visual-title">Turn fragmented sources into one decision layer.</h2>
+    </div>
+    <p class="sub">A visual view of how commerce, marketing, CRM and spreadsheet data can move through a disciplined foundation into customer, marketing and predictive analysis.</p>
+  </div>
+  <figure class="editorial-visual-figure">
+    <img src="assets/analytics-systems-visual.svg" alt="Business data architecture connecting commerce, marketing and customer sources to analytical and predictive decision layers" loading="lazy">
+  </figure>
+</section>
+
+<section class="client-focus rv" id="client-focus" aria-labelledby="client-focus-title">
+  <div class="client-focus-top">
+    <div>
+      <div class="tag">Specialist offer · E-commerce &amp; agencies</div>
+      <p class="focus-kicker">CUSTOMER INTELLIGENCE THAT LEADS TO ACTION</p>
+      <h2 id="client-focus-title">Find the value.<br><span>Protect the repeat sale.</span></h2>
+    </div>
+    <p class="focus-intro">A practical customer analytics engagement for teams that have order or campaign data but need a clearer picture of customer value, repeat behavior and retention opportunities.</p>
+  </div>
+  <div class="focus-grid">
+    <article><span>01 / AUDIT</span><h3>Understand the data</h3><p>Review customer, order and campaign data quality, coverage and business definitions.</p></article>
+    <article><span>02 / MEASURE</span><h3>Reveal customer value</h3><p>Analyze cohorts, repeat purchase, RFM patterns and lifetime value assumptions.</p></article>
+    <article><span>03 / PRIORITISE</span><h3>Surface retention signals</h3><p>Explore churn risk and customer segments with clear explanations of the signals.</p></article>
+    <article><span>04 / ACTIVATE</span><h3>Make insight usable</h3><p>Deliver an accessible dashboard, documented findings and segments ready for a marketing handoff where the data supports it.</p></article>
+  </div>
+  <div class="focus-foot"><span>THE OUTCOME</span><b>A clearer view of customer value, retention risk and where to focus next.</b><a href="#consultation">Book a free 30-minute call ↗</a></div>
+</section>
+
+<section class="fit-section rv" aria-labelledby="fit-title">
+  <div class="fit-head"><div><div class="tag">A good fit when...</div><h2 id="fit-title">Your data is there.<br><span class="accent">The decision is not.</span></h2></div><p class="sub">The strongest engagements usually start with a business question, not a request for a particular model or dashboard.</p></div>
+  <div class="fit-grid">
+    <article class="fit-card"><span>01 / FRAGMENTED</span><h3>Data lives in too many places.</h3><p>Orders, ads, CRM and spreadsheets tell different parts of the story. You need one dependable analytical view before making bigger decisions.</p></article>
+    <article class="fit-card"><span>02 / UNCLEAR</span><h3>Reports show what happened, not why.</h3><p>You can see revenue or ROAS, but customer quality, repeat purchase and retention are harder to connect to the original acquisition source.</p></article>
+    <article class="fit-card"><span>03 / UNDERUSED</span><h3>Retention decisions are too broad.</h3><p>Instead of treating every customer the same, identify value, risk and behavior patterns that support more focused action.</p></article>
+  </div>
+  <div class="fit-outcome"><span>THE SHIFT</span><b>From disconnected reporting → to a customer view your team can actually use.</b></div>
+</section>
+
+<section class="editorial-visual-section retention-visual" aria-labelledby="retention-visual-title">
+  <div class="editorial-visual-head">
+    <div>
+      <div class="tag">Retention intelligence</div>
+      <h2 id="retention-visual-title">See where repeat behavior strengthens or leaks.</h2>
+    </div>
+    <p class="sub">Read customer cohorts alongside repeat-purchase behavior to see when momentum builds, where it fades and which moments deserve attention.</p>
+  </div>
+  <div class="retention-dashboard" aria-label="Illustrative customer retention dashboard combining cohort comparison and repeat purchase trend">
+    <div class="retention-analysis">
+      <div class="retention-heatmap-card">
+        <div class="retention-card-heading">
+          <div><span class="retention-eyebrow">01 / COHORT COMPARISON</span><h3>Retention by acquisition month</h3></div>
+          <span class="retention-key"><i></i> Returning customer activity</span>
+        </div>
+        <div class="retention-heatmap">
+          <div class="retention-heatmap-labels"><span>COHORT</span><span>MONTH 0</span><span>MONTH 1</span><span>MONTH 2</span><span>MONTH 3</span><span>MONTH 4</span><span>MONTH 5</span></div>
+          <div class="retention-heatmap-row"><b>JAN</b><i class="h1"></i><i class="h4"></i><i class="h6"></i><i class="h8"></i><i class="h9"></i><i class="h10"></i></div>
+          <div class="retention-heatmap-row"><b>FEB</b><i class="h1"></i><i class="h3"></i><i class="h5"></i><i class="h7"></i><i class="h9"></i><i class="empty"></i></div>
+          <div class="retention-heatmap-row"><b>MAR</b><i class="h1"></i><i class="h5"></i><i class="h7"></i><i class="h8"></i><i class="empty"></i><i class="empty"></i></div>
+          <div class="retention-heatmap-row"><b>APR</b><i class="h1"></i><i class="h3"></i><i class="h5"></i><i class="empty"></i><i class="empty"></i><i class="empty"></i></div>
+          <div class="retention-heatmap-row"><b>MAY</b><i class="h1"></i><i class="h4"></i><i class="empty"></i><i class="empty"></i><i class="empty"></i><i class="empty"></i></div>
+          <div class="retention-heatmap-row"><b>JUN</b><i class="h1"></i><i class="h6"></i><i class="empty"></i><i class="empty"></i><i class="empty"></i><i class="empty"></i></div>
+        </div>
+        <div class="retention-heatmap-foot"><span>Earlier purchase periods</span><span>Later purchase periods →</span></div>
+      </div>
+      <div class="retention-trend-card">
+        <div class="retention-trend-heading">
+          <div><span class="retention-eyebrow">02 / REPEAT-PURCHASE SIGNAL</span><h3>Behavior over the customer lifecycle</h3></div>
+          
+        </div>
+        <div class="retention-trend-chart">
+          <div class="retention-trend-ylabels"><span>Higher</span><span>Activity</span><span>Lower</span></div>
+          <svg viewBox="0 0 640 150" role="img" aria-label="Illustrative repeat-purchase activity rises after the first purchase, weakens, then partially recovers">
+            <defs><linearGradient id="retentionTrendFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#176b68" stop-opacity=".20"/><stop offset="100%" stop-color="#176b68" stop-opacity="0"/></linearGradient></defs>
+            <path class="retention-gridline" d="M12 24H628 M12 70H628 M12 116H628"/>
+            <path class="retention-trend-area" d="M12 116 C55 105 75 62 128 54 S205 44 245 68 S325 112 370 100 S438 70 480 78 S555 92 628 54 L628 132 L12 132Z"/>
+            <path class="retention-trend-line" d="M12 116 C55 105 75 62 128 54 S205 44 245 68 S325 112 370 100 S438 70 480 78 S555 92 628 54"/>
+            <circle class="retention-trend-point" cx="128" cy="54" r="4.5"/><circle class="retention-trend-point retention-point-risk" cx="370" cy="100" r="4.5"/><circle class="retention-trend-point" cx="628" cy="54" r="4.5"/>
+            <text class="retention-chart-note" x="128" y="35" text-anchor="middle">Repeat lift</text><text class="retention-chart-note retention-chart-note-risk" x="370" y="124" text-anchor="middle">Drop-off window</text>
+          </svg>
+        </div>
+        <div class="retention-trend-axis"><span>First purchase</span><span>Time since first order</span><span>Later lifecycle</span></div>
+      </div>
+    </div>
+    <aside class="retention-insights">
+      <div class="retention-insight-heading"><span class="retention-eyebrow">FROM PATTERN TO ACTION</span><h3>Questions worth answering</h3></div>
+      <article><span class="retention-insight-no">01</span><div><b>Compare cohort quality</b><p>Which acquisition periods bring customers who return more consistently?</p></div></article>
+      <article><span class="retention-insight-no">02</span><div><b>Find the retention drop-off</b><p>When does repeat activity weaken, and which customer groups are affected?</p></div></article>
+      <article><span class="retention-insight-no">03</span><div><b>Prioritise the next action</b><p>Where could onboarding, lifecycle messaging or a targeted retention offer make a difference?</p></div></article>
+    </aside>
+  </div>
+  </section>
+
+<section class="services-section rv" id="services">
+  <div class="services-head">
+    <div>
+      <div class="tag">02 / Services</div>
+      <h2>Analytics built around<br><span class="accent">commercial questions.</span></h2>
+    </div>
+    <div>
+      <p class="sub">A focused set of services for teams that want to understand customers, improve marketing decisions and build a more dependable analytics foundation.</p>
+    </div>
+  </div>
+  <div class="service-grid grid">
+    <article class="service-card glass">
+      <div class="service-icon">01</div>
+      <h3>Churn &amp; Customer LTV</h3>
+      <p>Identify which customers are most valuable, which are at risk of leaving, and where retention effort is most likely to matter.</p>
+      <div class="service-list"><span>Cohorts</span><span>LTV</span><span>Churn risk</span><span>RFM</span></div>
+      <div class="service-deliverable"><b>Typical output</b><span>Customer value analysis, risk segments and practical retention recommendations.</span></div>
+    </article>
+    <article class="service-card glass">
+      <div class="service-icon">02</div>
+      <h3>Marketing Performance Analytics</h3>
+      <p>Connect campaign activity to customer quality, acquisition efficiency and downstream value.</p>
+      <div class="service-list"><span>CAC &amp; ROAS</span><span>Channel analysis</span><span>Attribution support</span><span>Campaign reporting</span></div>
+      <div class="service-deliverable"><b>Typical output</b><span>Channel performance analysis and a clearer view of acquisition economics.</span></div>
+    </article>
+    <article class="service-card glass">
+      <div class="service-icon">03</div>
+      <h3>Data Foundations &amp; Automation</h3>
+      <p>Bring scattered business data into a consistent, analysis-ready structure with repeatable workflows.</p>
+      <div class="service-list"><span>SQL Server</span><span>Data cleaning</span><span>Python pipelines</span><span>Reporting automation</span></div>
+      <div class="service-deliverable"><b>Typical output</b><span>Validated datasets, reusable SQL models and documented workflows.</span></div>
+    </article>
+    <article class="service-card glass">
+      <div class="service-icon">04</div>
+      <h3>Forecasting &amp; Predictive Models</h3>
+      <p>Build and evaluate models for demand, customer risk and other decisions where prediction can add value.</p>
+      <div class="service-list"><span>Forecasting</span><span>Classification</span><span>Model evaluation</span><span>Explainability</span></div>
+      <div class="service-deliverable"><b>Typical output</b><span>Baseline comparisons, validated models and decision-focused interpretation.</span></div>
+    </article>
+  </div>
+  <div class="service-bottom glass">
+    <h3>Additional analytical capabilities</h3>
+    <p>Statistical testing and research · dashboards and decision reporting · NLP and customer feedback analysis · risk modelling · academic statistical support.</p>
+  </div>
+</section>
+
+
+
+<section class="engagement-section rv" aria-labelledby="engagement-title">
+  <div class="engagement-head"><div><div class="tag">Ways to work together</div><h2 id="engagement-title">Start small.<br><span class="accent">Build what earns trust.</span></h2></div><p class="sub">Choose the level of support that matches the question, the data maturity and the decision that needs to change.</p></div>
+  <div class="engagement-grid">
+    <article class="engagement-card"><div class="engagement-num">01</div><span>DIAGNOSTIC SPRINT</span><h3>Find the signal.</h3><p>Data audit, customer/cohort analysis and a focused set of findings that identifies where deeper work is worth doing.</p><b>Best for · unclear problem or messy data</b></article>
+    <article class="engagement-card featured"><div class="engagement-num">02</div><span>ANALYTICS BUILD</span><h3>Build the decision layer.</h3><p>Analysis, reusable SQL/Python workflows, modelling where justified, validation and a clear handoff your team can continue using.</p><b>Best for · a defined growth or retention question</b></article>
+    <article class="engagement-card"><div class="engagement-num">03</div><span>DECISION SUPPORT</span><h3>Keep the insight moving.</h3><p>Ongoing analysis, reporting refinement and interpretation as new customer or marketing questions emerge.</p><b>Best for · teams without dedicated analytics capacity</b></article>
+  </div>
+
+<div class="first-project glass" aria-label="Typical first project">
+  <div class="first-project-item">
+    <span>FIRST PROJECT</span><b>Usually 2–4 weeks</b><small>Focused on one decision, not a giant analytics build.</small>
+  </div>
+  <div class="first-project-item">
+    <span>DELIVERABLES</span><b>Analysis · validated data · handoff</b><small>Clear findings, reusable work and practical next steps.</small>
+  </div>
+  <div class="first-project-signal" aria-hidden="true">
+    <i></i><span>READY FOR THE RIGHT QUESTION</span><b>→</b>
+  </div>
+</div>
+</section>
+
+<section class="delivery-path rv" aria-label="How an engagement works">
+  <div class="tag">A clear delivery process</div>
+  <h2>From first question<br><span class="accent">to useful handoff.</span></h2>
+  <div class="path-grid">
+    <div><b>01</b><h3>Scope the decision</h3><p>Agree the business question, available data, success measure and constraints before work begins.</p></div>
+    <div><b>02</b><h3>Check the evidence</h3><p>Profile the data, resolve quality issues and document assumptions before analysis.</p></div>
+    <div><b>03</b><h3>Build &amp; validate</h3><p>Use a sensible baseline, test the method and explain what the results can and cannot tell us.</p></div>
+    <div><b>04</b><h3>Handoff with clarity</h3><p>Deliver the findings, reproducible work and practical next steps in a format your team can use.</p></div>
+  </div>
+</section>
+
+<section class="industries-section rv" id="industries">
+  <div class="industries-head">
+    <div>
+      <div class="tag">Where I create value</div>
+      <h2>Focused on teams<br><span class="accent">that need better answers.</span></h2>
+    </div>
+    <div><p class="sub">My primary focus is customer-led businesses and the agencies that help them grow. The methods can also support adjacent subscription and retail use cases.</p></div>
+  </div>
+  <div class="market-ribbon" aria-label="Primary markets">
+    <div class="market-ribbon-track">
+      <span><b>01</b> E-COMMERCE &amp; DTC</span><span><b>02</b> DIGITAL AGENCIES</span><span><b>03</b> SUBSCRIPTION &amp; SAAS</span><span><b>04</b> RETAIL &amp; MARKETPLACES</span>
+      <span><b>01</b> E-COMMERCE &amp; DTC</span><span><b>02</b> DIGITAL AGENCIES</span><span><b>03</b> SUBSCRIPTION &amp; SAAS</span><span><b>04</b> RETAIL &amp; MARKETPLACES</span>
+    </div>
+  </div>
+  <div class="market-grid">
+    <article class="market-card market-commerce"><div class="market-code">DTC / 01</div><div class="market-label">E-COMMERCE &amp; DTC</div><h3>Grow customer value, not just order volume.</h3><p>Repeat purchase, customer cohorts, LTV, churn risk and segments for retention and lifecycle marketing.</p><div class="market-output"><span>KEY LENS</span><b>Value · retention · repeat revenue</b></div></article>
+    <article class="market-card market-agency"><div class="market-code">AGENCY / 02</div><div class="market-label">DIGITAL MARKETING AGENCIES</div><h3>Give clients reporting that answers the real question.</h3><p>Campaign performance, acquisition efficiency, customer quality and reusable analytics support for agency teams.</p><div class="market-output"><span>KEY LENS</span><b>Channel · CAC · customer quality</b></div></article>
+    <article class="market-card market-saas"><div class="market-code">SAAS / 03</div><div class="market-label">SUBSCRIPTION &amp; SAAS</div><h3>Understand adoption and customer health.</h3><p>Activation, engagement, retention cohorts and churn signals across subscription customer journeys.</p><div class="market-output"><span>KEY LENS</span><b>Activation · cohorts · churn</b></div></article>
+    <article class="market-card market-retail"><div class="market-code">RETAIL / 04</div><div class="market-label">RETAIL &amp; MARKETPLACES</div><h3>Make planning more evidence-led.</h3><p>Sales and demand forecasting, product performance, customer mix and operational reporting.</p><div class="market-output"><span>KEY LENS</span><b>Demand · mix · planning</b></div></article>
+  </div>
+</section>
+
+
+<section class="stack-section rv" id="stack" aria-labelledby="stack-title">
+  <div class="stack-head">
+    <div>
+      <div class="tag">The analytics layer</div>
+      <h2 id="stack-title">From business data<br><span class="accent">to a decision you can use.</span></h2>
+    </div>
+    <p class="sub">The tools are selected around the question, not the other way around. A typical engagement can connect commerce, marketing and customer data into one analysis-ready workflow.</p>
+  </div>
+  <div class="stack-flow">
+    <article><span>01</span><b>Business sources</b><p>Shopify · GA4 · Meta Ads · Google Ads · Klaviyo · CRM · CSV / Excel</p></article>
+    <i aria-hidden="true">→</i>
+    <article><span>02</span><b>Data foundation</b><p>SQL · Python · Pandas · cleaning · validation · repeatable pipelines</p></article>
+    <i aria-hidden="true">→</i>
+    <article><span>03</span><b>Customer analytics</b><p>Cohorts · LTV · CAC · RFM · retention · channel quality</p></article>
+    <i aria-hidden="true">→</i>
+    <article><span>04</span><b>Predictive layer</b><p>Churn · forecasting · segmentation · scoring · model evaluation</p></article>
+    <i aria-hidden="true">→</i>
+    <article><span>05</span><b>Decision layer</b><p>Segments · dashboards · recommendations · reusable analysis</p></article>
+  </div>
+  <div class="stack-note"><b>Principle</b><span>Use the simplest defensible method that answers the business question. Machine learning is an option, not the starting point.</span></div>
+</section>
+
+<section class="evidence-section rv" aria-labelledby="evidence-title">
+  <div class="evidence-head">
+    <div>
+      <div class="tag">Evidence standard</div>
+      <h2 id="evidence-title">Evidence before claims.</h2>
+    </div>
+    <div>
+      <p>Each project is evaluated against a relevant baseline, with clear separation between measured results and the business decisions those results can inform.</p>
+    </div>
+  </div>
+
+  <div class="evidence-grid">
+    <div><b>01 · BASELINE</b><span>Start with a sensible benchmark before claiming improvement.</span></div>
+    <div><b>02 · VALIDATION</b><span>Use time-aware or cross-validated evaluation appropriate to the problem.</span></div>
+    <div><b>03 · METRIC</b><span>Show the metric, context and limitations, not a headline score alone.</span></div>
+    <div><b>04 · DECISION</b><span>Explain what the result could change and what it cannot prove.</span></div>
+  </div>
+
+  <div class="evidence-results" aria-label="Selected evidence">
+    <div><small>FORECASTING</small><strong>R² 0.926</strong><span>~40% lower RMSPE vs linear baseline</span></div>
+    <div><small>NLP</small><strong>0.714 Macro F1</strong><span>+39% vs rule-based baseline</span></div>
+    <div><small>FRAUD</small><strong>85% Precision</strong><span>at 85% recall · prevalence under 1%</span></div>
+    <div><small>CHURN</small><strong>0.789 ROC AUC</strong><span>threshold tuned for retention use</span></div>
+  </div>
+</section>
+
+<h2 id="work" class="rv">Selected work</h2>
+<p class="sub rv">Selected projects showing how I frame the problem, validate the analysis and connect the result to a business decision.</p>
+<div id="cases"></div>
+
+<h2 id="board" class="rv">Model performance, in context</h2>
+<p class="sub rv">Compare reported results across the flagship projects. Metrics are shown with their relevant baseline or operating context where available.</p>
+<div class="bar" id="f"></div>
+<div class="glass tw"><table><thead><tr><th>#</th><th><button data-k="name">Project ↕</button></th><th><button data-k="task">Task ↕</button></th><th>Metric</th><th><button data-k="score">Score ↕</button></th><th><button data-k="base">Baseline ↕</button></th><th><button data-k="liftN">Lift ↕</button></th></tr></thead><tbody id="tb"></tbody></table></div>
+
+<h2 class="rv">Baseline to better model</h2>
+<p class="sub rv">The goal is not a headline score. It is measurable improvement against a sensible starting point.</p>
+<div class="glass cmp rv" id="cmp"></div>
+
+
+
+
+<h2 id="hire" class="rv">Broader analytical support</h2>
+<div class="grid rv">
+<div class="glass box"><b>Customer analytics</b><p>Churn, CLV, segmentation and customer health signals that help teams prioritise retention.</p></div>
+<div class="glass box"><b>Forecasting &amp; planning</b><p>Demand and sales forecasting with time-aware validation, driver analysis and planning insight.</p></div>
+<div class="glass box"><b>Risk &amp; fraud</b><p>Rare-event modelling, anomaly detection and operating thresholds built around the cost of error.</p></div>
+<div class="glass box"><b>Statistics &amp; customer voice</b><p>Statistical analysis, sentiment and recurring themes translated into clear evidence.</p></div>
+</div>
+<section class="faq-section rv" id="faq" aria-labelledby="faq-title">
+  <div class="faq-head">
+    <div>
+      <div class="tag">Frequently asked questions</div>
+      <h2 id="faq-title">Before we start.</h2>
+    </div>
+    <p class="sub">A few practical answers about scope, data, methods and how an engagement can begin.</p>
+  </div>
+  <div class="faq-list">
+    <details>
+      <summary>What kind of data can you work with?</summary>
+      <p>CSV, Excel, SQL databases and exports from common commerce, marketing and CRM systems are all workable starting points. The first step is usually understanding what the data contains, how it is joined, and whether it is reliable enough for the decision.</p>
+    </details>
+    <details>
+      <summary>Do I need a clean dataset before contacting you?</summary>
+      <p>No. Data cleaning, validation, reconciliation and repeatable preparation can be part of the work. If the data is fragmented or inconsistent, that is useful information to surface early rather than something you need to solve first.</p>
+    </details>
+    <details>
+      <summary>Do you use machine learning for every project?</summary>
+      <p>No. The method follows the business question. A cohort analysis, statistical test, forecasting model or simple segmentation may be more useful than a complex machine-learning model. The aim is a defensible answer that can actually be used.</p>
+    </details>
+    <details>
+      <summary>Can you work with digital marketing agencies?</summary>
+      <p>Yes. Analytics support can be structured as an agency-ready delivery layer for client reporting, customer analysis, campaign measurement, retention work or reusable analytical workflows.</p>
+    </details>
+    <details>
+      <summary>Can you build dashboards as well as the analysis?</summary>
+      <p>Yes. Dashboards can be part of the handoff when they help a team monitor the decision. The emphasis stays on the underlying data, definitions and analytical logic so the dashboard is useful rather than just visually polished.</p>
+    </details>
+    <details>
+      <summary>How does a project usually start?</summary>
+      <p>Start with one business question. A focused 30-minute conversation can clarify the decision, the data available, the likely analytical approach and a sensible next step. A small diagnostic or defined first deliverable can then be scoped before a larger build.</p>
+    </details>
+  </div>
+</section>
+<section class="contact-card rv" id="contact" aria-labelledby="contact-title">
+  <div>
+    <div class="contact-kicker">Project inquiry</div>
+    <h2 id="contact-title">Have a customer-growth problem to solve?</h2>
+    <p>Send a short brief and I’ll review the business question, available data and likely analytics path. You can also email me directly.</p>
+    <a class="contact-email" href="mailto:zarictg@gmail.com">zarictg@gmail.com ↗</a>
+    <div class="contact-links">
+      <a class="btn o" href="https://github.com/NurMithu" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="btn o" href="#consultation">30-minute conversation ↗</a>
+    </div>
+  </div>
+  <form class="contact-form" id="project-inquiry-form">
+    <label>Name<input name="name" type="text" maxlength="100" autocomplete="name" required placeholder="Your name"></label>
+    <label>Business email<input name="email" type="email" maxlength="254" autocomplete="email" required placeholder="you@company.com"></label>
+    <label>Company <span style="font-weight:500;color:var(--mute)">(optional)</span><input name="company" type="text" maxlength="120" autocomplete="organization" placeholder="Company name"></label>
+    <label>What do you need help with?<input name="topic" type="text" maxlength="160" placeholder="Retention, LTV, churn, marketing analytics..."></label>
+    <label class="full">Project brief<textarea name="requirements" maxlength="3000" required placeholder="What are you trying to improve? What data do you have? What would a useful outcome look like?"></textarea></label>
+    <label class="consent"><input name="consent" type="checkbox" required><span>I agree to share these details so Nur can respond to my project inquiry.</span></label>
+    <button class="btn contact-submit" type="submit">Send project inquiry ↗</button>
+    <p class="contact-status" id="project-inquiry-status" aria-live="polite"></p>
+  </form>
+</section>
+<section class="consult-card rv" id="consultation" aria-labelledby="consult-title">
+  <div>
+    <div class="consult-kicker">Free 30-minute conversation · No obligation</div>
+    <h2 id="consult-title">Let’s find the right data opportunity.</h2>
+    <p>Book a complimentary one-to-one conversation to discuss your business challenge, the data available, and practical ways analytics or machine learning could help.</p>
+    <div class="consult-points">
+      <div class="consult-point"><b>Understand the challenge</b>Clarify the business question and desired outcome.</div>
+      <div class="consult-point"><b>Explore the data</b>Discuss what data you have and what may be missing.</div>
+      <div class="consult-point"><b>Identify opportunities</b>Consider analytics, automation or predictive modelling.</div>
+      <div class="consult-point"><b>Agree next steps</b>Leave with a practical direction, not a sales pitch.</div>
+    </div>
+  </div>
+  <div class="consult-side">
+    <div class="consult-duration">30</div>
+    <div class="consult-duration-label">Minutes · Complimentary</div>
+    <p class="consult-note">Bring one business question, a rough description of the data you have, or simply the problem you are trying to solve. We can use the session to decide whether analytics, automation or predictive modelling is the right next step.</p>
+    <div class="consult-status"><i></i> Remote · Bangladesh / UTC+6 · US time-zone overlap</div>
+  </div>
+</section>
+<div class="final rv"><div class="final-kicker">START WITH THE BUSINESS QUESTION</div><h2>Bring the problem.<br><span class="accent">We’ll find the data path.</span></h2><p class="sub" style="margin:0 auto 18px">Tell me what your team is trying to improve, what data is available and what a useful outcome would look like. We can use a focused 30-minute conversation to understand the opportunity and agree on a sensible next step.</p><div class="cta"><a class="btn" href="#contact">Send a project brief ↗</a><a class="btn o" href="mailto:zarictg@gmail.com">Email Nur ↗</a></div></div>
+<footer>© Nur-A-Alam · Customer &amp; Growth Analytics · Data Science · Machine Learning <span style="margin-left:14px"><a href="insights/" style="color:inherit;text-decoration:underline;text-underline-offset:4px">Insights ↗</a></span></footer>
+</div>
+
+<script>
+var D=[
+{id:"forecast",num:"01",name:"Retail Sales Forecasting",task:"Forecasting",metric:"R²",score:0.926,base:null,liftN:40,lift:"~40% lower RMSPE",hm:"R² · XGBoost",
+ type:"Forecasting · Streamlit app",role:"Data scientist, end to end",ctx:"Retail demand across 1,115+ stores",stack:["Python","XGBoost","Random Forest","Streamlit"],
+ tiles:[["R²","0.926","XGBoost"],["RMSPE","~40% lower","vs linear baseline"],["Stores","1,115+","one model"],["Promotions","~39%","avg sales lift linked"]],
+ problem:"Which model forecasts store sales best, and how much do promotions move them?",
+ stages:["Frame the forecast as a time-ordered problem","Split on time, not at random, to avoid leakage","Compare Linear Regression, Random Forest and XGBoost","Score with R² and RMSPE","Read the promotion effect from the winning model"],
+ why:"RMSPE measures error as a percentage, so large and small stores are judged fairly.",
+ decision:"Plan stock and promotions from the forecast and the measured promotion lift.",
+ repo:"https://github.com/NurMithu/sales-forecasting-rossmann",demo:"https://sales-forecasting-rossmann-2vkhappr8sgdidmbvkorvl.streamlit.app/"},
+{id:"fraud",num:"02",name:"Credit Card Fraud Detection",task:"Fraud / anomaly",metric:"Precision @ 85% recall",score:0.85,base:null,liftN:0,lift:"not published",hm:"Precision at 85% recall",
+ type:"Imbalanced classification · Streamlit app",role:"Data scientist, end to end",ctx:"Card transactions, fraud under 1%",stack:["scikit-learn","XGBoost","SMOTE","Autoencoder","Streamlit"],
+ tiles:[["Precision","85%","at 85% recall"],["Autoencoder","81%","fraud caught, no labels"],["Fraud rate","under 1%","of transactions"]],
+ problem:"Catch rare fraud without burying analysts in false alarms.",
+ stages:["Profile the class imbalance","Balance training data with SMOTE","Calibrate a Random Forest to a business threshold","Test an autoencoder trained with no fraud labels","Ship a Streamlit demo"],
+ why:"With fraud under 1% of transactions, a model that flags nothing is already over 99% accurate. Precision and recall show the real trade-off.",
+ decision:"Set the alert threshold by weighing false alarms against missed fraud.",
+ repo:"https://github.com/NurMithu/fraud-detection",demo:"https://fraud-detection-ywooiuryujcxw7q2ss5hsy.streamlit.app/"},
+{id:"sentiment",num:"03",name:"Customer Sentiment Analysis",task:"NLP",metric:"Macro F1",score:0.714,base:0.513,liftN:39,lift:"+39%",hm:"Macro F1 · TF-IDF",
+ type:"NLP · Streamlit app",role:"Data scientist, end to end",ctx:"Customer feedback text",stack:["NLTK","TF-IDF","scikit-learn","Streamlit"],
+ tiles:[["Macro F1","0.714","trained model"],["Baseline","0.513","rule-based"],["Lift","+39%","over baseline"]],
+ problem:"Turn customer language into structured signals, and find why customers are unhappy.",
+ stages:["Build a rule-based baseline","Extract TF-IDF features","Train and compare classifiers","Score on macro F1","Run complaint root-cause analysis"],
+ why:"Macro F1 gives each sentiment class equal weight, so a model cannot hide behind the biggest class.",
+ decision:"Prioritise the complaint themes that drive negative sentiment.",
+ repo:"https://github.com/NurMithu/sentiment-analysis",demo:"https://sentiment-analysis-ytcvdn7yhftrexed7yoczj.streamlit.app/"},
+{id:"churn",num:"04",name:"Customer Churn & Lifetime Value",task:"Classification",metric:"ROC AUC",score:0.789,base:null,liftN:0,lift:"not published",hm:"ROC AUC · churn",
+ type:"Customer analytics",role:"Data scientist, end to end",ctx:"Subscription retail business",stack:["Python","pandas","scikit-learn","statsmodels"],
+ tiles:[["ROC AUC","0.789","churn model"],["Models","2","churn + CLV"],["Threshold","tuned","not the default 0.5"]],
+ problem:"Who is likely to leave, and where is retention outreach worth the effort?",
+ stages:["Model churn with Logistic Regression","Estimate CLV with Multiple Linear Regression","Tune the threshold for early-warning outreach","Prioritise customers by risk and value"],
+ why:"The default 0.5 threshold ignores the cost of missing a leaver, so the threshold is tuned for the business goal.",
+ decision:"Target retention outreach at customers with high churn risk and high value.",
+ repo:"https://github.com/NurMithu/Zephyr_Retail_Churn_CLV_Analysis"}
+];
+D.sort(function(a,b){var order={churn:0,forecast:1,fraud:2,sentiment:3};return order[a.id]-order[b.id]});
+var $=function(i){return document.getElementById(i)};
+function ringHTML(){return '<svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="44"/><circle class="fg" cx="50" cy="50" r="44"/></svg>'}
+function setRing(el,v){el.style.strokeDashoffset=245.0*(1-v)}
+// marquee
+var all=["Python","SQL","pandas","scikit-learn","XGBoost","statsmodels","PyTorch","Streamlit","Docker","MLflow","SMOTE","TF-IDF","Autoencoders"];
+$("mq").innerHTML=all.concat(all).map(function(x){return "<span>"+x+"</span>"}).join("");
+// KPIs
+$("kp").innerHTML=[["Forecasting","R² 0.926","~40% lower RMSPE vs linear baseline"],["Fraud","85% Precision @ 85% Recall","Fraud prevalence <1%"],["NLP","+39%","macro F1 over rule-based baseline"],["Churn","AUC 0.789","threshold tuned for retention"]].map(function(k){return '<div class="t"><small>'+k[0]+'</small><div class="cu">'+k[1]+'</div><span>'+k[2]+'</span></div>'}).join("");
+function projectPreview(d){
+ var config={
+ churn:{label:"CUSTOMER VALUE MATRIX",badge:"RISK × VALUE",bars:[48,82,65,94,55,76,38],title:"Find the customers worth retaining.",copy:"Connect churn risk with customer value to focus retention effort.",left:"LOW → HIGH RISK",right:"CUSTOMER VALUE"},
+ forecast:{label:"RETAIL DEMAND FORECAST",badge:"TIME SERIES",bars:[35,49,42,68,58,79,67,91],title:"Plan with a time-aware forecast.",copy:"Compare modelled demand with observed sales and promotion patterns.",left:"OBSERVED",right:"FORECAST HORIZON"},
+ fraud:{label:"FRAUD ALERT REVIEW",badge:"THRESHOLD TRADE-OFF",bars:[88,70,82,48,65,37,54,27],title:"Balance fraud capture and false alarms.",copy:"Evaluate alert thresholds against missed cases and unnecessary review.",left:"DETECTION",right:"ALERT QUALITY"},
+ sentiment:{label:"CUSTOMER VOICE ANALYSIS",badge:"FEEDBACK THEMES",bars:[91,73,61,45,82,54,34],title:"Turn customer feedback into themes.",copy:"Structure unstructured feedback and identify the drivers of negative sentiment.",left:"THEME FREQUENCY",right:"MODEL QUALITY"}
+ };
+ var c=config[d.id];if(!c)return "";
+ return '<div class="project-preview"><div class="preview-canvas"><div class="preview-top"><span>'+c.label+'</span><b>'+c.badge+'</b></div><div class="preview-bars">'+c.bars.map(function(v){return '<i style="--h:'+v+'%"></i>'}).join("")+'</div><div class="preview-foot"><span>'+c.left+'</span><span>'+c.right+'</span></div></div><div class="preview-side"><span class="preview-kicker">PROJECT SNAPSHOT</span><strong>'+c.title+'</strong><p>'+c.copy+'</p></div></div>';
+}
+
+// cases
+D.sort(function(a,b){var order={churn:0,forecast:1,sentiment:2,fraud:3};return (order[a.id]??99)-(order[b.id]??99)});
+D.forEach(function(d){
+ var s=document.createElement("article");s.className="glass case rv";s.id="case-"+d.id;s.dataset.n=d.num;
+ s.innerHTML=projectPreview(d)+'<div class="ch"><div class="ring" data-v="'+d.score+'">'+ringHTML()+'<b class="cu">'+d.score+'</b></div><div><div class="tag">'+d.type+'</div><h3>'+d.name+'</h3><small style="color:var(--mute)">'+d.metric+'</small></div></div>'+
  '<div class="meta"><div><small>Role</small>'+d.role+'</div><div><small>Context</small>'+d.ctx+'</div><div><small>Stack</small>'+d.stack.map(function(x){return '<span class="pill">'+x+'</span>'}).join("")+'</div></div>'+
  '<div class="kp">'+d.tiles.map(function(t){return '<div class="t"><small>'+t[0]+'</small><div class="cu">'+t[1]+'</div><span>'+t[2]+'</span></div>'}).join("")+'</div>'+
  '<div class="lbl">Problem</div><p>'+d.problem+'</p><div class="lbl">Method</div><ol class="st">'+d.stages.map(function(x){return '<li>'+x+'</li>'}).join("")+'</ol>'+
