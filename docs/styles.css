@@ -263,3 +263,51 @@ body{overflow-x:hidden}.ambient-orb{position:fixed;z-index:-1;pointer-events:non
 .outcome-deliver strong{display:block;margin-top:5px;font-size:12px}
 @media(max-width:950px){.outcome-head,.outcome-layout{grid-template-columns:1fr}.outcome-head{gap:25px}.outcome-result{min-height:390px}}
 @media(max-width:600px){.outcome-result{padding:24px;min-height:440px}.outcome-result h3{margin-top:45px}.outcome-deliver{left:24px;right:24px}.outcome-option{padding:20px 14px}.outcome-option.active{padding-left:20px}}
+
+
+/* V9 — immersive case study */
+.case-dialog{width:min(1120px,100%);padding:0;border-radius:18px;overflow:auto;background:#070a0f;border:1px solid rgba(183,255,60,.22)}
+.case-hero{display:grid;grid-template-columns:1.1fr .9fr;min-height:430px;border-bottom:1px solid var(--line)}
+.case-hero-copy{padding:58px 48px 42px;display:flex;flex-direction:column;justify-content:center}
+.case-hero-copy h2{font-size:clamp(42px,6vw,76px);line-height:.88;letter-spacing:-.075em;margin:18px 0}
+.case-hero-copy>p{color:var(--muted);font-size:14px;line-height:1.85;max-width:650px}
+.case-hero-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.case-hero-meta span{font:8px DM Mono,monospace;letter-spacing:.1em;color:#8c969f;border:1px solid var(--line);border-radius:999px;padding:8px 10px}
+.case-hero-meta span:first-child{color:var(--accent);border-color:rgba(183,255,60,.25)}
+.case-visual{position:relative;min-height:430px;overflow:hidden;background:radial-gradient(circle at 50% 50%,rgba(124,92,255,.16),transparent 42%),#090d13}
+.case-visual canvas{position:absolute;inset:0;width:100%;height:100%}
+.case-visual:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:42px 42px;mask-image:radial-gradient(circle,black,transparent 76%)}
+.case-visual-core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:165px;height:165px;border-radius:50%;border:1px solid rgba(183,255,60,.3);background:radial-gradient(circle,rgba(183,255,60,.1),rgba(5,8,12,.78) 62%);display:grid;place-items:center;align-content:center;text-align:center;box-shadow:0 0 80px rgba(124,92,255,.16)}
+.case-visual-core span{font:8px DM Mono,monospace;color:#65707b;letter-spacing:.14em}
+.case-visual-core strong{font-size:38px;letter-spacing:-.06em;margin:3px 0}
+.case-visual-core small{font:8px DM Mono,monospace;color:var(--accent)}
+.case-visual-scan{position:absolute;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(183,255,60,.5),transparent);top:20%;animation:caseScan 3.4s linear infinite}
+@keyframes caseScan{to{top:85%}}
+.case-dialog>.case-metrics{margin:0;padding:0 48px;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line);border-top:0}
+.case-dialog>.case-metrics .case-metric{padding:22px 0}
+.case-story{padding:38px 48px 0}
+.case-story-nav{display:flex;gap:0;border-bottom:1px solid var(--line);overflow:auto}
+.case-story-tab{background:transparent;border:0;color:#626c76;padding:14px 18px 14px 0;margin-right:22px;font:8px DM Mono,monospace;letter-spacing:.12em;white-space:nowrap;cursor:pointer}
+.case-story-tab.active{color:var(--accent);box-shadow:inset 0 -2px var(--accent)}
+.case-story-panel{padding:34px 0 40px;min-height:180px}
+.case-story-kicker{font:8px DM Mono,monospace;color:var(--accent);letter-spacing:.14em}
+.case-story-panel h3{font-size:34px;letter-spacing:-.05em;margin:12px 0 9px}
+.case-story-panel p{color:var(--muted);font-size:13px;line-height:1.8;max-width:780px}
+.case-story-points{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}
+.case-story-points span{font:8px DM Mono,monospace;color:#9ba4ac;border:1px solid var(--line);border-radius:999px;padding:8px 10px}
+.case-next{margin:0 48px;padding:18px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px}
+.case-next span{font:8px DM Mono,monospace;color:#65707b;letter-spacing:.13em}
+.case-next strong{font-size:12px;text-align:right;max-width:650px}
+.case-dialog .case-flow{margin:0 48px;border-top:1px solid var(--line)}
+.case-dialog .case-repo{margin:26px 48px 40px}
+.case-close{z-index:10;background:rgba(7,10,15,.7);backdrop-filter:blur(8px)}
+@media(max-width:800px){
+  .case-hero{grid-template-columns:1fr}
+  .case-hero-copy{padding:42px 24px 28px}
+  .case-visual{min-height:330px}
+  .case-dialog>.case-metrics{padding:0 24px;grid-template-columns:1fr}
+  .case-story{padding:28px 24px 0}
+  .case-dialog .case-flow{margin:0 24px}
+  .case-next{margin:0 24px;display:block}.case-next strong{display:block;text-align:left;margin-top:8px}
+  .case-dialog .case-repo{margin:22px 24px 32px}
+}
