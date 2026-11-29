@@ -470,6 +470,26 @@ footer{padding:55px 0 36px;font-size:10px;letter-spacing:.08em;text-transform:up
 @media(prefers-reduced-motion:reduce){.focus-grid article{transition:none}.focus-grid article:hover{transform:none}}
 
 
+/* Direct contact + project inquiry */
+.contact-card{display:grid;grid-template-columns:1fr 1.05fr;gap:28px;margin:52px 0 24px;padding:clamp(24px,4vw,42px);border:1px solid var(--bd);border-radius:26px;background:linear-gradient(135deg,rgba(255,255,255,.96),rgba(246,249,251,.82));box-shadow:0 20px 60px rgba(13,18,32,.06)}
+.contact-kicker{font:700 10px ui-monospace,Menlo,monospace;letter-spacing:.13em;text-transform:uppercase;color:var(--a3)}
+.contact-card h2{margin:9px 0 10px;font-size:clamp(28px,3.5vw,40px);letter-spacing:-.045em}
+.contact-card p{color:var(--mute);line-height:1.7;margin:0;max-width:520px}
+.contact-email{display:inline-flex;align-items:center;gap:9px;margin-top:20px;color:var(--ink);font-weight:750;text-decoration:none;border-bottom:1px solid var(--bd);padding-bottom:5px}
+.contact-links{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
+.contact-form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.contact-form label{display:grid;gap:6px;font-size:11px;font-weight:700;color:var(--ink)}
+.contact-form label.full{grid-column:1/-1}
+.contact-form input,.contact-form textarea{width:100%;box-sizing:border-box;border:1px solid var(--bd);border-radius:12px;background:rgba(255,255,255,.9);padding:11px 12px;font:inherit;font-size:13px;color:var(--ink);outline:none}
+.contact-form input:focus,.contact-form textarea:focus{border-color:var(--a2);box-shadow:0 0 0 3px rgba(8,127,140,.08)}
+.contact-form textarea{min-height:125px;resize:vertical}
+.contact-form .consent{display:flex;grid-column:1/-1;gap:8px;align-items:flex-start;font-weight:500;color:var(--mute);line-height:1.45}
+.contact-form .consent input{width:auto;margin-top:2px}
+.contact-submit{grid-column:1/-1;border:0;cursor:pointer}
+.contact-status{grid-column:1/-1;margin:0;font-size:12px;color:var(--mute);min-height:18px}
+.contact-status.success{color:#1f7a58}.contact-status.error{color:#a43d3d}
+@media(max-width:760px){.contact-card{grid-template-columns:1fr}.contact-form{grid-template-columns:1fr}.contact-form label.full,.contact-form .consent,.contact-submit,.contact-status{grid-column:1}}
+
 /* Complimentary consultation interface */
 .consult-card{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:center;margin:72px 0 28px;padding:clamp(26px,4vw,46px);border:1px solid var(--bd);border-radius:26px;background:linear-gradient(120deg,rgba(255,255,255,.92),rgba(255,255,255,.64));box-shadow:0 22px 65px rgba(13,18,32,.07);overflow:hidden}
 .consult-card:after{content:"";position:absolute;width:270px;height:270px;right:-105px;top:-145px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--a2) 16%,transparent),transparent 68%);pointer-events:none}
@@ -2524,6 +2544,28 @@ html body{
     </details>
   </div>
 </section>
+<section class="contact-card rv" id="contact" aria-labelledby="contact-title">
+  <div>
+    <div class="contact-kicker">Project inquiry</div>
+    <h2 id="contact-title">Have a customer-growth problem to solve?</h2>
+    <p>Send a short brief and I’ll review the business question, available data and likely analytics path. You can also email me directly.</p>
+    <a class="contact-email" href="mailto:zarictg@gmail.com">zarictg@gmail.com ↗</a>
+    <div class="contact-links">
+      <a class="btn o" href="https://github.com/NurMithu" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="btn o" href="#consultation">30-minute conversation ↗</a>
+    </div>
+  </div>
+  <form class="contact-form" id="project-inquiry-form">
+    <label>Name<input name="name" type="text" maxlength="100" autocomplete="name" required placeholder="Your name"></label>
+    <label>Business email<input name="email" type="email" maxlength="254" autocomplete="email" required placeholder="you@company.com"></label>
+    <label>Company <span style="font-weight:500;color:var(--mute)">(optional)</span><input name="company" type="text" maxlength="120" autocomplete="organization" placeholder="Company name"></label>
+    <label>What do you need help with?<input name="topic" type="text" maxlength="160" placeholder="Retention, LTV, churn, marketing analytics..."></label>
+    <label class="full">Project brief<textarea name="requirements" maxlength="3000" required placeholder="What are you trying to improve? What data do you have? What would a useful outcome look like?"></textarea></label>
+    <label class="consent"><input name="consent" type="checkbox" required><span>I agree to share these details so Nur can respond to my project inquiry.</span></label>
+    <button class="btn contact-submit" type="submit">Send project inquiry ↗</button>
+    <p class="contact-status" id="project-inquiry-status" aria-live="polite"></p>
+  </form>
+</section>
 <section class="consult-card rv" id="consultation" aria-labelledby="consult-title">
   <div>
     <div class="consult-kicker">Free 30-minute conversation · No obligation</div>
@@ -2543,7 +2585,7 @@ html body{
     <div class="consult-status"><i></i> Remote · Bangladesh / UTC+6 · US time-zone overlap</div>
   </div>
 </section>
-<div class="final rv"><div class="final-kicker">START WITH THE BUSINESS QUESTION</div><h2>Bring the problem.<br><span class="accent">We’ll find the data path.</span></h2><p class="sub" style="margin:0 auto 18px">Tell me what your team is trying to improve, what data is available and what a useful outcome would look like. We can use a focused 30-minute conversation to understand the opportunity and agree on a sensible next step.</p><div class="cta"><a class="btn" href="#consultation">Discuss a 30-minute call ↗</a><a class="btn o" href="https://github.com/NurMithu">Explore GitHub ↗</a></div></div>
+<div class="final rv"><div class="final-kicker">START WITH THE BUSINESS QUESTION</div><h2>Bring the problem.<br><span class="accent">We’ll find the data path.</span></h2><p class="sub" style="margin:0 auto 18px">Tell me what your team is trying to improve, what data is available and what a useful outcome would look like. We can use a focused 30-minute conversation to understand the opportunity and agree on a sensible next step.</p><div class="cta"><a class="btn" href="#contact">Send a project brief ↗</a><a class="btn o" href="mailto:zarictg@gmail.com">Email Nur ↗</a></div></div>
 <footer>© Nur-A-Alam · Customer &amp; Growth Analytics · Data Science · Machine Learning <span style="margin-left:14px"><a href="insights/" style="color:inherit;text-decoration:underline;text-underline-offset:4px">Insights ↗</a></span></footer>
 </div>
 
@@ -4044,6 +4086,51 @@ footer{
 }
 </style>
 
+<script>
+(function(){
+  const form=document.getElementById("project-inquiry-form");
+  const status=document.getElementById("project-inquiry-status");
+  if(!form||!status)return;
+  const endpoint="https://nur-growth-analytics-chatbot.nurmithuanalytics.workers.dev";
+  form.addEventListener("submit",async function(e){
+    e.preventDefault();
+    if(!form.checkValidity()) return;
+    const data=new FormData(form);
+    const topic=String(data.get("topic")||"").trim();
+    const requirements=String(data.get("requirements")||"").trim();
+    const combined=(topic?("Focus: "+topic+"\n\n"):"")+requirements;
+    const payload={
+      action:"lead",
+      name:String(data.get("name")||"").trim(),
+      email:String(data.get("email")||"").trim(),
+      company:String(data.get("company")||"").trim(),
+      requirements:combined,
+      website:"",
+      consent:data.get("consent")==="on",
+      conversation:[]
+    };
+    const button=form.querySelector("button[type=submit]");
+    button.disabled=true;
+    button.textContent="Sending...";
+    status.className="contact-status";
+    status.textContent="";
+    try{
+      const response=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
+      const result=await response.json().catch(()=>({}));
+      if(!response.ok) throw new Error(result.error||"We couldn't send your inquiry. Please try again.");
+      form.reset();
+      status.className="contact-status success";
+      status.textContent="Thanks. Your project inquiry has been sent to Nur.";
+    }catch(err){
+      status.className="contact-status error";
+      status.textContent=(err&&err.message)||"We couldn't send your inquiry. Please email zarictg@gmail.com directly.";
+    }finally{
+      button.disabled=false;
+      button.textContent="Send project inquiry ↗";
+    }
+  });
+})();
+</script>
 <script src="assets/chatbot.js" defer></script>
 </body>
 </html>
