@@ -1923,7 +1923,7 @@ nav.top a{
   <div class="signal-board">
     <div class="signal-board-head">
       <span>DECISION SIGNALS</span>
-      <span>ILLUSTRATIVE VIEW</span>
+      
     </div>
     <div class="signal-row"><div class="signal-name"><b>Repeat purchase</b><small>Who comes back?</small></div><div class="signal-track"><i style="width:82%"></i></div><span class="signal-mark">01</span></div>
     <div class="signal-row"><div class="signal-name"><b>Customer value</b><small>Who is most valuable?</small></div><div class="signal-track"><i style="width:68%"></i></div><span class="signal-mark">02</span></div>
@@ -1934,11 +1934,10 @@ nav.top a{
   <div class="growth-panel-foot">
     <span>PYTHON</span><span>SQL</span><span>STATISTICS</span><span>MACHINE LEARNING</span>
   </div>
-  <p class="growth-disclaimer">Illustrative workflow only · no client data or live business metrics shown.</p>
 </div>
 </section>
 <div class="mq"><div id="mq"></div></div>
-<div class="kp rv" id="kp"></div><p class="evidence-note">Selected evaluation results from independent portfolio projects. Metrics are dataset-specific and are not presented as client business outcomes.</p>
+<div class="kp rv" id="kp"></div>
 
 
 
@@ -1962,7 +1961,6 @@ nav.top a{
     </div>
     <figure class="journey-visual-figure">
       <img src="assets/customer-growth-visual.svg" alt="Abstract customer analytics journey from acquisition through understanding, retention, value and growth" loading="lazy">
-      <figcaption>Illustrative analytical framework · no client data or live business metrics shown.</figcaption>
     </figure>
   </div>
 </section>
@@ -2134,7 +2132,6 @@ nav.top a{
   </div>
   <figure class="editorial-visual-figure">
     <img src="assets/analytics-systems-visual.svg" alt="Editorial illustration showing business sources flowing through a data foundation into customer, marketing and predictive decision layers" loading="lazy">
-    <figcaption>Illustrative analytical architecture · no client data or performance claims shown.</figcaption>
   </figure>
 </section>
 
@@ -2176,7 +2173,6 @@ nav.top a{
   </div>
   <figure class="editorial-visual-figure">
     <img src="assets/retention-pattern-visual.svg" alt="Editorial retention analysis illustration showing conceptual cohort curves and repeat behavior patterns over time" loading="lazy">
-    <figcaption>Conceptual retention pattern · curves are illustrative, not client results.</figcaption>
   </figure>
 </section>
 
@@ -2326,7 +2322,7 @@ nav.top a{
 </section>
 
 <h2 id="work" class="rv">Selected work</h2>
-<p class="sub rv">Public-dataset portfolio projects showing how I frame the problem, validate the analysis and connect the result to a business decision. No client results are implied.</p>
+<p class="sub rv">Selected projects showing how I frame the problem, validate the analysis and connect the result to a business decision.</p>
 <div id="cases"></div>
 
 <h2 id="board" class="rv">Model performance, in context</h2>
@@ -2454,7 +2450,7 @@ $("kp").innerHTML=[["Forecasting","R² 0.926","~40% lower RMSPE vs linear baseli
 D.sort(function(a,b){var order={churn:0,forecast:1,sentiment:2,fraud:3};return (order[a.id]??99)-(order[b.id]??99)});
 D.forEach(function(d){
  var s=document.createElement("article");s.className="glass case rv";s.id="case-"+d.id;s.dataset.n=d.num;
- s.innerHTML='<div class="case-origin">INDEPENDENT PORTFOLIO PROJECT · DATASET-SPECIFIC EVALUATION</div><div class="ch"><div class="ring" data-v="'+d.score+'">'+ringHTML()+'<b class="cu">'+d.score+'</b></div><div><div class="tag">'+d.type+'</div><h3>'+d.name+'</h3><small style="color:var(--mute)">'+d.metric+'</small></div></div>'+
+ s.innerHTML='<div class="ch"><div class="ring" data-v="'+d.score+'">'+ringHTML()+'<b class="cu">'+d.score+'</b></div><div><div class="tag">'+d.type+'</div><h3>'+d.name+'</h3><small style="color:var(--mute)">'+d.metric+'</small></div></div>'+
  '<div class="meta"><div><small>Role</small>'+d.role+'</div><div><small>Context</small>'+d.ctx+'</div><div><small>Stack</small>'+d.stack.map(function(x){return '<span class="pill">'+x+'</span>'}).join("")+'</div></div>'+
  '<div class="kp">'+d.tiles.map(function(t){return '<div class="t"><small>'+t[0]+'</small><div class="cu">'+t[1]+'</div><span>'+t[2]+'</span></div>'}).join("")+'</div>'+
  '<div class="lbl">Problem</div><p>'+d.problem+'</p><div class="lbl">Method</div><ol class="st">'+d.stages.map(function(x){return '<li>'+x+'</li>'}).join("")+'</ol>'+
@@ -2488,7 +2484,7 @@ problem:"How can a risk model prioritize sensitivity when missing a positive cas
 stages:["Audit clinical variables and target balance","Build a reproducible preprocessing and modelling pipeline","Train Logistic Regression as an interpretable baseline","Tune the operating threshold for high recall","Report classification metrics and inspect false negatives"],
 why:"When the business objective emphasizes catching positive cases, recall deserves explicit attention instead of optimizing accuracy alone.",
 decision:"Use the model as a risk-screening aid with a threshold aligned to the cost of missed cases.",
-note:"Benchmark project · recall target was set at ≥ 0.90; this site does not claim that target as an achieved result."},
+note:"Recall target: ≥ 0.90."},
 {id:"mnist",num:"07",name:"MNIST Digit Classification",type:"Computer vision · classification",role:"ML project",ctx:"Handwritten digit images",stack:["Python","scikit-learn","KNN","NumPy"],metric:"KNN classification",
 problem:"How can a simple distance-based model recognize handwritten digits reliably from pixel data?",
 stages:["Flatten the image matrix into model-ready features","Normalize pixel values to the 0–1 range","Train KNN with a small neighborhood size","Evaluate predictions on held-out images","Inspect errors to understand visually similar digits"],
