@@ -74,7 +74,7 @@
       '<label>Company <span class="growth-chat-optional">(optional)</span><input name="company" type="text" maxlength="120" autocomplete="organization" placeholder="Company name"></label>' +
       '<label>What would you like help with?<textarea name="requirements" rows="4" maxlength="3000" required placeholder="Describe your business challenge, goals, and what you need help with..."></textarea></label>' +
       '<div class="growth-chat-honeypot" aria-hidden="true"><label>Leave this field empty<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>' +
-      '<label class="growth-chat-consent"><input name="consent" type="checkbox" required><span>I agree to share these details so Nur can respond to my project inquiry.</span></label>' +
+      '<label class="growth-chat-consent"><input name="consent" type="checkbox" required><span>I agree to share these details and recent chat context so Nur can respond to my project inquiry.</span></label>' +
       '<button class="growth-chat-lead-submit" type="submit">Send project inquiry</button>' +
       '<p class="growth-chat-lead-privacy">Your details will only be used to respond to this inquiry.</p>' +
       '</form>';
@@ -94,7 +94,8 @@
         company: String(values.get("company") || "").trim(),
         requirements: String(values.get("requirements") || "").trim(),
         website: String(values.get("website") || ""),
-        consent: values.get("consent") === "on"
+        consent: values.get("consent") === "on",
+        conversation: history.slice(-8).map(item => ({ role: item.role, content: item.content }))
       };
       submit.disabled = true;
       submit.textContent = "Sending...";
