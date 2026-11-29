@@ -464,6 +464,162 @@ footer{padding:55px 0 36px;font-size:10px;letter-spacing:.08em;text-transform:up
 @media(max-width:720px){.consult-card{grid-template-columns:1fr;margin:52px 0 22px}.consult-points{grid-template-columns:1fr 1fr}.consult-side{padding:20px}}
 @media(max-width:420px){.consult-points{grid-template-columns:1fr}}
 
+
+/* Commercial positioning refresh */
+:root{--bg:#f7f8fb;--ink:#111827;--mute:#596579;--a1:#5145cd;--a2:#087f8c;--a3:#b7791f;--bd:rgba(24,36,58,.13);--glass:rgba(255,255,255,.84);--nav:rgba(247,248,251,.88)}
+nav.top .w{gap:18px}
+nav.top .logo{color:var(--ink);text-decoration:none;white-space:nowrap}
+nav.top .nav-links{display:flex;align-items:center;gap:clamp(9px,1.5vw,19px);min-width:0}
+nav.top .nav-links>a{margin:0;white-space:nowrap;font-size:12px;font-weight:650}
+nav.top .nav-links>a.nav-book{padding:8px 13px;border-radius:999px;background:var(--ink);color:#fff}
+nav.top .nav-links>a.nav-book:hover{background:var(--a1);color:#fff}
+.hero{grid-template-columns:1.05fr .95fr;gap:clamp(28px,4vw,54px);min-height:680px;padding:70px 0 48px}
+.hero-copy{position:relative;z-index:1}
+.hero .pf{margin-bottom:24px}
+.hero .pf .av.m{width:76px;height:76px;box-shadow:0 0 0 1px var(--bd),0 15px 40px -25px var(--a1)}
+.hero .pf .av.m img{width:70px;height:70px}
+.hero h1{max-width:650px;font-size:clamp(48px,6.1vw,76px);line-height:.99;letter-spacing:-.065em;margin:20px 0 19px}
+.hero .lead{max-width:600px;font-size:16px;line-height:1.8}
+.hero .tag{font-size:10px;letter-spacing:.1em}
+.hero-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:21px}
+.hero-pills span{padding:7px 11px;border:1px solid var(--bd);border-radius:999px;background:rgba(255,255,255,.68);font-size:11px;font-weight:650;color:#46546a}
+.hero .cta{margin-top:24px}
+.hero .btn{font-size:12px;padding:13px 17px}
+.hero-footnote{display:flex;align-items:center;gap:9px;margin-top:21px;color:var(--mute);font-size:11px}
+.hero-dot{width:7px;height:7px;border-radius:50%;background:#27966b;box-shadow:0 0 0 4px rgba(39,150,107,.1)}
+.growth-panel{position:relative;overflow:hidden;padding:clamp(23px,3vw,34px);border:1px solid rgba(30,45,75,.12);border-radius:26px;background:linear-gradient(145deg,rgba(255,255,255,.97),rgba(241,246,250,.94));box-shadow:0 28px 80px rgba(26,40,70,.10);isolation:isolate}
+.growth-panel:before{content:"";position:absolute;inset:0;background:radial-gradient(400px 240px at 95% 0%,rgba(8,127,140,.10),transparent 68%),radial-gradient(330px 220px at 0% 100%,rgba(81,69,205,.08),transparent 70%);z-index:-1}
+.growth-panel-head{display:flex;justify-content:space-between;gap:15px;align-items:flex-start}
+.growth-panel-head small,.signal-board-head,.growth-panel-foot,.panel-index{font:700 9px ui-monospace,Menlo,monospace;letter-spacing:.13em;color:#778397}
+.growth-panel-head h3{font-size:clamp(26px,3vw,36px);line-height:1.05;letter-spacing:-.055em;margin:13px 0 0;color:var(--ink)}
+.panel-index{padding:7px 9px;border:1px solid var(--bd);border-radius:999px;white-space:nowrap}
+.growth-flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:8px;margin:30px 0 25px}
+.growth-node{padding:12px 9px;border:1px solid var(--bd);border-radius:13px;background:rgba(255,255,255,.8);min-width:0}
+.growth-node span{display:block;color:var(--a1);font:700 9px ui-monospace,Menlo,monospace;margin-bottom:7px}
+.growth-node b{display:block;font-size:12px;color:var(--ink)}
+.growth-node small{display:block;font-size:9px;color:var(--mute);margin-top:3px}
+.growth-flow>i{font-style:normal;color:var(--a2);font-size:17px}
+.signal-board{border:1px solid rgba(30,45,75,.10);border-radius:17px;background:rgba(255,255,255,.78);padding:16px 17px}
+.signal-board-head{display:flex;justify-content:space-between;gap:10px;padding-bottom:13px;border-bottom:1px solid var(--bd);font-size:8px}
+.signal-board-head span:last-child{color:var(--a3)}
+.signal-row{display:grid;grid-template-columns:1.05fr 1fr 20px;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid rgba(24,36,58,.07)}
+.signal-row:last-child{border:0;padding-bottom:2px}
+.signal-name b{display:block;font-size:11px;color:var(--ink)}
+.signal-name small{display:block;color:var(--mute);font-size:9px;margin-top:2px}
+.signal-track{height:6px;border-radius:99px;background:#e8edf2;overflow:hidden}
+.signal-track i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--a1),var(--a2))}
+.signal-row:nth-child(3) .signal-track i{background:linear-gradient(90deg,#c18a35,#e2b45c)}
+.signal-row:nth-child(4) .signal-track i{background:linear-gradient(90deg,#208c73,#64b99d)}
+.signal-row:nth-child(5) .signal-track i{background:linear-gradient(90deg,#bd6384,#dc9ab1)}
+.signal-mark{font:700 9px ui-monospace,Menlo,monospace;color:#8792a2;text-align:right}
+.growth-panel-foot{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.growth-panel-foot span{padding:6px 8px;border:1px solid var(--bd);border-radius:6px;background:rgba(255,255,255,.65);font-size:8px}
+.growth-disclaimer{font-size:9px;color:#7a8595;margin:12px 0 0}
+.evidence-note{margin:12px 0 0;color:var(--mute);font-size:10px;line-height:1.6}
+.about{background:linear-gradient(135deg,rgba(255,255,255,.94),rgba(245,247,251,.82));border:1px solid var(--bd);box-shadow:0 18px 55px rgba(22,35,62,.045)}
+.about:after{color:transparent;-webkit-text-stroke:1px rgba(81,69,205,.12)}
+.about q{display:block;margin:20px 0 15px;color:var(--a1);font-weight:700}
+.services-section{margin-top:88px}
+.services-head{align-items:end}
+.services-head h2{margin-top:15px}
+.service-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.service-card{position:relative;padding:26px;min-height:270px;background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(248,250,252,.9));border:1px solid var(--bd);box-shadow:0 12px 35px rgba(22,35,62,.035);transition:transform .25s,border-color .25s,box-shadow .25s}
+.service-card:hover{transform:translateY(-5px);border-color:color-mix(in srgb,var(--a2) 40%,var(--bd));box-shadow:0 22px 45px rgba(22,35,62,.075)}
+.service-icon{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,rgba(81,69,205,.12),rgba(8,127,140,.12));color:var(--a1);font:700 11px ui-monospace,Menlo,monospace}
+.service-card h3{margin:20px 0 9px;font-size:21px;letter-spacing:-.04em}
+.service-card p{font-size:13px;line-height:1.75;color:var(--mute);max-width:520px}
+.service-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:17px}
+.service-list span{font-size:9px;padding:5px 8px;border:1px solid var(--bd);border-radius:99px;background:#fff;color:#536176}
+.service-deliverable{display:grid;grid-template-columns:100px 1fr;gap:12px;margin-top:20px;padding-top:14px;border-top:1px solid var(--bd);font-size:11px;line-height:1.6}
+.service-deliverable b{color:var(--a1)}
+.service-deliverable span{color:var(--mute)}
+.service-bottom{margin-top:15px;padding:20px 24px;background:rgba(255,255,255,.75);border:1px solid var(--bd)}
+.service-bottom h3{font-size:15px;margin:0 0 5px}
+.service-bottom p{font-size:12px;color:var(--mute);margin:0}
+.client-focus{margin:76px 0 24px;background:linear-gradient(135deg,#fff,rgba(239,247,248,.9));border-color:rgba(8,127,140,.16)}
+.client-focus h2 span{color:var(--a2)}
+.focus-grid article{background:rgba(255,255,255,.84);border-color:rgba(24,36,58,.1)}
+.focus-grid article>span,.focus-foot>span{color:var(--a2)}
+.focus-foot a{color:var(--a1)}
+.delivery-path{margin:76px 0 32px}
+.delivery-path h2{font-size:clamp(34px,4.8vw,54px)}
+.path-grid>div{border-color:var(--bd)}
+.path-grid>div>b{color:var(--a2)}
+.market-ribbon{overflow:hidden;margin:25px 0 22px;border-block:1px solid var(--bd);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.market-ribbon-track{display:flex;align-items:center;gap:12px;width:max-content;padding:14px 0;animation:market-scroll 32s linear infinite}
+.market-ribbon-track span{display:inline-flex;align-items:center;gap:10px;padding:10px 15px;border:1px solid var(--bd);border-radius:999px;background:rgba(255,255,255,.82);font:700 10px ui-monospace,Menlo,monospace;letter-spacing:.08em;color:#536176;white-space:nowrap}
+.market-ribbon-track span:nth-child(4n+1){color:#5145cd;background:#f1efff}
+.market-ribbon-track span:nth-child(4n+2){color:#087f8c;background:#eaf7f7}
+.market-ribbon-track span:nth-child(4n+3){color:#b7791f;background:#fff6e9}
+.market-ribbon-track span:nth-child(4n){color:#267a55;background:#edf7ef}
+.market-ribbon-track b{font-size:9px;opacity:.6}
+@keyframes market-scroll{to{transform:translateX(-50%)}}
+.market-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.market-card{position:relative;min-height:240px;padding:25px;border:1px solid var(--bd);border-radius:20px;background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(247,249,252,.86));overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s}
+.market-card:after{content:"";position:absolute;width:160px;height:160px;right:-65px;top:-75px;border-radius:50%;background:radial-gradient(circle,var(--market-glow),transparent 70%);pointer-events:none}
+.market-card:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--market-color) 40%,var(--bd));box-shadow:0 20px 45px rgba(22,35,62,.06)}
+.market-commerce{--market-color:#5145cd;--market-glow:rgba(81,69,205,.15)}
+.market-agency{--market-color:#087f8c;--market-glow:rgba(8,127,140,.16)}
+.market-saas{--market-color:#b7791f;--market-glow:rgba(183,121,31,.16)}
+.market-retail{--market-color:#267a55;--market-glow:rgba(38,122,85,.15)}
+.market-code{font:700 10px ui-monospace,Menlo,monospace;color:var(--market-color);letter-spacing:.12em}
+.market-label{font:700 9px ui-monospace,Menlo,monospace;letter-spacing:.13em;color:var(--mute);margin-top:20px}
+.market-card h3{font-size:22px;line-height:1.15;letter-spacing:-.045em;max-width:440px;margin:10px 0}
+.market-card p{font-size:12px;line-height:1.8;color:var(--mute);max-width:490px}
+.market-output{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-top:20px;padding-top:13px;border-top:1px solid var(--bd);font-size:10px}
+.market-output span{font:700 8px ui-monospace,Menlo,monospace;letter-spacing:.13em;color:var(--market-color)}
+.market-output b{font-size:10px;color:var(--ink);text-align:right}
+.case-origin{display:inline-flex;margin-bottom:15px;padding:6px 9px;border:1px solid rgba(81,69,205,.18);border-radius:999px;background:rgba(81,69,205,.06);color:var(--a1);font:700 8px ui-monospace,Menlo,monospace;letter-spacing:.11em}
+.extra-note{border-left:2px solid var(--a2);background:rgba(8,127,140,.05);padding:11px 14px;margin-top:20px;color:var(--mute);font-size:11px;line-height:1.7}
+.final{background:radial-gradient(500px 260px at 50% 0%,rgba(81,69,205,.12),transparent 70%),linear-gradient(145deg,rgba(255,255,255,.96),rgba(246,248,251,.9));border:1px solid var(--bd);box-shadow:0 22px 65px rgba(22,35,62,.06)}
+.final-kicker{font:700 9px ui-monospace,Menlo,monospace;letter-spacing:.17em;color:var(--a2)}
+.final h2 .accent{color:var(--a1)}
+.consult-card{background:linear-gradient(125deg,rgba(255,255,255,.98),rgba(241,247,249,.9));border-color:rgba(8,127,140,.17)}
+.consult-status i{background:#c18a35}
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;min-height:auto;padding-top:55px}
+  .hero-copy{max-width:760px}
+  .growth-panel{max-width:680px;width:100%;margin:5px auto 0}
+  nav.top .nav-links{gap:10px}
+  nav.top .nav-links>a{font-size:10px}
+}
+@media(max-width:680px){
+  nav.top .w{height:auto;min-height:58px;align-items:flex-start;flex-direction:column;gap:7px;padding-top:10px;padding-bottom:10px}
+  nav.top .nav-links{width:100%;overflow-x:auto;padding-bottom:3px;scrollbar-width:none}
+  nav.top .nav-links::-webkit-scrollbar{display:none}
+  nav.top .nav-links>a{font-size:10px}
+  .hero{padding-top:38px}
+  .hero h1{font-size:clamp(43px,12vw,62px)}
+  .growth-flow{gap:5px}
+  .growth-node{padding:10px 6px}
+  .growth-node b{font-size:10px}
+  .growth-node small{font-size:8px}
+  .signal-board{padding:13px 11px}
+  .signal-row{grid-template-columns:1fr .85fr 16px;gap:8px}
+  .service-grid,.market-grid{grid-template-columns:1fr}
+  .service-card{min-height:auto;padding:22px}
+  .market-card{min-height:220px;padding:22px}
+  .service-deliverable{grid-template-columns:90px 1fr}
+  .focus-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .path-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:420px){
+  .hero-pills span{font-size:9px}
+  .growth-panel{padding:19px 14px}
+  .growth-flow{grid-template-columns:1fr;gap:7px}
+  .growth-flow>i{transform:rotate(90deg);justify-self:center;font-size:14px}
+  .growth-node{display:grid;grid-template-columns:24px 1fr;align-items:center;column-gap:7px;padding:8px 10px}
+  .growth-node span{grid-row:span 2;margin:0}
+  .growth-node small{margin:0}
+  .focus-grid{grid-template-columns:1fr}
+  .market-output{align-items:flex-start;flex-direction:column}
+  .market-output b{text-align:left}
+}
+@media(prefers-reduced-motion:reduce){
+  .market-ribbon-track{animation:none}
+  .service-card:hover,.market-card:hover{transform:none}
+}
+
 </style>
 
 <style>
@@ -926,29 +1082,52 @@ footer{padding:34px 0 26px;font-size:11px}
 <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c5cff"/><stop offset="1" stop-color="#22d3ee"/></linearGradient><linearGradient id="benchmarkRainbow" gradientUnits="userSpaceOnUse" x1="5" y1="5" x2="95" y2="95"><stop offset="0" stop-color="#f05c79"/><stop offset=".17" stop-color="#f5a34d"/><stop offset=".34" stop-color="#e9cb4c"/><stop offset=".5" stop-color="#43b982"/><stop offset=".67" stop-color="#29b9ca"/><stop offset=".83" stop-color="#527cf0"/><stop offset="1" stop-color="#9562dc"/></linearGradient></defs></svg>
 <div id="ld"><b>Nur-A-Alam</b><i></i></div><div id="cg"></div>
 <div class="sp" id="sp"><a href="#top" data-t="Top"></a><a href="#about" data-t="About"></a><a href="#services" data-t="Services"></a><a href="#industries" data-t="Industries"></a><a href="#work" data-t="Case studies"></a><a href="#board" data-t="Benchmarks"></a><a href="#hire" data-t="Hire me"></a></div>
-<div id="pg"></div><nav class="top"><div class="w"><span class="logo"><span>Nur<i>-A-</i>Alam</span></span><span><a href="#services">Services</a><a href="#industries">Industries</a><a href="#work">Case studies</a><a href="#board">Benchmarks</a><a href="#hire">Hire me</a><span class="lang-wrap"><select class="lang-select" id="lang" aria-label="Select language"></select></span></span></div></nav>
+<div id="pg"></div><nav class="top"><div class="w"><a class="logo" href="#top"><span>Nur<i>-A-</i>Alam</span></a><span class="nav-links"><a href="#client-focus">Solutions</a><a href="#services">Services</a><a href="#industries">Markets</a><a href="#work">Case studies</a><a href="#board">Results</a><a class="nav-book" href="#consultation">Book 30 min ↗</a><span class="lang-wrap"><select class="lang-select" id="lang" aria-label="Select language"></select></span></span></div></nav>
 <div class="w">
-<section class="hero"><canvas id="net"></canvas>
-<div>
-<div class="pf"><span class="av m"><img src="https://avatars.githubusercontent.com/u/140330782?v=4&s=200" alt="Nur-A-Alam, data scientist" width="60" height="60" onerror="this.parentNode.style.display='none'"></span><div><b>Nur-A-Alam</b><span>Data Scientist · ML · Business Analytics</span></div></div>
-<div class="tag"><span class="dot"></span>Available for remote analytics &amp; ML projects · UTC+6</div>
-<h1>Turn complex data into <span class="accent">clearer decisions.</span></h1>
-<p class="lead">I build practical machine learning and analytics solutions that connect rigorous analysis with the decisions a business needs to make. From customer risk and demand forecasting to fraud and customer voice, every project is built around a clear question, defensible evaluation and useful next step.</p>
-<p class="typ">Focused on <b id="tw"></b><span class="cur"></span></p>
-<div class="cta"><a class="btn" href="#work">Explore the work</a><a class="btn o" href="https://github.com/NurMithu">View GitHub ↗</a><a class="btn o" href="#hire">Start a project</a></div>
+<section class="hero" id="top"><canvas id="net"></canvas>
+<div class="hero-copy">
+  <div class="pf"><span class="av m"><img src="https://avatars.githubusercontent.com/u/140330782?v=4&s=200" alt="Nur-A-Alam, data scientist" width="60" height="60" onerror="this.parentNode.style.display='none'"></span><div><b>Nur-A-Alam</b><span>Customer &amp; Growth Analytics · Data Science</span></div></div>
+  <div class="tag"><span class="dot"></span>Specialist analytics for e-commerce brands &amp; digital agencies · UTC+6</div>
+  <h1>Make customer data work <span class="accent">harder.</span></h1>
+  <p class="lead">I help e-commerce brands, subscription businesses and digital marketing agencies understand customer value, improve retention decisions and measure marketing performance. I combine Python, SQL, statistics and machine learning to turn fragmented data into clear, usable insight.</p>
+  <div class="hero-pills"><span>Customer LTV &amp; cohorts</span><span>Churn &amp; segmentation</span><span>Marketing analytics</span></div>
+  <div class="cta"><a class="btn" href="#client-focus">Explore customer analytics ↗</a><a class="btn o" href="#work">View case studies</a></div>
+  <div class="hero-footnote"><span class="hero-dot"></span>Independent analytics specialist · Remote projects welcome</div>
 </div>
-<div class="glass live"><small>Featured benchmark</small><div class="benchmark-photo" role="img" aria-label="Archer aiming a single arrow directly at the bullseye"><img src="Photorealistic%20Archer%E2%80%99s%20Bullseye%20Sequence.gif?v=1" alt="Archer drawing a bow with one arrow aligned to the centre of an archery target" loading="eager"></div><div class="photo-score-row"><div class="photo-score"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="benchmarkRainbow" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8871ed"/><stop offset=".48" stop-color="#25b9c4"/><stop offset="1" stop-color="#f0b54d"/></linearGradient></defs><circle class="score-track" cx="50" cy="50" r="43"/><circle id="hfg" class="score-progress" cx="50" cy="50" r="43"/></svg><b id="hv">0.926</b><small>MODEL SCORE</small></div></div><h4 id="hn">Retail Sales Forecasting</h4><span id="hm">R² · XGBoost</span><div class="dots" id="hd"></div></div>
+<div class="growth-panel glass" aria-label="Illustrative customer analytics workflow">
+  <div class="growth-panel-head"><div><small>THE CUSTOMER GROWTH VIEW</small><h3>From first order<br>to lasting value.</h3></div><span class="panel-index">01 / INSIGHT</span></div>
+  <div class="growth-flow">
+    <div class="growth-node"><span>01</span><b>Acquire</b><small>Channel &amp; source</small></div>
+    <i>→</i>
+    <div class="growth-node"><span>02</span><b>Understand</b><small>Value &amp; behavior</small></div>
+    <i>→</i>
+    <div class="growth-node"><span>03</span><b>Retain</b><small>Risk &amp; action</small></div>
+  </div>
+  <div class="signal-board">
+    <div class="signal-board-head"><span>DECISION SIGNALS</span><span>ILLUSTRATIVE VIEW</span></div>
+    <div class="signal-row"><div class="signal-name"><b>Repeat purchase</b><small>Who comes back?</small></div><div class="signal-track"><i style="width:82%"></i></div><span class="signal-mark">01</span></div>
+    <div class="signal-row"><div class="signal-name"><b>Customer value</b><small>Who is most valuable?</small></div><div class="signal-track"><i style="width:68%"></i></div><span class="signal-mark">02</span></div>
+    <div class="signal-row"><div class="signal-name"><b>Retention risk</b><small>Who needs attention?</small></div><div class="signal-track"><i style="width:76%"></i></div><span class="signal-mark">03</span></div>
+    <div class="signal-row"><div class="signal-name"><b>Channel quality</b><small>Which acquisition pays back?</small></div><div class="signal-track"><i style="width:58%"></i></div><span class="signal-mark">04</span></div>
+  </div>
+  <div class="growth-panel-foot"><span>PYTHON</span><span>SQL</span><span>STATISTICS</span><span>MACHINE LEARNING</span></div>
+  <p class="growth-disclaimer">Illustrative workflow only · no client data or live business metrics shown.</p>
+</div>
 </section>
 <div class="mq"><div id="mq"></div></div>
-<div class="kp rv" id="kp"></div>
+<div class="kp rv" id="kp"></div><p class="evidence-note">Selected evaluation results from independent portfolio projects. Metrics are dataset-specific and are not presented as client business outcomes.</p>
 
 
 
 <section class="glass about rv" id="about" style="margin-top:70px">
-<div><div class="tag">About</div><h2>Built for decisions, not dashboards alone.</h2><p class="sub" style="margin:0">My work brings together Python, SQL, statistics and machine learning to move from raw data to evidence, from evidence to insight, and from insight to an actionable decision.</p>
-<q>Rigorous analysis. Clear evidence. Practical action.</q>
-<p class="sub" style="margin:0">A strong model is only useful when its assumptions are clear, its evaluation is credible and its output can support a real decision.</p>
-<div class="chips"><span class="pill">Python · SQL</span><span class="pill">scikit-learn · XGBoost · PyTorch</span><span class="pill">Streamlit · Docker · MLflow</span><span class="pill">Exploring: MLOps · RAG · LLM apps · AI agents</span></div></div>
+<div>
+  <div class="tag">How I think</div>
+  <h2>Business question first. Data science second.</h2>
+  <p class="sub" style="margin:0">I bring together customer analytics, statistical reasoning and practical machine learning to help teams understand what is happening, why it is happening and what they can do next.</p>
+  <q>Clear evidence. Useful decisions. Work your team can use.</q>
+  <p class="sub" style="margin:0">The process starts with data quality and a well-defined business question, not a complicated model. Every recommendation should be explainable, every metric should have context, and every handoff should be practical.</p>
+  <div class="chips"><span class="pill">Python · pandas</span><span class="pill">SQL Server · T-SQL</span><span class="pill">Statistics · SPSS</span><span class="pill">scikit-learn · XGBoost</span><span class="pill">Streamlit · Reporting</span></div>
+</div>
 </section>
 
 
@@ -957,216 +1136,102 @@ footer{padding:34px 0 26px;font-size:11px}
 <section class="services-section rv" id="services">
   <div class="services-head">
     <div>
-      <div class="tag">03 / Services</div>
-      <h2>Data work that connects<br><span class="accent">analysis to action.</span></h2>
+      <div class="tag">01 / Core services</div>
+      <h2>Analytics built around<br><span class="accent">commercial questions.</span></h2>
     </div>
     <div>
-      <p class="sub">Practical analytics, statistical analysis and machine learning for teams that need clearer answers, better decisions and measurable operating insight.</p>
+      <p class="sub">A focused set of services for teams that want to understand customers, improve marketing decisions and build a more dependable analytics foundation.</p>
     </div>
   </div>
-
   <div class="service-grid grid">
     <article class="service-card glass">
       <div class="service-icon">01</div>
-      <h3>Business &amp; Data Analysis</h3>
-      <p>Turn messy business data into clear findings, KPIs, drivers and decision-ready analysis.</p>
-      <div class="service-list"><span>EDA</span><span>KPI Analysis</span><span>SQL</span><span>Decision Support</span></div>
+      <h3>Customer LTV &amp; Retention</h3>
+      <p>Understand repeat purchasing, customer value and churn signals so retention effort can be prioritised with evidence.</p>
+      <div class="service-list"><span>Cohort analysis</span><span>LTV</span><span>Churn</span><span>RFM segments</span></div>
+      <div class="service-deliverable"><b>Typical output</b><span>Customer insight, prioritised segments and retention recommendations.</span></div>
     </article>
-
     <article class="service-card glass">
       <div class="service-icon">02</div>
-      <h3>Customer Analytics &amp; Retention</h3>
-      <p>Understand customer behavior, churn risk, lifetime value and segments so retention effort goes where it matters.</p>
-      <div class="service-list"><span>Churn</span><span>CLV</span><span>Cohorts</span><span>Segmentation</span></div>
+      <h3>Marketing Performance Analytics</h3>
+      <p>Connect campaign activity to customer quality, acquisition efficiency and downstream value.</p>
+      <div class="service-list"><span>CAC &amp; ROAS</span><span>Channel analysis</span><span>Attribution support</span><span>Campaign reporting</span></div>
+      <div class="service-deliverable"><b>Typical output</b><span>Channel performance analysis and a clearer view of acquisition economics.</span></div>
     </article>
-
     <article class="service-card glass">
       <div class="service-icon">03</div>
-      <h3>Predictive Analytics &amp; Forecasting</h3>
-      <p>Build time-aware forecasts and predictive models that support demand, sales, planning and scenario decisions.</p>
-      <div class="service-list"><span>Forecasting</span><span>Regression</span><span>Drivers</span><span>Scenarios</span></div>
+      <h3>Data Foundations &amp; Automation</h3>
+      <p>Bring scattered business data into a consistent, analysis-ready structure with repeatable workflows.</p>
+      <div class="service-list"><span>SQL Server</span><span>Data cleaning</span><span>Python pipelines</span><span>Reporting automation</span></div>
+      <div class="service-deliverable"><b>Typical output</b><span>Validated datasets, reusable SQL models and documented workflows.</span></div>
     </article>
-
     <article class="service-card glass">
       <div class="service-icon">04</div>
-      <h3>Machine Learning Solutions</h3>
-      <p>From baseline to validated model: classification, regression, NLP and risk models built around the real business objective.</p>
-      <div class="service-list"><span>scikit-learn</span><span>XGBoost</span><span>NLP</span><span>Model Evaluation</span></div>
-    </article>
-
-    <article class="service-card glass">
-      <div class="service-icon">05</div>
-      <h3>SQL Server &amp; Data Engineering</h3>
-      <p>Design reliable SQL Server foundations with normalized schemas, transformations, analytical queries and performance-aware workflows.</p>
-      <div class="service-list"><span>SQL Server</span><span>T-SQL</span><span>Normalization</span><span>Data Modeling</span></div>
-    </article>
-
-    <article class="service-card glass">
-      <div class="service-icon">06</div>
-      <h3>Dashboards &amp; Decision Reporting</h3>
-      <p>Turn analytical results into concise reporting and interactive views that stakeholders can actually use.</p>
-      <div class="service-list"><span>Streamlit</span><span>Reporting</span><span>Visualization</span><span>Decision KPIs</span></div>
-    </article>
-
-    <article class="service-card glass">
-      <div class="service-icon">07</div>
-      <h3>Statistical Analysis &amp; Research</h3>
-      <p>Support academic and business research with hypothesis testing, ANOVA, regression, effect sizes and defensible interpretation.</p>
-      <div class="service-list"><span>SPSS</span><span>Python</span><span>Hypothesis Testing</span><span>Research</span></div>
-    </article>
-
-    <article class="service-card glass">
-      <div class="service-icon">08</div>
-      <h3>AI &amp; Analytics Automation</h3>
-      <p>Explore practical AI workflows, automated analysis and intelligent applications where they create genuine operational value.</p>
-      <div class="service-list"><span>AI Workflows</span><span>LLM Apps</span><span>Automation</span><span>RAG</span></div>
+      <h3>Forecasting &amp; Predictive Models</h3>
+      <p>Build and evaluate models for demand, customer risk and other decisions where prediction can add value.</p>
+      <div class="service-list"><span>Forecasting</span><span>Classification</span><span>Model evaluation</span><span>Explainability</span></div>
+      <div class="service-deliverable"><b>Typical output</b><span>Baseline comparisons, validated models and decision-focused interpretation.</span></div>
     </article>
   </div>
-
   <div class="service-bottom glass">
-    <h3>Need something more specific?</h3>
-    <p>Bring the business question, dataset or workflow. I can scope the analytical problem first, then recommend the simplest useful solution.</p>
+    <h3>Additional analytical capabilities</h3>
+    <p>Statistical testing and research · dashboards and decision reporting · NLP and customer feedback analysis · risk modelling · academic statistical support.</p>
   </div>
 </section>
 
 <section class="client-focus rv" id="client-focus" aria-labelledby="client-focus-title">
   <div class="client-focus-top">
     <div>
-      <div class="tag">A focused engagement</div>
-      <p class="focus-kicker">FOR E-COMMERCE TEAMS &amp; DIGITAL AGENCIES</p>
-      <h2 id="client-focus-title">Make customer data<br><span>work harder.</span></h2>
+      <div class="tag">Specialist offer · E-commerce &amp; agencies</div>
+      <p class="focus-kicker">CUSTOMER INTELLIGENCE THAT LEADS TO ACTION</p>
+      <h2 id="client-focus-title">Find the value.<br><span>Protect the repeat sale.</span></h2>
     </div>
-    <p class="focus-intro">Find where repeat revenue is weakening, which customers deserve attention and what your team can do next. A practical customer analytics workflow, built around the data you already have.</p>
+    <p class="focus-intro">A practical customer analytics engagement for teams that have order or campaign data but need a clearer picture of customer value, repeat behavior and retention opportunities.</p>
   </div>
   <div class="focus-grid">
-    <article><span>01 / UNDERSTAND</span><h3>Customer data audit</h3><p>Review order history, customer activity and data quality before drawing conclusions.</p></article>
-    <article><span>02 / REVEAL</span><h3>Cohorts &amp; lifetime value</h3><p>See repeat-purchase patterns, customer value and where retention changes over time.</p></article>
-    <article><span>03 / PRIORITISE</span><h3>Churn risk &amp; segments</h3><p>Identify at-risk and high-value groups, with explainable signals behind each segment.</p></article>
-    <article><span>04 / ACTIVATE</span><h3>Action-ready outputs</h3><p>Prepare usable customer segments for marketing workflows, including platforms such as Klaviyo, with a clear handoff.</p></article>
+    <article><span>01 / AUDIT</span><h3>Understand the data</h3><p>Review customer, order and campaign data quality, coverage and business definitions.</p></article>
+    <article><span>02 / MEASURE</span><h3>Reveal customer value</h3><p>Analyze cohorts, repeat purchase, RFM patterns and lifetime value assumptions.</p></article>
+    <article><span>03 / PRIORITISE</span><h3>Surface retention signals</h3><p>Explore churn risk and customer segments with clear explanations of the signals.</p></article>
+    <article><span>04 / ACTIVATE</span><h3>Make insight usable</h3><p>Deliver an accessible dashboard, documented findings and segments ready for a marketing handoff where the data supports it.</p></article>
   </div>
-  <div class="focus-foot"><span>THE DELIVERABLE</span><b>Customer insight · prioritised segments · practical next steps</b><a href="#hire">Discuss a customer analytics project ↗</a></div>
+  <div class="focus-foot"><span>THE OUTCOME</span><b>A clearer view of customer value, retention risk and where to focus next.</b><a href="#consultation">Discuss a 30-minute call ↗</a></div>
 </section>
 
 <section class="delivery-path rv" aria-label="How an engagement works">
-  <div class="tag">How I work</div>
-  <h2>From business question<br><span class="accent">to confident next step.</span></h2>
+  <div class="tag">A clear delivery process</div>
+  <h2>From first question<br><span class="accent">to useful handoff.</span></h2>
   <div class="path-grid">
-    <div><b>01</b><h3>Frame the decision</h3><p>Agree on the business question, success measure and constraints.</p></div>
-    <div><b>02</b><h3>Prepare the evidence</h3><p>Inspect, clean and understand the data before choosing a method.</p></div>
-    <div><b>03</b><h3>Test what works</h3><p>Compare sensible baselines, validate assumptions and explain uncertainty.</p></div>
-    <div><b>04</b><h3>Make it usable</h3><p>Deliver clear findings, reproducible work and a practical handoff.</p></div>
+    <div><b>01</b><h3>Scope the decision</h3><p>Agree the business question, available data, success measure and constraints before work begins.</p></div>
+    <div><b>02</b><h3>Check the evidence</h3><p>Profile the data, resolve quality issues and document assumptions before analysis.</p></div>
+    <div><b>03</b><h3>Build &amp; validate</h3><p>Use a sensible baseline, test the method and explain what the results can and cannot tell us.</p></div>
+    <div><b>04</b><h3>Handoff with clarity</h3><p>Deliver the findings, reproducible work and practical next steps in a format your team can use.</p></div>
   </div>
 </section>
 
 <section class="industries-section rv" id="industries">
   <div class="industries-head">
     <div>
-      <div class="tag">04 / Industries &amp; business problems</div>
-      <h2>Different business worlds.<br><span class="accent">Same analytical rigor.</span></h2>
+      <div class="tag">Where I create value</div>
+      <h2>Focused on teams<br><span class="accent">that need better answers.</span></h2>
     </div>
-    <div>
-      <p class="sub">Industry-focused analytics across commerce, SaaS, marketing, retail, finance, healthcare, research and education.</p>
-    </div>
+    <div><p class="sub">My primary focus is customer-led businesses and the agencies that help them grow. The methods can also support adjacent subscription and retail use cases.</p></div>
   </div>
-
-  <div class="industry-ribbon" aria-label="Industry areas">
-    <div class="industry-ribbon-track">
-      <div class="industry-ribbon-set">
-        <img class="industry-logo-img" src="assets/industry-commerce.svg" alt="Commerce logo" width="280" height="56" loading="eager" decoding="async">
-        <img class="industry-logo-img" src="assets/industry-saas.svg" alt="SaaS logo" width="280" height="56" loading="eager" decoding="async">
-        <img class="industry-logo-img" src="assets/industry-marketing.svg" alt="Marketing logo" width="280" height="56" loading="eager" decoding="async">
-        <img class="industry-logo-img" src="assets/industry-operations.svg" alt="Operations logo" width="280" height="56" loading="eager" decoding="async">
-        <img class="industry-logo-img" src="assets/industry-finance.svg" alt="Finance logo" width="280" height="56" loading="eager" decoding="async">
-        <img class="industry-logo-img" src="assets/industry-healthcare.svg" alt="Healthcare logo" width="280" height="56" loading="eager" decoding="async">
-        <img class="industry-logo-img" src="assets/industry-research.svg" alt="Research logo" width="280" height="56" loading="eager" decoding="async">
-        <img class="industry-logo-img" src="assets/industry-education.svg" alt="Education logo" width="280" height="56" loading="eager" decoding="async">
-      </div>
-      <div class="industry-ribbon-set" aria-hidden="true">
-        <img class="industry-logo-img" src="assets/industry-commerce.svg" alt="Commerce logo" width="280" height="56" loading="lazy" decoding="async">
-        <img class="industry-logo-img" src="assets/industry-saas.svg" alt="SaaS logo" width="280" height="56" loading="lazy" decoding="async">
-        <img class="industry-logo-img" src="assets/industry-marketing.svg" alt="Marketing logo" width="280" height="56" loading="lazy" decoding="async">
-        <img class="industry-logo-img" src="assets/industry-operations.svg" alt="Operations logo" width="280" height="56" loading="lazy" decoding="async">
-        <img class="industry-logo-img" src="assets/industry-finance.svg" alt="Finance logo" width="280" height="56" loading="lazy" decoding="async">
-        <img class="industry-logo-img" src="assets/industry-healthcare.svg" alt="Healthcare logo" width="280" height="56" loading="lazy" decoding="async">
-        <img class="industry-logo-img" src="assets/industry-research.svg" alt="Research logo" width="280" height="56" loading="lazy" decoding="async">
-        <img class="industry-logo-img" src="assets/industry-education.svg" alt="Education logo" width="280" height="56" loading="lazy" decoding="async">
-      </div>
+  <div class="market-ribbon" aria-label="Primary markets">
+    <div class="market-ribbon-track">
+      <span><b>01</b> E-COMMERCE &amp; DTC</span><span><b>02</b> DIGITAL AGENCIES</span><span><b>03</b> SUBSCRIPTION &amp; SAAS</span><span><b>04</b> RETAIL &amp; MARKETPLACES</span>
+      <span><b>01</b> E-COMMERCE &amp; DTC</span><span><b>02</b> DIGITAL AGENCIES</span><span><b>03</b> SUBSCRIPTION &amp; SAAS</span><span><b>04</b> RETAIL &amp; MARKETPLACES</span>
     </div>
   </div>
-
-  <div class="industry-wall">
-    <article class="industry-card industry-growth">
-      <div class="industry-mark"><span class="mark-symbol" aria-hidden="true">N</span><span class="mark-word">NORTHSTAR<span>COMMERCE</span></span></div>
-      <div class="industry-meta"><span>E-COMMERCE</span><span>CUSTOMER GROWTH</span></div>
-      <h3>Retention before revenue leaks.</h3>
-      <p>Churn, CLV, cohorts, customer health and segmentation for teams trying to understand who to retain and why.</p>
-      <div class="industry-output">OUTPUT <b>Risk × value × action</b></div>
-    </article>
-
-    <article class="industry-card industry-saas">
-      <div class="industry-mark"><span class="mark-symbol" aria-hidden="true">V</span><span class="mark-word">VERTEX<span>SOFTWARE</span></span></div>
-      <div class="industry-meta"><span>SAAS</span><span>PRODUCT ANALYTICS</span></div>
-      <h3>Turn product data into adoption signals.</h3>
-      <p>Activation, engagement, cohort movement and customer behavior translated into measurable product questions.</p>
-      <div class="industry-output">OUTPUT <b>Funnel × cohort × insight</b></div>
-    </article>
-
-    <article class="industry-card industry-marketing">
-      <div class="industry-mark"><span class="mark-symbol" aria-hidden="true">A</span><span class="mark-word">ARC<span>MEDIA LABS</span></span></div>
-      <div class="industry-meta"><span>DIGITAL MARKETING</span><span>ACQUISITION</span></div>
-      <h3>Know which signals deserve budget.</h3>
-      <p>Campaign performance, conversion modeling, audience scoring and marketing analytics built around economic decisions.</p>
-      <div class="industry-output">OUTPUT <b>Audience × probability × ROI</b></div>
-    </article>
-
-    <article class="industry-card industry-ops">
-      <div class="industry-mark"><span class="mark-symbol" aria-hidden="true">O</span><span class="mark-word">ORBIT<span>OPERATIONS</span></span></div>
-      <div class="industry-meta"><span>RETAIL</span><span>OPERATIONS</span></div>
-      <h3>Forecast the next operating move.</h3>
-      <p>Demand forecasting, promotion effects, inventory signals and planning models designed around time-aware validation.</p>
-      <div class="industry-output">OUTPUT <b>Forecast × driver × scenario</b></div>
-    </article>
-
-    <article class="industry-card industry-risk">
-      <div class="industry-mark"><span class="mark-symbol" aria-hidden="true">R</span><span class="mark-word">REDLINE<span>RISK</span></span></div>
-      <div class="industry-meta"><span>FINTECH</span><span>RISK &amp; CONTROLS</span></div>
-      <h3>Make rare events measurable.</h3>
-      <p>Fraud detection, anomaly analysis, threshold design and cost-sensitive evaluation where false alarms and missed cases both matter.</p>
-      <div class="industry-output">OUTPUT <b>Risk × threshold × capacity</b></div>
-    </article>
-
-    <article class="industry-card industry-health">
-      <div class="industry-mark"><span class="mark-symbol" aria-hidden="true">H</span><span class="mark-word">HELIX<span>HEALTH</span></span></div>
-      <div class="industry-meta"><span>HEALTHCARE</span><span>RISK ANALYTICS</span></div>
-      <h3>Prioritize sensitivity where it matters.</h3>
-      <p>Clinical-style classification, recall-first evaluation and transparent model reasoning for high-consequence analytical questions.</p>
-      <div class="industry-output">OUTPUT <b>Signal × recall × review</b></div>
-    </article>
-
-    <article class="industry-card industry-research">
-      <div class="industry-mark"><span class="mark-symbol" aria-hidden="true">Q</span><span class="mark-word">QUANT<span>RESEARCH</span></span></div>
-      <div class="industry-meta"><span>RESEARCH</span><span>STATISTICS</span></div>
-      <h3>Replace assumptions with evidence.</h3>
-      <p>Hypothesis testing, ANOVA, regression, effect sizes and research reporting that make statistical conclusions easier to defend.</p>
-      <div class="industry-output">OUTPUT <b>Question × evidence × interpretation</b></div>
-    </article>
-
-    <article class="industry-card industry-education">
-      <div class="industry-mark"><span class="mark-symbol" aria-hidden="true">E</span><span class="mark-word">EDU<span>INSIGHT</span></span></div>
-      <div class="industry-meta"><span>EDUCATION</span><span>LEARNING ANALYTICS</span></div>
-      <h3>Find the learners who need attention.</h3>
-      <p>Student performance analysis, early-warning signals, segmentation and evidence-led intervention planning.</p>
-      <div class="industry-output">OUTPUT <b>Performance × risk × intervention</b></div>
-    </article>
-  </div>
-
-  <div class="industry-bridge">
-    <span>BUSINESS QUESTION</span><i>→</i><span>DATA</span><i>→</i><span>EVIDENCE</span><i>→</i><span>DECISION</span>
+  <div class="market-grid">
+    <article class="market-card market-commerce"><div class="market-code">DTC / 01</div><div class="market-label">E-COMMERCE &amp; DTC</div><h3>Grow customer value, not just order volume.</h3><p>Repeat purchase, customer cohorts, LTV, churn risk and segments for retention and lifecycle marketing.</p><div class="market-output"><span>KEY LENS</span><b>Value · retention · repeat revenue</b></div></article>
+    <article class="market-card market-agency"><div class="market-code">AGENCY / 02</div><div class="market-label">DIGITAL MARKETING AGENCIES</div><h3>Give clients reporting that answers the real question.</h3><p>Campaign performance, acquisition efficiency, customer quality and reusable analytics support for agency teams.</p><div class="market-output"><span>KEY LENS</span><b>Channel · CAC · customer quality</b></div></article>
+    <article class="market-card market-saas"><div class="market-code">SAAS / 03</div><div class="market-label">SUBSCRIPTION &amp; SAAS</div><h3>Understand adoption and customer health.</h3><p>Activation, engagement, retention cohorts and churn signals across subscription customer journeys.</p><div class="market-output"><span>KEY LENS</span><b>Activation · cohorts · churn</b></div></article>
+    <article class="market-card market-retail"><div class="market-code">RETAIL / 04</div><div class="market-label">RETAIL &amp; MARKETPLACES</div><h3>Make planning more evidence-led.</h3><p>Sales and demand forecasting, product performance, customer mix and operational reporting.</p><div class="market-output"><span>KEY LENS</span><b>Demand · mix · planning</b></div></article>
   </div>
 </section>
 
-<h2 id="work" class="rv">Selected case studies</h2>
-<p class="sub rv">A concise view of how I approach real analytical problems: the context, the method, the evidence and the decision the work is designed to support.</p>
+<h2 id="work" class="rv">Selected project work</h2>
+<p class="sub rv">Explore the business question, dataset, method, evaluation and decision each project is designed to support. These are portfolio projects and reproducible demonstrations, not a list of claimed client engagements.</p>
 <div id="cases"></div>
 
 <h2 id="board" class="rv">Model performance, in context</h2>
@@ -1181,7 +1246,7 @@ footer{padding:34px 0 26px;font-size:11px}
 
 
 
-<h2 id="hire" class="rv">Where I can help</h2>
+<h2 id="hire" class="rv">Additional analytical capabilities</h2>
 <div class="grid rv">
 <div class="glass box"><b>Customer analytics</b><p>Churn, CLV, segmentation and customer health signals that help teams prioritise retention.</p></div>
 <div class="glass box"><b>Forecasting &amp; planning</b><p>Demand and sales forecasting with time-aware validation, driver analysis and planning insight.</p></div>
@@ -1207,8 +1272,8 @@ footer{padding:34px 0 26px;font-size:11px}
     <div class="consult-status"><i></i> Online booking connection coming soon</div>
   </div>
 </section>
-<div class="final rv"><h2>Have a data problem worth solving?</h2><p class="sub" style="margin:0 auto 18px">Tell me what you are trying to improve, what data you have and what a useful outcome would look like. We can start with the question, not the model.</p><div class="cta"><a class="btn" href="https://github.com/NurMithu">Start a conversation ↗</a><a class="btn o" href="https://www.linkedin.com/">Connect on LinkedIn ↗</a></div></div>
-<footer>© Nur-A-Alam · Data Science · Machine Learning · Business Analytics</footer>
+<div class="final rv"><div class="final-kicker">START WITH THE BUSINESS QUESTION</div><h2>Let's make your data<br><span class="accent">more useful.</span></h2><p class="sub" style="margin:0 auto 18px">Tell me what your team is trying to improve, what data is available and what a useful outcome would look like. We can use a focused 30-minute conversation to understand the opportunity and agree on a sensible next step.</p><div class="cta"><a class="btn" href="#consultation">Discuss a 30-minute call ↗</a><a class="btn o" href="https://github.com/NurMithu">Explore GitHub ↗</a></div></div>
+<footer>© Nur-A-Alam · Customer &amp; Growth Analytics · Data Science · Machine Learning</footer>
 </div>
 
 <script>
@@ -1246,6 +1311,7 @@ var D=[
  decision:"Target retention outreach at customers with high churn risk and high value.",
  repo:"https://github.com/NurMithu/Zephyr_Retail_Churn_CLV_Analysis"}
 ];
+D.sort(function(a,b){var order={churn:0,forecast:1,fraud:2,sentiment:3};return order[a.id]-order[b.id]});
 var $=function(i){return document.getElementById(i)};
 function ringHTML(){return '<svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="44"/><circle class="fg" cx="50" cy="50" r="44"/></svg>'}
 function setRing(el,v){el.style.strokeDashoffset=245.0*(1-v)}
@@ -1257,17 +1323,14 @@ $("kp").innerHTML=[["Forecasting","R² 0.926","~40% lower RMSPE vs linear baseli
 // cases
 D.forEach(function(d){
  var s=document.createElement("article");s.className="glass case rv";s.id="case-"+d.id;s.dataset.n=d.num;
- s.innerHTML='<div class="ch"><div class="ring" data-v="'+d.score+'">'+ringHTML()+'<b class="cu">'+d.score+'</b></div><div><div class="tag">'+d.type+'</div><h3>'+d.name+'</h3><small style="color:var(--mute)">'+d.metric+'</small></div></div>'+
+ s.innerHTML='<div class="case-origin">INDEPENDENT PORTFOLIO PROJECT · DATASET-SPECIFIC EVALUATION</div><div class="ch"><div class="ring" data-v="'+d.score+'">'+ringHTML()+'<b class="cu">'+d.score+'</b></div><div><div class="tag">'+d.type+'</div><h3>'+d.name+'</h3><small style="color:var(--mute)">'+d.metric+'</small></div></div>'+
  '<div class="meta"><div><small>Role</small>'+d.role+'</div><div><small>Context</small>'+d.ctx+'</div><div><small>Stack</small>'+d.stack.map(function(x){return '<span class="pill">'+x+'</span>'}).join("")+'</div></div>'+
  '<div class="kp">'+d.tiles.map(function(t){return '<div class="t"><small>'+t[0]+'</small><div class="cu">'+t[1]+'</div><span>'+t[2]+'</span></div>'}).join("")+'</div>'+
  '<div class="lbl">Problem</div><p>'+d.problem+'</p><div class="lbl">Method</div><ol class="st">'+d.stages.map(function(x){return '<li>'+x+'</li>'}).join("")+'</ol>'+
  '<div class="lbl">Why this metric</div><p>'+d.why+'</p><div class="lbl">Decision it supports</div><p>'+d.decision+'</p>'+
  '<div class="links">'+(d.demo?'<a class="btn" href="'+d.demo+'">Live demo ↗</a>':'')+'<a class="btn o" href="'+d.repo+'">GitHub ↗</a></div>';
  $("cases").appendChild(s)});
-// hero ring cycle
-var hi=0,hd=$("hd");D.forEach(function(){hd.appendChild(document.createElement("i"))});
-function hero(){var d=D[hi];$("hn").textContent=d.name;$("hm").textContent=d.hm;$("hv").textContent=d.score;setRing($("hfg"),d.score);[].forEach.call(hd.children,function(c,i){c.className=i==hi?"on":""});hi=(hi+1)%D.length}
-hero();setInterval(hero,3200);
+// The hero panel is an illustrative customer analytics workflow, not a live client dashboard.
 // count-up
 function cu(el){var t=el.textContent,m=t.match(/\d[\d,]*\.?\d*/);if(!m||el.dataset.d)return;el.dataset.d=1;var raw=m[0],n=parseFloat(raw.replace(/,/g,"")),dec=(raw.split(".")[1]||"").length,comma=raw.indexOf(",")>-1,pre=t.slice(0,m.index),post=t.slice(m.index+raw.length),st=null;
  function f(ts){st=st||ts;var p=Math.min((ts-st)/1200,1),e=1-Math.pow(1-p,3),v=(n*e).toFixed(dec);if(comma)v=Number(v).toLocaleString("en-US");el.textContent=pre+v+post;if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
