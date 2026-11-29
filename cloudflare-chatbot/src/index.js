@@ -79,7 +79,10 @@ async function submitLead(body, env, origin) {
       requirements.length < 15 || body.consent !== true) {
     return json({ error: "Please provide your name, a valid email, project details and consent." }, 400, origin);
   }
-  if (!env.RESEND_API_KEY || !env.LEAD_FROM_EMAIL) {
+  // Resend's shared testing sender is public and does not need to be stored as a secret.
+  // It can deliver only to the email address registered to the Resend account until a domain is verified.
+  const leadFromEmail = "Growth Analytics <onboarding@resend.dev>";
+  if (!env.RESEND_API_KEY) {
     console.error("LEAD_EMAIL_NOT_CONFIGURED");
     return json({ error: "The inquiry form is not fully configured yet. Please use the website contact section for now." }, 503, origin);
   }
@@ -113,7 +116,7 @@ async function submitLead(body, env, origin) {
     method: "POST",
     headers: { "Authorization": "Bearer " + env.RESEND_API_KEY, "Content-Type": "application/json" },
     body: JSON.stringify({
-      from: env.LEAD_FROM_EMAIL,
+      from: leadFromEmail,
       to: ["zarictg@gmail.com"],
       reply_to: email,
       subject: "New project inquiry from " + name,
@@ -130,7 +133,7 @@ async function submitLead(body, env, origin) {
       contentType: mailResponse.headers.get("content-type"),
       requestId: providerRequestId,
       message: providerMessage.slice(0, 1500) || "(Resend returned an empty response body)",
-      sender: env.LEAD_FROM_EMAIL,
+      sender: leadFromEmail,
       recipient: "zarictg@gmail.com"
     });
     return json({ error: "We couldn't send your inquiry just now. Please try again or use the website contact section." }, 502, origin);
