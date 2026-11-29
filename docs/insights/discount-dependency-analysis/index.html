@@ -21,6 +21,7 @@ WITH valid_orders AS (
     JOIN dbo.OrderEconomics e ON e.order_id=o.order_id
     WHERE o.order_status IN ('paid','fulfilled')
       AND o.customer_id IS NOT NULL
+      AND o.order_date < DATEADD(day, 1, @AsOfDate)
 ),
 first_orders AS (
     SELECT customer_id,order_date AS first_order_date,
@@ -38,7 +39,10 @@ customer_outcomes AS (
            SUM(CASE WHEN o.order_number>=2
                     THEN o.contribution_margin ELSE 0 END) AS repeat_contribution
     FROM first_orders f
-    LEFT JOIN valid_orders o ON o.customer_id=f.customer_id
+    LEFT JOIN valid_orders o
+      ON o.customer_id=f.customer_id
+     AND o.order_date > f.first_order_date
+     AND o.order_date <= DATEADD(day,90,f.first_order_date)
     GROUP BY f.customer_id,f.first_order_group,f.first_order_date
 ),
 matured AS (
