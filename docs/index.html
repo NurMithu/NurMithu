@@ -2658,6 +2658,19 @@ html body{
 }
 </style>
 
+<style>
+/* Subtle floating machine-learning notation around the profile portrait */
+.hero .avatar-orbit{position:relative;display:inline-flex;align-items:center;justify-content:center;flex:none;width:112px;height:104px;margin:-12px -8px -8px -15px}
+.hero .avatar-orbit .av.m{position:relative;z-index:2}
+.ml-float-symbol{position:absolute;z-index:3;display:grid;place-items:center;color:var(--a1);font:600 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:-.03em;pointer-events:none;user-select:none;opacity:.72;text-shadow:0 2px 12px rgba(23,107,104,.12);animation:mlSymbolFloat 5.8s ease-in-out infinite}
+.sym-sigma{top:4px;left:8px;font-size:17px;animation-delay:-1.2s}
+.sym-function{top:12px;right:1px;padding:5px 7px;border:1px solid rgba(23,107,104,.16);border-radius:6px;background:rgba(255,255,255,.72);font-size:9px;animation-delay:-3.1s}
+.sym-gradient{bottom:7px;left:5px;font-size:16px;animation-delay:-2.2s}
+.sym-code{right:0;bottom:8px;padding:4px 6px;border:1px solid rgba(155,117,63,.2);border-radius:5px;color:var(--a3);background:rgba(255,255,255,.76);font-size:9px;animation-delay:-4s}
+@keyframes mlSymbolFloat{0%,100%{transform:translate3d(0,0,0) rotate(-3deg)}50%{transform:translate3d(0,-6px,0) rotate(3deg)}}
+@media(max-width:600px){.hero .avatar-orbit{width:98px;height:94px;margin-left:-12px;margin-right:-8px}.ml-float-symbol{opacity:.58}}
+@media(prefers-reduced-motion:reduce){.ml-float-symbol{animation:none!important}}
+</style>
 </head>
 <body translate="no" class="notranslate">
 <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c5cff"/><stop offset="1" stop-color="#22d3ee"/></linearGradient><linearGradient id="benchmarkRainbow" gradientUnits="userSpaceOnUse" x1="5" y1="5" x2="95" y2="95"><stop offset="0" stop-color="#f05c79"/><stop offset=".17" stop-color="#f5a34d"/><stop offset=".34" stop-color="#e9cb4c"/><stop offset=".5" stop-color="#43b982"/><stop offset=".67" stop-color="#29b9ca"/><stop offset=".83" stop-color="#527cf0"/><stop offset="1" stop-color="#9562dc"/></linearGradient></defs></svg>
@@ -2667,7 +2680,7 @@ html body{
 <div class="w">
 <section class="hero" id="top"><canvas id="net"></canvas>
 <div class="hero-copy">
-  <div class="pf"><span class="av m"><img src="https://avatars.githubusercontent.com/u/140330782?v=4&s=200" alt="Nur-A-Alam, data scientist" width="60" height="60" onerror="this.parentNode.style.display='none'"></span><div><b>Nur-A-Alam</b><span>Customer &amp; Growth Analytics · Data Science</span></div></div>
+  <div class="pf"><span class="avatar-orbit"><span class="ml-float-symbol sym-sigma" aria-hidden="true">Σ</span><span class="ml-float-symbol sym-function" aria-hidden="true">f(x)</span><span class="ml-float-symbol sym-gradient" aria-hidden="true">∇</span><span class="ml-float-symbol sym-code" aria-hidden="true">01</span><span class="av m"><img src="https://avatars.githubusercontent.com/u/140330782?v=4&s=200" alt="Nur-A-Alam, data scientist" width="60" height="60" onerror="this.parentNode.style.display='none'"></span></span><div><b>Nur-A-Alam</b><span>Customer &amp; Growth Analytics · Data Science</span></div></div>
   <div class="tag"><span class="dot"></span>Customer &amp; growth analytics for e-commerce, DTC &amp; subscription teams · UTC+6</div>
   <h1>Turn customer data into <span class="accent">better decisions.</span></h1>
   <p class="lead">I help e-commerce and subscription businesses understand customer value, reduce churn and make better retention decisions. I combine Python, SQL, statistics and machine learning to turn fragmented customer data into evidence your team can act on.</p>
