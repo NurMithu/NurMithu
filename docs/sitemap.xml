@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://nurmithu.github.io/NurMithu/</loc></url>
-  <url><loc>https://nurmithu.github.io/NurMithu/insights/</loc></url>
-  <url><loc>https://nurmithu.github.io/NurMithu/insights/90-day-retention-playbook/</loc></url>
-  <url><loc>https://nurmithu.github.io/NurMithu/insights/cohort-retention/</loc></url>
-  <url><loc>https://nurmithu.github.io/NurMithu/insights/ltv-cac/</loc></url>
-  <url><loc>https://nurmithu.github.io/NurMithu/insights/rfm-segmentation/</loc></url>
-  <url><loc>https://nurmithu.github.io/NurMithu/insights/cac-payback-customer-profitability/</loc></url>
-  <url><loc>https://nurmithu.github.io/NurMithu/insights/email-sms-incremental-revenue/</loc></url>
-  <url><loc>https://nurmithu.github.io/NurMithu/insights/predict-churn-before-discounting/</loc></url>
+  <url><loc>https://nurmithu.github.io/NurMithu/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://nurmithu.github.io/NurMithu/insights/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://nurmithu.github.io/NurMithu/insights/90-day-retention-playbook/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://nurmithu.github.io/NurMithu/insights/cohort-retention/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://nurmithu.github.io/NurMithu/insights/ltv-cac/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://nurmithu.github.io/NurMithu/insights/rfm-segmentation/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://nurmithu.github.io/NurMithu/insights/cac-payback-customer-profitability/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://nurmithu.github.io/NurMithu/insights/email-sms-incremental-revenue/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://nurmithu.github.io/NurMithu/insights/predict-churn-before-discounting/</loc><lastmod>2026-11-29</lastmod></url>
 </urlset>
