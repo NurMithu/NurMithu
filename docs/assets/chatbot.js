@@ -134,12 +134,21 @@
       const response = await fetch(CHATBOT_API, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ messages: history.slice(-8) })
+        body: JSON.stringify({
+          messages: (() => {
+            const recent = history.slice(-8);
+            let total = recent.reduce((sum, item) => sum + item.content.length, 0);
+            while (recent.length > 1 && total > 6000) {
+              total -= recent.shift().content.length;
+            }
+            return recent;
+          })()
+        })
       });
       const data = await response.json().catch(() => ({}));
       if (!response.ok) {
         if (response.status === 429) throw new Error("The free usage limit has been reached for now. Please try again later.");
-        if (response.status === 503) throw new Error("The AI service is temporarily unavailable or its free daily allowance has been used.");
+        if (response.status === 503) throw new Error(data.error || "The AI service is temporarily unavailable. Please try again shortly.");
         throw new Error(data.error || "The assistant couldn't respond. Please try again shortly.");
       }
       const answer = String(data.reply || "").trim();
