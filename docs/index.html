@@ -2675,31 +2675,7 @@ html body{
   <div class="cta"><a class="btn" href="#consultation">Book a free 30-min call ↗</a><a class="btn o" href="#work">See my work</a></div>
   <div class="hero-footnote"><span class="hero-dot"></span>Independent analytics specialist · Remote projects welcome · US time-zone overlap available</div>
 </div>
-<div class="hero-visual-stack">
-<div class="signal-ribbon-node n1"><i></i><span>ORDER</span></div>
-  <div class="signal-ribbon-node n2"><i></i><span>BEHAVIOR</span></div>
-  <div class="signal-ribbon-node n3"><i></i><span>MODEL</span></div>
-  <div class="signal-ribbon-node n4"><i></i><span>ACTION</span></div>
-  <div class="signal-ribbon-pulse p1"></div>
-  <div class="signal-ribbon-pulse p2"></div>
-  <div class="signal-ribbon-caption">LIVE CUSTOMER SIGNAL · <b>DATA → DECISION</b></div>
-</div>
-
-<div class="telemetry-flow">
-    <div class="telemetry-node active"><small>BEHAVIOR</small><b id="telemetryBehavior">R18 · F4 · M842</b></div>
-    <div class="telemetry-connector"><i></i><i></i><i></i></div>
-    <div class="telemetry-node"><small>MODEL</small><b id="telemetryModel">P(churn)=0.17</b></div>
-    <div class="telemetry-connector"><i></i><i></i><i></i></div>
-    <div class="telemetry-node decision"><small>NEXT ACTION</small><b id="telemetryAction">RETAIN</b></div>
-  </div>
-  <div class="telemetry-scan" aria-hidden="true"></div>
-</div>
 <div class="growth-panel glass" aria-label="Customer analytics workflow">
-  <div class="integrated-signal" aria-label="Live customer analytics signal">
-    <span class="integrated-signal-live"><i></i> LIVE CUSTOMER SIGNAL</span>
-    <span class="integrated-signal-path">BEHAVIOR <b>→</b> MODEL <b>→</b> ACTION</span>
-    <span class="integrated-signal-value"><em id="integratedSignalValue">P(churn)=0.17</em></span>
-  </div>
   <div class="growth-panel-head">
     <div class="growth-kicker"><span class="growth-kicker-dot"></span><small>THE CUSTOMER GROWTH VIEW</small></div>
     <span class="panel-index">01 <em>/</em> INSIGHT</span>
@@ -4954,21 +4930,7 @@ footer{
 <script src="assets/chatbot.js" defer></script>
 
 
-<script>
-/* Integrated customer signal telemetry */
-(function(){
-  const signal=document.getElementById("integratedSignalValue");
-  if(!signal)return;
-  const states=["P(churn)=0.17","P(churn)=0.29","P(churn)=0.08","P(churn)=0.61"];
-  let i=0;
-  setInterval(()=>{
-    signal.classList.add("signal-flash");
-    setTimeout(()=>{
-      signal.textContent=states[i++%states.length];
-      signal.classList.remove("signal-flash");
-    },180);
-  },3600);
-})();</script>
+
 
 <script>
 /* Animated customer-value / ML signal layer */
