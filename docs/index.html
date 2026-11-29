@@ -1567,22 +1567,51 @@ section{scroll-margin-top:84px}
   <div class="hero-footnote"><span class="hero-dot"></span>Independent analytics specialist · Remote projects welcome</div>
 </div>
 <div class="growth-panel glass" aria-label="Illustrative customer analytics workflow">
-  <div class="growth-panel-head"><div><small>THE CUSTOMER GROWTH VIEW</small><h3>From first order<br>to lasting value.</h3></div><span class="panel-index">01 / INSIGHT</span></div>
-  <div class="growth-flow">
-    <div class="growth-node"><span>01</span><b>Acquire</b><small>Channel &amp; source</small></div>
-    <i>→</i>
-    <div class="growth-node"><span>02</span><b>Understand</b><small>Value &amp; behavior</small></div>
-    <i>→</i>
-    <div class="growth-node"><span>03</span><b>Retain</b><small>Risk &amp; action</small></div>
+  <div class="growth-panel-head">
+    <div class="growth-kicker"><span class="growth-kicker-dot"></span><small>THE CUSTOMER GROWTH VIEW</small></div>
+    <span class="panel-index">01 <em>/</em> INSIGHT</span>
   </div>
+  <div class="growth-title-row">
+    <div>
+      <h3>From first order<br><span>to lasting value.</span></h3>
+      <p>Trace the customer journey from acquisition to retention, then turn the signal into a decision.</p>
+    </div>
+  </div>
+
+  <div class="growth-flow">
+    <div class="growth-node">
+      <div class="growth-node-top"><span>01</span><i>↗</i></div>
+      <b>Acquire</b>
+      <small>Channel &amp; source</small>
+    </div>
+    <div class="growth-connector"><span></span></div>
+    <div class="growth-node">
+      <div class="growth-node-top"><span>02</span><i>◌</i></div>
+      <b>Understand</b>
+      <small>Value &amp; behavior</small>
+    </div>
+    <div class="growth-connector"><span></span></div>
+    <div class="growth-node">
+      <div class="growth-node-top"><span>03</span><i>✓</i></div>
+      <b>Retain</b>
+      <small>Risk &amp; action</small>
+    </div>
+  </div>
+
   <div class="signal-board">
-    <div class="signal-board-head"><span>DECISION SIGNALS</span><span>ILLUSTRATIVE VIEW</span></div>
+    <div class="signal-board-head">
+      <span>DECISION SIGNALS</span>
+      <span>ILLUSTRATIVE VIEW</span>
+    </div>
     <div class="signal-row"><div class="signal-name"><b>Repeat purchase</b><small>Who comes back?</small></div><div class="signal-track"><i style="width:82%"></i></div><span class="signal-mark">01</span></div>
     <div class="signal-row"><div class="signal-name"><b>Customer value</b><small>Who is most valuable?</small></div><div class="signal-track"><i style="width:68%"></i></div><span class="signal-mark">02</span></div>
     <div class="signal-row"><div class="signal-name"><b>Retention risk</b><small>Who needs attention?</small></div><div class="signal-track"><i style="width:76%"></i></div><span class="signal-mark">03</span></div>
     <div class="signal-row"><div class="signal-name"><b>Channel quality</b><small>Which acquisition pays back?</small></div><div class="signal-track"><i style="width:58%"></i></div><span class="signal-mark">04</span></div>
   </div>
-  <div class="growth-panel-foot"><span>PYTHON</span><span>SQL</span><span>STATISTICS</span><span>MACHINE LEARNING</span></div>
+
+  <div class="growth-panel-foot">
+    <span>PYTHON</span><span>SQL</span><span>STATISTICS</span><span>MACHINE LEARNING</span>
+  </div>
   <p class="growth-disclaimer">Illustrative workflow only · no client data or live business metrics shown.</p>
 </div>
 </section>
@@ -2253,5 +2282,264 @@ footer{font-size:11px;font-weight:400;letter-spacing:.045em}
     if(frame)frame.style.display="none";
   });
   observer.observe(document.documentElement,{childList:true,subtree:true});
-})();</script></body>
+})();</script><style>
+/* SIGNATURE CUSTOMER GROWTH PANEL — refined visual hierarchy */
+.growth-panel{
+  position:relative;
+  overflow:hidden;
+  padding:32px 32px 25px!important;
+  border:1px solid rgba(11,32,38,.12)!important;
+  border-radius:24px!important;
+  background:
+    linear-gradient(145deg,rgba(255,255,255,.98) 0%,rgba(251,249,246,.96) 58%,rgba(239,247,247,.96) 100%)!important;
+  box-shadow:0 30px 80px -42px rgba(11,32,38,.24)!important;
+}
+.growth-panel:before{
+  content:"";
+  position:absolute;
+  width:330px;height:330px;
+  right:-150px;top:-170px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(8,127,140,.13),transparent 68%);
+  pointer-events:none;
+}
+.growth-panel:after{
+  content:"";
+  position:absolute;
+  width:250px;height:250px;
+  left:-155px;bottom:-150px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(255,54,33,.09),transparent 68%);
+  pointer-events:none;
+}
+.growth-panel>*{position:relative;z-index:1}
+.growth-panel-head{
+  display:flex!important;
+  justify-content:space-between!important;
+  align-items:center!important;
+  gap:14px!important;
+  margin-bottom:28px;
+}
+.growth-kicker{
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.growth-kicker small{
+  color:#68777b!important;
+  font:700 8px/1 ui-monospace,Menlo,monospace!important;
+  letter-spacing:.18em!important;
+}
+.growth-kicker-dot{
+  width:6px;height:6px;border-radius:50%;
+  background:#FF3621;
+  box-shadow:0 0 0 4px rgba(255,54,33,.10);
+}
+.growth-panel .panel-index{
+  color:#0B2026!important;
+  background:#fff!important;
+  border:1px solid rgba(11,32,38,.12)!important;
+  border-radius:999px!important;
+  padding:7px 10px!important;
+  font:800 8px/1 ui-monospace,Menlo,monospace!important;
+  letter-spacing:.13em!important;
+}
+.growth-panel .panel-index em{
+  color:#9aa4a7;
+  font-style:normal;
+  margin:0 2px;
+}
+.growth-title-row{
+  margin-bottom:27px;
+}
+.growth-title-row h3{
+  margin:0!important;
+  max-width:500px;
+  color:#0B2026!important;
+  font:650 clamp(30px,3.3vw,43px)/.98 "Manrope",Inter,sans-serif!important;
+  letter-spacing:-.06em!important;
+}
+.growth-title-row h3 span{
+  color:#087F8C;
+}
+.growth-title-row p{
+  max-width:430px;
+  margin:13px 0 0!important;
+  color:#69767a!important;
+  font-size:11px!important;
+  line-height:1.7!important;
+}
+.growth-flow{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr) 34px minmax(0,1fr)!important;
+  align-items:center!important;
+  gap:0!important;
+  margin:0 0 24px!important;
+}
+.growth-node{
+  min-height:102px!important;
+  padding:14px 14px 13px!important;
+  border:1px solid rgba(11,32,38,.10)!important;
+  border-radius:15px!important;
+  background:rgba(255,255,255,.80)!important;
+  box-shadow:0 10px 28px -25px rgba(11,32,38,.3);
+  transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;
+}
+.growth-node:hover{
+  transform:translateY(-3px);
+  border-color:rgba(8,127,140,.30)!important;
+  box-shadow:0 16px 35px -25px rgba(8,127,140,.28);
+}
+.growth-node-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:17px;
+}
+.growth-node-top span{
+  display:grid;
+  place-items:center;
+  width:24px;height:24px;
+  border-radius:7px;
+  background:#0B2026;
+  color:#fff!important;
+  font:800 8px/1 ui-monospace,Menlo,monospace!important;
+}
+.growth-node:nth-of-type(3) .growth-node-top span{background:#087F8C}
+.growth-node:nth-of-type(5) .growth-node-top span{background:#FF3621}
+.growth-node-top i{
+  color:#9aa4a7;
+  font:700 14px/1 ui-sans-serif,system-ui,sans-serif;
+  font-style:normal;
+}
+.growth-node b{
+  display:block;
+  color:#0B2026!important;
+  font:650 14px/1.1 "Manrope",Inter,sans-serif!important;
+  letter-spacing:-.025em;
+}
+.growth-node small{
+  display:block;
+  color:#718085!important;
+  font-size:9px!important;
+  margin-top:5px!important;
+}
+.growth-connector{
+  height:1px;
+  margin:0 5px;
+  background:linear-gradient(90deg,rgba(11,32,38,.14),rgba(8,127,140,.52),rgba(11,32,38,.14));
+  position:relative;
+}
+.growth-connector:after{
+  content:"›";
+  position:absolute;
+  right:-2px;
+  top:50%;
+  transform:translateY(-55%);
+  color:#087F8C;
+  background:#f7f6f2;
+  padding:0 2px;
+  font-size:14px;
+}
+.signal-board{
+  border:1px solid rgba(11,32,38,.10)!important;
+  border-radius:16px!important;
+  background:rgba(11,32,38,.028)!important;
+  padding:15px 16px 11px!important;
+}
+.signal-board-head{
+  display:flex!important;
+  justify-content:space-between!important;
+  align-items:center!important;
+  padding-bottom:11px!important;
+  border-bottom:1px solid rgba(11,32,38,.08)!important;
+  font:800 7px/1 ui-monospace,Menlo,monospace!important;
+  letter-spacing:.15em!important;
+}
+.signal-board-head span:first-child{color:#0B2026!important}
+.signal-board-head span:last-child{color:#087F8C!important}
+.signal-row{
+  display:grid!important;
+  grid-template-columns:minmax(0,1.15fr) minmax(60px,1fr) 18px!important;
+  gap:11px!important;
+  align-items:center!important;
+  padding:11px 0!important;
+  border-bottom:1px solid rgba(11,32,38,.065)!important;
+}
+.signal-row:last-child{border-bottom:0!important;padding-bottom:2px!important}
+.signal-name b{
+  display:block;
+  color:#0B2026!important;
+  font:600 10px/1.1 "Manrope",Inter,sans-serif!important;
+}
+.signal-name small{
+  display:block;
+  color:#7a8588!important;
+  font-size:8px!important;
+  margin-top:3px!important;
+}
+.signal-track{
+  height:5px!important;
+  background:rgba(11,32,38,.09)!important;
+  border-radius:99px!important;
+}
+.signal-track i{
+  display:block;
+  height:100%;
+  border-radius:99px!important;
+  background:linear-gradient(90deg,#0B2026,#087F8C)!important;
+}
+.signal-row:nth-child(3) .signal-track i{background:linear-gradient(90deg,#087F8C,#55B7B4)!important}
+.signal-row:nth-child(4) .signal-track i{background:linear-gradient(90deg,#D28A32,#F0B65A)!important}
+.signal-row:nth-child(5) .signal-track i{background:linear-gradient(90deg,#FF3621,#F27C66)!important}
+.signal-mark{
+  color:#8a9497!important;
+  font:800 7px/1 ui-monospace,Menlo,monospace!important;
+}
+.growth-panel-foot{
+  display:flex!important;
+  flex-wrap:wrap!important;
+  gap:6px!important;
+  margin-top:15px!important;
+}
+.growth-panel-foot span{
+  padding:5px 7px!important;
+  border:1px solid rgba(11,32,38,.09)!important;
+  border-radius:5px!important;
+  background:rgba(255,255,255,.72)!important;
+  color:#5e6c70!important;
+  font:700 7px/1 ui-monospace,Menlo,monospace!important;
+  letter-spacing:.10em!important;
+}
+.growth-disclaimer{
+  margin:11px 0 0!important;
+  color:#929b9d!important;
+  font-size:8px!important;
+  line-height:1.5!important;
+}
+@media(max-width:900px){
+  .growth-panel{padding:27px 25px 22px!important}
+  .growth-title-row h3{font-size:clamp(29px,5vw,40px)!important}
+}
+@media(max-width:600px){
+  .growth-panel{padding:24px 18px 20px!important;border-radius:20px!important}
+  .growth-panel-head{margin-bottom:23px}
+  .growth-title-row{margin-bottom:22px}
+  .growth-title-row h3{font-size:34px!important}
+  .growth-title-row p{font-size:10px!important}
+  .growth-flow{grid-template-columns:1fr!important;gap:7px!important}
+  .growth-connector{
+    width:1px;height:16px;margin:0 auto;
+    background:linear-gradient(180deg,rgba(11,32,38,.12),rgba(8,127,140,.5),rgba(11,32,38,.12));
+  }
+  .growth-connector:after{
+    content:"↓";
+    right:auto;left:50%;top:auto;bottom:-5px;
+    transform:translateX(-50%);
+    padding:0;
+  }
+  .growth-node{min-height:86px!important}
+  .signal-row{grid-template-columns:minmax(0,1.2fr) minmax(50px,.8fr) 16px!important;gap:7px!important}
+}
+</style></body>
 </html>
