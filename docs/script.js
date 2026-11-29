@@ -211,3 +211,29 @@
     resize();update();addEventListener('resize',()=>{resize();update()},{passive:true});addEventListener('scroll',update,{passive:true});
   }
 })();
+
+
+/* V4 — micro visualizations and magnetic interactions */
+(() => {
+  document.querySelectorAll('.button,.contact-email').forEach(el=>{
+    el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left-r.width/2)*.12,y=(e.clientY-r.top-r.height/2)*.12;el.style.transform='translate('+x+'px,'+y+'px)'});
+    el.addEventListener('pointerleave',()=>el.style.transform='');
+  });
+  const cvs=document.querySelectorAll('.mini-chart');
+  cvs.forEach((canvas,ci)=>{
+    const ctx=canvas.getContext('2d');let w,h,dpr;
+    const resize=()=>{dpr=Math.min(devicePixelRatio||1,2);w=canvas.clientWidth;h=canvas.clientHeight;canvas.width=w*dpr;canvas.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)};
+    const draw=()=>{
+      ctx.clearRect(0,0,w,h);const pts=[];const n=ci===1?8:28;
+      for(let i=0;i<n;i++){const x=30+(w-60)*(i/(n-1));let y;
+        if(ci===0)y=h*.48+Math.sin(i*.48)*h*.12-(i/n)*h*.2;
+        else if(ci===1)y=h*.72-(i%5)*h*.065-(i%2)*h*.05;
+        else y=h*.55-Math.sin(i*1.7)*h*.14-(i/n)*h*.18;
+        pts.push([x,y]);
+      }
+      if(ci===2){for(let i=0;i<45;i++){const x=35+Math.random()*(w-70),y=h*.75-Math.random()*h*.45*(x/w);ctx.beginPath();ctx.arc(x,y,2,0,Math.PI*2);ctx.fillStyle='rgba(183,255,60,.45)';ctx.fill()}}
+      else {ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p));ctx.strokeStyle='rgba(183,255,60,.72)';ctx.lineWidth=1.5;ctx.stroke();pts.forEach(p=>{ctx.beginPath();ctx.arc(...p,2,0,Math.PI*2);ctx.fillStyle='#b7ff3c';ctx.fill()})}
+    };
+    resize();draw();addEventListener('resize',()=>{resize();draw()},{passive:true});
+  });
+})();
