@@ -376,3 +376,36 @@
     });
   }
 })();
+
+
+/* V8 — outcome map interaction */
+(() => {
+  const options=document.querySelectorAll('.outcome-option');
+  const data={
+    retention:{
+      kicker:'CUSTOMER SIGNAL',step:'01 / 04',
+      title:'Find who is at risk and why.',
+      copy:'Start with customer behavior, retention drivers and value. Build a defensible churn signal before deciding who should receive an intervention.',
+      deliver:'Customer health + churn analysis'
+    },
+    forecast:{
+      kicker:'PLANNING SIGNAL',step:'02 / 04',
+      title:'Turn uncertainty into a planning range.',
+      copy:'Build a time-aware forecast, identify the drivers that move demand and make the uncertainty visible enough for a team to plan around.',
+      deliver:'Forecast + driver analysis + scenario view'
+    },
+    analytics:{
+      kicker:'EVIDENCE SIGNAL',step:'03 / 04',
+      title:'Turn scattered data into one clear answer.',
+      copy:'Start with the question, audit the data, test the evidence and finish with a recommendation that explains what the team should do next.',
+      deliver:'Decision-ready analysis + statistical evidence'
+    }
+  };
+  const set=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value};
+  options.forEach(option=>option.addEventListener('click',()=>{
+    const d=data[option.dataset.outcome];if(!d)return;
+    options.forEach(o=>o.classList.toggle('active',o===option));
+    set('outcome-kicker',d.kicker);set('outcome-step',d.step);set('outcome-title',d.title);
+    set('outcome-copy',d.copy);set('outcome-deliver',d.deliver);
+  }));
+})();
