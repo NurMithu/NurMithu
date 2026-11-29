@@ -1876,7 +1876,7 @@ nav.top a{
 <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c5cff"/><stop offset="1" stop-color="#22d3ee"/></linearGradient><linearGradient id="benchmarkRainbow" gradientUnits="userSpaceOnUse" x1="5" y1="5" x2="95" y2="95"><stop offset="0" stop-color="#f05c79"/><stop offset=".17" stop-color="#f5a34d"/><stop offset=".34" stop-color="#e9cb4c"/><stop offset=".5" stop-color="#43b982"/><stop offset=".67" stop-color="#29b9ca"/><stop offset=".83" stop-color="#527cf0"/><stop offset="1" stop-color="#9562dc"/></linearGradient></defs></svg>
 <div id="ld"><b>Nur-A-Alam</b><i></i></div><div id="cg"></div>
 <div class="sp" id="sp"><a href="#top" data-t="Top"></a><a href="#about" data-t="About"></a><a href="#services" data-t="Services"></a><a href="#industries" data-t="Industries"></a><a href="#work" data-t="Case studies"></a><a href="#board" data-t="Benchmarks"></a><a href="#hire" data-t="Hire me"></a></div>
-<div id="pg"></div><nav class="top"><div class="w"><a class="logo" href="#top"><span>Nur<i>-A-</i>Alam</span></a><span class="nav-links"><a href="#client-focus">Solutions</a><a href="#services">Services</a><a href="#industries">Markets</a><a href="#work">Case studies</a><a href="#board">Results</a><a class="nav-book" href="#consultation">Book 20 min ↗</a><span class="lang-wrap"><select class="lang-select" id="lang" aria-label="Select language"></select></span></span></div></nav>
+<div id="pg"></div><nav class="top"><div class="w"><a class="logo" href="#top"><span>Nur<i>-A-</i>Alam</span></a><span class="nav-links"><a href="#client-focus">Solutions</a><a href="#services">Services</a><a href="#industries">Markets</a><a href="#work">Case studies</a><a href="#board">Results</a><a class="nav-book" href="#consultation">Book 30 min ↗</a><span class="lang-wrap"><select class="lang-select" id="lang" aria-label="Select language"></select></span></span></div></nav>
 <div class="w">
 <section class="hero" id="top"><canvas id="net"></canvas>
 <div class="hero-copy">
@@ -2239,7 +2239,7 @@ nav.top a{
 <div class="first-project glass" aria-label="Typical first project">
   <div><span>FIRST PROJECT</span><b>Usually 2–4 weeks</b><small>Focused on one decision, not a giant analytics build.</small></div>
   <div><span>DELIVERABLES</span><b>Analysis · validated data · handoff</b><small>Clear findings, reusable work and practical next steps.</small></div>
-  <div><span>PROJECTS START FROM</span><b>Scope-based</b><small>Final price depends on the data, decision and delivery complexity.</small></div>
+  <div><span>PROJECTS START FROM</span><b>$[X]</b><small>Final scope and price depend on data and decision complexity.</small></div>
 </div>
 
 <section class="delivery-path rv" aria-label="How an engagement works">
@@ -2378,7 +2378,7 @@ nav.top a{
     </details>
     <details>
       <summary>How does a project usually start?</summary>
-      <p>Start with one business question. A focused 20-minute conversation can clarify the decision, the data available, the likely analytical approach and a sensible next step. A small diagnostic or defined first deliverable can then be scoped before a larger build.</p>
+      <p>Start with one business question. A focused 30-minute conversation can clarify the decision, the data available, the likely analytical approach and a sensible next step. A small diagnostic or defined first deliverable can then be scoped before a larger build.</p>
     </details>
   </div>
 </section>
@@ -2401,7 +2401,7 @@ nav.top a{
     <div class="consult-status"><i></i> Remote · Bangladesh / UTC+6 · US time-zone overlap</div>
   </div>
 </section>
-<div class="final rv"><div class="final-kicker">START WITH THE BUSINESS QUESTION</div><h2>Bring the problem.<br><span class="accent">We’ll find the data path.</span></h2><p class="sub" style="margin:0 auto 18px">Tell me what your team is trying to improve, what data is available and what a useful outcome would look like. We can use a focused 20-minute conversation to understand the opportunity and agree on a sensible next step.</p><div class="cta"><a class="btn" href="#consultation">Discuss a 20-minute call ↗</a><a class="btn o" href="https://github.com/NurMithu">Explore GitHub ↗</a></div></div>
+<div class="final rv"><div class="final-kicker">START WITH THE BUSINESS QUESTION</div><h2>Bring the problem.<br><span class="accent">We’ll find the data path.</span></h2><p class="sub" style="margin:0 auto 18px">Tell me what your team is trying to improve, what data is available and what a useful outcome would look like. We can use a focused 30-minute conversation to understand the opportunity and agree on a sensible next step.</p><div class="cta"><a class="btn" href="#consultation">Discuss a 30-minute call ↗</a><a class="btn o" href="https://github.com/NurMithu">Explore GitHub ↗</a></div></div>
 <footer>© Nur-A-Alam · Customer &amp; Growth Analytics · Data Science · Machine Learning</footer>
 </div>
 
@@ -2465,7 +2465,7 @@ D.forEach(function(d){
 function cu(el){var t=el.textContent,m=t.match(/\d[\d,]*\.?\d*/);if(!m||el.dataset.d)return;el.dataset.d=1;var raw=m[0],n=parseFloat(raw.replace(/,/g,"")),dec=(raw.split(".")[1]||"").length,comma=raw.indexOf(",")>-1,pre=t.slice(0,m.index),post=t.slice(m.index+raw.length),st=null;
  function f(ts){st=st||ts;var p=Math.min((ts-st)/1200,1),e=1-Math.pow(1-p,3),v=(n*e).toFixed(dec);if(comma)v=Number(v).toLocaleString("en-US");el.textContent=pre+v+post;if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
 // reveal
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");[].forEach.call(e.target.querySelectorAll(".cu"),cu);[].forEach.call(e.target.querySelectorAll(".ring[data-v]"),function(r){setRing(r.querySelector(".fg"),+r.dataset.v)});[].forEach.call(e.target.querySelectorAll(".fill"),function(f){f.style.width=f.dataset.w+"%"});io.unobserve(e.target)}})},{threshold:0.01});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");[].forEach.call(e.target.querySelectorAll(".cu"),cu);[].forEach.call(e.target.querySelectorAll(".ring[data-v]"),function(r){setRing(r.querySelector(".fg"),+r.dataset.v)});[].forEach.call(e.target.querySelectorAll(".fill"),function(f){f.style.width=f.dataset.w+"%"});io.unobserve(e.target)}})},{threshold:.15});
 [].forEach.call(document.querySelectorAll(".rv"),function(e){io.observe(e)});
 
 // Additional project case studies — clearly separated from benchmarked flagship work.
@@ -3863,52 +3863,6 @@ footer{
   body{font-size:15px!important;line-height:1.70!important}
   .lead{font-size:16px!important}
   .sub{font-size:15px!important}
-}
-</style>
-
-
-
-<style>
-/* FINAL VISIBILITY FIX — Additional analytical capabilities */
-.service-bottom{
-  display:block!important;
-  position:relative!important;
-  z-index:2!important;
-  min-height:88px!important;
-  padding:22px 26px!important;
-  margin-top:16px!important;
-  background:#ffffff!important;
-  border:1px solid rgba(23,49,54,.16)!important;
-  border-left:4px solid var(--a1)!important;
-  border-radius:14px!important;
-  box-shadow:0 12px 32px -26px rgba(23,49,54,.30)!important;
-}
-.service-bottom h3{
-  display:block!important;
-  color:var(--deep)!important;
-  font-size:16px!important;
-  line-height:1.35!important;
-  font-weight:650!important;
-  margin:0 0 7px!important;
-}
-.service-bottom p{
-  display:block!important;
-  color:#536265!important;
-  font-size:14px!important;
-  line-height:1.75!important;
-  font-weight:450!important;
-  margin:0!important;
-  max-width:100%!important;
-  opacity:1!important;
-  visibility:visible!important;
-}
-@media(max-width:600px){
-  .service-bottom{
-    padding:19px 20px!important;
-    min-height:0!important;
-  }
-  .service-bottom h3{font-size:15px!important}
-  .service-bottom p{font-size:13.5px!important;line-height:1.75!important}
 }
 </style>
 
