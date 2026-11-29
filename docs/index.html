@@ -754,6 +754,17 @@ footer{padding:34px 0 26px;font-size:11px}
 </style>
 
 <style>
+/* HEADLINE RENDER FIX — prevent gradient background rectangles from appearing behind text */
+.hero h1 .g{
+  background:none!important;
+  background-image:none!important;
+  background-size:auto!important;
+  -webkit-background-clip:border-box!important;
+  background-clip:border-box!important;
+  color:var(--ink)!important;
+  -webkit-text-fill-color:var(--ink)!important;
+  text-shadow:none!important;
+}
 /* HERO FINAL FIX — single visual flow, no panel can overlap the headline */
 .hero{
   position:relative;
