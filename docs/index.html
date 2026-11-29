@@ -21,7 +21,7 @@
       <span>Nur-A-Alam<span class="dot">.</span></span>
     </a>
     <nav class="nav-links">
-      <a href="#work">Work</a>
+      <a href="#work">Work</a><a href="#intelligence">Intelligence</a>
       <a href="#services">Services</a>
       <a href="#process">Process</a>
       <a href="#about">About</a>
@@ -228,6 +228,48 @@
       </div>
     </section>
 
+
+    <section class="intelligence section" id="intelligence">
+      <div class="intelligence-head reveal">
+        <div>
+          <div class="section-kicker">07 / Intelligence interface</div>
+          <h2>Data → signal → model → <em>decision.</em></h2>
+        </div>
+        <p>Move through the system. The visual language follows the same logic I use to build analytical solutions: understand the data, isolate the signal, test the model, then make the output useful.</p>
+      </div>
+      <div class="intelligence-shell reveal" id="intelligence-shell">
+        <canvas id="intelligence-canvas" aria-hidden="true"></canvas>
+        <div class="intelligence-grid" aria-hidden="true"></div>
+        <div class="intelligence-topline">
+          <span>LIVE ANALYTICS SYSTEM</span>
+          <span id="intel-status">01 / DATA</span>
+        </div>
+        <div class="intel-node node-data"><small>01</small><strong>DATA</strong><span>raw signals</span></div>
+        <div class="intel-node node-signal"><small>02</small><strong>SIGNAL</strong><span>features</span></div>
+        <div class="intel-node node-model"><small>03</small><strong>MODEL</strong><span>prediction</span></div>
+        <div class="intel-node node-decision"><small>04</small><strong>DECISION</strong><span>action</span></div>
+        <div class="intel-core"><span>LIVE SCORE</span><strong id="intel-score">0.789</strong><small>confidence / response</small></div>
+        <div class="intel-readout">
+          <span id="intel-readout-label">DATA QUALITY</span>
+          <strong id="intel-readout-value">Clean → structured</strong>
+        </div>
+        <div class="intel-footer"><span>POINTER / SCROLL</span><span>BASELINE FIRST · NO LEAKAGE</span></div>
+      </div>
+    </section>
+
+    <section class="signature section">
+      <div class="signature-copy reveal">
+        <div class="section-kicker">08 / Signature principle</div>
+        <p>Good analytics does not end at <span>prediction.</span></p>
+        <p class="signature-small">It ends when the prediction changes a decision, improves a workflow or gives a team a clearer next move.</p>
+      </div>
+      <div class="signature-list reveal">
+        <div><span>01</span><strong>Question</strong><b>What decision are we trying to improve?</b></div>
+        <div><span>02</span><strong>Evidence</strong><b>What does the data actually support?</b></div>
+        <div><span>03</span><strong>Action</strong><b>What should happen differently because of the analysis?</b></div>
+      </div>
+    </section>
+
     <section id="contact" class="contact section">
       <div class="contact-kicker reveal">06 / Start a conversation</div>
       <div class="contact-title reveal">Have a data problem?<br><em>Let’s make it useful.</em></div>
@@ -241,6 +283,19 @@
       </div>
     </section>
   </main>
+
+  <div class="case-modal" id="case-modal" aria-hidden="true">
+    <div class="case-backdrop" data-close-case></div>
+    <div class="case-dialog" role="dialog" aria-modal="true" aria-labelledby="case-title">
+      <button class="case-close" data-close-case aria-label="Close case study">×</button>
+      <div class="case-dialog-kicker">INTERACTIVE CASE STUDY</div>
+      <h2 id="case-title"></h2>
+      <p id="case-summary"></p>
+      <div class="case-metrics" id="case-metrics"></div>
+      <div class="case-flow" id="case-flow"></div>
+      <a class="case-repo" id="case-repo" href="#" target="_blank" rel="noreferrer">Open repository ↗</a>
+    </div>
+  </div>
 
   <footer class="footer">
     <span>© 2026 Nur-A-Alam</span>
