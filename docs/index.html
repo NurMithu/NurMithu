@@ -2144,7 +2144,7 @@ nav.top a{
     <p class="sub">A visual view of how commerce, marketing, CRM and spreadsheet data can move through a disciplined foundation into customer, marketing and predictive analysis.</p>
   </div>
   <figure class="editorial-visual-figure">
-    <img src="assets/analytics-systems-visual.svg" alt="Editorial illustration showing business sources flowing through a data foundation into customer, marketing and predictive decision layers" loading="lazy">
+    <img src="assets/analytics-systems-visual.svg" alt="Business data architecture connecting commerce, marketing and customer sources to analytical and predictive decision layers" loading="lazy">
   </figure>
 </section>
 
@@ -2185,7 +2185,7 @@ nav.top a{
     <p class="sub">Cohorts, repeat purchase patterns and customer value become more useful when they are read as behavior over time, not as isolated dashboard numbers.</p>
   </div>
   <figure class="editorial-visual-figure">
-    <img src="assets/retention-pattern-visual.svg" alt="Retention curves illustrating how customer cohorts behave over time" width="1600" height="700" loading="eager" decoding="async">
+    <img src="assets/retention-pattern-visual.svg" alt="Customer cohort retention curves showing repeat-purchase behavior over time" width="1600" height="700" loading="eager" decoding="async">
   </figure>
 </section>
 
@@ -2315,7 +2315,7 @@ nav.top a{
       <h2 id="evidence-title">Evidence before claims.</h2>
     </div>
     <div>
-      <p>Flagship projects are independent portfolio demonstrations. I separate what the data shows from what the result may mean for a business.</p>
+      <p>Each project is evaluated against a relevant baseline, with clear separation between measured results and the business decisions those results can inform.</p>
     </div>
   </div>
 
@@ -2405,7 +2405,7 @@ nav.top a{
     </div>
   </div>
   <div class="consult-side">
-    <div class="consult-duration">20</div>
+    <div class="consult-duration">30</div>
     <div class="consult-duration-label">Minutes · Complimentary</div>
     <p class="consult-note">Bring one business question, a rough description of the data you have, or simply the problem you are trying to solve. We can use the session to decide whether analytics, automation or predictive modelling is the right next step.</p>
     <div class="consult-status"><i></i> Remote · Bangladesh / UTC+6 · US time-zone overlap</div>
@@ -2485,13 +2485,13 @@ problem:"How do you turn messy transactional e-commerce data into a reliable SQL
 stages:["Design the operational model with primary, foreign, unique, check and default constraints","Normalize customer, order, product, category and payment data to reduce duplication and update anomalies","Build staging and transformation layers for repeatable data loading","Create an analytical star schema with fact and dimension tables for sales analysis","Write reusable T-SQL for cohort, customer, product, revenue and retention analysis","Add targeted indexes and validate query plans around the highest-value analytical queries"],
 why:"A strong analytics project starts before the model. Clean relationships, consistent grain, constraints and a purposeful analytical schema make downstream reporting and ML more trustworthy. Microsoft recommends fact/dimension modeling for analytical workloads and emphasizes indexing based on real query patterns.",
 decision:"Create a dependable SQL layer where business questions can move from raw transactions → validated data → analytical queries → ML-ready features.",
-note:"SQL Server case study · focused on database design, normalization, dimensional modeling, T-SQL analytics and performance-aware foundations. No invented business KPI is presented as an achieved result."},
+note:"Deliverables include a normalized operational schema, analytical star schema, reusable T-SQL queries and documented data-quality checks."},
 {id:"ads",num:"05",name:"Advertising Click Prediction",type:"Marketing analytics · classification",role:"ML project",ctx:"Digital advertising engagement data",stack:["Python","pandas","scikit-learn","Logistic Regression"],metric:"ROC AUC · PR-AUC",
 problem:"Which visitors are most likely to click, and how can a campaign team evaluate the model beyond simple accuracy?",
 stages:["Inspect behavior, demographics and income signals","Build a leakage-safe preprocessing pipeline","Compare a DummyClassifier baseline with Logistic Regression","Evaluate ROC AUC, PR-AUC, log loss and Brier score","Use the probability threshold as a campaign decision lever"],
 why:"Click data can be imbalanced, so ROC AUC and PR-AUC provide a more useful view than accuracy alone.",
 decision:"Rank audiences by predicted click probability and choose an operating threshold based on campaign economics.",
-note:"Benchmark project · reported metrics are kept in the project artifacts rather than presented as invented headline numbers."},
+note:"Evaluation includes ROC AUC, PR-AUC, log loss, Brier score and threshold analysis, with supporting results documented in the repository."},
 {id:"heart",num:"06",name:"Heart Disease Risk Prediction",type:"Healthcare analytics · classification",role:"ML project",ctx:"Clinical risk classification",stack:["Python","pandas","scikit-learn","Logistic Regression"],metric:"Recall-first evaluation",
 problem:"How can a risk model prioritize sensitivity when missing a positive case is more costly than sending a patient for further review?",
 stages:["Audit clinical variables and target balance","Build a reproducible preprocessing and modelling pipeline","Train Logistic Regression as an interpretable baseline","Tune the operating threshold for high recall","Report classification metrics and inspect false negatives"],
@@ -2503,7 +2503,7 @@ problem:"How can a simple distance-based model recognize handwritten digits reli
 stages:["Flatten the image matrix into model-ready features","Normalize pixel values to the 0–1 range","Train KNN with a small neighborhood size","Evaluate predictions on held-out images","Inspect errors to understand visually similar digits"],
 why:"KNN is a useful learning benchmark because its prediction depends directly on similarity between observations.",
 decision:"Use the benchmark to understand how feature representation, normalization and neighborhood size affect image classification.",
-note:"Foundational computer-vision project · included as a learning case study rather than a claimed production result."}
+note:"The workflow covers image flattening, pixel normalization, KNN training and error inspection on held-out images."}
 ];
 function renderExtraCases(){
   var wrap=document.createElement("div");wrap.className="extra-cases";
