@@ -608,6 +608,7 @@ render();
 function bar(l,v,c){return '<div class="row"><span>'+l+'</span><div class="trk"><div class="fill '+c+'" data-w="'+v*100+'"></div></div><b>'+v.toFixed(3)+'</b></div>'}
 $("cmp").innerHTML='<b>Sentiment analysis · macro F1</b>'+bar("Rule-based baseline",0.513,"b")+bar("TF-IDF + classifier",0.714,"")+'<p class="sub" style="margin:14px 0 0">+39% over baseline. Forecasting cut RMSPE by about 40% against its linear baseline; absolute values are in the repo.</p>';
 io.observe($("cmp"));
+renderExtraCases();
 // theme
 $("th").onclick=function(){var r=document.documentElement;r.dataset.theme=r.dataset.theme=="light"?"dark":"light"};
 // live model field
