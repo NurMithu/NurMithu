@@ -2375,6 +2375,45 @@ html body{
   .signal-ribbon-pulse{animation:none!important;opacity:1}
 }
 </style>
+<style>
+/* FIRST PROJECT: LIGHT SIGNAL MOTION */
+.first-project{position:relative;overflow:hidden}
+.first-project::after{
+ content:"";position:absolute;top:0;left:-28%;width:24%;height:1px;
+ background:linear-gradient(90deg,transparent,rgba(23,107,104,.5),transparent);
+ animation:firstProjectSweep 5.5s ease-in-out infinite;
+}
+.first-project-item{position:relative;z-index:1}
+.first-project-signal{
+ display:flex;align-items:center;justify-content:flex-end;gap:7px;
+ color:#899294;font:7px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;
+ letter-spacing:.07em;white-space:nowrap
+}
+.first-project-signal i{
+ width:6px;height:6px;border-radius:50%;background:var(--a1);
+ box-shadow:0 0 0 0 rgba(23,107,104,.35);
+ animation:firstProjectPulse 2.4s ease-out infinite
+}
+.first-project-signal b{
+ color:var(--a1);font-size:11px;font-weight:500;
+ animation:firstProjectArrow 2.4s ease-in-out infinite
+}
+@keyframes firstProjectSweep{
+ 0%,35%{left:-28%;opacity:0}48%{opacity:1}72%{left:104%;opacity:0}100%{left:104%;opacity:0}
+}
+@keyframes firstProjectPulse{
+ 0%{box-shadow:0 0 0 0 rgba(23,107,104,.32)}
+ 60%{box-shadow:0 0 0 7px rgba(23,107,104,0)}
+ 100%{box-shadow:0 0 0 7px rgba(23,107,104,0)}
+}
+@keyframes firstProjectArrow{50%{transform:translateX(3px)}}
+@media(max-width:700px){
+ .first-project-signal{grid-column:1 / -1;justify-content:flex-start;padding-top:2px}
+}
+@media(prefers-reduced-motion:reduce){
+ .first-project::after,.first-project-signal i,.first-project-signal b{animation:none!important}
+}
+</style>
 </head>
 <body translate="no" class="notranslate">
 <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c5cff"/><stop offset="1" stop-color="#22d3ee"/></linearGradient><linearGradient id="benchmarkRainbow" gradientUnits="userSpaceOnUse" x1="5" y1="5" x2="95" y2="95"><stop offset="0" stop-color="#f05c79"/><stop offset=".17" stop-color="#f5a34d"/><stop offset=".34" stop-color="#e9cb4c"/><stop offset=".5" stop-color="#43b982"/><stop offset=".67" stop-color="#29b9ca"/><stop offset=".83" stop-color="#527cf0"/><stop offset="1" stop-color="#9562dc"/></linearGradient></defs></svg>
@@ -2823,9 +2862,15 @@ html body{
   </div>
 
 <div class="first-project glass" aria-label="Typical first project">
-  <div><span>FIRST PROJECT</span><b>Usually 2–4 weeks</b><small>Focused on one decision, not a giant analytics build.</small></div>
-  <div><span>DELIVERABLES</span><b>Analysis · validated data · handoff</b><small>Clear findings, reusable work and practical next steps.</small></div>
-  <div><span>PROJECTS START FROM</span><b>$[X]</b><small>Final scope and price depend on data and decision complexity.</small></div>
+  <div class="first-project-item">
+    <span>FIRST PROJECT</span><b>Usually 2–4 weeks</b><small>Focused on one decision, not a giant analytics build.</small>
+  </div>
+  <div class="first-project-item">
+    <span>DELIVERABLES</span><b>Analysis · validated data · handoff</b><small>Clear findings, reusable work and practical next steps.</small>
+  </div>
+  <div class="first-project-signal" aria-hidden="true">
+    <i></i><span>READY FOR THE RIGHT QUESTION</span><b>→</b>
+  </div>
 </div>
 </section>
 
