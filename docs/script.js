@@ -421,3 +421,42 @@
     set('outcome-copy',d.copy);set('outcome-deliver',d.deliver);
   }));
 })();
+
+
+/* V12 — business atmosphere controller */
+(() => {
+  const atmosphere = document.querySelector('.world-atmosphere-label');
+  const sections = [
+    {selector:'.world-growth', world:'growth', label:'CUSTOMER GROWTH'},
+    {selector:'.world-executive', world:'executive', label:'EXECUTIVE PERFORMANCE'},
+    {selector:'.world-operations', world:'operations', label:'OPERATIONS / PLANNING'},
+    {selector:'.world-risk', world:'risk', label:'RISK / CONTROLS'},
+    {selector:'.world-research', world:'research', label:'RESEARCH / EVIDENCE'},
+    {selector:'.world-marketing', world:'marketing', label:'MARKETING / ACQUISITION'}
+  ].map(item => ({...item, el:document.querySelector(item.selector)})).filter(item => item.el);
+
+  if (!sections.length) return;
+
+  const setWorld = item => {
+    document.body.dataset.world = item.world;
+    if (atmosphere) atmosphere.textContent = item.label;
+  };
+
+  const observer = new IntersectionObserver(entries => {
+    const visible = entries
+      .filter(entry => entry.isIntersecting)
+      .sort((a,b) => b.intersectionRatio - a.intersectionRatio)[0];
+    if (visible) {
+      const item = sections.find(x => x.el === visible.target);
+      if (item) setWorld(item);
+    }
+  }, {
+    threshold:[0.18,0.35,0.55],
+    rootMargin:'-18% 0px -32% 0px'
+  });
+
+  sections.forEach(item => observer.observe(item.el));
+
+  // Give the first business world an immediate visual identity.
+  setWorld(sections[0]);
+})();
