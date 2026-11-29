@@ -1,71 +1,55 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 620" role="img" aria-labelledby="title desc">
-<title id="title">Customer growth analytics journey</title>
-<desc id="desc">An abstract analytical flow from acquisition through customer value and retention to growth.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 620" role="img" aria-labelledby="t d">
+<title id="t">Customer and growth analytics framework</title>
+<desc id="d">A business-context visual connecting acquisition channels, customer behavior, retention and lifetime value.</desc>
 <defs>
-  <linearGradient id="flow" x1="0" x2="1">
-    <stop offset="0" stop-color="#10252a"/>
-    <stop offset=".48" stop-color="#0c7d84"/>
-    <stop offset="1" stop-color="#4aa9aa"/>
-  </linearGradient>
-  <linearGradient id="gold" x1="0" x2="1">
-    <stop offset="0" stop-color="#c39148" stop-opacity=".15"/>
-    <stop offset="1" stop-color="#c39148" stop-opacity=".7"/>
-  </linearGradient>
-  <linearGradient id="coral" x1="0" x2="1">
-    <stop offset="0" stop-color="#e85c49" stop-opacity=".08"/>
-    <stop offset="1" stop-color="#e85c49" stop-opacity=".55"/>
-  </linearGradient>
-  <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
-    <feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#10252a" flood-opacity=".10"/>
-  </filter>
-  <pattern id="grid" width="56" height="56" patternUnits="userSpaceOnUse">
-    <path d="M56 0H0V56" fill="none" stroke="#10252a" stroke-opacity=".055"/>
-  </pattern>
+<pattern id="g" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#173136" stroke-opacity=".045"/></pattern>
+<linearGradient id="line" x1="0" x2="1"><stop stop-color="#173136"/><stop offset=".55" stop-color="#176b68"/><stop offset="1" stop-color="#b58a52"/></linearGradient>
 </defs>
-<rect width="1600" height="620" rx="28" fill="#fbfaf7"/>
-<rect x="18" y="18" width="1564" height="584" rx="24" fill="url(#grid)"/>
-<path d="M80 420 C270 390 330 250 510 285 S760 440 930 330 S1160 170 1510 105" fill="none" stroke="#0c7d84" stroke-opacity=".10" stroke-width="92" stroke-linecap="round"/>
-<path d="M80 420 C270 390 330 250 510 285 S760 440 930 330 S1160 170 1510 105" fill="none" stroke="url(#flow)" stroke-width="24" stroke-linecap="round" filter="url(#shadow)"/>
-<path d="M80 420 C270 390 330 250 510 285 S760 440 930 330 S1160 170 1510 105" fill="none" stroke="#fff" stroke-opacity=".72" stroke-width="2" stroke-dasharray="2 16" stroke-linecap="round"/>
-<path d="M90 505 C320 470 440 500 640 450 S980 390 1190 310 S1370 240 1515 220" fill="none" stroke="url(#gold)" stroke-width="5" stroke-linecap="round"/>
-<path d="M90 545 C310 525 500 535 690 510 S1000 470 1190 420 S1380 365 1515 350" fill="none" stroke="url(#coral)" stroke-width="4" stroke-linecap="round"/>
-<g fill="#fff" stroke="#0c7d84" stroke-width="4">
-  <circle cx="210" cy="392" r="13"/><circle cx="510" cy="285" r="13"/><circle cx="780" cy="395" r="13"/><circle cx="1045" cy="270" r="13"/><circle cx="1280" cy="185" r="13"/>
+<rect width="1600" height="620" rx="28" fill="#f8f6f1"/><rect x="18" y="18" width="1564" height="584" rx="24" fill="url(#g)"/>
+<text x="82" y="92" font-family="Arial,sans-serif" font-size="14" font-weight="700" letter-spacing="3" fill="#176b68">CUSTOMER &amp; GROWTH ANALYTICS</text>
+<text x="82" y="137" font-family="Arial,sans-serif" font-size="38" font-weight="700" fill="#173136">The questions behind profitable growth.</text>
+<text x="82" y="168" font-family="Arial,sans-serif" font-size="15" fill="#687678">Connect acquisition quality to repeat behavior, retention risk and customer value.</text>
+
+<g font-family="Arial,sans-serif">
+<g transform="translate(82 235)">
+<rect width="255" height="205" rx="20" fill="#fff" stroke="#173136" stroke-opacity=".11"/>
+<text x="24" y="35" font-size="11" font-weight="700" letter-spacing="2" fill="#8a9496">01 / ACQUISITION</text>
+<text x="24" y="70" font-size="20" font-weight="700" fill="#173136">Where customers</text><text x="24" y="96" font-size="20" font-weight="700" fill="#173136">come from</text>
+<g fill="#e9f1ef"><rect x="24" y="125" width="88" height="34" rx="9"/><rect x="120" y="125" width="88" height="34" rx="9"/></g>
+<text x="37" y="147" font-size="10" font-weight="700" fill="#176b68">PAID MEDIA</text><text x="134" y="147" font-size="10" font-weight="700" fill="#176b68">ORGANIC</text>
+<path d="M24 180h184" stroke="#dce3e1" stroke-width="7" stroke-linecap="round"/><path d="M24 180h126" stroke="#176b68" stroke-width="7" stroke-linecap="round"/>
 </g>
-<g fill="#10252a" font-family="Arial, Helvetica, sans-serif" font-weight="700">
-  <text x="150" y="105" font-size="16" letter-spacing="3">CUSTOMER JOURNEY / ANALYTICS LAYER</text>
-  <text x="150" y="150" font-size="38">From acquisition to lasting value.</text>
+<path d="M337 337h48" stroke="#176b68" stroke-width="4"/><path d="M373 326l14 11-14 11" fill="none" stroke="#176b68" stroke-width="4"/>
+
+<g transform="translate(390 235)">
+<rect width="255" height="205" rx="20" fill="#173136"/>
+<text x="24" y="35" font-size="11" font-weight="700" letter-spacing="2" fill="#9ecbc6">02 / CUSTOMER BEHAVIOR</text>
+<text x="24" y="70" font-size="20" font-weight="700" fill="#fff">What they buy</text><text x="24" y="96" font-size="20" font-weight="700" fill="#fff">and when</text>
+<path d="M26 156 C65 132 88 165 121 140 S173 110 225 125" fill="none" stroke="#7fc2bb" stroke-width="5" stroke-linecap="round"/>
+<circle cx="121" cy="140" r="6" fill="#fff"/><circle cx="225" cy="125" r="6" fill="#b58a52"/>
+<text x="24" y="184" font-size="11" fill="#c8d5d3">Orders · frequency · cohorts · RFM</text>
 </g>
-<g font-family="Arial, Helvetica, sans-serif">
-  <g transform="translate(128 355)">
-    <circle r="32" fill="#10252a"/><path d="M-13-8h22l4 17h-25zM-7-8l-3-7h-8" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-    <circle cx="-7" cy="15" r="3" fill="#fff"/><circle cx="9" cy="15" r="3" fill="#fff"/>
-    <text x="-4" y="70" fill="#657377" font-size="14" font-weight="700">ACQUIRE</text>
-  </g>
-  <g transform="translate(510 285)">
-    <circle r="32" fill="#0c7d84"/><path d="M-15 10V-4M-5 10V-12M5 10V0M15 10V-18" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
-    <text x="-22" y="70" fill="#657377" font-size="14" font-weight="700">UNDERSTAND</text>
-  </g>
-  <g transform="translate(780 395)">
-    <circle r="32" fill="#10252a"/><path d="M-14 0l9 9 19-21" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="-13" y="70" fill="#657377" font-size="14" font-weight="700">RETAIN</text>
-  </g>
-  <g transform="translate(1045 270)">
-    <circle r="32" fill="#0c7d84"/><path d="M-15 8C-4-8 4 10 15-10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M11-11h6v6" fill="none" stroke="#fff" stroke-width="3"/>
-    <text x="-34" y="70" fill="#657377" font-size="14" font-weight="700">VALUE</text>
-  </g>
-  <g transform="translate(1280 185)">
-    <circle r="32" fill="#c39148"/><path d="M-14 12V-3M-4 12V-10M6 12V-18M16 12V-25" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
-    <text x="-38" y="70" fill="#657377" font-size="14" font-weight="700">GROWTH</text>
-  </g>
+<path d="M645 337h48" stroke="#176b68" stroke-width="4"/><path d="M681 326l14 11-14 11" fill="none" stroke="#176b68" stroke-width="4"/>
+
+<g transform="translate(698 235)">
+<rect width="255" height="205" rx="20" fill="#fff" stroke="#173136" stroke-opacity=".11"/>
+<text x="24" y="35" font-size="11" font-weight="700" letter-spacing="2" fill="#8a9496">03 / RETENTION</text>
+<text x="24" y="70" font-size="20" font-weight="700" fill="#173136">Where repeat</text><text x="24" y="96" font-size="20" font-weight="700" fill="#173136">behavior leaks</text>
+<g transform="translate(24 120)"><circle cx="8" cy="8" r="8" fill="#c96a59"/><text x="26" y="12" font-size="12" fill="#536367">At-risk customers</text><circle cx="8" cy="38" r="8" fill="#176b68"/><text x="26" y="42" font-size="12" fill="#536367">Repeat customers</text><circle cx="8" cy="68" r="8" fill="#b58a52"/><text x="26" y="72" font-size="12" fill="#536367">High-value cohorts</text></g>
 </g>
-<g opacity=".7">
-  <rect x="1040" y="430" width="300" height="86" rx="14" fill="#fff" stroke="#10252a" stroke-opacity=".10"/>
-  <text x="1065" y="457" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" letter-spacing="2" fill="#0c7d84">DECISION SIGNALS</text>
-  <path d="M1065 480h180" stroke="#10252a" stroke-opacity=".10" stroke-width="6" stroke-linecap="round"/>
-  <path d="M1065 480h143" stroke="#0c7d84" stroke-width="6" stroke-linecap="round"/>
-  <path d="M1065 495h180" stroke="#10252a" stroke-opacity=".10" stroke-width="6" stroke-linecap="round"/>
-  <path d="M1065 495h111" stroke="#c39148" stroke-width="6" stroke-linecap="round"/>
+<path d="M953 337h48" stroke="#176b68" stroke-width="4"/><path d="M989 326l14 11-14 11" fill="none" stroke="#176b68" stroke-width="4"/>
+
+<g transform="translate(1006 235)">
+<rect width="360" height="205" rx="20" fill="#f0e9dd" stroke="#b58a52" stroke-opacity=".35"/>
+<text x="24" y="35" font-size="11" font-weight="700" letter-spacing="2" fill="#9a713d">04 / DECISION</text>
+<text x="24" y="70" font-size="20" font-weight="700" fill="#173136">What deserves</text><text x="24" y="96" font-size="20" font-weight="700" fill="#173136">more investment</text>
+<g transform="translate(24 121)">
+<rect width="312" height="48" rx="12" fill="#fff" fill-opacity=".7"/><text x="16" y="21" font-size="10" font-weight="700" fill="#176b68">CUSTOMER VALUE</text><text x="16" y="39" font-size="12" font-weight="700" fill="#173136">LTV · repeat rate · cohort quality</text>
+<rect y="58" width="312" height="48" rx="12" fill="#fff" fill-opacity=".7"/><text x="16" y="79" font-size="10" font-weight="700" fill="#c96a59">RETENTION RISK</text><text x="16" y="97" font-size="12" font-weight="700" fill="#173136">Churn signals · lifecycle action</text>
 </g>
+</g>
+</g>
+<path d="M84 515 C340 480 520 545 770 505 S1160 440 1512 490" fill="none" stroke="url(#line)" stroke-width="5" stroke-linecap="round"/>
+<text x="82" y="558" font-family="Arial,sans-serif" font-size="12" fill="#7d8989">Illustrative business framework · no client data or performance claims shown.</text>
 </svg>
