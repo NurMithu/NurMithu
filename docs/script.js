@@ -1,4 +1,5 @@
 (()=>{
+document.documentElement.classList.add("js");
 const btn=document.querySelector(".menu"),nav=document.querySelector("header nav");
 btn?.addEventListener("click",()=>{const open=btn.getAttribute("aria-expanded")!=="true";btn.setAttribute("aria-expanded",String(open));nav?.classList.toggle("open",open)});
 nav?.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("open");btn?.setAttribute("aria-expanded","false")}));
