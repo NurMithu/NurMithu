@@ -37,66 +37,82 @@ document.querySelectorAll("[data-lab]").forEach(button=>button.addEventListener(
 const year=document.getElementById("year");if(year)year.textContent=new Date().getFullYear();
 applyFilters();
 
-/* Neural-network animation: layered neurons with signals moving through connections. */
+/* Hero animation: a restrained neural network with data signals moving through model layers. */
 const networkCanvas=document.querySelector(".network-canvas");
 if(networkCanvas){
  const host=networkCanvas.parentElement,ctx=networkCanvas.getContext("2d");
- const motionOK=!window.matchMedia("(prefers-reduced-motion: reduce)").matches;
- let width=0,height=0,raf=0,visible=true,last=0,nodes=[],edges=[];
- const layers=[3,5,4,2];
- const palette={line:"rgba(47,104,103,.19)",node:"rgba(47,104,103,.48)",active:"rgba(185,148,99,.92)",signal:"rgba(185,148,99,.88)"};
- const resize=()=>{
-  const rect=host.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,1.6);
+ const reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)");
+ const motionOK=!reduceMotion.matches;
+ let width=0,height=0,raf=0,visible=false,last=0,nodes=[],edges=[];
+ const layerSizes=[4,5,5,4,3];
+ const colors={wire:"rgba(49,91,77,.17)",wireStrong:"rgba(49,91,77,.32)",node:"rgba(49,91,77,.72)",signal:"rgba(190,151,99,.96)",halo:"rgba(190,151,99,.13)"};
+ const build=()=>{
+  const rect=host.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,1.7);
   width=Math.max(1,rect.width);height=Math.max(1,rect.height);
   networkCanvas.width=Math.round(width*dpr);networkCanvas.height=Math.round(height*dpr);
   ctx.setTransform(dpr,0,0,dpr,0,0);
   nodes=[];edges=[];
-  const left=width<600?.09:.07,right=width<600?.91:.93;
-  layers.forEach((count,li)=>{
-   const x=left+(right-left)*li/(layers.length-1);
-   for(let ni=0;ni<count;ni++){
-    const y=height*.5+(ni-(count-1)/2)*Math.min(48,height*.115);
-    nodes.push({x,y,layer:li,index:ni,phase:(li*7+ni*3)*.7});
+  const left=width<600?.035:.025,right=width<600?.965:.975;
+  layerSizes.forEach((count,layer)=>{
+   const x=left+(right-left)*layer/(layerSizes.length-1);
+   for(let index=0;index<count;index++){
+    const spacing=Math.min(47,height*.105);
+    nodes.push({x,y:height*.5+(index-(count-1)/2)*spacing,layer,index,phase:layer*1.7+index*2.1});
    }
   });
-  for(let li=0;li<layers.length-1;li++){
-   const from=nodes.filter(n=>n.layer===li),to=nodes.filter(n=>n.layer===li+1);
-   from.forEach(a=>to.forEach(b=>edges.push({a,b,phase:(a.index*3+b.index*5+li*7)%19/19})));
+  for(let layer=0;layer<layerSizes.length-1;layer++){
+   const from=nodes.filter(n=>n.layer===layer),to=nodes.filter(n=>n.layer===layer+1);
+   from.forEach((a,ai)=>to.forEach((b,bi)=>{
+    edges.push({a,b,phase:(ai*7+bi*11+layer*5)%23/23,emphasis:(ai+bi+layer)%7===0});
+   }));
   }
-  draw(0,true);
+  render(0,true);
  };
- const draw=(time,staticFrame=false)=>{
-  if(!ctx)return;
+ const render=(time,still=false)=>{
   ctx.clearRect(0,0,width,height);
+  // Fine, low-contrast technical grid gives the visual depth without competing with the portrait.
+  ctx.save();ctx.strokeStyle="rgba(65,100,81,.045)";ctx.lineWidth=1;
+  const step=34;
+  for(let x=step;x<width;x+=step){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,height);ctx.stroke();}
+  for(let y=step;y<height;y+=step){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(width,y);ctx.stroke();}
+  ctx.restore();
   edges.forEach(edge=>{
-   const {a,b,phase}=edge;
-   ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);
-   ctx.strokeStyle=palette.line;ctx.lineWidth=1;ctx.stroke();
-   if(motionOK&&!staticFrame){
-    const progress=((time*.00012+phase)%1);
-    const x=a.x+(b.x-a.x)*progress,y=a.y+(b.y-a.y)*progress;
-    ctx.beginPath();ctx.arc(x,y,2.1,0,Math.PI*2);
-    ctx.fillStyle=palette.signal;ctx.fill();
-    ctx.beginPath();ctx.arc(x,y,5.2,0,Math.PI*2);
-    ctx.fillStyle="rgba(185,148,99,.12)";ctx.fill();
+   const {a,b,phase,emphasis}=edge;
+   const bend=(b.x-a.x)*.13;
+   ctx.beginPath();ctx.moveTo(a.x,a.y);
+   ctx.bezierCurveTo(a.x+bend,a.y,b.x-bend,b.y,b.x,b.y);
+   ctx.strokeStyle=emphasis?colors.wireStrong:colors.wire;ctx.lineWidth=emphasis?1.25:.8;ctx.stroke();
+   if(motionOK&&!still){
+    const p=(time*.000085+phase)%1;
+    const inv=1-p;
+    const x=inv*inv*inv*a.x+3*inv*inv*p*(a.x+bend)+3*inv*p*p*(b.x-bend)+p*p*p*b.x;
+    const y=inv*inv*inv*a.y+3*inv*inv*p*a.y+3*inv*p*p*b.y+p*p*p*b.y;
+    ctx.beginPath();ctx.arc(x,y,emphasis?2.25:1.55,0,Math.PI*2);ctx.fillStyle=colors.signal;ctx.fill();
+    if(emphasis){ctx.beginPath();ctx.arc(x,y,6,0,Math.PI*2);ctx.fillStyle=colors.halo;ctx.fill();}
    }
   });
   nodes.forEach(node=>{
-   const pulse=motionOK&&!staticFrame?(Math.sin(time*.0015+node.phase)+1)*.5:0;
-   ctx.beginPath();ctx.arc(node.x,node.y,3.1+pulse*.8,0,Math.PI*2);
-   ctx.fillStyle=palette.node;ctx.fill();
-   if(pulse>.82){
-    ctx.beginPath();ctx.arc(node.x,node.y,7+pulse*2,0,Math.PI*2);
-    ctx.strokeStyle="rgba(47,104,103,.17)";ctx.lineWidth=1;ctx.stroke();
+   const wave=motionOK&&!still?(Math.sin(time*.00125+node.phase)+1)*.5:0;
+   if(wave>.76){
+    ctx.beginPath();ctx.arc(node.x,node.y,8+wave*5,0,Math.PI*2);
+    ctx.strokeStyle="rgba(190,151,99,.23)";ctx.lineWidth=1;ctx.stroke();
    }
+   ctx.beginPath();ctx.arc(node.x,node.y,2.5+wave*.65,0,Math.PI*2);
+   ctx.fillStyle=colors.node;ctx.fill();
+   ctx.beginPath();ctx.arc(node.x,node.y,5.3+wave,0,Math.PI*2);
+   ctx.strokeStyle="rgba(49,91,77,.12)";ctx.lineWidth=.8;ctx.stroke();
   });
  };
- const tick=time=>{if(!visible||!motionOK)return;if(time-last>32){draw(time);last=time;}raf=requestAnimationFrame(tick);};
+ const tick=time=>{if(!visible||!motionOK)return;if(time-last>30){render(time);last=time;}raf=requestAnimationFrame(tick);};
  const start=()=>{cancelAnimationFrame(raf);if(visible&&motionOK)raf=requestAnimationFrame(tick);};
- if("IntersectionObserver"in window){const io=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(visible)start();else cancelAnimationFrame(raf);},{threshold:.05});io.observe(host);}
- window.addEventListener("resize",resize,{passive:true});resize();start();
+ if("IntersectionObserver"in window){
+  const observer=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(visible)start();else cancelAnimationFrame(raf);},{threshold:.04});
+  observer.observe(host);
+ }else{visible=true;start();}
+ window.addEventListener("resize",build,{passive:true});
+ reduceMotion.addEventListener?.("change",event=>{if(event.matches){cancelAnimationFrame(raf);render(0,true);}else start();});
+ build();
 }
-
 const churnInputs=[["Age","churn-age",0.126289],["Income","churn-income",0.206001],["Subscription tenure","churn-tenure",-0.150841],["Service calls","churn-calls",1.011508],["Satisfaction","churn-rating",-0.685472]];
 const churnSelects=[["Gender","churn-gender"],["Region","churn-region"],["Payment method","churn-payment"]];
 const churnOdds=document.getElementById("churn-odds"),churnCopy=document.getElementById("churn-odds-copy"),churnList=document.getElementById("churn-contributions");
