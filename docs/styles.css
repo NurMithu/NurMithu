@@ -2318,3 +2318,35 @@ nav{font-size:12px;letter-spacing:.005em}
 @media(prefers-reduced-motion:reduce){
   #profile .credentials>div:not(.profile-panel-heading){transition:none}
 }
+
+
+/* Contact aside: give direct contact details a balanced panel on wide and narrow screens. */
+#contact .contact-aside{
+  align-self:center;
+  min-height:190px;
+  padding:25px 25px 24px;
+  border:1px solid rgba(226,236,230,.18);
+  border-left:3px solid #7da18b;
+  border-radius:5px;
+  background:rgba(255,255,255,.045);
+  gap:13px;
+}
+#contact .contact-aside>span{margin-bottom:2px}
+#contact .contact-aside>a{
+  font-size:clamp(14px,1.25vw,16px);
+  line-height:1.5;
+  overflow-wrap:anywhere;
+}
+#contact .contact-aside small{max-width:32ch;line-height:1.75}
+@media(max-width:850px){
+  #contact .contact-aside{
+    align-self:stretch;
+    min-height:0;
+    padding:21px 22px;
+    border:1px solid rgba(226,236,230,.18);
+    border-left:3px solid #7da18b;
+  }
+}
+@media(max-width:600px){
+  #contact .contact-aside{padding:19px 18px;gap:11px}
+}
