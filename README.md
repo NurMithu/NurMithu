@@ -4,7 +4,7 @@
 
 I build practical analytical solutions that connect business questions with reliable data, statistical reasoning and machine learning.
 
-[View my portfolio](https://nurmithu.github.io/NurMithu/) · [GitHub repositories](https://github.com/NurMithu) · [LinkedIn](https://www.linkedin.com/in/nur-a-alam-b8935a215/) · [Email](mailto:zarictg@gmail.com)
+[View my portfolio](https://nur-alam-analytics.github.io/) · [GitHub repositories](https://github.com/NurMithu) · [LinkedIn](https://www.linkedin.com/in/nur-a-alam-b8935a215/) · [Email](mailto:zarictg@gmail.com)
 
 ## Selected work
 
