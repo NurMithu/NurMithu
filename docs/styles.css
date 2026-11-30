@@ -3196,3 +3196,93 @@ h4{
   #profile .career-history li,
   #profile .credentials>div:not(.profile-panel-heading){transition:none}
 }
+
+/* Contact section: clarify the two enquiry paths and strengthen the closing composition. */
+#contact .contact-main{
+  position:relative;
+}
+#contact .contact-main>.eyebrow{
+  display:flex;
+  align-items:center;
+  gap:11px;
+}
+#contact .contact-main>.eyebrow::after{
+  content:"";
+  width:42px;
+  height:1px;
+  background:rgba(183,210,201,.55);
+}
+#contact .contact-inner h2{
+  max-width:15ch;
+  text-wrap:balance;
+}
+#contact .contact-main>p:not(.eyebrow){
+  max-width:61ch;
+  line-height:1.85;
+}
+#contact .contact-brief{
+  margin-top:30px;
+  padding:7px 0;
+  border-top:1px solid rgba(226,236,230,.2);
+  border-bottom:1px solid rgba(226,236,230,.2);
+}
+#contact .contact-brief>div{
+  padding-top:17px;
+  padding-bottom:17px;
+}
+#contact .contact-brief b{
+  font-size:13px;
+}
+#contact .contact-links{
+  gap:18px 24px;
+  margin-top:29px;
+}
+#contact .contact-links .contact-secondary{
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  padding:0 2px;
+  border-bottom:1px solid rgba(209,219,211,.45);
+  font-weight:700;
+}
+#contact .contact-links .contact-secondary:hover{
+  border-color:#a9c9af;
+}
+#contact .contact-aside{
+  position:relative;
+  overflow:hidden;
+  border:1px solid rgba(226,236,230,.2);
+  border-radius:4px;
+  background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.025));
+  padding:29px 25px;
+  box-shadow:0 16px 36px rgba(0,0,0,.12);
+}
+#contact .contact-aside::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  right:0;
+  height:3px;
+  background:linear-gradient(90deg,#a9c9af,#6f9b82 70%,transparent);
+}
+#contact .contact-aside>a{
+  font-size:clamp(14px,1.25vw,17px);
+  line-height:1.5;
+}
+#contact .contact-aside small+small{
+  padding-top:12px;
+  border-top:1px solid rgba(226,236,230,.16);
+}
+@media(max-width:850px){
+  #contact .contact-aside{max-width:520px}
+}
+@media(max-width:600px){
+  #contact .contact-main>.eyebrow::after{width:28px}
+  #contact .contact-brief{margin-top:23px}
+  #contact .contact-links{margin-top:24px}
+  #contact .contact-aside{padding:24px 20px}
+}
+@media(prefers-reduced-motion:reduce){
+  #contact .contact-links .contact-secondary{transition:none}
+}
