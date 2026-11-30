@@ -3313,7 +3313,7 @@ html body{
 
   <div class="evidence-results" aria-label="Selected evidence">
     <div><small>FORECASTING</small><strong>R² 0.926</strong><span>~40% lower RMSPE vs linear baseline</span></div>
-    <div><small>NLP</small><strong>0.714 Macro F1</strong><span>+39% vs rule-based baseline</span></div>
+    <div><small>NLP</small><strong>0.713 Macro F1</strong><span>+39% vs rule-based baseline</span></div>
     <div><small>FRAUD</small><strong>85% Precision</strong><span>at 85% recall · prevalence under 1%</span></div>
     <div><small>CHURN</small><strong>0.789 ROC AUC</strong><span>threshold tuned for retention use</span></div>
   </div>
@@ -3442,8 +3442,8 @@ html body{
 <script>
 var D=[
 {id:"forecast",num:"01",name:"Retail Sales Forecasting",task:"Forecasting",metric:"R²",score:0.926,base:null,liftN:40,lift:"~40% lower RMSPE",hm:"R² · XGBoost",
- type:"Forecasting · Streamlit app",role:"Data scientist, end to end",ctx:"Retail demand across 1,115+ stores",stack:["Python","XGBoost","Random Forest","Streamlit"],
- tiles:[["R²","0.926","XGBoost"],["RMSPE","~40% lower","vs linear baseline"],["Stores","1,115+","one model"],["Promotions","~39%","avg sales lift linked"]],
+ type:"Forecasting · Streamlit app",role:"Data scientist, end to end",ctx:"100-store reproducible sample from a 1,115-store dataset",stack:["Python","XGBoost","Random Forest","Streamlit"],
+ tiles:[["R²","0.926","XGBoost"],["RMSPE","~40% lower","vs linear baseline"],["Stores","100","sampled from 1,115"],["Promotions","~39%","avg sales lift linked"]],
  problem:"Which model forecasts store sales best, and how much do promotions move them?",
  stages:["Frame the forecast as a time-ordered problem","Split on time, not at random, to avoid leakage","Compare Linear Regression, Random Forest and XGBoost","Score with R² and RMSPE","Read the promotion effect from the winning model"],
  why:"RMSPE measures error as a percentage, so large and small stores are judged fairly.",
@@ -3457,9 +3457,9 @@ var D=[
  why:"With fraud under 1% of transactions, a model that flags nothing is already over 99% accurate. Precision and recall show the real trade-off.",
  decision:"Set the alert threshold by weighing false alarms against missed fraud.",
  repo:"https://github.com/NurMithu/fraud-detection",demo:"https://fraud-detection-ywooiuryujcxw7q2ss5hsy.streamlit.app/"},
-{id:"sentiment",num:"03",name:"Customer Sentiment Analysis",task:"NLP",metric:"Macro F1",score:0.714,base:0.513,liftN:39,lift:"+39%",hm:"Macro F1 · TF-IDF",
+{id:"sentiment",num:"03",name:"Customer Sentiment Analysis",task:"NLP",metric:"Macro F1",score:0.713,base:0.513,liftN:39,lift:"+39%",hm:"Macro F1 · TF-IDF",
  type:"NLP · Streamlit app",role:"Data scientist, end to end",ctx:"Customer feedback text",stack:["NLTK","TF-IDF","scikit-learn","Streamlit"],
- tiles:[["Macro F1","0.714","trained model"],["Baseline","0.513","rule-based"],["Lift","+39%","over baseline"]],
+ tiles:[["Macro F1","0.713","trained model"],["Baseline","0.513","rule-based"],["Lift","+39%","over baseline"]],
  problem:"Turn customer language into structured signals, and find why customers are unhappy.",
  stages:["Build a rule-based baseline","Extract TF-IDF features","Train and compare classifiers","Score on macro F1","Run complaint root-cause analysis"],
  why:"Macro F1 gives each sentiment class equal weight, so a model cannot hide behind the biggest class.",
@@ -3566,7 +3566,7 @@ function render(){var r=D.filter(function(d){return filt=="All"||d.task==filt});
 [].forEach.call(document.querySelectorAll("th button"),function(b){b.onclick=function(){var k=b.dataset.k;if(sk==k)asc=!asc;else{sk=k;asc=false}render()}});
 render();
 function bar(l,v,c){return '<div class="row"><span>'+l+'</span><div class="trk"><div class="fill '+c+'" data-w="'+v*100+'"></div></div><b>'+v.toFixed(3)+'</b></div>'}
-$("cmp").innerHTML='<b>Sentiment analysis · macro F1</b>'+bar("Rule-based baseline",0.513,"b")+bar("TF-IDF + classifier",0.714,"")+'<p class="sub" style="margin:14px 0 0">+39% over baseline. Forecasting cut RMSPE by about 40% against its linear baseline; absolute values are in the repo.</p>';
+$("cmp").innerHTML='<b>Sentiment analysis · macro F1</b>'+bar("Rule-based baseline",0.513,"b")+bar("TF-IDF + classifier",0.713,"")+'<p class="sub" style="margin:14px 0 0">+39% over baseline. Forecasting cut RMSPE by about 40% against its linear baseline; absolute values are in the repo.</p>';
 io.observe($("cmp"));
 renderExtraCases();
 // live model field
