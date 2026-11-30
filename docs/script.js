@@ -98,8 +98,26 @@ function updateChurnExplorer(){
  churnOdds.innerHTML=multiplier.toFixed(2)+"<span>×</span>";
  const pct=(multiplier-1)*100;
  churnCopy.textContent=multiplier>=1?"Relative churn odds are "+multiplier.toFixed(2)+"× the reference profile ("+pct.toFixed(0)+"% higher).":"Relative churn odds are "+multiplier.toFixed(2)+"× the reference profile ("+Math.abs(pct).toFixed(0)+"% lower).";
+ const active=contributions.filter(item=>Math.abs(item[1])>0.00001);
+ const risk=active.filter(item=>item[1]>0).sort((a,b)=>b[1]-a[1])[0];
+ const protective=active.filter(item=>item[1]<0).sort((a,b)=>a[1]-b[1])[0];
+ const riskNode=document.getElementById("churn-risk-driver"),protectiveNode=document.getElementById("churn-protective-driver");
+ if(riskNode)riskNode.textContent=risk?risk[0]+" · +"+risk[1].toFixed(3):"No positive contribution";
+ if(protectiveNode)protectiveNode.textContent=protective?protective[0]+" · "+protective[1].toFixed(3):"No negative contribution";
  churnList.innerHTML="";
- contributions.filter(item=>Math.abs(item[1])>0.00001).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])).forEach(([name,value])=>{const row=document.createElement("div");row.className="contribution-row";const label=document.createElement("span");label.textContent=name;const amount=document.createElement("b");amount.className=value>0?"positive":"negative";amount.textContent=(value>0?"+":"")+value.toFixed(3);row.append(label,amount);churnList.append(row);});
+ const maxAbs=Math.max(0.00001,...active.map(item=>Math.abs(item[1])));
+ active.sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])).forEach(([name,value])=>{
+  const row=document.createElement("div");row.className="contribution-row";
+  const label=document.createElement("span");label.textContent=name;
+  const amount=document.createElement("b");amount.className=value>0?"positive":"negative";amount.textContent=(value>0?"+":"")+value.toFixed(3);
+  const track=document.createElement("div");track.className="contribution-track";
+  track.setAttribute("role","meter");track.setAttribute("aria-label",name+" relative log-odds contribution");
+  track.setAttribute("aria-valuemin","0");track.setAttribute("aria-valuemax","100");
+  const fill=document.createElement("i");fill.className="contribution-fill "+(value>0?"risk-up":"protective");
+  const magnitude=Math.round(Math.abs(value)/maxAbs*100);fill.style.width=magnitude+"%";
+  track.setAttribute("aria-valuenow",String(magnitude));track.append(fill);
+  row.append(label,amount,track);churnList.append(row);
+ });
  if(!churnList.children.length){const p=document.createElement("p");p.textContent="Reference profile: all standardized numeric features are at the training average, with baseline categories.";p.style.cssText="font-size:11px;color:#77847a";churnList.append(p);}
 }
 [...churnInputs.map(x=>x[1]),...churnSelects.map(x=>x[1])].forEach(id=>document.getElementById(id)?.addEventListener("input",updateChurnExplorer));
