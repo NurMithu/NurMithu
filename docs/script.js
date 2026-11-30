@@ -104,6 +104,13 @@ function updateChurnExplorer(){
 }
 [...churnInputs.map(x=>x[1]),...churnSelects.map(x=>x[1])].forEach(id=>document.getElementById(id)?.addEventListener("input",updateChurnExplorer));
 document.getElementById("churn-reset")?.addEventListener("click",()=>{churnInputs.forEach(([,id])=>{const el=document.getElementById(id);if(el)el.value="0";});churnSelects.forEach(([,id])=>{const el=document.getElementById(id);if(el)el.selectedIndex=0;});updateChurnExplorer();});
+document.querySelectorAll("[data-churn-preset]").forEach(button=>button.addEventListener("click",()=>{
+ const preset=button.dataset.churnPreset;
+ const values=preset==="service-friction"?{"churn-age":0,"churn-income":0,"churn-tenure":-0.75,"churn-calls":1.5,"churn-rating":-1}:{"churn-age":0,"churn-income":0,"churn-tenure":1,"churn-calls":-1,"churn-rating":1};
+ Object.entries(values).forEach(([id,value])=>{const el=document.getElementById(id);if(el)el.value=String(value);});
+ churnSelects.forEach(([,id])=>{const el=document.getElementById(id);if(el)el.selectedIndex=0;});
+ updateChurnExplorer();
+}));
 updateChurnExplorer();
 
 })();
