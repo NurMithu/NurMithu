@@ -3498,3 +3498,140 @@ h4{
   .explain-card:hover,
   .insight-card:hover{transform:none}
 }
+
+/* Hero art direction: stronger editorial composition with restrained depth. */
+.consult-hero{
+  position:relative;
+  min-height:690px;
+  padding-top:88px;
+  padding-bottom:88px;
+  grid-template-columns:minmax(0,1.12fr) minmax(350px,.88fr);
+  gap:clamp(42px,6vw,82px);
+}
+.consult-hero-copy{position:relative;z-index:1;max-width:690px}
+.consult-hero .eyebrow{
+  display:inline-flex;
+  align-items:center;
+  padding:9px 13px;
+  margin-bottom:25px;
+  background:#edf3ed;
+  border:1px solid #dce7dd;
+  border-radius:2px;
+  font-size:9px;
+  letter-spacing:.13em;
+}
+.consult-hero .eyebrow i{
+  width:7px;height:7px;flex:0 0 7px;
+  box-shadow:0 0 0 4px rgba(114,155,126,.13);
+}
+.consult-hero h1{
+  max-width:660px;
+  font-size:clamp(52px,6.2vw,79px);
+  line-height:1.015;
+  letter-spacing:-.075em;
+  text-wrap:balance;
+}
+.consult-hero h1 em{
+  color:#527a65;
+  text-decoration:underline;
+  text-decoration-color:#d5e2d7;
+  text-decoration-thickness:5px;
+  text-underline-offset:8px;
+}
+.consult-lead{
+  max-width:590px;
+  font-size:15px;
+  line-height:1.95;
+  margin:30px 0 31px;
+}
+.consult-hero .actions{gap:22px;flex-wrap:wrap}
+.consult-hero .actions .btn{
+  min-height:49px;
+  padding:14px 18px;
+  box-shadow:0 7px 18px rgba(24,34,31,.09);
+}
+.consult-hero .actions .plain{
+  text-underline-offset:5px;
+  text-decoration:underline;
+  text-decoration-color:#cbd8cd;
+  text-decoration-thickness:1px;
+}
+.hero-meta{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:0;
+  max-width:560px;
+  padding-top:19px;
+  margin-top:35px;
+  border-top:1px solid #dfe7df;
+  font-size:9px;
+  letter-spacing:.025em;
+}
+.consult-hero-visual{
+  min-height:500px;
+  padding:32px;
+  background:
+    radial-gradient(ellipse at 72% 22%,rgba(255,255,255,.9),transparent 42%),
+    linear-gradient(145deg,#eef3ee 0%,#e4ebe4 100%);
+  border:1px solid #d8e3d9;
+  box-shadow:0 22px 55px rgba(35,55,42,.055);
+}
+.consult-hero-visual:before{
+  content:"";
+  position:absolute;
+  inset:15px;
+  border:1px solid rgba(115,145,121,.18);
+  pointer-events:none;
+}
+.consult-hero-visual:after{
+  content:"";
+  position:absolute;
+  width:104px;height:104px;
+  top:34px;right:34px;
+  border-top:1px solid rgba(82,122,101,.34);
+  border-right:1px solid rgba(82,122,101,.34);
+  pointer-events:none;
+}
+.portrait-frame{
+  width:min(82%,370px);
+  height:430px;
+  border:7px solid rgba(255,255,255,.82);
+  border-radius:2px;
+  box-shadow:0 26px 60px rgba(28,48,34,.17);
+}
+.portrait-frame img{object-position:center 28%}
+.portrait-note{
+  left:0;
+  bottom:22px;
+  width:260px;
+  padding:17px 20px 16px;
+  background:rgba(255,255,255,.97);
+  box-shadow:0 15px 38px rgba(28,48,34,.13);
+}
+@media(max-width:850px){
+  .consult-hero{min-height:0;grid-template-columns:1fr;gap:36px;padding-top:68px;padding-bottom:62px}
+  .consult-hero-copy{max-width:760px}
+  .consult-hero-visual{min-height:455px}
+  .portrait-frame{height:390px;width:min(68%,370px)}
+}
+@media(max-width:600px){
+  .consult-hero{padding-top:49px;padding-bottom:47px;gap:27px}
+  .consult-hero .eyebrow{font-size:7px;letter-spacing:.1em;padding:8px 10px;margin-bottom:20px}
+  .consult-hero h1{font-size:clamp(42px,11vw,53px);line-height:1.04;letter-spacing:-.07em}
+  .consult-hero h1 em{text-decoration-thickness:3px;text-underline-offset:5px}
+  .consult-lead{font-size:13px;line-height:1.85;margin:22px 0 24px}
+  .consult-hero .actions{align-items:flex-start;gap:16px}
+  .consult-hero .actions .btn{min-height:46px;padding:12px 14px;font-size:11px}
+  .consult-hero .actions .plain{font-size:11px}
+  .hero-meta{font-size:8px;line-height:2;padding-top:14px;margin-top:24px}
+  .consult-hero-visual{min-height:355px;padding:20px}
+  .consult-hero-visual:before{inset:10px}
+  .consult-hero-visual:after{width:60px;height:60px;top:23px;right:23px}
+  .portrait-frame{height:300px;width:76%;border-width:5px}
+  .portrait-note{left:0;bottom:13px;width:218px;padding:13px 15px}
+}
+@media(prefers-reduced-motion:reduce){
+  .consult-hero-visual .portrait-frame,
+  .consult-hero-visual .portrait-note{animation:none}
+}
