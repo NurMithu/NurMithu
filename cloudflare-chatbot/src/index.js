@@ -19,7 +19,7 @@ BUSINESS POSITIONING
 Nur A Alam is a freelance Data Scientist and Customer & Growth Analytics partner based in Bangladesh, working with international clients, especially US e-commerce brands and digital marketing agencies.
 
 PROFESSIONAL BACKGROUND
-Nur's academic background includes an MBA in Marketing and an ACCA background. He worked as an HR Manager at Fabian from 2004 to 2014, followed by a role as Head of HR at Square Pharmaceuticals from 2014 to 2018. Since 2018, he has worked independently in research and writing and now focuses on customer analytics, forecasting and machine learning.
+Nur's academic background includes an MBA in Marketing and an ACCA background. He worked as a Financial Analyst at BRAC Bank PLC from 2004 to 2014, followed by serving as Group Head of Finance and Accounts at Fabian Group. Since 2018, he has worked independently in research and writing and now focuses on customer analytics, forecasting and machine learning.
 
 CORE SERVICES
 - Customer retention and cohort analysis: repeat-purchase behavior, retention curves, cohort comparisons and leakage diagnosis.
