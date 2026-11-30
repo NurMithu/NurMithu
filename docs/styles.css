@@ -2079,3 +2079,9 @@ nav{font-size:12px;letter-spacing:.005em}
 @media(prefers-reduced-motion:reduce){
   .consult-hero .actions .btn{transition:none}
 }
+
+/* Project Lab: clear keyboard focus and restrained panel transitions */
+.lab-tab:focus-visible,.lab-actions a:focus-visible{outline:3px solid #8caf96;outline-offset:3px}
+.lab-panel{transition:opacity .22s ease,transform .22s ease}
+.lab-visuals img{transition:opacity .22s ease}
+@media(prefers-reduced-motion:reduce){.lab-panel,.lab-visuals img{transition:none}}
