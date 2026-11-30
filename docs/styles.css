@@ -2540,3 +2540,52 @@ h4{
   }
   #project-lab .lab-actions a{min-height:44px}
 }
+
+/* Technical Toolkit: align category cards and give skill groups a clearer rhythm. */
+.toolkit-grid{
+  align-items:stretch;
+  gap:16px;
+}
+.toolkit-card{
+  display:flex;
+  flex-direction:column;
+  height:100%;
+  min-height:100%;
+  padding:24px 22px 21px;
+}
+.toolkit-card .toolkit-index{
+  min-height:29px;
+  margin-bottom:12px;
+}
+.toolkit-card h3{
+  min-height:52px;
+  margin-bottom:15px;
+  line-height:1.28;
+}
+.toolkit-card .toolkit-tags{
+  align-content:flex-start;
+  gap:8px;
+}
+.toolkit-card .toolkit-tags span{
+  min-height:29px;
+  padding:6px 10px;
+  line-height:1.4;
+}
+.toolkit-card p{
+  margin-top:auto;
+  padding-top:15px;
+  border-top:1px solid #e5ece6;
+  font-size:12px;
+  line-height:1.75;
+}
+@media(max-width:900px){
+  .toolkit-grid{gap:14px}
+  .toolkit-card{padding:22px 19px 19px}
+}
+@media(max-width:560px){
+  .toolkit-grid{gap:12px}
+  .toolkit-card{min-height:0;padding:21px 18px 18px}
+  .toolkit-card .toolkit-index{min-height:0}
+  .toolkit-card h3{min-height:0;margin-bottom:13px}
+  .toolkit-card p{margin-top:16px;padding-top:13px}
+}
