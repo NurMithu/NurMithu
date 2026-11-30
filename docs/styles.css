@@ -349,3 +349,30 @@
 .contribution-fill.protective{background:#63866b}
 @media(max-width:460px){.driver-insights{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.contribution-fill{transition:none}}
+
+/* Evidence-led fraud model evaluation dashboard */
+.evaluation-dashboard{margin:28px 0 34px;padding:clamp(18px,3vw,30px);background:#f8faf7;border:1px solid #e0e8df}
+.evaluation-head{display:flex;justify-content:space-between;align-items:flex-end;gap:22px;margin-bottom:20px}
+.evaluation-head>div{max-width:650px}
+.evaluation-head h3{font:600 clamp(23px,3vw,34px)/1.12 "DM Serif Display",Georgia,serif;color:#24372b;margin:8px 0}
+.evaluation-head p{font-size:12px;line-height:1.7;color:#66736a;margin:0}
+.evaluation-select-label{display:flex;flex-direction:column;gap:7px;min-width:220px;font:700 9px Manrope,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#738176}
+.evaluation-select-label select{width:100%;padding:11px 12px;border:1px solid #d6dfd5;background:#fff;color:#26382c;font:600 12px Manrope,sans-serif}
+.evaluation-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:18px 0}
+.evaluation-kpis>div{padding:16px;background:#fff;border:1px solid #e1e8df;display:flex;flex-direction:column;gap:6px;min-width:0}
+.evaluation-kpis span,.threshold-summary>div>span{font:700 8px Manrope,sans-serif;letter-spacing:.12em;color:#77847a}
+.evaluation-kpis b{font:600 clamp(22px,3vw,30px)/1.1 "DM Serif Display",Georgia,serif;color:#294432;font-variant-numeric:tabular-nums}
+.evaluation-kpis small{font-size:10px;line-height:1.45;color:#748078}
+.evaluation-detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.evaluation-figure{margin:0;background:#fff;border:1px solid #e2e8e1;padding:10px}
+.evaluation-figure img{display:block;width:100%;height:auto;aspect-ratio:1.55;object-fit:contain}
+.evaluation-figure figcaption{font-size:10px;color:#748078;padding:9px 3px 2px}
+.threshold-summary{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:17px 18px;margin-top:12px;background:#eef3ed;border:1px solid #dce6da}
+.threshold-summary>div{max-width:650px}
+.threshold-summary b{display:block;margin:6px 0;font:700 13px Manrope,sans-serif;color:#304b37}
+.threshold-summary p{font-size:10px;line-height:1.65;color:#647368;margin:0}
+.threshold-summary>a,.evaluation-links a{font:700 10px Manrope,sans-serif;color:#345b3e;text-decoration:none;white-space:nowrap}
+.evaluation-footnote{font-size:10px;line-height:1.7;color:#77837a;margin:14px 0}
+.evaluation-links{display:flex;flex-wrap:wrap;gap:16px;padding-top:12px;border-top:1px solid #e0e7df}
+@media(max-width:760px){.evaluation-head{align-items:stretch;flex-direction:column}.evaluation-select-label{min-width:0}.evaluation-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.evaluation-detail-grid{grid-template-columns:1fr}.threshold-summary{align-items:flex-start;flex-direction:column}.evaluation-links{flex-direction:column;gap:9px}}
