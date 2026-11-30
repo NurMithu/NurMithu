@@ -2284,3 +2284,37 @@ nav{font-size:12px;letter-spacing:.005em}
 @media(prefers-reduced-motion:reduce){
   #profile .career-history li{transition:none}
 }
+
+
+/* Education panel: make the current data-science study easy to identify at a glance. */
+#profile .credentials>div:not(.profile-panel-heading){
+  position:relative;
+  padding:17px 20px 17px 23px;
+  transition:background-color .2s ease;
+}
+#profile .credentials>div:not(.profile-panel-heading)::before{
+  content:"";
+  position:absolute;
+  left:0;
+  top:15px;
+  bottom:15px;
+  width:3px;
+  border-radius:0 3px 3px 0;
+  background:#dce7dd;
+}
+#profile .credentials>div:nth-child(2){
+  background:#f0f5f0;
+}
+#profile .credentials>div:nth-child(2)::before{
+  background:#3b7770;
+}
+#profile .credentials>div:nth-child(2)>span{color:#285c5b}
+@media(hover:hover){
+  #profile .credentials>div:not(.profile-panel-heading):hover{background:#f5f8f5}
+}
+@media(max-width:650px){
+  #profile .credentials>div:not(.profile-panel-heading){padding:15px 17px 15px 20px}
+}
+@media(prefers-reduced-motion:reduce){
+  #profile .credentials>div:not(.profile-panel-heading){transition:none}
+}
