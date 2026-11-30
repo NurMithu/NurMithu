@@ -803,3 +803,25 @@ footer .foot a:hover{color:#FFFFFF}
 .skill-chip.active{
  color:#FFFFFF;
 }
+
+
+/* Final contact-section contrast fix: keep all copy readable on the dark panel. */
+.contact h2,
+.contact .contact-inner h2{
+  color:#F4F7F4;
+}
+.contact p:not(.eyebrow),
+.contact .contact-inner > div > p:not(.eyebrow){
+  color:#D2DED8;
+}
+.contact .eyebrow{
+  color:#A9C9AF;
+}
+.contact .contact-aside > span,
+.contact .contact-aside > small{
+  color:#C3D0CB;
+}
+.contact .contact-aside > a,
+.contact .contact-links > a:not(.btn){
+  color:#E4ECE8;
+}
