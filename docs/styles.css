@@ -635,3 +635,7 @@ footer{background:#14272C}
 /* Phase 2: keep the technical toolkit and repository entry points in one compact section. */
 .engineering-subsection{margin-top:54px;padding-top:40px;border-top:1px solid #dce6e2}
 #case-studies>.services-heading+.lab-note{font-size:11px;line-height:1.6;color:#64756b;margin:-10px 0 20px}
+
+/* Service offer cards: keep detailed deliverables readable on smaller screens. */
+@media(max-width:850px){.services-offer-grid>.method-card:last-child{grid-column:1/-1}}
+@media(max-width:600px){.services-offer-grid{grid-template-columns:1fr}.services-offer-grid>.method-card:last-child{grid-column:auto}}
