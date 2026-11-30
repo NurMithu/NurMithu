@@ -24,7 +24,7 @@
 .consult-hero{min-height:650px;padding:78px 0 76px;display:grid;grid-template-columns:1.08fr .92fr;gap:64px;align-items:center}
 .consult-hero h1{font-size:clamp(48px,6vw,76px);max-width:690px}
 .consult-lead{max-width:650px;font-size:16px;line-height:1.9;color:var(--muted);margin:26px 0 29px}
-.hero-meta{font-size:10px;color:#87918b;margin-top:42px}.hero-meta span{padding:0 8px}
+.hero-meta{font-size:10px;color:#59655e;margin-top:42px}.hero-meta span{padding:0 8px}
 .consult-hero-visual{position:relative;min-height:450px;background:#eaf0eb;border:1px solid #dce6dd;display:flex;align-items:center;justify-content:center;padding:35px}
 .portrait-frame{width:min(76%,310px);height:365px;overflow:hidden;background:#dce5dc;border:8px solid #f7f8f6;box-shadow:0 24px 60px #23372a20;transform:rotate(2deg)}
 .portrait-frame img{width:100%;height:100%;display:block;object-fit:cover;object-position:center 32%}
