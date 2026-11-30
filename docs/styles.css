@@ -2153,3 +2153,13 @@ nav{font-size:12px;letter-spacing:.005em}
  #contact .contact-brief>div+div{border-top:1px solid rgba(226,236,230,.2)}
  #contact .contact-brief small{max-width:38ch;font-size:11px}
 }
+
+
+/* Consistent keyboard focus: a clear, calm outline across interactive elements. */
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{
+  outline:3px solid #527a65;
+  outline-offset:4px;
+}
+@media(prefers-reduced-motion:reduce){
+  :where(a,button):focus-visible{scroll-behavior:auto}
+}
