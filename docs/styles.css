@@ -5439,3 +5439,45 @@ h4{
 .skills-explorer .skill-chip.active,
 .skills-explorer .skill-chip[aria-pressed="true"]{color:#fff}
 .skills-explorer .skill-chips::before{color:#526b59}
+
+/* Improve Project Lab eyebrow contrast and footer navigation legibility. */
+#project-lab .lab-panel-copy .lab-eyebrow{
+  display:inline-flex;
+  align-items:center;
+  width:fit-content;
+  max-width:100%;
+  min-height:30px;
+  padding:7px 12px;
+  border:1px solid rgba(196,225,204,.42);
+  border-radius:5px;
+  background:rgba(208,235,215,.14);
+  color:#e0f2e4;
+  font-size:10px;
+  font-weight:800;
+  line-height:1.35;
+  letter-spacing:.12em;
+  text-shadow:0 1px 1px rgba(0,0,0,.18);
+}
+.site-footer .foot-links{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:flex-end;
+  column-gap:clamp(18px,2.5vw,30px);
+  row-gap:8px;
+}
+.site-footer .foot-links a{
+  min-height:44px;
+  padding:8px 3px;
+  color:#edf5ef;
+  font-size:13px;
+  font-weight:700;
+  line-height:1.5;
+  white-space:nowrap;
+}
+.site-footer .foot-specialty{color:#d4e1d9;font-size:11px}
+.site-footer .foot-bottom{color:#c6d5cc;font-size:11px}
+@media(max-width:700px){
+  .site-footer .foot-links{justify-content:flex-start;gap:7px 20px}
+  .site-footer .foot-links a{font-size:13px}
+}
