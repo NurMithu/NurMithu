@@ -9,14 +9,14 @@
   const launcher = document.createElement("button");
   launcher.id = "growth-chat-launcher";
   launcher.type = "button";
-  launcher.setAttribute("aria-label", "Open Growth Analytics Assistant");
+  launcher.setAttribute("aria-label", "Open Grow with Data assistant");
   launcher.setAttribute("aria-expanded", "false");
-  launcher.innerHTML = '<span class="growth-chat-launcher-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-6.5A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8 11h8M8 14h5"/></svg></span><span>Grow smarter with data.</span>';
+  launcher.innerHTML = '<span class="growth-chat-launcher-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17.5 9.2 12l3.3 3.2L20 7.5"/><path d="M14.5 7.5H20V13"/></svg></span><span class="growth-chat-launcher-copy"><small>NUR A ALAM · AI ASSISTANT</small><strong>Grow with Data</strong></span><span class="growth-chat-launcher-arrow" aria-hidden="true">↗</span>';
 
   const panel = document.createElement("section");
   panel.id = "growth-chat-panel";
   panel.setAttribute("role", "dialog");
-  panel.setAttribute("aria-label", "Growth Analytics Assistant");
+  panel.setAttribute("aria-label", "Grow with Data assistant");
   panel.setAttribute("aria-modal", "false");
   panel.innerHTML = `
     <header class="growth-chat-header">
