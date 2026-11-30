@@ -2812,3 +2812,80 @@ h4{
 @media(prefers-reduced-motion:reduce){
   .consult-hero-media .consult-hero-visual::before{transition:none}
 }
+
+/* Selected work: strengthen the relationship between project evidence and results. */
+#case-studies .project{
+  position:relative;
+  overflow:hidden;
+  border-color:#dce5dd;
+  background:#fff;
+  box-shadow:0 2px 8px rgba(31,55,42,.035);
+}
+#case-studies .project::before{
+  content:"";
+  position:absolute;
+  z-index:2;
+  inset:0 0 auto;
+  height:3px;
+  background:linear-gradient(90deg,#477a65 0%,#a9c3ad 72%,rgba(169,195,173,0) 100%);
+  opacity:.78;
+  pointer-events:none;
+}
+#case-studies .project .visual.evidence-visual{
+  background:#f0f4f0;
+}
+#case-studies .project .visual.evidence-visual .visual-figure{
+  background:
+    linear-gradient(rgba(75,112,86,.025) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(75,112,86,.025) 1px,transparent 1px),
+    #f4f7f4;
+  background-size:24px 24px;
+}
+#case-studies .project .copy>small{
+  color:#557663;
+  letter-spacing:.13em;
+}
+#case-studies .project .result{
+  position:relative;
+  padding:13px 14px 12px;
+  border:1px solid #e1eae2;
+  border-left:3px solid #6d9478;
+  background:#f5f8f5;
+}
+#case-studies .project .result b{
+  color:#285b48;
+  font-size:13px;
+}
+#case-studies .project .result span{
+  color:#65756a;
+}
+#case-studies .project .copy .links a{
+  text-underline-offset:3px;
+  text-decoration-color:transparent;
+  transition:color .18s ease,text-decoration-color .18s ease;
+}
+#case-studies .project .copy .links a:hover{
+  color:#285b48;
+  text-decoration:underline;
+  text-decoration-color:#91ae98;
+}
+#case-studies .project:focus-within{
+  border-color:#8da995;
+  box-shadow:0 0 0 3px rgba(82,122,101,.12),0 10px 26px rgba(31,55,42,.07);
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  #case-studies .project .visual.evidence-visual .visual-figure img{
+    transition:transform .45s cubic-bezier(.2,.65,.3,1);
+  }
+  #case-studies .project:hover .visual.evidence-visual .visual-figure img{
+    transform:scale(1.025);
+  }
+}
+@media(max-width:600px){
+  #case-studies .project .result{padding:12px 12px 11px}
+  #case-studies .project .result b{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){
+  #case-studies .project .copy .links a,
+  #case-studies .project .visual.evidence-visual .visual-figure img{transition:none}
+}
