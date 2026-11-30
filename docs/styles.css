@@ -38,6 +38,7 @@
 .proof-grid>div:first-child{padding-left:0}.proof-grid>div:last-child{border:0}
 .proof-grid strong{font:700 29px Manrope;letter-spacing:-.05em;color:#c3d8c7}
 .proof-grid span{font:700 8px Manrope;letter-spacing:.13em;color:#c1cbc3}
+.proof-context{margin:0 auto;padding:0 20px 18px;text-align:center;max-width:900px;font:500 11px/1.6 'DM Sans',sans-serif;color:#aebdb3}
 .section-kicker{display:flex;align-items:center;gap:20px;margin-bottom:30px}
 .section-kicker span{font:700 9px Manrope;letter-spacing:.14em;color:var(--green)}
 .section-kicker p{font:700 9px Manrope;letter-spacing:.14em;color:#a0aaa2;margin:0}
