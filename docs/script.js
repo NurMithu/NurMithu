@@ -86,3 +86,25 @@ updateChurnExplorer();
 
 
 })();
+
+// Keep the primary navigation in sync with the section currently in view.
+(()=>{
+  const nav=document.querySelector("#primary-nav");
+  if(!nav)return;
+  const links=[...nav.querySelectorAll('a[href^="#"]')];
+  const sections=links.map(link=>({link,section:document.querySelector(link.getAttribute("href"))})).filter(item=>item.section);
+  if(!("IntersectionObserver" in window)||!sections.length)return;
+  const observer=new IntersectionObserver(entries=>{
+    const visible=entries.filter(entry=>entry.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio);
+    if(!visible.length)return;
+    const current=sections.find(item=>item.section===visible[0].target);
+    if(!current)return;
+    links.forEach(link=>{
+      const active=link===current.link;
+      link.classList.toggle("is-active",active);
+      if(active)link.setAttribute("aria-current","location");
+      else link.removeAttribute("aria-current");
+    });
+  },{rootMargin:"-18% 0px -68% 0px",threshold:[0,.15,.35,.6]});
+  sections.forEach(item=>observer.observe(item.section));
+})();
