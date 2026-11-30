@@ -336,3 +336,16 @@
 .repro-footnote{margin:16px 0 0;padding-top:14px;border-top:1px solid #e1e6df;font-size:10px;line-height:1.7;color:#77837a}
 @media(max-width:760px){.repro-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:460px){.reproducibility-strip{padding:18px}.repro-grid{grid-template-columns:1fr}.scenario-presets button{flex:1}}
+
+/* Interactive model explanation: ranked coefficient signals with magnitude bars */
+.driver-insights{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 18px}
+.driver-insights>div{display:flex;flex-direction:column;gap:7px;padding:12px;background:#f6f8f5;border:1px solid #e4eae3;min-width:0}
+.driver-insights span{font:700 8px Manrope,sans-serif;letter-spacing:.1em;color:#78847b}
+.driver-insights b{font:700 11px/1.45 Manrope,sans-serif;color:#33483a;overflow-wrap:anywhere}
+.contribution-row{grid-template-columns:minmax(0,1fr) auto;align-items:center;row-gap:5px}
+.contribution-track{grid-column:1/-1;height:5px;border-radius:8px;background:#edf1ec;overflow:hidden}
+.contribution-fill{display:block;height:100%;border-radius:8px;transition:width .18s ease}
+.contribution-fill.risk-up{background:#b86b5c}
+.contribution-fill.protective{background:#63866b}
+@media(max-width:460px){.driver-insights{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.contribution-fill{transition:none}}
