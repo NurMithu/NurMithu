@@ -3011,3 +3011,94 @@ h4{
 @media(prefers-reduced-motion:reduce){
   #project-lab .lab-tab{transition:none}
 }
+
+/* Technical Toolkit: clarify category hierarchy and make technology tags easier to scan. */
+.toolkit-section .toolkit-heading{
+  gap:clamp(22px,4vw,52px);
+  align-items:end;
+}
+.toolkit-section .toolkit-heading>p{
+  max-width:54ch;
+  padding-left:18px;
+  border-left:2px solid #a9c3ad;
+}
+.toolkit-grid .toolkit-card{
+  position:relative;
+  overflow:hidden;
+  border-color:#dce6df;
+  border-radius:4px;
+  background:linear-gradient(155deg,#fff 0%,#fff 76%,#f8faf8 100%);
+  box-shadow:0 3px 12px rgba(31,55,42,.035);
+}
+.toolkit-grid .toolkit-card::before{
+  content:"";
+  position:absolute;
+  inset:0 0 auto;
+  height:3px;
+  background:linear-gradient(90deg,#477a65,#a9c3ad 72%,transparent);
+  opacity:.8;
+}
+.toolkit-grid .toolkit-index{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  color:#52745e;
+  letter-spacing:.105em;
+}
+.toolkit-grid .toolkit-index::before{
+  content:"";
+  width:6px;
+  height:6px;
+  flex:0 0 6px;
+  border-radius:50%;
+  background:#71977a;
+  box-shadow:0 0 0 3px #edf4ed;
+}
+.toolkit-grid .toolkit-card h3{
+  margin-bottom:15px;
+  letter-spacing:-.025em;
+}
+.toolkit-grid .toolkit-tags{
+  gap:7px;
+  align-content:flex-start;
+}
+.toolkit-grid .toolkit-tags span{
+  padding:6px 9px;
+  border-color:#e0e9e1;
+  background:#f5f8f5;
+  color:#3e5d4b;
+  font-size:10px;
+  line-height:1.4;
+  border-radius:3px;
+}
+.toolkit-grid .toolkit-card p{
+  padding-top:13px;
+  border-top:1px solid #e8eee8;
+  color:#5c6d62;
+  line-height:1.72;
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .toolkit-grid .toolkit-card{
+    transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;
+  }
+  .toolkit-grid .toolkit-card:hover{
+    transform:translateY(-3px);
+    border-color:#b9cdbd;
+    box-shadow:0 12px 26px rgba(31,55,42,.075);
+  }
+}
+@media(max-width:900px){
+  .toolkit-section .toolkit-heading>p{max-width:68ch}
+}
+@media(max-width:560px){
+  .toolkit-section .toolkit-heading>p{
+    padding-left:13px;
+    font-size:13px;
+  }
+  .toolkit-grid .toolkit-card{border-radius:3px}
+  .toolkit-grid .toolkit-tags span{font-size:10px;padding:6px 8px}
+}
+@media(prefers-reduced-motion:reduce){
+  .toolkit-grid .toolkit-card{transition:none}
+  .toolkit-grid .toolkit-card:hover{transform:none}
+}
