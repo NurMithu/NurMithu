@@ -1165,3 +1165,127 @@ nav{font-size:12px;letter-spacing:.005em}
 @media(prefers-reduced-motion:reduce){
   .consult-hero-copy>.eyebrow i{animation:none;box-shadow:0 0 0 3px rgba(63,139,104,.12)}
 }
+
+
+/* Homepage layout audit: consistent section rhythm, shared alignment and responsive gutters. */
+:root{
+  --page-gutter:clamp(20px,4vw,48px);
+  --section-space:clamp(76px,7.2vw,96px);
+}
+.container{
+  width:min(1160px,calc(100% - (var(--page-gutter) * 2)));
+  margin-inline:auto;
+}
+.consult-hero.container{
+  padding-top:clamp(66px,7.2vw,94px);
+  padding-bottom:clamp(64px,6.8vw,88px);
+  column-gap:clamp(38px,5.2vw,72px);
+  align-items:center;
+}
+.consult-hero-copy,
+.consult-hero-media,
+.about-content,
+.services-heading,
+.featured-case-copy,
+.project .copy,
+.lab-heading,
+.architecture-heading,
+.explain-heading,
+.engineering-heading,
+.insights-heading,
+.recruiter-copy{
+  min-width:0;
+}
+.consult-hero-copy{max-width:650px}
+.consult-hero-media{width:100%;max-width:500px;justify-self:end}
+.proof-grid{width:min(1160px,calc(100% - (var(--page-gutter) * 2)));margin-inline:auto}
+.section.container{
+  padding-top:var(--section-space);
+  padding-bottom:var(--section-space);
+}
+#about.section.container{padding-top:clamp(72px,6.5vw,88px)}
+#services.section.container{padding-top:var(--section-space);padding-bottom:var(--section-space)}
+.featured-case-section{padding-block:clamp(68px,6.6vw,86px)}
+#case-studies.section.container{padding-top:var(--section-space);padding-bottom:var(--section-space)}
+.lab-section,.explain-section,.engineering-section,.insights-section,
+.toolkit-section,.recruiter-section{
+  padding-block:var(--section-space);
+}
+.skills-explorer-section{padding-block:clamp(62px,6vw,78px)}
+.approach{padding-block:var(--section-space)}
+.contact-consult{padding-block:clamp(76px,7vw,96px)}
+.section-kicker{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  margin:0 0 28px;
+}
+.section-kicker p{margin:0;text-align:right}
+.about-consult{column-gap:clamp(30px,4vw,56px)}
+.about-content h2{max-width:780px}
+.about-intro{max-width:760px}
+.about-columns{column-gap:clamp(22px,3vw,38px);row-gap:18px}
+.services-heading{
+  align-items:flex-end;
+  gap:clamp(24px,4vw,52px);
+  margin-bottom:34px;
+}
+.services-heading h2{max-width:690px}
+.services-heading>p{max-width:430px}
+.method-grid{gap:16px}
+.method-card{height:100%;padding:clamp(20px,2.2vw,27px)}
+.featured-case{align-items:stretch}
+.featured-case-copy{padding:clamp(26px,3.6vw,48px)}
+.featured-case-visual{min-width:0}
+#case-studies .services-heading{margin-bottom:30px}
+#case-studies .projects{gap:20px;align-items:stretch}
+#case-studies .project{min-width:0;height:100%}
+#case-studies .project .copy{display:flex;flex-direction:column;align-items:flex-start}
+#case-studies .project .copy .links{margin-top:auto;padding-top:16px}
+#case-studies .project .copy p{max-width:62ch}
+.lab-heading,.architecture-heading,.explain-heading,.engineering-heading,.insights-heading{
+  gap:clamp(24px,4vw,48px);
+  margin-bottom:30px;
+}
+.lab-panel{align-items:center}
+.skills-explorer{gap:clamp(28px,4.5vw,56px)}
+.toolkit-heading{margin-bottom:30px}
+.recruiter-section .recruiter-inner{align-items:center}
+.contact-inner{gap:clamp(36px,5vw,72px)}
+@media(max-width:850px){
+  :root{--section-space:72px}
+  .consult-hero.container{padding-top:64px;padding-bottom:62px;row-gap:30px}
+  .consult-hero-media{max-width:520px;justify-self:center}
+  .about-consult{row-gap:18px}
+  .services-heading{gap:14px;margin-bottom:28px}
+  .method-grid{gap:12px}
+  .section-kicker{margin-bottom:23px}
+  .lab-heading,.architecture-heading,.explain-heading,.engineering-heading,.insights-heading{margin-bottom:24px}
+}
+@media(max-width:600px){
+  :root{--page-gutter:18px;--section-space:66px}
+  .consult-hero.container{padding-top:54px;padding-bottom:48px;row-gap:25px}
+  .consult-hero-copy{max-width:none}
+  .consult-hero-media{max-width:390px}
+  .section.container,#case-studies.section.container{padding-top:var(--section-space);padding-bottom:var(--section-space)}
+  #about.section.container{padding-top:62px;padding-bottom:62px}
+  .featured-case-section{padding-block:58px}
+  .section-kicker{align-items:flex-start;margin-bottom:19px;gap:10px}
+  .section-kicker p{max-width:58%;font-size:9px;line-height:1.45}
+  .about-columns{grid-template-columns:1fr;gap:14px}
+  .services-heading{margin-bottom:23px}
+  .method-grid{grid-template-columns:1fr;gap:12px}
+  .method-card{min-height:0;padding:21px}
+  .method-card h3{margin-top:17px}
+  #case-studies .projects{gap:14px}
+  #case-studies .project .copy{padding:21px}
+  #case-studies .project .copy .links{padding-top:12px}
+  .lab-section,.explain-section,.engineering-section,.insights-section,
+  .toolkit-section,.recruiter-section,.approach{padding-block:66px}
+  .skills-explorer-section{padding-block:54px}
+  .contact-consult{padding-block:66px}
+}
+@media(prefers-reduced-motion:reduce){
+  .project:hover,.method-card:hover{transform:none}
+}
