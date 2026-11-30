@@ -467,3 +467,55 @@ body{font-size:16px;line-height:1.7}
  .consult-hero-media .consult-hero-visual:before,.consult-hero-media .consult-hero-visual:after,
  .consult-hero-media .portrait-frame,.consult-hero-media .portrait-note{animation:none!important}
 }
+
+
+/* Professional text palette: deep ink, balanced slate and restrained teal. */
+:root{
+ --ink:#172B30;
+ --muted:#586A70;
+ --green:#2F6867;
+ --dark:#244B4C;
+ --line:#DCE4E3;
+}
+body{color:#24363B}
+h1,h2,h3,h4,.copy h3,.about-content h2,.services-heading h2,
+.featured-case-copy h2,.lab-panel-copy h3,.evaluation-head h3,
+.importance-copy h4,.repro-heading h3,.contact-inner h2{
+ color:#20363B;
+}
+h1 em,h2 em,.about-content h2 em,.services-heading h2 em{
+ color:#2F6867;
+}
+p,.consult-lead,.about-columns p,.services-heading>p,.copy p,
+.lab-panel-copy p,.method-card p,.service-card p{
+ color:#586A70;
+}
+nav,.hero-meta,.section-kicker p,.proof-grid span,.copy>small,
+.featured-case-visual figcaption,.lab-visuals figcaption,
+.evaluation-footnote,.importance-copy small,.credentials small{
+ color:#64757A;
+}
+a,.links a,.more a,.lab-actions a,.evaluation-links a,
+.threshold-summary>a,.importance-copy>a{
+ color:#2F6867;
+}
+.btn.dark{background:#203A3D;color:#fff}
+.btn.dark:hover{background:#2F6867}
+.proof-grid strong{color:#D6E5DF}
+.consult-hero-media .portrait-note span{color:#2F6867}
+.consult-hero-media .portrait-note b{color:#20363B}
+.consult-hero-media .portrait-note small{color:#718184}
+.project .visual.evidence-visual .visual-overlay small{color:#315E60}
+.project .visual.evidence-visual .visual-overlay span{color:#52666A}
+.section-kicker span,.eyebrow,.featured-label,.lab-eyebrow,
+.credentials span,.target-roles>span{color:#2F6867}
+.contact{background:#1C3035}
+.contact .eyebrow,.contact-aside>span{color:#B7D2C9}
+.contact h2,.contact-aside>a{color:#F5F7F5}
+.contact h2 em{color:#B7D2C9}
+.contact p:not(.eyebrow),.contact-aside small{color:#C2CECC}
+footer{background:#14272C}
+@media(prefers-contrast:more){
+ body,p,.consult-lead,.about-columns p,.copy p{color:#33484E}
+ .section-kicker p,.hero-meta,.credentials small{color:#52666B}
+}
