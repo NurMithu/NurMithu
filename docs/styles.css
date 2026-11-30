@@ -246,7 +246,6 @@
 .target-roles b{padding:8px 11px;background:#edf2ed;border:1px solid #dce5dc;color:#4e6655;font:700 9px Manrope}
 .recruiter-actions{display:flex;flex-wrap:wrap;align-items:center;gap:17px}
 .recruiter-actions>a:not(.btn){font-size:10px;font-weight:700;color:var(--dark)}
-.cv-note{display:block;margin-top:13px;color:#89948c;font-size:9px}
 .credentials{border:1px solid var(--line);background:#f7f8f6}
 .credentials>div{padding:18px 21px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:5px}
 .credentials>div:last-child{border:0}
