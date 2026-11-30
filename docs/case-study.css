@@ -78,3 +78,70 @@ a{overflow-wrap:anywhere}
  .action{width:100%}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{scroll-behavior:auto!important}}
+
+/* Premium case-study opening: stronger visual identity and clearer metric hierarchy. */
+.hero{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  margin:34px 0 38px;
+  padding:clamp(32px,5vw,58px);
+  color:#f5f8f5;
+  background:
+    radial-gradient(ellipse at 88% 8%,rgba(132,174,143,.22),transparent 38%),
+    linear-gradient(128deg,#17271f 0%,#21392b 58%,#2b4936 100%);
+  border:1px solid #344f3c;
+  border-radius:7px;
+  box-shadow:0 18px 46px rgba(25,43,31,.10);
+}
+.hero::before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  width:340px;
+  height:340px;
+  right:-125px;
+  top:-190px;
+  border:1px solid rgba(220,239,222,.13);
+  border-radius:50%;
+  box-shadow:0 0 0 34px rgba(220,239,222,.025),0 0 0 72px rgba(220,239,222,.02);
+  pointer-events:none;
+}
+.hero .eyebrow{color:#b7d2bb}
+.hero h1{max-width:850px;color:#fff}
+.hero>p{color:#d3ded5;max-width:720px}
+.hero .metrics{gap:10px;margin-top:32px}
+.hero .metric{
+  min-width:0;
+  padding:17px 18px;
+  background:rgba(247,251,247,.075);
+  border:1px solid rgba(223,239,225,.19);
+  border-radius:4px;
+  backdrop-filter:blur(5px);
+}
+.hero .metric b{color:#fff;font-size:clamp(23px,2.8vw,31px)}
+.hero .metric span{color:#c3d2c6;font-size:10px}
+.hero .action-row{margin-top:25px}
+.hero .action{
+  background:#f2f7f1;
+  color:#1d3023;
+  border:1px solid #f2f7f1;
+}
+.hero .action:hover{background:#dcebdd;border-color:#dcebdd}
+.hero .action.secondary{
+  color:#f4f8f4;
+  background:rgba(255,255,255,.07);
+  border-color:rgba(231,242,232,.35);
+}
+.hero .action.secondary:hover{background:rgba(255,255,255,.15);border-color:#c7ddca}
+@media(max-width:700px){
+  .hero{margin:22px 0 30px;padding:28px 22px;border-radius:5px}
+  .hero .metrics{gap:8px;margin-top:24px}
+  .hero .metric{padding:13px 11px}
+  .hero .metric b{font-size:clamp(20px,6vw,25px)}
+  .hero .metric span{font-size:9px;line-height:1.45}
+}
+@media(prefers-reduced-motion:no-preference){
+  .hero .metric{transition:transform .2s ease,border-color .2s ease,background .2s ease}
+  .hero .metric:hover{transform:translateY(-3px);background:rgba(247,251,247,.11);border-color:rgba(223,239,225,.36)}
+}
