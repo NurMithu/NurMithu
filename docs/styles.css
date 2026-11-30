@@ -5481,3 +5481,23 @@ h4{
   .site-footer .foot-links{justify-content:flex-start;gap:7px 20px}
   .site-footer .foot-links a{font-size:13px}
 }
+
+/* Keep project visuals intentional when a remote repository image cannot load. */
+.image-unavailable{
+  position:relative;
+  min-height:150px;
+  background:linear-gradient(135deg,#eef3ee,#e5ece6)!important;
+}
+.image-unavailable::after{
+  content:"Project visual temporarily unavailable";
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:150px;
+  padding:18px;
+  color:#53695a;
+  font:700 10px/1.6 "Manrope",sans-serif;
+  letter-spacing:.08em;
+  text-align:center;
+  text-transform:uppercase;
+}
