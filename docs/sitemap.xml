@@ -2,278 +2,186 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://nur-alam-analytics.github.io/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
+
   </url>
   <url>
     <loc>https://nur-alam-analytics.github.io/insights/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+
   </url>
   <url>
     <loc>https://nur-alam-analytics.github.io/insights/90-day-retention-playbook/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+
   </url>
   <url>
     <loc>https://nur-alam-analytics.github.io/insights/acquisition-channel-contribution-margin/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+
   </url>
   <url>
     <loc>https://nur-alam-analytics.github.io/insights/acquisition-channel-profitability-analysis/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+
   </url>
   <url>
     <loc>https://nur-alam-analytics.github.io/insights/black-friday-cohort-analysis/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+
   </url>
   <url>
     <loc>https://nur-alam-analytics.github.io/insights/cac-payback-customer-profitability/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+
   </url>
   <url>
     <loc>https://nur-alam-analytics.github.io/insights/catboost-customer-lifetime-value-profitability/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+
   </url>
   <url>
     <loc>https://nur-alam-analytics.github.io/insights/causal-machine-learning-price-promotion-profit/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+
   </url>
   <url>
     <loc>https://nur-alam-analytics.github.io/insights/cohort-retention/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+
   </url>
   <url>
     <loc>https://nur-alam-analytics.github.io/insights/customer-cost-to-serve-profitability/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+
   </url>
   <url>
     <loc>https://nur-alam-analytics.github.io/insights/customer-lifetime-profitability-patterns/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+
   </url>
   <url>
     <loc>https://nur-alam-analytics.github.io/insights/customer-lifetime-value-model-validation/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+
   </url>
   <url>
     <loc>https://nur-alam-analytics.github.io/insights/discount-dependency-analysis/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+
   </url>
   <url>
     <loc>https://nur-alam-analytics.github.io/insights/ecommerce-returns-profitability-analysis/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+
   </url>
   <url>
     <loc>https://nur-alam-analytics.github.io/insights/ecommerce-sql-data-quality-checks/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+
   </url>
   <url>
     <loc>https://nur-alam-analytics.github.io/insights/email-sms-incremental-revenue/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+
   </url>
   <url>
     <loc>https://nur-alam-analytics.github.io/insights/geo-experiment-incrementality-guide/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+
   </url>
   <url>
     <loc>https://nur-alam-analytics.github.io/insights/inventory-availability-demand-analysis/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+
   </url>
   <url>
     <loc>https://nur-alam-analytics.github.io/insights/involuntary-churn-payment-recovery/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+
   </url>
   <url>
     <loc>https://nur-alam-analytics.github.io/insights/lightgbm-demand-forecasting-inventory-profitability/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+
   </url>
   <url>
     <loc>https://nur-alam-analytics.github.io/insights/ltv-cac/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+
   </url>
   <url>
     <loc>https://nur-alam-analytics.github.io/insights/paid-media-incrementality-test/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+
   </url>
   <url>
     <loc>https://nur-alam-analytics.github.io/insights/post-purchase-price-drop-returns/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+
   </url>
   <url>
     <loc>https://nur-alam-analytics.github.io/insights/predict-churn-before-discounting/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+
   </url>
   <url>
     <loc>https://nur-alam-analytics.github.io/insights/product-affinity-analysis-sql/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+
   </url>
   <url>
     <loc>https://nur-alam-analytics.github.io/insights/profit-based-retention-campaign-targeting/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+
   </url>
   <url>
     <loc>https://nur-alam-analytics.github.io/insights/repeat-purchase-benchmark-context/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+
   </url>
   <url>
     <loc>https://nur-alam-analytics.github.io/insights/retention-experiment-holdout-design/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+
   </url>
   <url>
     <loc>https://nur-alam-analytics.github.io/insights/return-experience-customer-retention/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+
   </url>
   <url>
     <loc>https://nur-alam-analytics.github.io/insights/returned-inventory-recovery-value/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+
   </url>
   <url>
     <loc>https://nur-alam-analytics.github.io/insights/rfm-segmentation/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+
   </url>
   <url>
     <loc>https://nur-alam-analytics.github.io/insights/rfm-to-klaviyo-segments/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+
   </url>
   <url>
     <loc>https://nur-alam-analytics.github.io/insights/subscription-cohort-retention-analysis/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+
   </url>
   <url>
     <loc>https://nur-alam-analytics.github.io/insights/support-signals-customer-retention/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+
   </url>
   <url>
     <loc>https://nur-alam-analytics.github.io/insights/time-to-second-purchase-analysis/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+
   </url>
   <url>
     <loc>https://nur-alam-analytics.github.io/insights/xgboost-customer-churn-prediction/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+
   </url>
   <url>
     <loc>https://nur-alam-analytics.github.io/insights/xgboost-ecommerce-delivery-delay-risk/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+
   </url>
   <url>
     <loc>https://nur-alam-analytics.github.io/insights/xgboost-ecommerce-return-risk/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+
   </url>
   <url>
     <loc>https://nur-alam-analytics.github.io/projects/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+
   </url>
   <url>
     <loc>https://nur-alam-analytics.github.io/projects/customer-churn-clv/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+
   </url>
   <url>
     <loc>https://nur-alam-analytics.github.io/projects/customer-sentiment/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+
   </url>
   <url>
     <loc>https://nur-alam-analytics.github.io/projects/enterprise-sql-analytics/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+
   </url>
   <url>
     <loc>https://nur-alam-analytics.github.io/projects/fraud-detection/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+
   </url>
   <url>
     <loc>https://nur-alam-analytics.github.io/projects/retail-sales-forecasting/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+
   </url>
   <url>
     <loc>https://nur-alam-analytics.github.io/projects/stocksense-demand-planning/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+
   </url>
 </urlset>
