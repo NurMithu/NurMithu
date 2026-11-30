@@ -131,4 +131,21 @@ document.querySelectorAll("[data-churn-preset]").forEach(button=>button.addEvent
 }));
 updateChurnExplorer();
 
+
+const evaluationModels={
+ rf:{precision:"95.9%",recall:"79.1%",f1:"0.867",prauc:"0.885"},
+ xgb:{precision:"96.8%",recall:"81.8%",f1:"0.886",prauc:"0.884"},
+ lr:{precision:"29.4%",recall:"91.9%",f1:"0.445",prauc:"0.859"},
+ smote:{precision:"27.0%",recall:"91.2%",f1:"0.417",prauc:"0.850"},
+ ae:{precision:"43.6%",recall:"81.1%",f1:"0.567",prauc:"Not reported"}
+};
+const evaluationSelect=document.getElementById("evaluation-model");
+evaluationSelect?.addEventListener("change",()=>{
+ const selected=evaluationModels[evaluationSelect.value];if(!selected)return;
+ document.getElementById("eval-precision").textContent=selected.precision;
+ document.getElementById("eval-recall").textContent=selected.recall;
+ document.getElementById("eval-f1").textContent=selected.f1;
+ document.getElementById("eval-prauc").textContent=selected.prauc;
+});
+
 })();
