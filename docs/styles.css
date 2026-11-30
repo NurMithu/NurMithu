@@ -773,3 +773,33 @@ a:not(.btn):not(.logo):hover,.links a:hover,.more a:hover,
  color:#34565A;
 }
 ::selection{background:#D7E8E2;color:#192F34}
+
+
+/* Contrast repairs for dark surfaces after the global link-colour refinement. */
+.contact a:not(.btn),
+.contact .contact-aside>a,
+.contact .contact-links>a:not(.btn){
+ color:#E4ECE8;
+}
+.contact a:not(.btn):hover,
+.contact .contact-aside>a:hover,
+.contact .contact-links>a:not(.btn):hover{
+ color:#FFFFFF;
+}
+footer,footer a,footer .foot,footer .foot a{
+ color:#C3D0CB;
+}
+footer .foot a:hover{color:#FFFFFF}
+.proof-strip,.proof-strip p,.proof-strip span,.proof-strip small{
+ color:#D2DED8;
+}
+.proof-grid strong{color:#E1ECE6}
+.project .visual.evidence-visual .visual-overlay small{color:#315E60}
+.project .visual.evidence-visual .visual-overlay span{color:#40575A}
+.btn.dark{color:#FFFFFF}
+.btn.light{color:#192F34}
+.filter-chip.active,.filter-chip:hover,
+.lab-tab.active,.lab-tab:hover,
+.skill-chip.active{
+ color:#FFFFFF;
+}
