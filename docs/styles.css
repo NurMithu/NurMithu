@@ -913,3 +913,11 @@ nav{font-size:12px;letter-spacing:.005em}
     font-size:13px;line-height:1.76;
   }
 }
+
+
+/* Repair selected-work evidence cards: stable image source sizing and no stretched blank panel. */
+#case-studies .project.feature{align-items:start}
+#case-studies .project.feature .visual.evidence-visual{height:390px;min-height:390px;align-self:start}
+#case-studies .project.feature .visual.evidence-visual .visual-figure img{display:block;width:100%;height:100%;object-fit:contain;padding:18px}
+@media(max-width:850px){#case-studies .project.feature .visual.evidence-visual{height:310px;min-height:310px}}
+@media(max-width:600px){#case-studies .project.feature .visual.evidence-visual{height:270px;min-height:270px}}
