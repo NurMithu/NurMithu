@@ -6,7 +6,7 @@ This backend powers the chatbot on the GitHub Pages website. The website UI is i
 
 - Cloudflare Workers Free: up to 100,000 Worker requests/day.
 - Workers AI Free allocation: 10,000 Neurons/day, shared across Workers AI usage on the account.
-- The Worker uses `@cf/meta/llama-3.2-3b-instruct`, short conversation history and a 240-token output cap.
+- The Worker uses `@cf/google/gemma-4-26b-a4b-it`, short conversation history and a 600-token output cap. Gemma 4 thinking mode is disabled for concise customer-facing replies.
 - A Cloudflare rate-limit binding limits each IP to approximately 8 requests per minute per Cloudflare location.
 - When the free AI allocation is exhausted, the assistant returns an unavailable response. It does not intentionally switch models or enable paid usage.
 - **Keep the Cloudflare account on Workers Free. Do not upgrade to Workers Paid or enable paid AI usage if you require a strict $0 ceiling.** On a paid Workers plan, usage above the daily AI free allocation can be billed.
@@ -41,7 +41,7 @@ No Gemini/OpenAI API key is needed. The AI binding is managed by Cloudflare and 
 
 ## Important configuration notes
 
-- The Worker accepts browser requests only from `https://nur-alam-analytics.github.io`.
+- The Worker accepts browser requests only from `https://nur-alam-analytics.github.io`. The model response parser supports both Workers AI's `response` field and OpenAI-compatible `choices[0].message.content` output.
 - It does not store chat transcripts.
 - The browser keeps the conversation only in page memory. Reloading clears it.
 - Do not ask visitors to submit passwords, payment information, or confidential customer records.
