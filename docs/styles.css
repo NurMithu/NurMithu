@@ -1761,3 +1761,156 @@ nav{font-size:12px;letter-spacing:.005em}
   #approach .method-card::before{transition:none}
   #approach .method-card:hover{transform:none}
 }
+
+
+/* Professional profile: make career history and education easy to scan separately. */
+#profile .recruiter-grid{
+  grid-template-columns:minmax(0,1fr) minmax(330px,.92fr);
+  align-items:start;
+  gap:clamp(30px,5vw,64px);
+  margin-top:30px;
+}
+#profile .recruiter-copy{min-width:0}
+#profile .recruiter-copy>p{
+  max-width:62ch;
+  margin:20px 0 22px;
+  font-size:14px;
+  line-height:1.82;
+}
+#profile .target-roles{gap:9px;margin:25px 0}
+#profile .target-roles b{
+  padding:9px 12px;
+  font-size:10px;
+  line-height:1.4;
+  border-radius:2px;
+}
+#profile .recruiter-actions{margin-top:25px}
+#profile .profile-evidence{display:grid;gap:15px;min-width:0}
+#profile .career-history,
+#profile .credentials{
+  min-width:0;
+  border:1px solid #dce5dc;
+  border-radius:3px;
+  background:#f7f9f6;
+}
+#profile .profile-panel-heading{
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+  padding:17px 20px 15px;
+  border-bottom:1px solid #dce5dc;
+  background:#eef3ee;
+}
+#profile .profile-panel-heading>span{
+  color:#2f6867;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.13em;
+}
+#profile .profile-panel-heading>small{
+  color:#52646a;
+  font-size:12px;
+  line-height:1.5;
+}
+#profile .career-history ol{
+  position:relative;
+  display:grid;
+  gap:0;
+  margin:0;
+  padding:7px 20px 9px 37px;
+  list-style:none;
+}
+#profile .career-history ol::before{
+  content:"";
+  position:absolute;
+  top:24px;
+  bottom:26px;
+  left:23px;
+  width:1px;
+  background:#cbd9ce;
+}
+#profile .career-history li{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  min-width:0;
+  padding:13px 0 14px;
+  border-bottom:1px solid #e2e9e2;
+}
+#profile .career-history li:last-child{border-bottom:0}
+#profile .career-history li::before{
+  content:"";
+  position:absolute;
+  top:19px;
+  left:-18px;
+  width:8px;
+  height:8px;
+  border:2px solid #f7f9f6;
+  border-radius:50%;
+  background:#6f9580;
+  box-shadow:0 0 0 1px #9ab3a0;
+}
+#profile .career-history li>span{
+  color:#2f6867;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.1em;
+}
+#profile .career-history li>b{
+  color:#20363b;
+  font-family:var(--display-font);
+  font-size:15px;
+  line-height:1.35;
+}
+#profile .career-history li>small{
+  color:#52646a;
+  font-size:12px;
+  line-height:1.55;
+}
+#profile .credentials{
+  background:#fff;
+}
+#profile .credentials .profile-panel-heading{
+  border-bottom:1px solid #dce5dc;
+}
+#profile .credentials>div:not(.profile-panel-heading){
+  padding:15px 20px;
+  gap:5px;
+  border-bottom:1px solid #e2e9e2;
+  background:#fff;
+}
+#profile .credentials>div:last-child{border-bottom:0}
+#profile .credentials>div:not(.profile-panel-heading)>span{
+  color:#2f6867;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.11em;
+}
+#profile .credentials b{
+  color:#20363b;
+  font-size:14px;
+  line-height:1.4;
+}
+#profile .credentials small{
+  color:#52646a;
+  font-size:12px;
+  line-height:1.5;
+}
+@media(max-width:900px){
+  #profile .recruiter-grid{grid-template-columns:1fr;gap:26px}
+  #profile .profile-evidence{grid-template-columns:1fr 1fr;align-items:stretch}
+}
+@media(max-width:650px){
+  #profile .recruiter-grid{gap:22px;margin-top:22px}
+  #profile .recruiter-copy>p{font-size:13px;line-height:1.76}
+  #profile .target-roles{gap:7px;margin:20px 0}
+  #profile .target-roles b{font-size:10px;padding:8px 10px}
+  #profile .profile-evidence{grid-template-columns:1fr;gap:12px}
+  #profile .profile-panel-heading{padding:15px 17px}
+  #profile .career-history ol{padding-left:35px;padding-right:17px}
+  #profile .credentials>div:not(.profile-panel-heading){padding:14px 17px}
+}
+@media(prefers-reduced-motion:reduce){
+  #profile .career-history li::before{transition:none}
+}
