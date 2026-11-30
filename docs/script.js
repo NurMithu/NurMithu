@@ -1,8 +1,27 @@
 (()=>{
 document.documentElement.classList.add("js");
-const btn=document.querySelector(".menu"),nav=document.querySelector("header nav");
-btn?.addEventListener("click",()=>{const open=btn.getAttribute("aria-expanded")!=="true";btn.setAttribute("aria-expanded",String(open));nav?.classList.toggle("open",open)});
-nav?.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("open");btn?.setAttribute("aria-expanded","false")}));
+const btn=document.querySelector(".menu"),nav=document.querySelector("#primary-nav");
+function setMenu(open,{restoreFocus=false}={}){
+ if(!btn||!nav)return;
+ btn.setAttribute("aria-expanded",String(open));
+ btn.setAttribute("aria-label",open?"Close navigation":"Open navigation");
+ btn.textContent=open?"×":"☰";
+ nav.classList.toggle("open",open);
+ if(restoreFocus)btn.focus();
+}
+btn?.addEventListener("click",()=>{
+ const open=btn.getAttribute("aria-expanded")!=="true";
+ setMenu(open);
+});
+nav?.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>setMenu(false)));
+document.addEventListener("keydown",event=>{
+ if(event.key==="Escape"&&btn?.getAttribute("aria-expanded")==="true")setMenu(false,{restoreFocus:true});
+});
+document.addEventListener("click",event=>{
+ if(btn?.getAttribute("aria-expanded")==="true"&&!nav?.contains(event.target)&&!btn.contains(event.target))setMenu(false);
+});
+const desktopNav=window.matchMedia("(min-width: 601px)");
+desktopNav.addEventListener?.("change",event=>{if(event.matches)setMenu(false)});
 const categoryButtons=[...document.querySelectorAll("[data-filter]")],techButtons=[...document.querySelectorAll("[data-skill]")],cards=[...document.querySelectorAll(".project[data-category]")];
 let category="all",technology="";
 const status=document.querySelector(".filter-status");
@@ -19,9 +38,17 @@ const labData={
  sentiment:{kicker:"NLP · CUSTOMER FEEDBACK",title:"Class distribution and model comparison",description:"Repository-generated sentiment analysis outputs showing class distribution and model comparison for the six-airline Twitter feedback dataset.",metric:"0.713 macro F1",detail:"Three-class classification · Logistic Regression",one:"https://raw.githubusercontent.com/NurMithu/sentiment-analysis/main/outputs/sentiment_distribution.png",alt1:"Customer sentiment class distribution",cap1:"Sentiment class distribution",two:"https://raw.githubusercontent.com/NurMithu/sentiment-analysis/main/outputs/model_comparison.png",alt2:"Sentiment model comparison chart",cap2:"Model comparison · repository output",case:"projects/customer-sentiment/",source:"https://github.com/NurMithu/sentiment-analysis",demo:"https://sentiment-analysis-ytcvdn7yhftrexed7yoczj.streamlit.app/"},
  fraud:{kicker:"FINANCIAL RISK · IMBALANCED CLASSIFICATION",title:"Rare-event detection and model explainability",description:"Validation-led model selection, an untouched test evaluation and SHAP analysis for a highly imbalanced transaction sample. The sample was enriched for fraud, so these metrics are not production-rate estimates.",metric:"0.833 test PR-AUC",detail:"50,000-row enriched sample · class-weighted Logistic Regression",one:"https://raw.githubusercontent.com/NurMithu/fraud-detection/main/outputs/pr_curves.png",alt1:"Validation precision-recall curves comparing supervised fraud detection models",cap1:"Validation precision-recall curves · model selection",two:"https://raw.githubusercontent.com/NurMithu/fraud-detection/main/outputs/shap_summary.png",alt2:"SHAP summary plot for the selected fraud detection model",cap2:"SHAP feature contributions · held-out test sample",case:"projects/fraud-detection/",source:"https://github.com/NurMithu/fraud-detection",demo:"https://fraud-detection-ywooiuryujcxw7q2ss5hsy.streamlit.app/"}
 };
-document.querySelectorAll("[data-lab]").forEach(button=>button.addEventListener("click",()=>{
+const labTabs=[...document.querySelectorAll('[role="tab"][data-lab]')];
+function activateLabTab(button,{focus=false}={}){
  const d=labData[button.dataset.lab];if(!d)return;
- document.querySelectorAll("[data-lab]").forEach(b=>{const active=b===button;b.classList.toggle("active",active);b.setAttribute("aria-pressed",String(active));});
+ labTabs.forEach(tab=>{
+  const active=tab===button;
+  tab.classList.toggle("active",active);
+  tab.setAttribute("aria-selected",String(active));
+  tab.tabIndex=active?0:-1;
+ });
+ const panel=document.getElementById("lab-panel");
+ if(panel)panel.setAttribute("aria-labelledby",button.id);
  document.getElementById("lab-kicker").textContent=d.kicker;
  document.getElementById("lab-title").textContent=d.title;
  document.getElementById("lab-description").textContent=d.description;
@@ -33,7 +60,21 @@ document.querySelectorAll("[data-lab]").forEach(button=>button.addEventListener(
  document.getElementById("lab-case").href=d.case;
  document.getElementById("lab-source").href=d.source;
  const demo=document.getElementById("lab-demo");demo.href=d.demo;demo.hidden=!d.demo;
-}));
+ if(focus)button.focus();
+}
+labTabs.forEach((button,index)=>button.addEventListener("click",()=>activateLabTab(button)));
+document.querySelector('[role="tablist"]')?.addEventListener("keydown",event=>{
+ if(!["ArrowRight","ArrowLeft","Home","End"].includes(event.key))return;
+ event.preventDefault();
+ const current=labTabs.indexOf(document.activeElement);
+ if(current<0)return;
+ let next=current;
+ if(event.key==="ArrowRight")next=(current+1)%labTabs.length;
+ if(event.key==="ArrowLeft")next=(current-1+labTabs.length)%labTabs.length;
+ if(event.key==="Home")next=0;
+ if(event.key==="End")next=labTabs.length-1;
+ activateLabTab(labTabs[next],{focus:true});
+});
 
 const year=document.getElementById("year");if(year)year.textContent=new Date().getFullYear();
 applyFilters();
