@@ -136,3 +136,39 @@
 @media(max-width:600px){.service-card-link{padding:24px}.career-timeline{grid-template-columns:1fr;gap:15px}.workflow-panel{padding:20px}.workflow-heading{align-items:flex-start;flex-direction:column;gap:8px}.workflow-steps{grid-template-columns:1fr 1fr;gap:9px}.workflow-steps>div{padding:12px 10px}.featured-case-section{padding:65px 0}.featured-case-visual{grid-template-columns:1fr;padding:16px}.featured-case-copy{padding:25px 21px}.featured-actions{align-items:flex-start;flex-direction:column}}
 
 .service-card-link>span{display:block;font:700 10px Manrope;color:var(--green);letter-spacing:.12em}
+
+/* Tim-inspired skills discovery and restrained motion layer */
+.skills-explorer-section{padding:78px 0;background:#f1f4f0;border-top:1px solid #e2e9e2;border-bottom:1px solid #e2e9e2}
+.skills-explorer{display:grid;grid-template-columns:.85fr 1.15fr;gap:55px;align-items:center;padding:34px 38px;background:#fbfcfa;border:1px solid #dce5dc}
+.skills-explorer h2{font:700 clamp(32px,3.8vw,46px)/1.08 Manrope;letter-spacing:-.06em;margin:0 0 15px}
+.skills-explorer h2 em{font-style:normal;color:var(--green)}
+.skills-explorer p{max-width:390px;margin:0;color:var(--muted);font-size:12px;line-height:1.9}
+.skill-chips{display:flex;flex-wrap:wrap;gap:10px}
+.skill-chip{border:1px solid #d5e0d6;background:#f4f7f3;color:#46594b;border-radius:3px;padding:12px 16px;font:700 11px Manrope;cursor:pointer;transition:background .22s,color .22s,border-color .22s,transform .22s}
+.skill-chip:hover{transform:translateY(-2px);border-color:#8eaa94}
+.skill-chip.active{background:#1b2b23;color:#fff;border-color:#1b2b23}
+.filter-status{margin:-12px 0 18px;color:#78867b;font-size:10px;min-height:15px}
+.project{transition:opacity .24s,transform .24s}
+.project[hidden]{display:none!important}
+.career-timeline{position:relative;border-top:0;padding-top:27px}
+.career-timeline:before{content:"";position:absolute;top:5px;left:0;right:0;height:1px;background:#d9e3da;transform:scaleX(0);transform-origin:left;transition:transform 1.1s ease .2s}
+.career-timeline.visible:before{transform:scaleX(1)}
+.career-timeline>div{position:relative;padding-top:9px;opacity:.65;transform:translateY(8px);transition:opacity .55s,transform .55s}
+.career-timeline.visible>div{opacity:1;transform:none}
+.career-timeline>div:before{content:"";position:absolute;top:-27px;left:0;width:7px;height:7px;border-radius:50%;background:#6f9278;box-shadow:0 0 0 4px #edf2ed}
+.project .visual{overflow:hidden}
+.project .visual>svg,.project .visual .bigmetric,.project .visual .gauge,.project .visual .sent-bars,.project .visual .stockbars{transition:transform .45s ease}
+.project:hover .visual>svg,.project:hover .visual .bigmetric,.project:hover .visual .gauge,.project:hover .visual .sent-bars,.project:hover .visual .stockbars{transform:scale(1.035)}
+.project .visual .line{stroke-dasharray:900;stroke-dashoffset:900}
+.project.visible .visual .line{animation:draw-chart 1.5s ease forwards .2s}
+.featured-case-visual img{transition:transform .45s ease}
+.featured-case-visual figure:hover img{transform:scale(1.025)}
+.reveal{transition-delay:var(--reveal-delay,0ms)}
+.consult-hero-visual .portrait-frame{animation:portrait-arrive .9s cubic-bezier(.2,.7,.2,1) both}
+.consult-hero-visual .portrait-note{animation:note-arrive .7s ease .35s both}
+@keyframes draw-chart{to{stroke-dashoffset:0}}
+@keyframes portrait-arrive{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes note-arrive{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:850px){.skills-explorer{grid-template-columns:1fr;gap:24px}}
+@media(max-width:600px){.skills-explorer-section{padding:58px 0}.skills-explorer{padding:24px 20px;gap:20px}.skill-chip{padding:10px 12px;font-size:10px}.filter-status{margin-top:-8px}}
+@media(prefers-reduced-motion:reduce){.career-timeline:before{transform:scaleX(1)}.career-timeline>div{opacity:1;transform:none}.project .visual .line{stroke-dashoffset:0;animation:none}.consult-hero-visual .portrait-frame,.consult-hero-visual .portrait-note{animation:none}.reveal{transition:none}}
