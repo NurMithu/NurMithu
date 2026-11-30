@@ -3130,3 +3130,69 @@ h4{
     background-size:100% 92px;
   }
 }
+
+/* Profile and credentials: give the evidence panels a cleaner, unified finish. */
+#profile .profile-evidence{
+  gap:16px;
+}
+#profile .career-history,
+#profile .credentials{
+  position:relative;
+  overflow:hidden;
+  border-color:#d8e3d9;
+  border-radius:4px;
+  box-shadow:0 7px 22px rgba(31,55,42,.045);
+}
+#profile .career-history::before,
+#profile .credentials::before{
+  content:"";
+  position:absolute;
+  z-index:1;
+  inset:0 0 auto;
+  height:3px;
+  background:linear-gradient(90deg,#477a65 0%,#a9c3ad 72%,transparent 100%);
+  pointer-events:none;
+}
+#profile .profile-panel-heading{
+  padding:19px 21px 16px;
+  background:linear-gradient(115deg,#edf3ed 0%,#f6f8f5 100%);
+}
+#profile .profile-panel-heading>span{
+  line-height:1.45;
+}
+#profile .career-history ol{
+  padding-top:9px;
+  padding-bottom:11px;
+}
+#profile .career-history li{
+  padding-top:15px;
+  padding-bottom:15px;
+}
+#profile .career-history li>span{
+  font-size:9px;
+  letter-spacing:.12em;
+}
+#profile .career-history li>b{
+  font-size:15px;
+  line-height:1.4;
+}
+#profile .career-history li>small{
+  max-width:48ch;
+}
+#profile .credentials>div:not(.profile-panel-heading){
+  padding-top:17px;
+  padding-bottom:17px;
+}
+#profile .credentials b{
+  letter-spacing:-.015em;
+}
+@media(max-width:650px){
+  #profile .profile-evidence{gap:13px}
+  #profile .profile-panel-heading{padding:17px 17px 14px}
+  #profile .career-history li{padding-top:13px;padding-bottom:13px}
+  #profile .credentials>div:not(.profile-panel-heading){padding-top:15px;padding-bottom:15px}
+}
+@media(prefers-reduced-motion:reduce){
+  #profile .career-history li,
+  #profile .credentials>div:not(.profile-panel-heading){transition:none}
+}
