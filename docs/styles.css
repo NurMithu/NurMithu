@@ -3286,3 +3286,84 @@ h4{
 @media(prefers-reduced-motion:reduce){
   #contact .contact-links .contact-secondary{transition:none}
 }
+
+/* Navigation and footer: consistent, quiet interaction cues across the site. */
+#primary-nav a:not(.nav-cta){
+  position:relative;
+  transition:color .18s ease;
+}
+#primary-nav a:not(.nav-cta)::after{
+  content:"";
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:5px;
+  height:1px;
+  background:#6f967b;
+  transform:scaleX(0);
+  transform-origin:left center;
+  transition:transform .2s ease;
+}
+#primary-nav a:not(.nav-cta):hover::after,
+#primary-nav a:not(.nav-cta):focus-visible::after{
+  transform:scaleX(1);
+}
+#primary-nav .nav-cta{
+  transition:background .18s ease,border-color .18s ease,color .18s ease;
+}
+#primary-nav .nav-cta:hover{
+  background:#eaf1eb;
+  border-color:#9eb5a2;
+  color:#294c38;
+}
+#primary-nav a:focus-visible,
+.foot-links a:focus-visible,
+.foot-name:focus-visible{
+  outline:2px solid #7fa48a;
+  outline-offset:4px;
+  border-radius:3px;
+}
+.site-footer .foot{
+  row-gap:22px;
+}
+.foot-brand{gap:8px}
+.foot-name{transition:color .18s ease}
+.foot-specialty{max-width:42ch}
+.foot-links{
+  gap:8px 20px;
+}
+.foot-links a{
+  position:relative;
+  padding-inline:2px;
+}
+.foot-links a::before{
+  content:"";
+  position:absolute;
+  left:2px;
+  right:2px;
+  bottom:5px;
+  height:1px;
+  background:#91b3a0;
+  transform:scaleX(0);
+  transform-origin:left center;
+  transition:transform .2s ease;
+}
+.foot-links a:hover::before,
+.foot-links a:focus-visible::before{
+  transform:scaleX(1);
+}
+@media(max-width:850px){
+  #primary-nav{gap:clamp(12px,2vw,22px)}
+}
+@media(max-width:600px){
+  #primary-nav a:not(.nav-cta)::after{bottom:7px}
+  .foot-links{gap:5px 18px}
+  .foot-links a{min-height:42px}
+}
+@media(prefers-reduced-motion:reduce){
+  #primary-nav a,
+  #primary-nav a::after,
+  #primary-nav .nav-cta,
+  .foot-name,
+  .foot-links a::before{transition:none!important}
+}
