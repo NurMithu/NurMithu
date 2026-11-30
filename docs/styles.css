@@ -5501,3 +5501,40 @@ h4{
   text-align:center;
   text-transform:uppercase;
 }
+
+/* Make the footer name a clear, unmistakable personal signature. */
+.site-footer .foot-name{
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  width:fit-content;
+  color:#fff;
+  font:800 24px/1.15 "Manrope",sans-serif;
+  letter-spacing:-.045em;
+  text-decoration:none;
+  text-shadow:0 1px 12px rgba(0,0,0,.18);
+}
+.site-footer .foot-name::before{
+  content:"N";
+  display:grid;
+  place-items:center;
+  width:31px;
+  height:31px;
+  border:1px solid rgba(183,215,191,.5);
+  border-radius:8px;
+  background:rgba(179,216,188,.13);
+  color:#c9e4ce;
+  font:800 14px/1 "Manrope",sans-serif;
+  letter-spacing:-.04em;
+}
+.site-footer .foot-name:hover{color:#d8f0dc}
+.site-footer .foot-specialty{
+  padding-left:40px;
+  color:#d7e4dc;
+  font-size:11px;
+  line-height:1.6;
+}
+@media(max-width:700px){
+  .site-footer .foot-name{font-size:23px}
+  .site-footer .foot-specialty{padding-left:40px}
+}
