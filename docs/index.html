@@ -3322,6 +3322,23 @@ html body{
 <p class="sub rv">Selected projects showing how I frame the problem, validate the analysis and connect the result to a business decision.</p>
 <div id="cases"></div>
 
+<section class="additional-work rv" aria-labelledby="additional-work-title">
+  <div class="additional-work-head">
+    <div><div class="tag">MORE SELECTED WORK</div><h2 id="additional-work-title">More than model metrics.</h2></div>
+    <p>Inventory planning and SQL analytics, presented with the same focus on reproducibility, evidence and useful business decisions.</p>
+  </div>
+  <div class="additional-work-grid">
+    <article class="additional-project">
+      <a class="additional-image" href="projects/stocksense-demand-planning/"><img src="https://raw.githubusercontent.com/NurMithu/stocksense/main/assets/business_impact.png" alt="StockSense comparison of simulated stockout and excess inventory impact" loading="lazy"></a>
+      <div class="additional-copy"><small>05 / APPLIED FORECASTING · PROPHET</small><h3>StockSense demand planning</h3><p>SKU-level forecasts, uncertainty-aware safety stock and reorder recommendations. The backtest makes the stockout-versus-excess-inventory trade-off visible.</p><strong>38.5% lower simulated lost sales</strong><span>Across 30 SKU-window backtests; higher excess-stock cash is also disclosed.</span><div><a href="projects/stocksense-demand-planning/">Visual case study ↗</a><a href="https://github.com/NurMithu/stocksense" target="_blank" rel="noopener">Source code ↗</a></div></div>
+    </article>
+    <article class="additional-project">
+      <a class="additional-image" href="projects/enterprise-sql-analytics/"><img src="assets/analytics-systems-visual.svg" alt="Conceptual architecture from business data sources to an analytics decision layer" loading="lazy"></a>
+      <div class="additional-copy"><small>06 / SQL ENGINEERING · SQL SERVER</small><h3>Enterprise SQL business analytics</h3><p>Staging, data quality audits, reusable views, RFM segmentation, cohort retention and product profitability in a fictional retail case.</p><strong>10 documented SQL scripts</strong><span>Historical 1997–1998 data; fictional Maven Market business.</span><div><a href="projects/enterprise-sql-analytics/">Visual case study ↗</a><a href="https://github.com/NurMithu/Enterprise_SQL_Business_Analytics" target="_blank" rel="noopener">Source code ↗</a></div></div>
+    </article>
+  </div>
+</section>
+
 <h2 id="board" class="rv">Model performance, in context</h2>
 <p class="sub rv">Compare reported results across the flagship projects. Metrics are shown with their relevant baseline or operating context where available.</p>
 <div class="bar" id="f"></div>
@@ -3485,7 +3502,7 @@ D.forEach(function(d){
  '<div class="kp">'+d.tiles.map(function(t){return '<div class="t"><small>'+t[0]+'</small><div class="cu">'+t[1]+'</div><span>'+t[2]+'</span></div>'}).join("")+'</div>'+
  '<div class="lbl">Problem</div><p>'+d.problem+'</p><div class="lbl">Method</div><ol class="st">'+d.stages.map(function(x){return '<li>'+x+'</li>'}).join("")+'</ol>'+
  '<div class="lbl">Why this metric</div><p>'+d.why+'</p><div class="lbl">Decision it supports</div><p>'+d.decision+'</p>'+
- '<div class="links">'+(d.demo?'<a class="btn" href="'+d.demo+'">Live demo ↗</a>':'')+'<a class="btn o" href="'+d.repo+'">GitHub ↗</a></div>';
+ '<div class="links">'+(d.demo?'<a class="btn" href="'+d.demo+'">Live demo ↗</a>':'')+'<a class="btn o" href="'+d.repo+'">GitHub ↗</a><a class="btn o" href="projects/'+({churn:'customer-churn-clv',forecast:'retail-sales-forecasting',fraud:'fraud-detection',sentiment:'customer-sentiment'}[d.id])+'/">Case study ↗</a></div>';
  $("cases").appendChild(s)});
 // Customer analytics workflow panel.
 // count-up
