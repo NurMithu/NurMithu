@@ -235,3 +235,18 @@
 .growth-chat-lead-submit:disabled{opacity:.55;cursor:wait;transform:none}
 .growth-chat-lead-privacy{margin:0;color:#929b96;font-size:9px;line-height:1.4;text-align:center}
 .growth-chat-honeypot{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
+
+
+/* Grow with Data: refined portfolio-aligned launcher */
+#growth-chat-launcher{right:28px;bottom:28px;display:flex;align-items:center;gap:12px;min-height:66px;padding:9px 15px 9px 9px;border:1px solid rgba(218,190,148,.42);border-radius:18px;background:linear-gradient(135deg,#102b30 0%,#173b3d 62%,#20494a 100%);color:#fff;box-shadow:0 14px 34px rgba(13,37,40,.24),0 3px 9px rgba(13,37,40,.12);text-align:left}
+#growth-chat-launcher:hover{transform:translateY(-3px);border-color:rgba(226,198,157,.8);box-shadow:0 19px 42px rgba(13,37,40,.29),0 0 0 4px rgba(198,160,105,.10)}
+.growth-chat-launcher-icon{position:relative;flex:0 0 44px;width:44px;height:44px;border:1px solid rgba(255,255,255,.55);border-radius:14px;background:linear-gradient(145deg,#f4dfbd,#cba36c);color:#173638;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 4px 12px rgba(0,0,0,.15)}
+.growth-chat-launcher-icon svg{width:21px;height:21px}
+.growth-chat-launcher-copy{display:flex;flex-direction:column;gap:3px;min-width:0}
+.growth-chat-launcher-copy small{font-size:8px;line-height:1.2;font-weight:700;letter-spacing:.13em;color:rgba(255,255,255,.64)}
+.growth-chat-launcher-copy strong{font-size:14px;line-height:1.25;font-weight:750;letter-spacing:-.025em;color:#fff;white-space:nowrap}
+.growth-chat-launcher-arrow{display:grid;place-items:center;align-self:center;margin-left:3px;width:25px;height:25px;border:1px solid rgba(255,255,255,.17);border-radius:50%;color:#e4c99e;font-size:14px;transition:transform .2s ease,background .2s ease}
+#growth-chat-launcher:hover .growth-chat-launcher-arrow{transform:translate(2px,-2px);background:rgba(255,255,255,.08)}
+.growth-chat-heading strong{font-size:15px}
+.growth-chat-heading span{letter-spacing:.01em}
+@media(max-width:600px){#growth-chat-launcher{right:14px;bottom:14px;min-height:59px;gap:10px;padding:7px 12px 7px 7px;border-radius:16px}.growth-chat-launcher-icon{flex-basis:40px;width:40px;height:40px;border-radius:12px}.growth-chat-launcher-copy small{font-size:7px}.growth-chat-launcher-copy strong{font-size:13px}.growth-chat-launcher-arrow{width:22px;height:22px}}
