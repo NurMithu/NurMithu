@@ -724,3 +724,52 @@ nav{font-family:var(--display-font);font-size:12px;font-weight:700;letter-spacin
  .links a,.more a,.lab-actions a,.evaluation-links a{font-size:11px}
  .contact p:not(.eyebrow){font-size:14px}
 }
+
+
+/* Refined text colour system: stronger ink, readable body copy, restrained teal accents. */
+:root{
+ --ink:#192F34;
+ --body-text:#344A50;
+ --muted:#53666B;
+ --accent:#245B59;
+ --accent-strong:#1D504F;
+}
+body{color:var(--body-text)}
+h1,h2,h3,h4,h5,h6,
+.logo,.result b,.evaluation-kpis b,.importance-copy h4,
+.toolkit-heading h2,.toolkit-card h3{
+ color:var(--ink);
+}
+p,li,dd,dt,.about-columns p,.services-heading>p,
+.heading>p,.copy p,.method-card p,.lab-panel-copy p,
+.tool-group p,.workflow-heading p,.steps p,.contact p:not(.eyebrow){
+ color:var(--body-text);
+}
+.lead,.consult-lead,.about-intro{
+ color:#40565B;
+}
+small,figcaption,.caption,.photo-caption,
+.copy>small,.result span,.featured-stats small,
+.featured-case-visual figcaption,.lab-visuals figcaption,
+.evaluation-figure figcaption,.importance-figure figcaption,
+.meta,.hero-meta,.filter-status,.lab-note,.repro-footnote,
+.credentials small,.toolkit-footnote{
+ color:var(--muted);
+}
+.eyebrow,.section-kicker,.section-kicker span,
+.method-card>span,.featured-label,.toolkit-index,
+.consult-hero-media .portrait-note span{
+ color:var(--accent);
+}
+a:not(.btn):not(.logo),.links a,.more a,.lab-actions a,
+.evaluation-links a,.threshold-summary>a,.importance-copy>a{
+ color:var(--accent-strong);
+}
+a:not(.btn):not(.logo):hover,.links a:hover,.more a:hover,
+.lab-actions a:hover,.evaluation-links a:hover{
+ color:#143F3E;
+}
+.tags span,.toolkit-tags span,.skill-chip,.filter-chip{
+ color:#34565A;
+}
+::selection{background:#D7E8E2;color:#192F34}
