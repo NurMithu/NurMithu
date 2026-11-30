@@ -376,3 +376,17 @@
 .evaluation-links{display:flex;flex-wrap:wrap;gap:16px;padding-top:12px;border-top:1px solid #e0e7df}
 @media(max-width:760px){.evaluation-head{align-items:stretch;flex-direction:column}.evaluation-select-label{min-width:0}.evaluation-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.evaluation-detail-grid{grid-template-columns:1fr}.threshold-summary{align-items:flex-start;flex-direction:column}.evaluation-links{flex-direction:column;gap:9px}}
+
+
+/* Fraud model global feature-importance explanation */
+.importance-panel{display:grid;grid-template-columns:1.05fr .95fr;gap:20px;align-items:center;margin:14px 0;padding:18px;background:#fff;border:1px solid #e2e8e1}
+.importance-figure{margin:0;min-width:0}
+.importance-figure img{display:block;width:100%;height:auto;max-height:300px;object-fit:contain;background:#f8faf7}
+.importance-figure figcaption{padding:9px 3px 0;font-size:9px;line-height:1.55;color:#78847b}
+.importance-copy>span{font:700 8px Manrope,sans-serif;letter-spacing:.13em;color:#66806b}
+.importance-copy h4{margin:9px 0 10px;font:600 23px/1.15 "DM Serif Display",Georgia,serif;color:#263a2c}
+.importance-copy p{margin:0 0 10px;font-size:11px;line-height:1.75;color:#66736a}
+.importance-copy p strong{color:#304b37}
+.importance-copy small{display:block;margin:12px 0;font-size:9px;line-height:1.65;color:#7b877e}
+.importance-copy>a{display:inline-block;margin-top:3px;font:700 10px Manrope,sans-serif;color:#345b3e}
+@media(max-width:760px){.importance-panel{grid-template-columns:1fr}.importance-figure img{max-height:240px}}
