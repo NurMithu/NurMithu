@@ -2889,3 +2889,125 @@ h4{
   #case-studies .project .copy .links a,
   #case-studies .project .visual.evidence-visual .visual-figure img{transition:none}
 }
+
+/* Project Lab: make the visualization selector and evaluation area feel like one analytics workspace. */
+#project-lab .lab-tabs{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:7px;
+  padding:7px;
+  width:max-content;
+  max-width:100%;
+  border:1px solid #dce6de;
+  border-radius:5px;
+  background:#eef3ee;
+}
+#project-lab .lab-tab{
+  border:1px solid transparent;
+  border-radius:3px;
+  background:transparent;
+  color:#586d60;
+  padding:10px 16px;
+  font-size:11px;
+  transition:background .18s ease,color .18s ease,border-color .18s ease,box-shadow .18s ease;
+}
+#project-lab .lab-tab[aria-selected="true"]{
+  background:#fff;
+  color:#245b4d;
+  border-color:#dce7de;
+  box-shadow:0 2px 7px rgba(31,62,45,.07);
+}
+#project-lab .lab-tab:not([aria-selected="true"]):hover{
+  background:rgba(255,255,255,.58);
+  color:#285c4d;
+}
+#project-lab .lab-panel{
+  position:relative;
+  overflow:hidden;
+  border-color:#dce6de;
+  background:linear-gradient(135deg,#fff 0%,#fbfcfa 58%,#f3f7f3 100%);
+  box-shadow:0 12px 34px rgba(31,55,42,.055);
+}
+#project-lab .lab-panel::before{
+  content:"";
+  position:absolute;
+  inset:0 0 auto;
+  height:3px;
+  background:linear-gradient(90deg,#477a65,#a8c4ad 68%,transparent);
+  pointer-events:none;
+}
+#project-lab .lab-panel-copy .lab-eyebrow{
+  display:inline-flex;
+  align-items:center;
+  min-height:25px;
+  padding:4px 9px;
+  border:1px solid #dce8dd;
+  border-radius:2px;
+  background:#f1f6f1;
+  color:#426b53;
+  letter-spacing:.11em;
+}
+#project-lab .lab-metric{
+  padding:12px 15px;
+  border:1px solid #dfe9df;
+  border-left:3px solid #6e987b;
+  background:#f4f8f4;
+  line-height:1.2;
+}
+#project-lab .lab-visuals figure{
+  border-color:#dfe8df;
+  background:#fff;
+  box-shadow:0 2px 8px rgba(31,55,42,.025);
+}
+#project-lab .lab-visuals figure img{
+  background:
+    linear-gradient(rgba(75,112,86,.025) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(75,112,86,.025) 1px,transparent 1px),
+    #f7f9f6;
+  background-size:22px 22px;
+}
+#project-lab .evaluation-dashboard{
+  position:relative;
+  overflow:hidden;
+  border-color:#d9e5da;
+  background:linear-gradient(145deg,#f7faf7 0%,#f1f6f1 100%);
+}
+#project-lab .evaluation-dashboard::before{
+  content:"";
+  position:absolute;
+  inset:0 0 auto;
+  height:3px;
+  background:linear-gradient(90deg,#315f50 0%,#8eaf95 60%,transparent 100%);
+}
+#project-lab .evaluation-kpis{
+  border-color:#dce6dd;
+  background:rgba(255,255,255,.82);
+}
+#project-lab .evaluation-kpis>div{
+  padding:19px 17px;
+}
+#project-lab .evaluation-figure,
+#project-lab .importance-panel{
+  border-color:#dfe8df;
+  box-shadow:0 2px 8px rgba(31,55,42,.025);
+}
+@media(max-width:650px){
+  #project-lab .lab-tabs{
+    width:100%;
+    display:grid;
+    grid-template-columns:1fr;
+    gap:5px;
+    padding:6px;
+  }
+  #project-lab .lab-tab{
+    width:100%;
+    min-height:44px;
+    text-align:left;
+  }
+  #project-lab .lab-panel{padding:20px 17px}
+  #project-lab .evaluation-kpis>div{padding:14px 12px}
+}
+@media(prefers-reduced-motion:reduce){
+  #project-lab .lab-tab{transition:none}
+}
