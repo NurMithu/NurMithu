@@ -968,3 +968,72 @@ nav{font-size:12px;letter-spacing:.005em}
 /* Supporting copy for the revised portfolio proof strip */
 .proof-grid small{max-width:260px;font:500 11px/1.55 "DM Sans",sans-serif;letter-spacing:0;color:#b9c9c0}
 @media(max-width:600px){.proof-grid small{font-size:10px;line-height:1.5;max-width:100%}}
+
+
+/* Proof strip: refined editorial credentials band */
+.proof-strip{
+ background:#F0F4F0;
+ color:#24352C;
+ border-top:1px solid #E0E8E0;
+ border-bottom:1px solid #E0E8E0;
+}
+.proof-grid{
+ display:grid;
+ grid-template-columns:repeat(4,minmax(0,1fr));
+ gap:0;
+ padding:30px 0 32px;
+}
+.proof-grid .proof-item{
+ display:flex;
+ flex-direction:column;
+ align-items:flex-start;
+ gap:0;
+ min-width:0;
+ padding:2px 25px 2px 24px;
+ border-right:1px solid #D7E1D8;
+}
+.proof-grid .proof-item:first-child{padding-left:0}
+.proof-grid .proof-item:last-child{border-right:0;padding-right:0}
+.proof-grid .proof-index{
+ display:block;
+ margin-bottom:15px;
+ color:#718477;
+ font:700 8px/1.4 "IBM Plex Mono",monospace;
+ letter-spacing:.12em;
+}
+.proof-grid .proof-item strong{
+ display:block;
+ margin:0 0 8px;
+ color:#244C3A;
+ font:700 clamp(23px,2.25vw,30px)/1.05 Manrope,sans-serif;
+ letter-spacing:-.055em;
+ white-space:normal;
+}
+.proof-grid .proof-item h2{
+ margin:0 0 8px;
+ color:#273A30;
+ font:700 12px/1.45 Manrope,sans-serif;
+ letter-spacing:-.015em;
+}
+.proof-grid .proof-item p{
+ max-width:245px;
+ margin:0;
+ color:#69776D;
+ font:400 10px/1.7 "DM Sans",sans-serif;
+}
+@media(max-width:850px){
+ .proof-grid{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:24px;padding:25px 0}
+ .proof-grid .proof-item{padding:0 20px 0 0;border-right:1px solid #D7E1D8}
+ .proof-grid .proof-item:nth-child(2){border-right:0;padding-right:0;padding-left:20px}
+ .proof-grid .proof-item:nth-child(3){padding-left:0}
+ .proof-grid .proof-item:nth-child(4){border-right:0;padding-right:0;padding-left:20px}
+}
+@media(max-width:600px){
+ .proof-grid{gap:22px 0;padding:23px 0}
+ .proof-grid .proof-item{padding-right:13px}
+ .proof-grid .proof-item:nth-child(2),.proof-grid .proof-item:nth-child(4){padding-left:14px}
+ .proof-grid .proof-index{font-size:7px;margin-bottom:11px}
+ .proof-grid .proof-item strong{font-size:23px}
+ .proof-grid .proof-item h2{font-size:11px}
+ .proof-grid .proof-item p{font-size:9px;line-height:1.6}
+}
