@@ -41,7 +41,7 @@ No Gemini/OpenAI API key is needed. The AI binding is managed by Cloudflare and 
 
 ## Important configuration notes
 
-- The Worker accepts browser requests only from `https://nurmithu.github.io`.
+- The Worker accepts browser requests only from `https://nur-alam-analytics.github.io`.
 - It does not store chat transcripts.
 - The browser keeps the conversation only in page memory. Reloading clears it.
 - Do not ask visitors to submit passwords, payment information, or confidential customer records.
