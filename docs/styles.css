@@ -963,3 +963,8 @@ nav{font-size:12px;letter-spacing:.005em}
   .consult-hero-media .consult-hero-visual{min-height:0;padding:14px}
   .consult-hero-media .portrait-frame{width:min(100%,340px);height:auto;max-width:100%}
 }
+
+
+/* Supporting copy for the revised portfolio proof strip */
+.proof-grid small{max-width:260px;font:500 11px/1.55 "DM Sans",sans-serif;letter-spacing:0;color:#b9c9c0}
+@media(max-width:600px){.proof-grid small{font-size:10px;line-height:1.5;max-width:100%}}
