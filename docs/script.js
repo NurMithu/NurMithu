@@ -84,4 +84,26 @@ if(networkCanvas){
  if("IntersectionObserver"in window){const io=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(visible)start();else cancelAnimationFrame(raf);},{threshold:.05});io.observe(host);}
  window.addEventListener("resize",resize,{passive:true});resize();start();
 }
+
+const churnInputs=[["Age","churn-age",0.126289],["Income","churn-income",0.206001],["Subscription tenure","churn-tenure",-0.150841],["Service calls","churn-calls",1.011508],["Satisfaction","churn-rating",-0.685472]];
+const churnSelects=[["Gender","churn-gender"],["Region","churn-region"],["Payment method","churn-payment"]];
+const churnOdds=document.getElementById("churn-odds"),churnCopy=document.getElementById("churn-odds-copy"),churnList=document.getElementById("churn-contributions");
+function updateChurnExplorer(){
+ if(!churnOdds||!churnList)return;
+ const contributions=[];
+ churnInputs.forEach(([name,id,coef])=>{const input=document.getElementById(id);if(!input)return;const z=Number(input.value);const value=z*coef;const out=document.getElementById(id+"-value");if(out)out.textContent=(z>0?"+":"")+z.toFixed(1)+" SD";contributions.push([name,value]);});
+ churnSelects.forEach(([name,id])=>{const el=document.getElementById(id);if(el)contributions.push([name,Number(el.value)]);});
+ const total=contributions.reduce((sum,item)=>sum+item[1],0);
+ const multiplier=Math.exp(Math.max(-20,Math.min(20,total)));
+ churnOdds.innerHTML=multiplier.toFixed(2)+"<span>×</span>";
+ const pct=(multiplier-1)*100;
+ churnCopy.textContent=multiplier>=1?"Relative churn odds are "+multiplier.toFixed(2)+"× the reference profile ("+pct.toFixed(0)+"% higher).":"Relative churn odds are "+multiplier.toFixed(2)+"× the reference profile ("+Math.abs(pct).toFixed(0)+"% lower).";
+ churnList.innerHTML="";
+ contributions.filter(item=>Math.abs(item[1])>0.00001).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])).forEach(([name,value])=>{const row=document.createElement("div");row.className="contribution-row";const label=document.createElement("span");label.textContent=name;const amount=document.createElement("b");amount.className=value>0?"positive":"negative";amount.textContent=(value>0?"+":"")+value.toFixed(3);row.append(label,amount);churnList.append(row);});
+ if(!churnList.children.length){const p=document.createElement("p");p.textContent="Reference profile: all standardized numeric features are at the training average, with baseline categories.";p.style.cssText="font-size:11px;color:#77847a";churnList.append(p);}
+}
+[...churnInputs.map(x=>x[1]),...churnSelects.map(x=>x[1])].forEach(id=>document.getElementById(id)?.addEventListener("input",updateChurnExplorer));
+document.getElementById("churn-reset")?.addEventListener("click",()=>{churnInputs.forEach(([,id])=>{const el=document.getElementById(id);if(el)el.value="0";});churnSelects.forEach(([,id])=>{const el=document.getElementById(id);if(el)el.selectedIndex=0;});updateChurnExplorer();});
+updateChurnExplorer();
+
 })();
