@@ -2260,3 +2260,27 @@ nav{font-size:12px;letter-spacing:.005em}
   #services .method-card p{font-size:12px;line-height:1.8}
   #services .method-card .links{margin-top:5px;padding-top:11px}
 }
+
+
+/* Give the current independent-practice stage a quiet visual emphasis in the career timeline. */
+#profile .career-history li{
+  transition:background-color .2s ease;
+}
+#profile .career-history li:last-child{
+  margin:3px 0;
+  padding:14px 12px;
+  border:0;
+  border-radius:4px;
+  background:#edf3ee;
+}
+#profile .career-history li:last-child>span{
+  color:#285c5b;
+}
+@media(hover:hover){
+  #profile .career-history li:not(:last-child):hover{
+    background:#f1f5f1;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  #profile .career-history li{transition:none}
+}
