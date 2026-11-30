@@ -1405,3 +1405,197 @@ nav{font-size:12px;letter-spacing:.005em}
   #case-studies .project.feature .visual.evidence-visual{height:260px;min-height:260px}
   #case-studies .project.feature .copy{padding:22px}
 }
+
+
+/* Project Lab: give technical evidence a clearer hierarchy and consistent visual rhythm. */
+#project-lab>.container{max-width:1160px}
+#project-lab .lab-heading{margin-bottom:32px}
+#project-lab .lab-tabs{gap:9px;margin-bottom:16px}
+#project-lab .lab-tab{
+  min-height:40px;
+  padding:10px 16px;
+  border-radius:3px;
+  font-size:11px;
+}
+#project-lab .lab-tab:focus-visible{
+  outline:2px solid #6f9990;
+  outline-offset:3px;
+}
+#project-lab .lab-panel{
+  grid-template-columns:minmax(250px,.72fr) minmax(0,1.28fr);
+  align-items:stretch;
+  gap:clamp(20px,3vw,34px);
+  padding:clamp(22px,3vw,34px);
+  border-radius:4px;
+  box-shadow:0 10px 30px rgba(34,55,43,.035);
+}
+#project-lab .lab-panel-copy{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:center;
+  padding:4px 2px;
+  min-width:0;
+}
+#project-lab .lab-panel-copy h3{
+  max-width:19ch;
+  font-size:clamp(22px,2.2vw,28px);
+  line-height:1.2;
+}
+#project-lab .lab-panel-copy p{max-width:48ch}
+#project-lab .lab-metric{
+  margin:18px 0 16px;
+  padding-left:14px;
+  border-left:3px solid #6e987b;
+  font-size:clamp(24px,2.5vw,31px);
+}
+#project-lab .lab-metric small{font-size:11px;line-height:1.55}
+#project-lab .lab-actions{gap:10px 17px}
+#project-lab .lab-actions a{
+  font-size:11px;
+  text-underline-offset:4px;
+}
+#project-lab .lab-visuals{align-items:stretch;gap:14px}
+#project-lab .lab-visuals figure{
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  min-width:0;
+  padding:10px;
+  border:1px solid #e1e8e0;
+  border-radius:3px;
+}
+#project-lab .lab-visuals img{
+  width:100%;
+  height:auto;
+  aspect-ratio:4/3;
+  object-fit:contain;
+  background:#f7f9f6;
+}
+#project-lab .lab-visuals figcaption{
+  min-height:38px;
+  display:flex;
+  align-items:center;
+  padding:9px 3px 2px;
+  line-height:1.5;
+}
+#project-lab>.container>.lab-note{
+  max-width:850px;
+  margin:14px 0 30px;
+  line-height:1.7;
+}
+#project-lab .evaluation-dashboard{
+  margin-top:30px;
+  padding:clamp(20px,3vw,32px);
+  border:1px solid #dce5dc;
+  border-radius:4px;
+  background:#f8faf7;
+}
+#project-lab .evaluation-head{
+  align-items:flex-end;
+  gap:24px;
+  margin-bottom:22px;
+}
+#project-lab .evaluation-head>div:first-child{max-width:690px}
+#project-lab .evaluation-head p{max-width:65ch;line-height:1.7}
+#project-lab .evaluation-select-label{min-width:210px}
+#project-lab .evaluation-kpis{
+  gap:0;
+  margin:0 0 16px;
+  border:1px solid #e0e7df;
+  background:#fff;
+}
+#project-lab .evaluation-kpis>div{
+  min-width:0;
+  padding:17px 16px;
+  border-right:1px solid #e5ebe4;
+}
+#project-lab .evaluation-kpis>div:last-child{border-right:0}
+#project-lab .evaluation-kpis b{display:block;margin:8px 0 5px}
+#project-lab .evaluation-kpis small{display:block;max-width:22ch}
+#project-lab .evaluation-detail-grid{gap:15px}
+#project-lab .evaluation-figure{
+  padding:12px;
+  border-radius:3px;
+}
+#project-lab .evaluation-figure img{
+  aspect-ratio:1.55;
+  background:#f8faf7;
+}
+#project-lab .evaluation-figure figcaption{
+  min-height:38px;
+  line-height:1.55;
+}
+#project-lab .importance-panel{
+  gap:clamp(20px,3vw,34px);
+  margin:16px 0;
+  padding:clamp(16px,2.2vw,24px);
+  border-radius:3px;
+}
+#project-lab .importance-figure img{max-height:320px}
+#project-lab .importance-copy p{line-height:1.75}
+#project-lab .threshold-summary{
+  align-items:center;
+  gap:20px;
+  padding:19px 20px;
+}
+#project-lab .threshold-summary>a{
+  white-space:normal;
+  text-align:right;
+  line-height:1.5;
+}
+#project-lab .evaluation-footnote{max-width:100ch}
+#project-lab .evaluation-links{gap:12px 22px}
+#project-lab .coefficient-lab{
+  margin-top:30px;
+  padding:clamp(20px,3vw,32px);
+  border-radius:4px;
+}
+#project-lab .coefficient-intro{gap:24px;margin-bottom:22px}
+#project-lab .coefficient-intro>div:first-child{max-width:760px}
+#project-lab .coefficient-grid{gap:15px}
+#project-lab .coefficient-controls,
+#project-lab .coefficient-output{padding:clamp(17px,2.2vw,24px);border-radius:3px}
+#project-lab .coefficient-evidence{margin-top:18px}
+#project-lab .reproducibility-strip{
+  margin-top:22px;
+  padding:clamp(20px,3vw,30px);
+  border-radius:4px;
+}
+#project-lab .repro-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#project-lab .repro-grid>a{min-width:0;transition:border-color .2s,transform .2s}
+#project-lab .repro-grid>a:hover{
+  border-color:#9bb6a0;
+  transform:translateY(-2px);
+}
+@media(max-width:900px){
+  #project-lab .lab-panel{grid-template-columns:1fr}
+  #project-lab .lab-panel-copy{max-width:760px}
+  #project-lab .lab-visuals img{height:auto;aspect-ratio:4/3}
+  #project-lab .evaluation-head{align-items:flex-start;flex-direction:column}
+  #project-lab .evaluation-select-label{min-width:0}
+}
+@media(max-width:650px){
+  #project-lab .lab-heading{gap:14px}
+  #project-lab .lab-panel{padding:18px;gap:18px}
+  #project-lab .lab-visuals{grid-template-columns:1fr;gap:12px}
+  #project-lab .lab-visuals img{aspect-ratio:1.45}
+  #project-lab .lab-visuals figcaption{min-height:0}
+  #project-lab .evaluation-dashboard{margin-top:24px;padding:17px}
+  #project-lab .evaluation-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #project-lab .evaluation-kpis>div:nth-child(2){border-right:0}
+  #project-lab .evaluation-kpis>div:nth-child(-n+2){border-bottom:1px solid #e5ebe4}
+  #project-lab .evaluation-detail-grid{grid-template-columns:1fr}
+  #project-lab .evaluation-figure img{aspect-ratio:1.5}
+  #project-lab .importance-panel{padding:16px}
+  #project-lab .threshold-summary{align-items:flex-start;flex-direction:column}
+  #project-lab .threshold-summary>a{text-align:left}
+  #project-lab .coefficient-lab{margin-top:22px;padding:17px}
+  #project-lab .coefficient-grid{grid-template-columns:1fr}
+  #project-lab .repro-grid{grid-template-columns:1fr}
+  #project-lab .repro-grid>a{min-height:100px}
+}
+@media(prefers-reduced-motion:reduce){
+  #project-lab .repro-grid>a{transition:none}
+  #project-lab .repro-grid>a:hover{transform:none}
+}
