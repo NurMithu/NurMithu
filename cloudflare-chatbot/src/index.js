@@ -1,4 +1,4 @@
-const SITE_ORIGIN = "https://nurmithu.github.io";
+const SITE_ORIGIN = "https://nur-alam-analytics.github.io";
 const MODEL = "@cf/google/gemma-4-26b-a4b-it";
 
 const SYSTEM_PROMPT = `You are the Growth Analytics Assistant on Nur A Alam's professional portfolio website.
@@ -33,19 +33,19 @@ Python, pandas, SQL, scikit-learn, XGBoost, LightGBM, statistical testing, dashb
 
 PUBLIC PORTFOLIO PROJECTS
 1. Retail Sales Forecasting using the public Rossmann dataset.
-GitHub: https://github.com/NurMithu/sales-forecasting-rossmann
+GitHub: https://github.com/nur-alam-analytics/sales-forecasting-rossmann
 Demo: https://sales-forecasting-rossmann-2vkhappr8sgdidmbvkorvl.streamlit.app/
 2. Credit Card Fraud Detection using a public dataset.
-GitHub: https://github.com/NurMithu/fraud-detection
+GitHub: https://github.com/nur-alam-analytics/fraud-detection
 Demo: https://fraud-detection-ywooiuryujcxw7q2ss5hsy.streamlit.app/
 3. Customer Sentiment Analysis.
-GitHub: https://github.com/NurMithu/sentiment-analysis
+GitHub: https://github.com/nur-alam-analytics/sentiment-analysis
 Demo: https://sentiment-analysis-ytcvdn7yhftrexed7yoczj.streamlit.app/
 4. Customer Churn & Lifetime Value Analysis.
-GitHub: https://github.com/NurMithu/Zephyr_Retail_Churn_CLV_Analysis
+GitHub: https://github.com/nur-alam-analytics/Zephyr_Retail_Churn_CLV_Analysis
 
 WEBSITE AND CONTACT
-Website: https://nurmithu.github.io/NurMithu/
+Website: https://nur-alam-analytics.github.io/
 GitHub: https://github.com/NurMithu
 Visitors can use the website contact section to discuss a project or request a 30-minute consultation.
 
@@ -151,7 +151,7 @@ async function submitLead(body, env, origin) {
     "Project requirements:", requirements, "",
     "Recent chatbot conversation:", ...conversation.flatMap(item => [item.role.toUpperCase() + ":", item.content, ""]),
     "Submitted: " + submittedAt,
-    "Source: https://nurmithu.github.io/NurMithu/"
+    "Source: https://nur-alam-analytics.github.io/"
   ].join("\n");
   const html = '<div style="font-family:Arial,sans-serif;color:#203638;max-width:640px">' +
     '<h2 style="color:#173b3d">New website project inquiry</h2>' +
@@ -161,7 +161,7 @@ async function submitLead(body, env, origin) {
     '<h3>Project requirements</h3><p style="line-height:1.6">' + safeRequirements + '</p>' +
     (safeConversation ? '<h3>Recent chatbot conversation</h3>' + safeConversation : '') +
     '<hr><p style="font-size:12px;color:#6b7775">Submitted: ' + escapeHtml(submittedAt) +
-    '<br>Source: <a href="https://nurmithu.github.io/NurMithu/">Portfolio website</a></p></div>';
+    '<br>Source: <a href="https://nur-alam-analytics.github.io/">Portfolio website</a></p></div>';
 
   const mailResponse = await fetch("https://api.resend.com/emails", {
     method: "POST",
