@@ -3367,3 +3367,134 @@ h4{
   .foot-name,
   .foot-links a::before{transition:none!important}
 }
+
+/* Final visual cohesion pass: consistent surfaces, depth and restrained interaction. */
+:root{
+  --surface-border:#dce6dd;
+  --surface-shadow:0 5px 18px rgba(31,55,42,.045);
+  --surface-shadow-hover:0 13px 28px rgba(31,55,42,.085);
+}
+#services .method-card,
+#case-studies .project,
+.toolkit-grid .toolkit-card,
+#project-lab .lab-panel,
+#project-lab .evaluation-dashboard,
+.repo-card,
+.explain-card,
+.insight-card,
+#profile .career-history,
+#profile .credentials{
+  border-radius:5px;
+  border-color:var(--surface-border);
+  box-shadow:var(--surface-shadow);
+}
+#services .method-card,
+#case-studies .project,
+.repo-card,
+.explain-card,
+.insight-card{
+  overflow:hidden;
+}
+#services .method-card{
+  background:linear-gradient(155deg,#fff 0%,#fff 78%,#f7faf7 100%);
+}
+#case-studies .project{
+  background:linear-gradient(155deg,#fff 0%,#fff 82%,#f8faf8 100%);
+}
+#case-studies .project .visual{
+  border-bottom:1px solid rgba(110,145,119,.12);
+}
+#case-studies .project .copy{
+  padding:clamp(22px,2.4vw,30px);
+}
+#case-studies .project.feature .copy{
+  padding:clamp(25px,3vw,38px);
+}
+#services .method-card,
+#case-studies .project,
+.toolkit-grid .toolkit-card,
+.repo-card,
+.explain-card,
+.insight-card{
+  transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease;
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  #services .method-card:hover,
+  #case-studies .project:hover,
+  .repo-card:hover,
+  .explain-card:hover,
+  .insight-card:hover{
+    transform:translateY(-3px);
+    border-color:#b8cbbb;
+    box-shadow:var(--surface-shadow-hover);
+  }
+}
+#services .method-card>span,
+#case-studies .project .copy>small,
+.toolkit-grid .toolkit-index{
+  color:#426b53;
+}
+#services .method-card .links a,
+#case-studies .project .copy .links a,
+.repo-card>a,
+.explain-card>a,
+.insight-card>a{
+  text-underline-offset:4px;
+  text-decoration-thickness:1px;
+}
+#services .method-card .links a:focus-visible,
+#case-studies .project .copy .links a:focus-visible,
+.repo-card>a:focus-visible,
+.explain-card>a:focus-visible,
+.insight-card>a:focus-visible{
+  outline-offset:4px;
+  border-radius:2px;
+}
+.section-kicker{
+  position:relative;
+}
+.section-kicker>span{
+  white-space:nowrap;
+}
+.section-kicker>p{
+  line-height:1.5;
+}
+#about .about-content,
+#services .services-heading,
+#case-studies .services-heading,
+#approach .services-heading{
+  text-wrap:pretty;
+}
+#about .about-intro{
+  max-width:66ch;
+}
+#about .about-columns{
+  column-gap:clamp(22px,4vw,48px);
+}
+@media(max-width:850px){
+  #case-studies .project .copy,
+  #case-studies .project.feature .copy{
+    padding:24px;
+  }
+}
+@media(max-width:600px){
+  .section-kicker{gap:12px;flex-wrap:wrap}
+  .section-kicker>span{font-size:8px}
+  .section-kicker>p{font-size:8px}
+  #case-studies .project .copy,
+  #case-studies .project.feature .copy{padding:21px}
+  #services .method-card{border-radius:4px}
+}
+@media(prefers-reduced-motion:reduce){
+  #services .method-card,
+  #case-studies .project,
+  .toolkit-grid .toolkit-card,
+  .repo-card,
+  .explain-card,
+  .insight-card{transition:none}
+  #services .method-card:hover,
+  #case-studies .project:hover,
+  .repo-card:hover,
+  .explain-card:hover,
+  .insight-card:hover{transform:none}
+}
