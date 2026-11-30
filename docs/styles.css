@@ -2037,3 +2037,45 @@ nav{font-size:12px;letter-spacing:.005em}
   #contact .contact-links .btn{width:100%;justify-content:center;text-align:center}
   #contact .contact-response-note{font-size:11px}
 }
+
+
+/* Hero refinement: wrap actions cleanly and keep the first-screen hierarchy clear. */
+.consult-hero-copy{max-width:660px}
+.consult-hero h1{max-width:620px;text-wrap:balance}
+.consult-hero .consult-lead{max-width:610px;line-height:1.78}
+.consult-hero .actions{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:14px 22px;
+  margin-top:28px;
+}
+.consult-hero .actions .btn{
+  min-height:48px;
+  align-items:center;
+  justify-content:center;
+}
+.consult-hero .actions .plain{
+  display:inline-flex;
+  align-items:center;
+  min-height:42px;
+  line-height:1.5;
+}
+.consult-hero .hero-meta{
+  margin-top:27px;
+  font-size:11px;
+  line-height:1.7;
+}
+@media(max-width:850px){
+  .consult-hero h1{max-width:720px}
+  .consult-hero .consult-lead{max-width:680px}
+}
+@media(max-width:600px){
+  .consult-hero .actions{align-items:stretch;gap:10px}
+  .consult-hero .actions .btn{width:100%;min-height:48px}
+  .consult-hero .actions .plain{min-height:34px}
+  .consult-hero .hero-meta{margin-top:19px;font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){
+  .consult-hero .actions .btn{transition:none}
+}
