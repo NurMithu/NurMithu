@@ -209,11 +209,11 @@
 .architecture-flow>div{min-width:0;display:flex;flex-direction:column;gap:8px;padding:17px 12px;border:1px solid #52685a;background:#24392d}
 .architecture-flow small{font:700 8px Manrope;color:#a9c9af}
 .architecture-flow b{font:700 11px Manrope}
-.architecture-flow span{font-size:9px;line-height:1.5;color:#c0cdc3}
+.architecture-flow span{font-size:9px;line-height:1.5;color:#d5dfd8}
 .architecture-flow>i{display:none}
 .architecture-foot{display:grid;grid-template-columns:150px 1fr 150px 1fr;gap:15px;margin-top:24px;padding-top:20px;border-top:1px solid #405647;align-items:start}
 .architecture-foot span{font:700 8px Manrope;letter-spacing:.13em;color:#a9c9af}
-.architecture-foot p{font-size:10px;line-height:1.8;color:#c1cdc4;margin:0}
+.architecture-foot p{font-size:10px;line-height:1.8;color:#d5dfd8;margin:0}
 .explain-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .explain-card{padding:22px;background:#fff;border:1px solid var(--line)}
 .explain-card img{display:block;width:100%;height:230px;object-fit:contain;margin:13px 0;background:#f5f7f5}
