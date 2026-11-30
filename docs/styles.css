@@ -5424,3 +5424,18 @@ h4{
   .skill-chip,.skill-chip::before,.skill-chip::after{transition:none}
   .skill-chip:hover{transform:none}
 }
+
+/* Readability safeguard: Skills in Practice must remain visible even if reveal observation is interrupted. */
+.skills-explorer-section .reveal{
+  opacity:1;
+  transform:none;
+}
+.skills-explorer-section .section-kicker span{color:#315f45}
+.skills-explorer-section .section-kicker p{color:#52675a}
+.skills-explorer h2{color:#203a34}
+.skills-explorer h2 em{color:#326d4c}
+.skills-explorer p{color:#465d50}
+.skills-explorer .skill-chip:not(.active):not([aria-pressed="true"]){color:#294b3b}
+.skills-explorer .skill-chip.active,
+.skills-explorer .skill-chip[aria-pressed="true"]{color:#fff}
+.skills-explorer .skill-chips::before{color:#526b59}
