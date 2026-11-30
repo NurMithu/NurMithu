@@ -2679,3 +2679,22 @@ h4{
   .repo-card{transition:none}
   .repo-card:hover{transform:none}
 }
+
+/* Profile credentials: distinguish completed study from partial professional exams. */
+#profile .credentials>div:not(.profile-panel-heading){
+  padding:16px 20px;
+}
+#profile .credentials>div:not(.profile-panel-heading)>span{
+  line-height:1.45;
+}
+#profile .credentials b{
+  font-size:14px;
+  line-height:1.42;
+}
+#profile .credentials small{
+  max-width:48ch;
+  line-height:1.6;
+}
+@media(max-width:650px){
+  #profile .credentials>div:not(.profile-panel-heading){padding:14px 17px}
+}
