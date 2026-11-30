@@ -264,3 +264,15 @@
 @media(max-width:900px){.architecture-flow{grid-template-columns:repeat(4,1fr)}.architecture-foot{grid-template-columns:120px 1fr}.insights-grid{grid-template-columns:repeat(2,1fr)}.lab-panel{grid-template-columns:1fr}.lab-visuals img{height:170px}}
 @media(max-width:650px){.lab-section,.explain-section,.engineering-section,.insights-section,.architecture-section,.recruiter-section{padding:65px 0}.lab-heading,.architecture-heading,.explain-heading,.engineering-heading,.insights-heading{align-items:flex-start;flex-direction:column;gap:13px}.lab-panel{padding:18px}.lab-visuals{grid-template-columns:1fr}.lab-visuals img{height:190px}.architecture-flow{grid-template-columns:repeat(2,1fr)}.architecture-foot{grid-template-columns:1fr;gap:8px}.explain-grid,.repo-grid,.recruiter-grid{grid-template-columns:1fr}.recruiter-grid{gap:25px}.explain-card img{height:190px}.insights-grid{grid-template-columns:1fr}.insight-card{min-height:175px}.github-proof{align-items:flex-start;flex-direction:column}}
 @media(prefers-reduced-motion:reduce){.insight-card:hover{transform:none}}
+
+/* Project cards use evidence, not illustrative filler graphics */
+.project .visual.evidence-visual{padding:0;background:#f4f6f3;display:flex;align-items:stretch;justify-content:center;isolation:isolate}
+.project .visual.evidence-visual .visual-figure{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#f5f7f5}
+.project .visual.evidence-visual .visual-figure img{display:block;width:100%;height:100%;object-fit:contain;padding:12px 12px 34px}
+.project.feature .visual.evidence-visual .visual-figure img{padding:18px 18px 42px}
+.project .visual.evidence-visual .visual-overlay{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:16px 19px;pointer-events:none;background:linear-gradient(180deg,rgba(247,249,246,.92) 0%,rgba(247,249,246,0) 23%,rgba(247,249,246,0) 68%,rgba(247,249,246,.94) 100%)}
+.project .visual.evidence-visual .visual-overlay small{font:700 8px Manrope;letter-spacing:.15em;color:#506c59}
+.project .visual.evidence-visual .visual-overlay span{font:600 8px "DM Sans";letter-spacing:.025em;color:#58675d}
+.project .visual.evidence-visual img{max-width:100%}
+.project .visual.evidence-visual.sql .visual-figure img{padding:22px 20px 40px}
+@media(max-width:650px){.project .visual.evidence-visual{height:210px}.feature .visual.evidence-visual{min-height:230px;height:230px}}
