@@ -519,3 +519,30 @@ footer{background:#14272C}
  body,p,.consult-lead,.about-columns p,.copy p{color:#33484E}
  .section-kicker p,.hero-meta,.credentials small{color:#52666B}
 }
+
+
+/* Machine-learning hero visual: a quiet neural network, not decorative orbit motion. */
+.consult-hero-media .consult-hero-visual{overflow:hidden}
+.consult-hero-media .network-canvas{
+ position:absolute;inset:0;width:100%;height:100%;z-index:0;
+ opacity:.95;pointer-events:none;
+}
+.consult-hero-media .consult-hero-visual:before{
+ inset:7%;border:1px solid rgba(47,104,103,.10);
+ background:transparent;animation:none;
+}
+.consult-hero-media .consult-hero-visual:after{
+ width:315px;height:315px;max-width:82%;max-height:82%;
+ border:1px solid rgba(185,148,99,.25);
+ box-shadow:0 0 0 12px rgba(47,104,103,.025);
+ animation:none;
+}
+.consult-hero-media .portrait-frame{animation:none;z-index:2}
+.consult-hero-media .portrait-note{animation:caption-rise .8s ease-out both}
+@media(max-width:600px){
+ .consult-hero-media .consult-hero-visual:after{width:265px;height:265px}
+}
+@media(prefers-reduced-motion:reduce){
+ .consult-hero-media .consult-hero-visual:before,.consult-hero-media .consult-hero-visual:after,
+ .consult-hero-media .portrait-frame,.consult-hero-media .portrait-note{animation:none!important}
+}
