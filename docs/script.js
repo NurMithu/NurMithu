@@ -150,3 +150,18 @@ updateChurnExplorer();
   },{rootMargin:"-18% 0px -68% 0px",threshold:[0,.15,.35,.6]});
   sections.forEach(item=>observer.observe(item.section));
 })();
+
+// Graceful image fallback: keep project cards composed if a repository-hosted
+// chart is temporarily unavailable, and restore it automatically if it loads.
+document.addEventListener("error",event=>{
+  const img=event.target;
+  if(!(img instanceof HTMLImageElement))return;
+  img.hidden=true;
+  img.parentElement?.classList.add("image-unavailable");
+},true);
+document.addEventListener("load",event=>{
+  const img=event.target;
+  if(!(img instanceof HTMLImageElement))return;
+  img.hidden=false;
+  img.parentElement?.classList.remove("image-unavailable");
+},true);
