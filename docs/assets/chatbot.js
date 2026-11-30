@@ -9,19 +9,19 @@
   const launcher = document.createElement("button");
   launcher.id = "growth-chat-launcher";
   launcher.type = "button";
-  launcher.setAttribute("aria-label", "Open Nur A Alam AI Assistant");
+  launcher.setAttribute("aria-label", "Open AI assistant");
   launcher.setAttribute("aria-expanded", "false");
-  launcher.innerHTML = '<span class="growth-chat-launcher-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17.5 9.2 12l3.3 3.2L20 7.5"/><path d="M14.5 7.5H20V13"/></svg></span><span class="growth-chat-launcher-copy"><small>NUR A ALAM</small><strong>AI Assistant</strong></span><span class="growth-chat-launcher-arrow" aria-hidden="true">↗</span>';
+  launcher.innerHTML = '<span class="growth-chat-launcher-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-6.5A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8 11h8M8 14.5h5"/></svg></span><span class="growth-chat-launcher-copy"><strong>Ask AI</strong></span><span class="growth-chat-launcher-arrow" aria-hidden="true">↗</span>';
 
   const panel = document.createElement("section");
   panel.id = "growth-chat-panel";
   panel.setAttribute("role", "dialog");
-  panel.setAttribute("aria-label", "Nur A Alam AI Assistant");
+  panel.setAttribute("aria-label", "Nur A Alam AI assistant");
   panel.setAttribute("aria-modal", "false");
   panel.innerHTML = `
     <header class="growth-chat-header">
       <div class="growth-chat-avatar" aria-hidden="true">N.A</div>
-      <div class="growth-chat-heading"><strong>Nur A Alam AI Assistant</strong><span>Grow with Data · Customer &amp; business analytics</span></div>
+      <div class="growth-chat-heading"><strong>Nur A Alam</strong><span>AI assistant · Data science &amp; analytics</span></div>
       <button class="growth-chat-close" type="button" aria-label="Close chat">×</button>
     </header>
     <div class="growth-chat-messages" aria-live="polite" aria-relevant="additions"></div>
@@ -145,7 +145,7 @@
     panel.classList.add("is-open");
     launcher.setAttribute("aria-expanded", "true");
     if (!messagesEl.childElementCount) {
-      addMessage("assistant", "What business outcome are you trying to improve? I can help you think through retention, repeat purchases, customer lifetime value, churn, marketing performance, forecasting, or customer feedback and recommend the analytics approach that fits.");
+      addMessage("assistant", "Welcome. I’m the AI assistant for Nur A Alam’s portfolio. Ask me about the projects, analytical methods, services, or how data science can help with a business challenge. If you would like to discuss a project, I can help you get started.");
       addSuggestions();
       if (!configured) {
         showError("The chat interface is installed. The AI service will become available after the website owner connects the free Cloudflare Worker.");
