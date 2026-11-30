@@ -14,4 +14,51 @@ const els=[...document.querySelectorAll(".reveal")];const reduced=window.matchMe
 if("IntersectionObserver"in window&&!reduced){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("visible");observer.unobserve(entry.target)}}),{threshold:.12,rootMargin:"0px 0px -35px 0px"});els.forEach(el=>observer.observe(el));document.querySelectorAll(".projects .project,.method-grid .method-card,.service-grid .service-card,.workflow-steps>div").forEach((el,i)=>el.style.setProperty("--reveal-delay",Math.min(i%6,5)*75+"ms"));}else els.forEach(el=>el.classList.add("visible"));
 const year=document.getElementById("year");if(year)year.textContent=new Date().getFullYear();
 applyFilters();
+
+/* Lightweight animated network mesh in the hero visual */
+const networkCanvas=document.querySelector(".network-canvas");
+if(networkCanvas){
+ const host=networkCanvas.parentElement,ctx=networkCanvas.getContext("2d");
+ const motionOK=!window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ let width=0,height=0,points=[],raf=0,visible=true,last=0;
+ const pointer={x:-1000,y:-1000};
+ const resize=()=>{
+  const rect=host.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,1.6);
+  width=Math.max(1,rect.width);height=Math.max(1,rect.height);
+  networkCanvas.width=Math.round(width*dpr);networkCanvas.height=Math.round(height*dpr);
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  const count=Math.max(28,Math.min(66,Math.round(width*height/8500)));
+  points=Array.from({length:count},()=>({x:Math.random()*width,y:Math.random()*height,vx:(Math.random()-.5)*.22,vy:(Math.random()-.5)*.22,r:Math.random()*1.5+.8,phase:Math.random()*Math.PI*2}));
+  draw(0,true);
+ };
+ const draw=(time,staticFrame=false)=>{
+  if(!ctx)return;
+  ctx.clearRect(0,0,width,height);
+  const maxDist=width<500?92:125;
+  for(let i=0;i<points.length;i++){
+   const p=points[i];
+   if(motionOK&&!staticFrame){
+    p.x+=p.vx;p.y+=p.vy;
+    if(p.x<0||p.x>width)p.vx*=-1;
+    if(p.y<0||p.y>height)p.vy*=-1;
+    const dx=pointer.x-p.x,dy=pointer.y-p.y,dist=Math.hypot(dx,dy);
+    if(dist<115){p.x-=dx*.00045;p.y-=dy*.00045;}
+   }
+   for(let j=i+1;j<points.length;j++){
+    const q=points[j],d=Math.hypot(p.x-q.x,p.y-q.y);
+    if(d<maxDist){ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.strokeStyle="rgba(73,112,84,"+((1-d/maxDist)*.24)+")";ctx.lineWidth=.7;ctx.stroke();}
+   }
+   const pulse=motionOK&&!staticFrame?(Math.sin(time*.0012+p.phase)+1)*.55:0;
+   ctx.beginPath();ctx.arc(p.x,p.y,p.r+pulse,0,Math.PI*2);
+   ctx.fillStyle="rgba(63,105,76,"+(.38+pulse*.22)+")";ctx.fill();
+   if(pulse>.65){ctx.beginPath();ctx.arc(p.x,p.y,4+pulse*2,0,Math.PI*2);ctx.strokeStyle="rgba(83,130,94,.12)";ctx.stroke();}
+  }
+ };
+ const tick=time=>{if(!visible||!motionOK)return;if(time-last>32){draw(time);last=time;}raf=requestAnimationFrame(tick);};
+ const start=()=>{cancelAnimationFrame(raf);if(visible&&motionOK)raf=requestAnimationFrame(tick);};
+ host.addEventListener("pointermove",e=>{const r=host.getBoundingClientRect();pointer.x=e.clientX-r.left;pointer.y=e.clientY-r.top;},{passive:true});
+ host.addEventListener("pointerleave",()=>{pointer.x=-1000;pointer.y=-1000;},{passive:true});
+ if("IntersectionObserver"in window){const io=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(visible)start();else cancelAnimationFrame(raf);},{threshold:.05});io.observe(host);}
+ window.addEventListener("resize",resize,{passive:true});resize();start();
+}
 })();
