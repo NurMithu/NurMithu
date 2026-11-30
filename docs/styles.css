@@ -2085,3 +2085,17 @@ nav{font-size:12px;letter-spacing:.005em}
 .lab-panel{transition:opacity .22s ease,transform .22s ease}
 .lab-visuals img{transition:opacity .22s ease}
 @media(prefers-reduced-motion:reduce){.lab-panel,.lab-visuals img{transition:none}}
+
+
+/* Decision-led opening summary on flagship case studies */
+.decision-story{margin:0 0 clamp(38px,5vw,64px);padding:clamp(20px,3.2vw,34px);background:#f1f5f0;border:1px solid #dfe8de;border-radius:5px}
+.decision-story-label{margin-bottom:18px;color:#58745f;font:800 9px/1.4 Manrope,sans-serif;letter-spacing:.16em}
+.decision-story-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+.decision-story-grid article{padding:4px 22px 3px;border-left:1px solid #d5e0d5}
+.decision-story-grid article:first-child{padding-left:0;border-left:0}
+.decision-story-grid article:last-child{padding-right:0}
+.decision-story-grid article>span{display:block;margin-bottom:11px;color:#7a897d;font:700 8px/1.5 Manrope,sans-serif;letter-spacing:.13em}
+.decision-story-grid h3{margin:0 0 9px;color:#2d4032;font:700 clamp(15px,1.45vw,19px)/1.25 Manrope,sans-serif;letter-spacing:-.025em}
+.decision-story-grid p{margin:0;color:#657268;font-size:12px;line-height:1.75}
+@media(max-width:760px){.decision-story-grid{grid-template-columns:1fr;gap:18px}.decision-story-grid article,.decision-story-grid article:first-child,.decision-story-grid article:last-child{padding:0 0 17px;border-left:0;border-bottom:1px solid #d5e0d5}.decision-story-grid article:last-child{padding-bottom:0;border-bottom:0}}
+@media(prefers-reduced-motion:reduce){.decision-story *{scroll-behavior:auto}}
