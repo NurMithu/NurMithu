@@ -2179,3 +2179,20 @@ nav{font-size:12px;letter-spacing:.005em}
   #case-studies .project,
   #services .method-card{transition:none}
 }
+
+
+/* Hero portrait: add quiet dimensionality while preserving the existing identity lockup. */
+.consult-hero-media .consult-hero-visual{
+  background:
+    radial-gradient(ellipse at 50% 42%,rgba(255,255,255,.96) 0%,rgba(255,255,255,.48) 34%,transparent 67%),
+    linear-gradient(145deg,#f4f7f3 0%,#e8efea 100%);
+  border-color:#dce6de;
+  border-radius:5px;
+}
+.consult-hero-media .portrait-frame{
+  border:7px solid rgba(255,255,255,.96);
+  box-shadow:0 18px 44px rgba(25,48,42,.16),0 0 0 1px rgba(72,111,87,.10);
+}
+@media(max-width:600px){
+  .consult-hero-media .consult-hero-visual{border-radius:4px}
+}
