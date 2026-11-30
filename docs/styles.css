@@ -2442,3 +2442,47 @@ h4{
   .lab-heading,.architecture-heading,.explain-heading,.engineering-heading,.insights-heading,
   .toolkit-heading{margin-bottom:22px}
 }
+
+/* Project cards: align result blocks and make card actions easier to scan and tap. */
+#case-studies .project:not(.feature) .result{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:flex-start;
+  min-height:78px;
+  padding:12px 0 10px;
+  border-top:1px solid #e2e9e2;
+}
+#case-studies .project:not(.feature) .copy .links{
+  align-items:center;
+  gap:8px 18px;
+  min-height:44px;
+  border-top:1px solid #e2e9e2;
+}
+#case-studies .project:not(.feature) .copy .links a{
+  display:inline-flex;
+  align-items:center;
+  min-height:40px;
+  text-underline-offset:4px;
+  text-decoration-thickness:1px;
+}
+#case-studies .project:not(.feature) .copy .links a:hover{
+  text-decoration-thickness:2px;
+}
+@media(max-width:600px){
+  #case-studies .project:not(.feature) .result{
+    min-height:0;
+    padding:12px 0 9px;
+  }
+  #case-studies .project:not(.feature) .copy .links{
+    min-height:0;
+    padding-top:10px;
+    gap:7px 14px;
+  }
+  #case-studies .project:not(.feature) .copy .links a{
+    min-height:44px;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  #case-studies .project .copy .links a{transition:none}
+}
