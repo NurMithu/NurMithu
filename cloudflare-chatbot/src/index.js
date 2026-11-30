@@ -248,13 +248,33 @@ export default {
 
       const result = await env.AI.run(MODEL, {
         messages: [{ role: "system", content: SYSTEM_PROMPT }, ...messages],
-        max_tokens: 450,
+        // Gemma 4 enables its reasoning mode by default. Disable it for this
+        // short customer-facing chat so the output budget is used for the reply.
+        chat_template_kwargs: { enable_thinking: false },
+        max_tokens: 600,
         temperature: 0.2
       });
 
-      const reply = result?.response || result?.choices?.[0]?.message?.content || "";
-      if (!reply) return json({ error: "The assistant couldn't generate a reply." }, 503, origin);
-      return json({ reply: String(reply).slice(0, 1800) }, 200, origin);
+      // Workers AI model response shapes can differ. Support both the
+      // native response field and OpenAI-compatible chat completion output.
+      const rawReply =
+        (typeof result?.response === "string" && result.response) ||
+        result?.choices?.[0]?.message?.content ||
+        result?.result?.response ||
+        result?.output_text ||
+        "";
+      const reply = Array.isArray(rawReply)
+        ? rawReply.map(part => typeof part === "string" ? part : part?.text || "").join("")
+        : typeof rawReply === "string" ? rawReply : "";
+      if (!reply.trim()) {
+        console.error("CHATBOT_EMPTY_MODEL_REPLY", {
+          model: MODEL,
+          resultKeys: result && typeof result === "object" ? Object.keys(result) : [],
+          choiceCount: Array.isArray(result?.choices) ? result.choices.length : 0
+        });
+        return json({ error: "The AI model returned an empty answer. Please try again shortly." }, 503, origin);
+      }
+      return json({ reply: reply.trim().slice(0, 1800) }, 200, origin);
     } catch (error) {
       // Log the provider/runtime error for Wrangler tail. Never log visitor messages.
       console.error("CHATBOT_BACKEND_ERROR", {
