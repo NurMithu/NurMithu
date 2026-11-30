@@ -20,8 +20,8 @@
   panel.setAttribute("aria-modal", "false");
   panel.innerHTML = `
     <header class="growth-chat-header">
-      <div class="growth-chat-avatar" aria-hidden="true">N</div>
-      <div class="growth-chat-heading"><strong>Growth Analytics Assistant</strong><span>Customer retention · LTV · Predictive analytics</span></div>
+      <div class="growth-chat-avatar" aria-hidden="true">N.A</div>
+      <div class="growth-chat-heading"><strong>Grow with Data</strong><span>Customer &amp; business analytics</span></div>
       <button class="growth-chat-close" type="button" aria-label="Close chat">×</button>
     </header>
     <div class="growth-chat-messages" aria-live="polite" aria-relevant="additions"></div>
