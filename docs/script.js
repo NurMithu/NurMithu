@@ -12,6 +12,28 @@ techButtons.forEach(button=>button.addEventListener("click",()=>chooseTechnology
 document.querySelectorAll("[data-skill-link]").forEach(link=>link.addEventListener("click",()=>chooseTechnology(link.dataset.skillLink)));
 const els=[...document.querySelectorAll(".reveal")];const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 if("IntersectionObserver"in window&&!reduced){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("visible");observer.unobserve(entry.target)}}),{threshold:.12,rootMargin:"0px 0px -35px 0px"});els.forEach(el=>observer.observe(el));document.querySelectorAll(".projects .project,.method-grid .method-card,.service-grid .service-card,.workflow-steps>div").forEach((el,i)=>el.style.setProperty("--reveal-delay",Math.min(i%6,5)*75+"ms"));}else els.forEach(el=>el.classList.add("visible"));
+
+const labData={
+ forecast:{kicker:"RETAIL FORECASTING · XGBOOST",title:"Model performance and feature contribution",description:"Chronological holdout evaluation and feature-importance outputs from the Rossmann sales forecasting repository.",metric:"R² 0.926",detail:"100-store reproducible subset · 42-day holdout",one:"https://raw.githubusercontent.com/NurMithu/sales-forecasting-rossmann/main/outputs/model_comparison.png",alt1:"Rossmann forecasting model comparison chart",cap1:"Model comparison · repository output",two:"https://raw.githubusercontent.com/NurMithu/sales-forecasting-rossmann/main/outputs/feature_importance.png",alt2:"Rossmann forecasting feature importance chart",cap2:"Feature importance · repository output",case:"projects/retail-sales-forecasting/",source:"https://github.com/NurMithu/sales-forecasting-rossmann",demo:"https://sales-forecasting-rossmann-2vkhappr8sgdidmbvkorvl.streamlit.app/"},
+ fraud:{kicker:"FINANCIAL RISK · CLASS IMBALANCE",title:"Precision-recall trade-offs and model signals",description:"Actual precision-recall and feature-importance figures from the fraud-detection project. The case study explains the enriched sample and threshold sensitivity.",metric:"85.1% precision",detail:"85.1% recall at the tuned operating point",one:"https://raw.githubusercontent.com/NurMithu/fraud-detection/main/outputs/pr_curves.png",alt1:"Fraud detection precision recall curves",cap1:"Precision-recall curves · model comparison",two:"https://raw.githubusercontent.com/NurMithu/fraud-detection/main/outputs/feature_importance.png",alt2:"Fraud model feature importance chart",cap2:"Feature importance · fitted model",case:"projects/fraud-detection/",source:"https://github.com/NurMithu/fraud-detection",demo:"https://fraud-detection-ywooiuryujcxw7q2ss5hsy.streamlit.app/"},
+ sentiment:{kicker:"NLP · CUSTOMER FEEDBACK",title:"Class distribution and model comparison",description:"Repository-generated sentiment analysis outputs showing class distribution and model comparison for the six-airline Twitter feedback dataset.",metric:"0.713 macro F1",detail:"Three-class classification · Logistic Regression",one:"https://raw.githubusercontent.com/NurMithu/sentiment-analysis/main/outputs/sentiment_distribution.png",alt1:"Customer sentiment class distribution",cap1:"Sentiment class distribution",two:"https://raw.githubusercontent.com/NurMithu/sentiment-analysis/main/outputs/model_comparison.png",alt2:"Sentiment model comparison chart",cap2:"Model comparison · repository output",case:"projects/customer-sentiment/",source:"https://github.com/NurMithu/sentiment-analysis",demo:"https://sentiment-analysis-ytcvdn7yhftrexed7yoczj.streamlit.app/"}
+};
+document.querySelectorAll("[data-lab]").forEach(button=>button.addEventListener("click",()=>{
+ const d=labData[button.dataset.lab];if(!d)return;
+ document.querySelectorAll("[data-lab]").forEach(b=>{const active=b===button;b.classList.toggle("active",active);b.setAttribute("aria-pressed",String(active));});
+ document.getElementById("lab-kicker").textContent=d.kicker;
+ document.getElementById("lab-title").textContent=d.title;
+ document.getElementById("lab-description").textContent=d.description;
+ document.getElementById("lab-metric").innerHTML=d.metric+" <small>"+d.detail+"</small>";
+ const one=document.getElementById("lab-image-one"),two=document.getElementById("lab-image-two");
+ one.src=d.one;one.alt=d.alt1;two.src=d.two;two.alt=d.alt2;
+ document.getElementById("lab-caption-one").textContent=d.cap1;
+ document.getElementById("lab-caption-two").textContent=d.cap2;
+ document.getElementById("lab-case").href=d.case;
+ document.getElementById("lab-source").href=d.source;
+ const demo=document.getElementById("lab-demo");demo.href=d.demo;demo.hidden=!d.demo;
+}));
+
 const year=document.getElementById("year");if(year)year.textContent=new Date().getFullYear();
 applyFilters();
 
