@@ -9,19 +9,19 @@
   const launcher = document.createElement("button");
   launcher.id = "growth-chat-launcher";
   launcher.type = "button";
-  launcher.setAttribute("aria-label", "Open Grow with Data assistant");
+  launcher.setAttribute("aria-label", "Open Nur A Alam AI Assistant");
   launcher.setAttribute("aria-expanded", "false");
-  launcher.innerHTML = '<span class="growth-chat-launcher-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17.5 9.2 12l3.3 3.2L20 7.5"/><path d="M14.5 7.5H20V13"/></svg></span><span class="growth-chat-launcher-copy"><small>NUR A ALAM · AI ASSISTANT</small><strong>Grow with Data</strong></span><span class="growth-chat-launcher-arrow" aria-hidden="true">↗</span>';
+  launcher.innerHTML = '<span class="growth-chat-launcher-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17.5 9.2 12l3.3 3.2L20 7.5"/><path d="M14.5 7.5H20V13"/></svg></span><span class="growth-chat-launcher-copy"><small>NUR A ALAM</small><strong>AI Assistant</strong></span><span class="growth-chat-launcher-arrow" aria-hidden="true">↗</span>';
 
   const panel = document.createElement("section");
   panel.id = "growth-chat-panel";
   panel.setAttribute("role", "dialog");
-  panel.setAttribute("aria-label", "Grow with Data assistant");
+  panel.setAttribute("aria-label", "Nur A Alam AI Assistant");
   panel.setAttribute("aria-modal", "false");
   panel.innerHTML = `
     <header class="growth-chat-header">
       <div class="growth-chat-avatar" aria-hidden="true">N.A</div>
-      <div class="growth-chat-heading"><strong>Grow with Data</strong><span>Customer &amp; business analytics</span></div>
+      <div class="growth-chat-heading"><strong>Nur A Alam AI Assistant</strong><span>Grow with Data · Customer &amp; business analytics</span></div>
       <button class="growth-chat-close" type="button" aria-label="Close chat">×</button>
     </header>
     <div class="growth-chat-messages" aria-live="polite" aria-relevant="additions"></div>
