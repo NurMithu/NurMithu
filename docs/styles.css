@@ -318,3 +318,21 @@
 .coefficient-disclaimer{font-size:10px;color:#7b877e;line-height:1.6;margin:15px 0 0}
 @media(max-width:760px){.coefficient-grid{grid-template-columns:1fr}.coefficient-intro{flex-direction:column}.coefficient-model-tag{white-space:normal}.coefficient-evidence{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:460px){.coefficient-lab{padding:18px}.category-controls{grid-template-columns:1fr}.coefficient-controls,.coefficient-output{padding:16px}}
+
+/* Flagship churn explorer: illustrative scenario presets and reproducibility evidence */
+.scenario-presets{display:flex;flex-wrap:wrap;gap:8px;margin:-5px 0 8px}
+.scenario-presets button{border:1px solid #d5e0d6;background:#f7faf7;color:#47634f;padding:8px 11px;border-radius:3px;font:700 10px "DM Sans",sans-serif;cursor:pointer;transition:background .2s,border-color .2s}
+.scenario-presets button:hover,.scenario-presets button:focus-visible{background:#e7f0e8;border-color:#8ca994;outline-offset:2px}
+.preset-note{font-size:10px;color:#89938b;margin:0 0 17px}
+.coefficient-disclaimer a{color:#466c52;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.reproducibility-strip{margin-top:22px;padding:28px;background:#f7f8f5;border:1px solid #dfe5dc;border-radius:5px}
+.repro-heading h3{font:700 clamp(22px,2.6vw,30px)/1.15 Manrope,sans-serif;letter-spacing:-.04em;margin:8px 0}
+.repro-heading>p{font-size:12px;line-height:1.7;color:var(--muted);max-width:760px;margin:0}
+.repro-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:22px}
+.repro-grid>a,.repro-grid>div{display:flex;flex-direction:column;gap:8px;min-height:116px;padding:16px;background:#fff;border:1px solid #e2e8e1;text-decoration:none}
+.repro-grid b{font:700 9px Manrope,sans-serif;letter-spacing:.1em;color:#738176}
+.repro-grid strong{font:700 14px Manrope,sans-serif;color:#26382c}
+.repro-grid span{font-size:10px;line-height:1.5;color:#57745f;margin-top:auto}
+.repro-footnote{margin:16px 0 0;padding-top:14px;border-top:1px solid #e1e6df;font-size:10px;line-height:1.7;color:#77837a}
+@media(max-width:760px){.repro-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.reproducibility-strip{padding:18px}.repro-grid{grid-template-columns:1fr}.scenario-presets button{flex:1}}
