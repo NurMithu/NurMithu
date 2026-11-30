@@ -683,10 +683,10 @@ nav{font-size:13px;letter-spacing:.005em}
 html{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 body{font-family:var(--body-font);font-size:16px;line-height:1.72;letter-spacing:-.008em;color:var(--ink)}
 h1,h2,h3,h4{font-family:var(--display-font);color:var(--ink);font-feature-settings:"kern" 1,"liga" 1}
-h1{font-size:clamp(46px,6.2vw,78px);line-height:1.035;letter-spacing:-.072em;font-weight:800;text-wrap:balance}
-h2{font-size:clamp(36px,4.4vw,56px);line-height:1.09;letter-spacing:-.06em;font-weight:750;text-wrap:balance}
-h3{font-size:clamp(18px,2vw,22px);line-height:1.28;letter-spacing:-.035em;font-weight:750;text-wrap:balance}
-h4{line-height:1.3;letter-spacing:-.025em}
+
+
+
+
 p{ text-wrap:pretty }
 .lead,.consult-lead{font-size:clamp(16px,1.45vw,18px);line-height:1.78;letter-spacing:-.012em;color:#52646A;max-width:62ch}
 .heading{align-items:flex-end}
@@ -706,16 +706,16 @@ nav{font-family:var(--display-font);font-size:12px;font-weight:700;letter-spacin
 .steps h3{font-size:19px;line-height:1.25;letter-spacing:-.03em}
 .contact p:not(.eyebrow){font-size:15px;line-height:1.8;max-width:58ch}
 @media(max-width:850px){
- h1{font-size:clamp(42px,8vw,64px)}
- h2{font-size:clamp(34px,6vw,46px)}
+ 
+ 
  .heading{gap:24px}
  .heading>p,.services-heading>p{font-size:13px}
 }
 @media(max-width:600px){
  body{font-size:15px;line-height:1.7}
- h1{font-size:clamp(39px,11vw,52px);line-height:1.06;letter-spacing:-.065em}
- h2{font-size:clamp(32px,9vw,40px);line-height:1.1;letter-spacing:-.055em}
- h3{font-size:18px}
+ 
+ 
+ 
  .lead,.consult-lead{font-size:15px;line-height:1.75}
  .heading{display:block;margin-bottom:32px}
  .heading>p,.services-heading>p,.about-columns p,.about p:not(.eyebrow){font-size:13px;line-height:1.75;margin-top:14px}
@@ -846,26 +846,9 @@ h1,h2,h3,h4,h5,h6,
 .featured-label,.toolkit-index,.btn,nav{
   font-family:var(--display-font);
 }
-h1{
-  font-size:clamp(48px,6.25vw,80px);
-  line-height:1.025;
-  letter-spacing:-.065em;
-  font-weight:800;
-  text-wrap:balance;
-}
-h2{
-  font-size:clamp(36px,4.35vw,56px);
-  line-height:1.08;
-  letter-spacing:-.052em;
-  font-weight:750;
-  text-wrap:balance;
-}
-h3{
-  line-height:1.27;
-  letter-spacing:-.028em;
-  font-weight:750;
-  text-wrap:balance;
-}
+
+
+
 p,li{letter-spacing:-.006em}
 .consult-lead,.lead{
   font-size:clamp(16px,1.42vw,18px);
@@ -905,8 +888,7 @@ nav{font-size:12px;letter-spacing:.005em}
 .btn{font-size:12px;letter-spacing:.01em;font-weight:800}
 @media(max-width:600px){
   body{font-size:15px;line-height:1.72}
-  h1{font-size:clamp(40px,10.8vw,54px);line-height:1.055;letter-spacing:-.06em}
-  h2{font-size:clamp(32px,8.8vw,41px);line-height:1.1;letter-spacing:-.05em}
+
   .consult-lead,.lead{font-size:15px;line-height:1.78}
   .about-columns p,.method-card p,.service-card p,.copy p,
   .lab-panel-copy p,.tool-group p,.workflow-heading p,.steps p{
@@ -2398,4 +2380,47 @@ nav{font-size:12px;letter-spacing:.005em}
 }
 @media(prefers-reduced-motion:reduce){
   .foot-links a{transition:none}
+}
+
+
+/* Canonical global heading scale: component-specific headings may intentionally override these defaults. */
+h1,h2,h3,h4{
+  font-family:var(--display-font);
+  color:var(--ink);
+  font-feature-settings:"kern" 1,"liga" 1;
+  text-wrap:balance;
+}
+h1{
+  font-size:clamp(48px,6.25vw,78px);
+  line-height:1.04;
+  letter-spacing:-.065em;
+  font-weight:800;
+}
+h2{
+  font-size:clamp(36px,4.35vw,56px);
+  line-height:1.08;
+  letter-spacing:-.052em;
+  font-weight:750;
+}
+h3{
+  font-size:clamp(18px,1.8vw,22px);
+  line-height:1.28;
+  letter-spacing:-.028em;
+  font-weight:750;
+}
+h4{
+  font-size:clamp(16px,1.45vw,19px);
+  line-height:1.32;
+  letter-spacing:-.02em;
+  font-weight:700;
+}
+@media(max-width:850px){
+  h1{font-size:clamp(44px,7.5vw,66px)}
+  h2{font-size:clamp(34px,5.5vw,48px)}
+}
+@media(max-width:600px){
+  h1{font-size:clamp(40px,10.8vw,54px);line-height:1.055;letter-spacing:-.06em}
+  h2{font-size:clamp(32px,8.8vw,41px);line-height:1.1;letter-spacing:-.05em}
+  h3{font-size:18px;line-height:1.3}
+  h4{font-size:16px;line-height:1.35}
 }
