@@ -2589,3 +2589,93 @@ h4{
   .toolkit-card h3{min-height:0;margin-bottom:13px}
   .toolkit-card p{margin-top:16px;padding-top:13px}
 }
+
+/* Code & Reproducibility: make repository cards scannable and action-led. */
+.engineering-heading{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:28px;
+  margin-bottom:22px;
+}
+.engineering-heading>div{min-width:0}
+.engineering-heading h2{margin:9px 0 0}
+.engineering-heading>p{
+  max-width:420px;
+  margin:0;
+  font-size:13px;
+  line-height:1.75;
+  color:var(--muted);
+}
+.repo-grid{
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  align-items:stretch;
+  gap:14px;
+}
+.repo-card{
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  min-height:190px;
+  padding:21px 21px 18px;
+  background:#fff;
+  border:1px solid #dce5dc;
+  transition:border-color .2s ease,box-shadow .2s ease,transform .2s ease;
+}
+.repo-card:hover{
+  border-color:#9bb8ad;
+  box-shadow:0 12px 28px rgba(32,54,59,.07);
+  transform:translateY(-2px);
+}
+.repo-card .repo-type{
+  display:block;
+  min-height:28px;
+  font:700 9px/1.5 Manrope,sans-serif;
+  letter-spacing:.12em;
+  color:#477270;
+}
+.repo-card h3{
+  margin:8px 0 7px;
+  font:700 17px/1.3 Manrope,sans-serif;
+  letter-spacing:-.02em;
+  color:var(--ink);
+}
+.repo-card p{
+  min-height:0;
+  margin:0 0 18px;
+  font-size:12px;
+  line-height:1.7;
+  color:var(--muted);
+}
+.repo-card .repo-links{
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px 18px;
+  margin-top:auto;
+  padding-top:13px;
+  border-top:1px solid #e5ece6;
+}
+.repo-card .repo-links a{
+  display:inline-flex;
+  align-items:center;
+  min-height:36px;
+  font-size:11px;
+  font-weight:700;
+  text-decoration:none;
+}
+.repo-card .repo-links a:hover{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:900px){
+  .repo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .engineering-heading{align-items:flex-start;flex-direction:column;gap:10px}
+}
+@media(max-width:560px){
+  .repo-grid{grid-template-columns:1fr;gap:11px}
+  .repo-card{min-height:0;padding:20px 18px 16px}
+  .repo-card .repo-type{min-height:0}
+  .repo-card .repo-links a{min-height:44px}
+  .github-proof{align-items:flex-start;flex-direction:column;gap:10px}
+}
+@media(prefers-reduced-motion:reduce){
+  .repo-card{transition:none}
+  .repo-card:hover{transform:none}
+}
