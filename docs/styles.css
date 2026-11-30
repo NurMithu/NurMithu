@@ -1289,3 +1289,119 @@ nav{font-size:12px;letter-spacing:.005em}
 @media(prefers-reduced-motion:reduce){
   .project:hover,.method-card:hover{transform:none}
 }
+
+
+/* Selected work: align evidence panels and card content as one consistent system. */
+#case-studies .projects{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  align-items:stretch;
+  gap:22px;
+}
+#case-studies .project:not(.feature){
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+}
+#case-studies .project:not(.feature) .visual.evidence-visual{
+  flex:0 0 286px;
+  height:286px;
+  min-height:286px;
+}
+#case-studies .project:not(.feature) .copy{
+  flex:1;
+  min-width:0;
+  padding:25px 27px 27px;
+}
+#case-studies .project .copy>small{
+  display:block;
+  min-height:16px;
+  line-height:1.5;
+}
+#case-studies .project .copy h3{
+  min-height:54px;
+  display:flex;
+  align-items:flex-start;
+  margin:12px 0 8px;
+  font-size:21px;
+  line-height:1.28;
+}
+#case-studies .project .copy p{
+  min-height:76px;
+  margin:0;
+  line-height:1.75;
+}
+#case-studies .project .result{
+  width:100%;
+  min-height:66px;
+  margin-top:17px;
+  padding-top:13px;
+  gap:5px;
+}
+#case-studies .project .result b{line-height:1.45}
+#case-studies .project .result span{line-height:1.5}
+#case-studies .project .copy .links{
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px 17px;
+  width:100%;
+  margin-top:auto;
+  padding-top:17px;
+}
+#case-studies .project .copy .links a{
+  font-size:11px;
+  line-height:1.5;
+}
+#case-studies .project.feature{
+  grid-column:1/-1;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  align-items:stretch;
+  min-width:0;
+}
+#case-studies .project.feature .visual.evidence-visual{
+  height:auto;
+  min-height:350px;
+  align-self:stretch;
+}
+#case-studies .project.feature .copy{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  padding:clamp(28px,3.2vw,42px);
+}
+#case-studies .project.feature .copy h3{
+  min-height:0;
+  font-size:clamp(24px,2.5vw,30px);
+}
+#case-studies .project.feature .copy p{min-height:0;max-width:52ch}
+#case-studies .project.feature .result{margin-top:20px}
+#case-studies .project.feature .copy .links{margin-top:20px;padding-top:0}
+#case-studies .project .visual.evidence-visual .visual-figure img{
+  object-fit:contain;
+  padding:14px;
+}
+#case-studies .project .visual.evidence-visual .visual-overlay{
+  padding:13px 14px;
+}
+@media(max-width:850px){
+  #case-studies .projects{gap:16px}
+  #case-studies .project:not(.feature) .visual.evidence-visual{flex-basis:250px;height:250px;min-height:250px}
+  #case-studies .project:not(.feature) .copy{padding:22px}
+  #case-studies .project .copy h3{font-size:19px;min-height:49px}
+  #case-studies .project .copy p{min-height:94px}
+  #case-studies .project.feature{grid-template-columns:1fr}
+  #case-studies .project.feature .visual.evidence-visual{height:300px;min-height:300px}
+  #case-studies .project.feature .copy{padding:27px}
+}
+@media(max-width:600px){
+  #case-studies .projects{grid-template-columns:minmax(0,1fr);gap:15px}
+  #case-studies .project:not(.feature) .visual.evidence-visual{flex-basis:245px;height:245px;min-height:245px}
+  #case-studies .project:not(.feature) .copy{padding:21px}
+  #case-studies .project .copy>small{min-height:0}
+  #case-studies .project .copy h3{min-height:0;font-size:20px;margin:10px 0 8px}
+  #case-studies .project .copy p{min-height:0}
+  #case-studies .project .result{min-height:0;margin-top:15px}
+  #case-studies .project .copy .links{padding-top:15px;gap:10px 16px}
+  #case-studies .project.feature .visual.evidence-visual{height:260px;min-height:260px}
+  #case-studies .project.feature .copy{padding:22px}
+}
