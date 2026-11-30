@@ -571,3 +571,63 @@ footer{background:#14272C}
  .consult-hero-media .portrait-note b{font-size:22px}
  .consult-hero-media .portrait-note span{font-size:8px;letter-spacing:.16em}
 }
+
+
+/* Project evidence: give real analytical outputs room to read. */
+#case-studies .project .visual.evidence-visual{
+ height:310px;
+ min-height:310px;
+ padding:0;
+ background:#f7f8f6;
+}
+#case-studies .project.feature .visual.evidence-visual{
+ min-height:390px;
+ height:100%;
+}
+#case-studies .project .visual.evidence-visual .visual-figure{
+ inset:0;
+ background:#f7f8f6;
+}
+#case-studies .project .visual.evidence-visual .visual-figure img{
+ width:100%;
+ height:100%;
+ max-width:none;
+ object-fit:contain;
+ padding:12px;
+}
+#case-studies .project .visual.evidence-visual .visual-overlay{
+ inset:0;
+ padding:13px 15px;
+ justify-content:space-between;
+ background:linear-gradient(180deg,rgba(247,249,246,.96) 0%,rgba(247,249,246,0) 22%,rgba(247,249,246,0) 75%,rgba(247,249,246,.0) 100%);
+}
+#case-studies .project .visual.evidence-visual .visual-overlay small{
+ display:inline-flex;
+ align-self:flex-start;
+ padding:7px 9px;
+ background:rgba(255,255,255,.92);
+ border:1px solid #e1e8e2;
+ color:#315E60;
+ font-size:9px;
+ letter-spacing:.13em;
+}
+#case-studies .project .visual.evidence-visual .visual-overlay span{
+ display:inline-flex;
+ align-self:flex-start;
+ margin-top:auto;
+ padding:7px 10px;
+ background:rgba(255,255,255,.94);
+ border:1px solid #e1e8e2;
+ color:#40575a;
+ font-size:10px;
+ line-height:1.4;
+}
+@media(max-width:850px){
+ #case-studies .project .visual.evidence-visual{height:280px;min-height:280px}
+ #case-studies .project.feature .visual.evidence-visual{height:310px;min-height:310px}
+}
+@media(max-width:600px){
+ #case-studies .project .visual.evidence-visual{height:265px;min-height:265px}
+ #case-studies .project.feature .visual.evidence-visual{height:270px;min-height:270px}
+ #case-studies .project .visual.evidence-visual .visual-figure img{padding:8px}
+}
