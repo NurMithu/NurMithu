@@ -566,13 +566,3 @@ footer{background:#14272C}
 .consult-hero-media .portrait-note small{font-size:10px;letter-spacing:.12em;color:#718184}
 @media(max-width:900px){.toolkit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.toolkit-heading{grid-template-columns:1fr;gap:14px}}
 @media(max-width:560px){.toolkit-section{padding:62px 0}.toolkit-grid{grid-template-columns:1fr}.toolkit-card{padding:19px 17px}.toolkit-heading{margin:22px 0}.toolkit-card h3{font-size:20px}}
-
-
-/* Refined hero motion treatment */
-.consult-hero-visual{isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,#f5f8f4 0%,#eaf0eb 58%,#e4ece5 100%)}
-.consult-hero-visual:after{content:"";position:absolute;inset:12px;border:1px solid rgba(79,111,89,.12);pointer-events:none;z-index:0}
-.consult-hero-visual .portrait-frame{box-shadow:0 22px 58px rgba(25,48,35,.18),0 0 0 1px rgba(255,255,255,.8);transition:box-shadow .45s ease}
-.consult-hero-visual:hover .portrait-frame{box-shadow:0 26px 68px rgba(25,48,35,.22),0 0 0 1px rgba(255,255,255,.95)}
-.network-canvas{opacity:.96;mix-blend-mode:multiply}
-@media(max-width:600px){.consult-hero-visual:after{inset:8px}.network-canvas{opacity:.78}}
-@media(prefers-reduced-motion:reduce){.consult-hero-visual .portrait-frame{transition:none}.network-canvas{opacity:.48}}
