@@ -5538,3 +5538,20 @@ h4{
   .site-footer .foot-name{font-size:23px}
   .site-footer .foot-specialty{padding-left:40px}
 }
+
+/* Give project result callouts proper breathing room after the accent rule. */
+#case-studies .project:not(.feature) .result{
+  padding:15px 20px 14px;
+}
+#case-studies .project .result b{
+  margin:0 0 7px;
+  line-height:1.45;
+}
+#case-studies .project .result span{
+  line-height:1.65;
+}
+@media(max-width:600px){
+  #case-studies .project:not(.feature) .result{
+    padding:13px 16px 12px;
+  }
+}
