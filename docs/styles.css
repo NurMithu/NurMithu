@@ -5041,3 +5041,221 @@ h4{
   .toolkit-section .github-proof>a{transition:none}
   .toolkit-section .repo-card:hover{transform:none}
 }
+
+/* My Approach: elevate the methodology into a clear, premium process story. */
+#approach{
+  position:relative;
+  isolation:isolate;
+  background:
+    radial-gradient(ellipse at 92% 10%,rgba(175,205,179,.22),transparent 31%),
+    linear-gradient(180deg,#f5f8f4 0%,#fbfcfa 46%,#f1f5f0 100%);
+}
+#approach::after{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  top:110px;
+  right:max(2.5vw,calc((100vw - 1240px)/2));
+  width:190px;
+  height:190px;
+  border:1px solid rgba(95,137,105,.12);
+  border-radius:50%;
+  box-shadow:0 0 0 22px rgba(95,137,105,.025),0 0 0 44px rgba(95,137,105,.02);
+  pointer-events:none;
+}
+#approach .section-kicker{position:relative}
+#approach .services-heading{
+  position:relative;
+  max-width:1100px;
+}
+#approach .services-heading h2{
+  font-size:clamp(38px,5vw,62px);
+  letter-spacing:-.065em;
+}
+#approach .services-heading h2 em{
+  color:#477b62;
+  font-style:normal;
+}
+#approach .services-heading>p{
+  max-width:390px;
+  padding:0 0 3px 18px;
+  border-left:2px solid #9fbea2;
+  color:#5f7165;
+}
+#approach .method-grid{
+  counter-reset:approach-step;
+  gap:14px;
+}
+#approach .method-card{
+  min-height:220px;
+  padding:27px 27px 25px;
+  border:1px solid #d9e4da;
+  border-radius:5px;
+  background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(247,250,246,.96));
+  box-shadow:0 8px 22px rgba(35,61,45,.045);
+}
+#approach .method-card::before{
+  width:4px;
+  background:linear-gradient(180deg,#39745e,#a8c8a9);
+  opacity:1;
+}
+#approach .method-card::after{
+  content:"";
+  position:absolute;
+  top:16px;
+  right:20px;
+  width:64px;
+  height:64px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(119,164,126,.11) 0 2px,transparent 2.5px);
+  background-size:10px 10px;
+  mask-image:radial-gradient(circle,#000 20%,transparent 72%);
+  pointer-events:none;
+}
+#approach .method-card>span{
+  position:relative;
+  z-index:1;
+  min-width:39px;
+  min-height:30px;
+  border-color:#d0e0d2;
+  border-radius:3px;
+  background:#edf4ed;
+  color:#376c55;
+  font-weight:800;
+}
+#approach .method-card h3{
+  position:relative;
+  z-index:1;
+  margin:21px 0 10px;
+  color:#203d39;
+  font-size:clamp(19px,1.8vw,23px);
+  letter-spacing:-.035em;
+}
+#approach .method-card p{
+  position:relative;
+  z-index:1;
+  max-width:39ch;
+  color:#64746a;
+  font-size:13px;
+  line-height:1.8;
+}
+#approach .method-card:hover{
+  transform:translateY(-5px);
+  border-color:#a9c5ad;
+  box-shadow:0 17px 32px rgba(35,61,45,.09);
+}
+#approach .workflow-panel{
+  position:relative;
+  margin-top:34px;
+  padding:clamp(24px,3.2vw,38px);
+  overflow:hidden;
+  border:1px solid #284b42;
+  border-radius:6px;
+  background:
+    radial-gradient(ellipse at 100% 0%,rgba(129,177,137,.2),transparent 40%),
+    linear-gradient(135deg,#19332f 0%,#23473d 55%,#1b3934 100%);
+  box-shadow:0 18px 40px rgba(25,54,45,.14);
+}
+#approach .workflow-panel::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:3px;
+  background:linear-gradient(90deg,#8fb99a,#d2e3c7 52%,rgba(210,227,199,0));
+}
+#approach .workflow-heading{
+  position:relative;
+  align-items:flex-end;
+  margin-bottom:27px;
+  padding-bottom:19px;
+  border-bottom:1px solid rgba(218,237,220,.18);
+}
+#approach .workflow-heading span{
+  color:#b6d5b9;
+  font-size:10px;
+  letter-spacing:.16em;
+}
+#approach .workflow-heading p{
+  color:#d0ddd3;
+  font-size:12px;
+}
+#approach .workflow-steps{
+  position:relative;
+  gap:clamp(5px,.8vw,11px);
+}
+#approach .workflow-steps>div{
+  position:relative;
+  min-height:112px;
+  padding:17px 13px 15px;
+  justify-content:flex-start;
+  border:1px solid rgba(211,231,214,.2);
+  border-radius:4px;
+  background:linear-gradient(160deg,rgba(255,255,255,.1),rgba(255,255,255,.045));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
+  transition:transform .22s ease,border-color .22s ease,background .22s ease;
+}
+#approach .workflow-steps>div::before{
+  content:"";
+  position:absolute;
+  top:-5px;
+  left:13px;
+  width:8px;
+  height:8px;
+  border:2px solid #23473d;
+  border-radius:50%;
+  background:#b4d3ad;
+  box-shadow:0 0 0 3px rgba(180,211,173,.13);
+}
+#approach .workflow-steps b{
+  color:#b6d5b9;
+  font-size:10px;
+  letter-spacing:.13em;
+}
+#approach .workflow-steps strong{
+  color:#fff;
+  font-size:12px;
+}
+#approach .workflow-steps small{
+  color:#c3d3c7;
+  font-size:10px;
+}
+#approach .workflow-steps>i{
+  color:#a7c7ac;
+  font-size:17px;
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  #approach .workflow-steps>div:hover{
+    transform:translateY(-3px);
+    border-color:rgba(207,231,202,.58);
+    background:rgba(255,255,255,.14);
+  }
+}
+@media(max-width:900px){
+  #approach::after{right:5vw;width:130px;height:130px}
+  #approach .method-card{min-height:205px}
+  #approach .workflow-steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  #approach .workflow-steps>i{display:none}
+}
+@media(max-width:600px){
+  #approach::after{top:100px;right:8px;width:92px;height:92px;opacity:.65}
+  #approach .services-heading h2{font-size:clamp(36px,10vw,44px)}
+  #approach .services-heading>p{padding-left:13px;font-size:13px}
+  #approach .method-grid{gap:11px}
+  #approach .method-card{min-height:0;padding:22px 21px 22px}
+  #approach .method-card h3{margin:17px 0 8px;font-size:21px}
+  #approach .method-card p{max-width:60ch;font-size:13px}
+  #approach .workflow-panel{margin-top:23px;padding:21px 16px}
+  #approach .workflow-heading{gap:9px;margin-bottom:19px}
+  #approach .workflow-heading p{font-size:12px}
+  #approach .workflow-steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  #approach .workflow-steps>div{min-height:92px;padding:14px 12px}
+  #approach .workflow-steps strong{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){
+  #approach .method-card,
+  #approach .workflow-steps>div{transition:none}
+  #approach .method-card:hover,
+  #approach .workflow-steps>div:hover{transform:none}
+}
