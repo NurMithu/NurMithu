@@ -412,3 +412,15 @@ body{font-size:16px;line-height:1.7}
  .hero-meta{font-size:11px}
  .lab-heading>p,.architecture-heading>p,.engineering-heading>p,.insights-heading>p{font-size:14px}
 }
+
+
+/* Hero portrait caption sits below the image, never over it. */
+.consult-hero-media{width:100%;min-width:0;display:flex;flex-direction:column;gap:14px}
+.consult-hero-media .consult-hero-visual{width:100%;min-height:450px}
+.consult-hero-media .portrait-note{position:static;max-width:none;width:100%;background:transparent;padding:0;box-shadow:none;display:flex;flex-direction:column;gap:5px}
+.consult-hero-media .portrait-note span{font-size:10px;letter-spacing:.16em}
+.consult-hero-media .portrait-note b{font-size:15px;line-height:1.55;font-weight:700;color:#25382c}
+.consult-hero-media .portrait-note small{font-size:10px;letter-spacing:.12em}
+.consult-hero-visual .visual-index,.consult-hero-visual .network-caption{display:none}
+@media(max-width:900px){.consult-hero-media .consult-hero-visual{min-height:400px}}
+@media(max-width:600px){.consult-hero-media .consult-hero-visual{min-height:360px}.consult-hero-media .portrait-note b{font-size:14px}}
