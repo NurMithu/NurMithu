@@ -37,65 +37,7 @@ document.querySelectorAll("[data-lab]").forEach(button=>button.addEventListener(
 const year=document.getElementById("year");if(year)year.textContent=new Date().getFullYear();
 applyFilters();
 
-/* Neural-network animation: layered neurons with signals moving through connections. */
-const networkCanvas=document.querySelector(".network-canvas");
-if(networkCanvas){
- const host=networkCanvas.parentElement,ctx=networkCanvas.getContext("2d");
- const motionOK=!window.matchMedia("(prefers-reduced-motion: reduce)").matches;
- let width=0,height=0,raf=0,visible=true,last=0,nodes=[],edges=[];
- const layers=[3,5,4,2];
- const palette={line:"rgba(47,104,103,.19)",node:"rgba(47,104,103,.48)",active:"rgba(185,148,99,.92)",signal:"rgba(185,148,99,.88)"};
- const resize=()=>{
-  const rect=host.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,1.6);
-  width=Math.max(1,rect.width);height=Math.max(1,rect.height);
-  networkCanvas.width=Math.round(width*dpr);networkCanvas.height=Math.round(height*dpr);
-  ctx.setTransform(dpr,0,0,dpr,0,0);
-  nodes=[];edges=[];
-  const left=width<600?.09:.07,right=width<600?.91:.93;
-  layers.forEach((count,li)=>{
-   const x=left+(right-left)*li/(layers.length-1);
-   for(let ni=0;ni<count;ni++){
-    const y=height*.5+(ni-(count-1)/2)*Math.min(48,height*.115);
-    nodes.push({x,y,layer:li,index:ni,phase:(li*7+ni*3)*.7});
-   }
-  });
-  for(let li=0;li<layers.length-1;li++){
-   const from=nodes.filter(n=>n.layer===li),to=nodes.filter(n=>n.layer===li+1);
-   from.forEach(a=>to.forEach(b=>edges.push({a,b,phase:(a.index*3+b.index*5+li*7)%19/19})));
-  }
-  draw(0,true);
- };
- const draw=(time,staticFrame=false)=>{
-  if(!ctx)return;
-  ctx.clearRect(0,0,width,height);
-  edges.forEach(edge=>{
-   const {a,b,phase}=edge;
-   ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);
-   ctx.strokeStyle=palette.line;ctx.lineWidth=1;ctx.stroke();
-   if(motionOK&&!staticFrame){
-    const progress=((time*.00012+phase)%1);
-    const x=a.x+(b.x-a.x)*progress,y=a.y+(b.y-a.y)*progress;
-    ctx.beginPath();ctx.arc(x,y,2.1,0,Math.PI*2);
-    ctx.fillStyle=palette.signal;ctx.fill();
-    ctx.beginPath();ctx.arc(x,y,5.2,0,Math.PI*2);
-    ctx.fillStyle="rgba(185,148,99,.12)";ctx.fill();
-   }
-  });
-  nodes.forEach(node=>{
-   const pulse=motionOK&&!staticFrame?(Math.sin(time*.0015+node.phase)+1)*.5:0;
-   ctx.beginPath();ctx.arc(node.x,node.y,3.1+pulse*.8,0,Math.PI*2);
-   ctx.fillStyle=palette.node;ctx.fill();
-   if(pulse>.82){
-    ctx.beginPath();ctx.arc(node.x,node.y,7+pulse*2,0,Math.PI*2);
-    ctx.strokeStyle="rgba(47,104,103,.17)";ctx.lineWidth=1;ctx.stroke();
-   }
-  });
- };
- const tick=time=>{if(!visible||!motionOK)return;if(time-last>32){draw(time);last=time;}raf=requestAnimationFrame(tick);};
- const start=()=>{cancelAnimationFrame(raf);if(visible&&motionOK)raf=requestAnimationFrame(tick);};
- if("IntersectionObserver"in window){const io=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(visible)start();else cancelAnimationFrame(raf);},{threshold:.05});io.observe(host);}
- window.addEventListener("resize",resize,{passive:true});resize();start();
-}
+
 const churnInputs=[["Age","churn-age",0.126289],["Income","churn-income",0.206001],["Subscription tenure","churn-tenure",-0.150841],["Service calls","churn-calls",1.011508],["Satisfaction","churn-rating",-0.685472]];
 const churnSelects=[["Gender","churn-gender"],["Region","churn-region"],["Payment method","churn-payment"]];
 const churnOdds=document.getElementById("churn-odds"),churnCopy=document.getElementById("churn-odds-copy"),churnList=document.getElementById("churn-contributions");
