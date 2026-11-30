@@ -420,3 +420,19 @@
 @media(prefers-reduced-motion:reduce){
   #growth-chat-launcher{transition:none}
 }
+
+/* Mobile viewport safeguard: let the chat panel shrink on short screens. */
+#growth-chat-panel{
+  min-height:0;
+  max-height:calc(100vh - 120px);
+  max-height:calc(100dvh - 120px);
+}
+@media(max-width:600px){
+  #growth-chat-panel{
+    min-height:0;
+    max-height:calc(100vh - 90px);
+    max-height:calc(100dvh - 90px);
+    height:min(660px,calc(100vh - 102px));
+    height:min(660px,calc(100dvh - 102px));
+  }
+}
