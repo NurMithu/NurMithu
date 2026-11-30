@@ -390,3 +390,26 @@
 .importance-copy small{display:block;margin:12px 0;font-size:9px;line-height:1.65;color:#7b877e}
 .importance-copy>a{display:inline-block;margin-top:3px;font:700 10px Manrope,sans-serif;color:#345b3e}
 @media(max-width:760px){.importance-panel{grid-template-columns:1fr}.importance-figure img{max-height:240px}}
+
+
+/* Final readability pass: preserve the visual hierarchy while making supporting text legible. */
+body{font-size:16px;line-height:1.7}
+.eyebrow,.section-kicker span,.section-kicker p,.featured-label,.project .copy>small,.visual-overlay small,.lab-eyebrow,.credentials span,.target-roles>span,.evaluation-kpis span,.importance-copy>span{font-size:11px}
+.hero-meta,.result span,.links a,.more,.tags span,.filter-status,.filter-chip,.skill-chip,.method-card p,.workflow-heading p,.workflow-steps small,.featured-actions .plain,.featured-case-visual figcaption,.lab-panel-copy p,.lab-actions a,.lab-visuals figcaption,.lab-note,.architecture-flow span,.architecture-foot p,.github-proof span,.github-proof>a,.contact-aside small,.evidence-note p,.credentials small,.recruiter-actions>a:not(.btn),.evaluation-kpis small,.evaluation-figure figcaption,.threshold-summary p,.evaluation-footnote,.importance-figure figcaption,.importance-copy p,.importance-copy small,.range-control small,.relative-note,.coefficient-disclaimer,.preset-note,.repro-grid span,.repro-footnote,.contribution-row{font-size:12px;line-height:1.65}
+.lab-heading>p,.architecture-heading>p,.engineering-heading>p,.insights-heading>p{font-size:14px;line-height:1.75}
+.lab-panel-copy p,.repo-card p,.insight-card p{font-size:13px;line-height:1.75}
+.method-card p,.workflow-heading p{font-size:13px;line-height:1.7}
+.evaluation-footnote,.threshold-summary p,.evaluation-kpis small{font-size:12px;line-height:1.7}
+.proof-grid span{font-size:10px;line-height:1.5;letter-spacing:.09em}
+.hero-meta{font-size:12px;line-height:1.6}
+.filter-chip,.skill-chip{font-size:12px}
+.filter-chip span{font-size:10px}
+.portrait-note span,.portrait-note small,.visual-index{font-size:10px;letter-spacing:.1em}
+.network-caption{font-size:9px;letter-spacing:.12em}
+.featured-case-visual figcaption,.lab-visuals figcaption,.importance-figure figcaption{font-size:11px;line-height:1.5}
+.credentials small{font-size:12px}
+@media(max-width:600px){
+ .proof-grid span{font-size:10px;letter-spacing:.06em}
+ .hero-meta{font-size:11px}
+ .lab-heading>p,.architecture-heading>p,.engineering-heading>p,.insights-heading>p{font-size:14px}
+}
