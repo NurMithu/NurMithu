@@ -3879,3 +3879,17 @@ body:has(.consult-hero) .consult-hero-media{max-width:540px}
     padding-right:18px!important;
   }
 }
+
+
+/* Preserve the wider service frame while restoring comfortable mobile gutters. */
+@media(max-width:850px){
+  body:has(.consult-hero) #services.section.container{
+    width:calc(100% - 40px)!important;
+    max-width:none!important;
+  }
+}
+@media(max-width:600px){
+  body:has(.consult-hero) #services.section.container{
+    width:calc(100% - 36px)!important;
+  }
+}
