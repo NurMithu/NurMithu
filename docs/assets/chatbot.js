@@ -193,10 +193,13 @@
     messagesEl.appendChild(typing);
     messagesEl.scrollTop = messagesEl.scrollHeight;
 
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(() => controller.abort(), 25000);
     try {
       const response = await fetch(CHATBOT_API, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
+        signal: controller.signal,
         body: JSON.stringify({
           messages: (() => {
             const recent = history.slice(-8);
@@ -221,8 +224,11 @@
       while (history.length > 8) history.shift();
     } catch (error) {
       history.pop();
-      showError(error.message || "Connection problem. Please try again.");
+      showError(error.name === "AbortError"
+        ? "The assistant is taking longer than expected. Please try again."
+        : error.message || "Connection problem. Please try again.");
     } finally {
+      window.clearTimeout(timeoutId);
       typing.remove();
       busy = false;
       send.disabled = false;
