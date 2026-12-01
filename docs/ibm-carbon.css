@@ -5831,3 +5831,16 @@ body:has(.consult-hero) #services .services-intro p{
     padding-left:16px!important;
   }
 }
+
+
+/* Give the Services section caption balanced left and right gutters.
+   Keep both caption lines inside the same readable content frame. */
+body:has(.consult-hero) #services .section-kicker{
+  padding-inline:clamp(18px,2.2vw,30px)!important;
+  box-sizing:border-box!important;
+}
+@media(max-width:760px){
+  body:has(.consult-hero) #services .section-kicker{
+    padding-inline:16px!important;
+  }
+}
