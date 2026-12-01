@@ -4841,3 +4841,9 @@ body:has(.consult-hero) .proof-strip .proof-grid .proof-item p{
     line-height:1.6!important;
   }
 }
+
+
+/* Services: give the third detail a deliberate full-width row. */
+body:has(.consult-hero) #services .service-details>.service-detail:nth-child(3){
+  grid-column:1 / -1!important;
+}
