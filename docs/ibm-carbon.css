@@ -5601,3 +5601,76 @@ body:has(.consult-hero) .consult-hero-copy.visible .hero-positioning span:nth-ch
     transition:none;
   }
 }
+
+
+/* Homepage section identifiers: consistent alignment, breathing room and responsive wrapping. */
+body:has(.consult-hero) .section-kicker{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) auto!important;
+  align-items:center!important;
+  column-gap:clamp(18px,3vw,40px)!important;
+  row-gap:8px!important;
+  width:100%!important;
+  margin:0 0 clamp(30px,3.2vw,42px)!important;
+  padding:0 0 13px!important;
+  border-bottom:1px solid #D1D1D1!important;
+  box-sizing:border-box!important;
+}
+body:has(.consult-hero) .section-kicker span{
+  min-width:0!important;
+  color:#0043CE!important;
+  font:600 10px/1.65 "IBM Plex Mono",monospace!important;
+  letter-spacing:.065em!important;
+  text-align:left!important;
+  overflow-wrap:anywhere!important;
+}
+body:has(.consult-hero) .section-kicker p{
+  max-width:100%!important;
+  color:#525252!important;
+  font:500 10px/1.65 "IBM Plex Mono",monospace!important;
+  letter-spacing:.055em!important;
+  text-align:right!important;
+  overflow-wrap:anywhere!important;
+}
+body:has(.consult-hero) #services .section-kicker{
+  margin-bottom:clamp(34px,4vw,48px)!important;
+}
+body:has(.consult-hero) #case-studies .section-kicker,
+body:has(.consult-hero) #approach .section-kicker,
+body:has(.consult-hero) .toolkit-section .section-kicker,
+body:has(.consult-hero) #profile .section-kicker{
+  margin-bottom:clamp(28px,3vw,38px)!important;
+}
+@media(max-width:760px){
+  body:has(.consult-hero) .section-kicker{
+    grid-template-columns:minmax(0,1fr)!important;
+    justify-items:start!important;
+    row-gap:5px!important;
+    margin-bottom:25px!important;
+    padding-bottom:11px!important;
+  }
+  body:has(.consult-hero) .section-kicker span{
+    font-size:9px!important;
+    line-height:1.65!important;
+    letter-spacing:.045em!important;
+  }
+  body:has(.consult-hero) .section-kicker p{
+    max-width:100%!important;
+    font-size:9px!important;
+    line-height:1.6!important;
+    text-align:left!important;
+    letter-spacing:.045em!important;
+  }
+}
+@media(prefers-reduced-motion:no-preference){
+  body:has(.consult-hero) .section-kicker{
+    animation:section-label-in .55s cubic-bezier(.2,0,.38,.9) both;
+  }
+  @keyframes section-label-in{
+    from{opacity:0;transform:translateY(7px)}
+    to{opacity:1;transform:translateY(0)}
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  body:has(.consult-hero) .section-kicker{animation:none!important}
+}
