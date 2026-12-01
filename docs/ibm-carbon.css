@@ -2872,7 +2872,7 @@ body:has(.consult-hero) .proof-strip .proof-grid .proof-item::before{
     box-shadow:0 9px 22px rgba(22,22,22,.085);
   }
   body:has(.consult-hero) .proof-strip .proof-grid .proof-item:hover strong{
-    color:#0F62FE;
+    color:#0F62FE!important;
     transform:translateX(2px);
   }
   body:has(.consult-hero) .proof-strip .proof-grid .proof-item:hover::before{
