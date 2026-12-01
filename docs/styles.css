@@ -6378,3 +6378,152 @@ body:has(.consult-hero) #services .services-offer-grid>.method-card .links a:hov
   body:has(.consult-hero) #services .services-offer-grid>.method-card .links{margin-top:10px}
 }
 
+/* Final Services section layout: one clear editorial header and evenly balanced service cards. */
+body:has(.consult-hero) #services .services-heading{
+  display:grid;
+  grid-template-columns:minmax(0,1.12fr) minmax(280px,.88fr);
+  align-items:end;
+  column-gap:clamp(36px,5vw,76px);
+  row-gap:18px;
+  margin:0 0 38px;
+}
+body:has(.consult-hero) #services .services-heading h2{
+  max-width:760px;
+  margin:0;
+  padding:0;
+  font-size:clamp(38px,4.25vw,60px);
+  line-height:1.08;
+  letter-spacing:-.045em;
+  text-wrap:balance;
+}
+body:has(.consult-hero) #services .services-heading>p{
+  max-width:54ch;
+  margin:0 0 5px;
+  padding:0;
+  color:#525252;
+  font-size:16px;
+  line-height:1.75;
+}
+body:has(.consult-hero) #services .services-offer-grid{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:18px;
+  margin-top:0;
+}
+body:has(.consult-hero) #services .services-offer-grid>.method-card{
+  min-height:0;
+  height:100%;
+  padding:26px 27px 24px;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  background:#fff;
+  border:1px solid #c6c6c6;
+  border-radius:3px;
+}
+body:has(.consult-hero) #services .services-offer-grid>.method-card:last-child{
+  grid-column:1/-1;
+  width:calc(50% - 9px);
+  justify-self:center;
+}
+body:has(.consult-hero) #services .services-offer-grid>.method-card>span:first-child{
+  min-height:0;
+  margin:0;
+  color:#0f62fe;
+  font:600 10px/1.5 "IBM Plex Mono",monospace;
+  letter-spacing:.075em;
+}
+body:has(.consult-hero) #services .service-symbol{
+  width:40px;
+  height:40px;
+  margin:19px 0 15px;
+}
+body:has(.consult-hero) #services .services-offer-grid>.method-card h3{
+  margin:0 0 17px;
+  max-width:34ch;
+  font-size:clamp(19px,1.65vw,23px);
+  line-height:1.28;
+}
+body:has(.consult-hero) #services .services-offer-grid>.method-card p{
+  max-width:68ch;
+  margin:0 0 13px;
+  font-size:14px;
+  line-height:1.72;
+}
+body:has(.consult-hero) #services .services-offer-grid>.method-card p b{
+  font-weight:650;
+}
+body:has(.consult-hero) #services .services-offer-grid>.method-card .links{
+  width:100%;
+  margin-top:auto;
+  padding-top:15px;
+  border-top:1px solid #e0e0e0;
+}
+body:has(.consult-hero) #services .services-offer-grid>.method-card .links a{
+  font-size:13px;
+  line-height:1.55;
+  font-weight:600;
+}
+body:has(.consult-hero) #services>.lab-note{
+  max-width:76ch;
+  margin:18px auto 0;
+  color:#525252;
+  font-size:13px;
+  line-height:1.7;
+}
+body:has(.consult-hero) #services>.featured-actions{
+  margin:22px auto 0;
+}
+@media(max-width:980px){
+  body:has(.consult-hero) #services .services-heading{
+    grid-template-columns:minmax(0,1fr) minmax(240px,.85fr);
+    column-gap:28px;
+    margin-bottom:30px;
+  }
+  body:has(.consult-hero) #services .services-heading h2{font-size:clamp(34px,4.5vw,46px)}
+  body:has(.consult-hero) #services .services-offer-grid{gap:14px}
+  body:has(.consult-hero) #services .services-offer-grid>.method-card{padding:23px}
+}
+@media(max-width:700px){
+  body:has(.consult-hero) #services .services-heading{
+    grid-template-columns:1fr;
+    gap:13px;
+    margin-bottom:24px;
+  }
+  body:has(.consult-hero) #services .services-heading h2{
+    max-width:18ch;
+    font-size:clamp(34px,9vw,43px);
+    line-height:1.08;
+  }
+  body:has(.consult-hero) #services .services-heading>p{
+    max-width:60ch;
+    font-size:14px;
+    line-height:1.7;
+  }
+  body:has(.consult-hero) #services .services-offer-grid{
+    grid-template-columns:1fr;
+    gap:12px;
+  }
+  body:has(.consult-hero) #services .services-offer-grid>.method-card,
+  body:has(.consult-hero) #services .services-offer-grid>.method-card:last-child{
+    grid-column:auto;
+    width:100%;
+    min-height:0;
+    padding:22px 21px;
+  }
+  body:has(.consult-hero) #services .service-symbol{
+    width:36px;
+    height:36px;
+    margin:16px 0 12px;
+  }
+  body:has(.consult-hero) #services .services-offer-grid>.method-card h3{
+    margin-bottom:13px;
+    font-size:20px;
+  }
+  body:has(.consult-hero) #services .services-offer-grid>.method-card p{
+    font-size:13px;
+    line-height:1.7;
+  }
+  body:has(.consult-hero) #services .services-offer-grid>.method-card .links{margin-top:4px}
+  body:has(.consult-hero) #services>.lab-note{margin-top:15px}
+}
+
