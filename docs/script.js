@@ -218,7 +218,7 @@ document.addEventListener("load",event=>{
   if(!video)return;
   const reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)");
   let shouldResume=false;
-  const pauseVideo=()=>{shouldResume=!video.paused;video.pause();};
+  const pauseVideo=()=>{if(!video.paused)shouldResume=true;video.pause();};
   const syncMotionPreference=()=>{
     if(reduceMotion.matches){
       video.pause();
