@@ -5734,3 +5734,193 @@ footer,.site-footer{background:#0B1F33;color:#E0E8F2}
 .tool-group p,.tool-group small{color:#525252}
 .skill-chip{border-color:#C6C6C6}
 .skill-chip.active,.skill-chip[aria-pressed="true"]{background:#0F62FE;border-color:#0F62FE;color:#fff}
+
+
+/* ===== Portfolio visual system v2: IBM Carbon-informed redesign ===== */
+:root{
+ --ui-bg:#F4F4F4;--ui-white:#FFFFFF;--ui-layer:#E8E8E8;--ui-border:#D1D1D1;
+ --ui-text:#161616;--ui-muted:#525252;--ui-blue:#0F62FE;--ui-blue-hover:#0043CE;
+ --ui-blue-10:#EDF5FF;--ui-blue-20:#D0E2FF;--ui-navy:#001D6C;--ui-deep:#001141;
+ --paper:var(--ui-bg);--ink:var(--ui-text);--muted:var(--ui-muted);--line:var(--ui-border);--green:var(--ui-blue);--dark:var(--ui-navy);
+}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{background:var(--ui-bg);color:var(--ui-text);font-family:Inter,Arial,sans-serif;line-height:1.65}
+.header{height:72px;background:rgba(255,255,255,.96);border-bottom:1px solid var(--ui-border);backdrop-filter:blur(18px)}
+.logo{font-family:Manrope,Inter,sans-serif;font-size:23px;font-weight:800;letter-spacing:-.065em;color:var(--ui-text)}
+nav{gap:clamp(14px,2vw,28px);font-size:12px;color:#393939}
+nav a:hover,.plain:hover{color:var(--ui-blue)}
+.nav-cta{border:0;border-radius:0;background:var(--ui-blue);color:#fff;padding:11px 16px}
+.nav-cta:hover{background:var(--ui-blue-hover);color:#fff}
+/* Editorial hero: full-bleed dark canvas, strong grid, restrained blue signal */
+.consult-hero{width:100%;max-width:none;margin:0;padding:clamp(64px,8vw,112px) max(24px,calc((100vw - 1160px)/2));min-height:620px;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(300px,.88fr);gap:clamp(38px,6vw,88px);align-items:center;background:linear-gradient(112deg,#001141 0%,#001D6C 58%,#0F3D91 100%);color:#fff;position:relative;isolation:isolate;overflow:hidden}
+.consult-hero:before{content:"";position:absolute;z-index:-1;width:620px;height:620px;border:1px solid rgba(208,226,255,.16);border-radius:50%;right:-110px;top:-240px;box-shadow:0 0 0 48px rgba(208,226,255,.035),0 0 0 104px rgba(208,226,255,.025)}
+.consult-hero-copy{max-width:700px}
+.consult-hero .eyebrow{color:#A6C8FF;font-size:10px;letter-spacing:.16em}
+.consult-hero .eyebrow i{background:#78A9FF;width:8px;height:8px}
+.consult-hero h1{font-size:clamp(48px,6.2vw,78px);line-height:1.02;letter-spacing:-.065em;color:#fff;max-width:780px}
+.consult-hero h1 em{color:#78A9FF}
+.consult-lead{max-width:650px;color:#DDE8F5;font-size:16px;line-height:1.85;margin:26px 0 30px}
+.consult-hero .btn.dark{background:var(--ui-blue);color:#fff;border:1px solid var(--ui-blue);border-radius:0;padding:15px 19px}
+.consult-hero .btn.dark:hover{background:#0043CE}
+.consult-hero .plain{color:#D0E2FF}
+.consult-hero .plain:hover{color:#fff}
+.hero-meta{color:#A6B5C5;font-size:11px;letter-spacing:.035em;margin-top:34px}
+.consult-hero-media{position:relative;max-width:440px;width:100%;justify-self:end}
+.consult-hero-visual{background:linear-gradient(145deg,rgba(255,255,255,.14),rgba(255,255,255,.035));border:1px solid rgba(208,226,255,.25);padding:clamp(18px,3vw,30px);box-shadow:0 24px 70px rgba(0,0,0,.22)}
+.portrait-frame{aspect-ratio:1/1;max-width:350px;margin:auto;background:#D0E2FF;overflow:hidden;border:8px solid rgba(255,255,255,.12)}
+.portrait-frame img{width:100%;height:100%;object-fit:cover;display:block}
+.portrait-note{display:flex;flex-direction:column;gap:4px;padding:17px 20px;background:#fff;color:#161616;border-left:4px solid var(--ui-blue)}
+.portrait-note span{font-size:9px;letter-spacing:.14em;font-weight:700;color:#0F62FE}
+.portrait-note b{font:700 18px Manrope,sans-serif}.portrait-note small{font-size:11px;color:#525252}
+/* Proof points as structured information, not four floating counters */
+.proof-strip{background:#fff;border-bottom:1px solid var(--ui-border)}
+.proof-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;padding-top:26px;padding-bottom:26px}
+.proof-item{padding:12px 22px;border-left:1px solid var(--ui-border);min-width:0}
+.proof-item:first-child{border-left:0;padding-left:0}.proof-item:last-child{padding-right:0}
+.proof-index{font:600 9px "IBM Plex Mono",monospace;letter-spacing:.08em;color:#0F62FE}
+.proof-item strong{display:block;margin:13px 0 5px;font:600 clamp(22px,2.5vw,30px) Manrope,sans-serif;letter-spacing:-.05em;color:#001D6C}
+.proof-item h2{font:600 13px Manrope,sans-serif;letter-spacing:-.01em;margin:0;color:#161616}
+.proof-item p{font-size:11px;line-height:1.65;color:#525252;margin:8px 0 0}
+/* Section architecture and typography */
+.section{padding-top:clamp(76px,8vw,112px);padding-bottom:clamp(76px,8vw,112px)}
+.section-kicker{display:flex;align-items:center;gap:18px;margin-bottom:30px;border-bottom:1px solid var(--ui-border);padding-bottom:13px}
+.section-kicker span{font:600 10px "IBM Plex Mono",monospace;color:var(--ui-blue);letter-spacing:.08em}
+.section-kicker p{margin:0;color:#6F6F6F;font-size:9px;font-weight:700;letter-spacing:.13em}
+.services-heading{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(260px,.9fr);gap:50px;align-items:end;margin-bottom:38px}
+.services-heading h2,.about-content h2,.toolkit-heading h2,.recruiter-copy h2{font:600 clamp(34px,4.2vw,54px)/1.12 Manrope,sans-serif;letter-spacing:-.055em;color:#161616}
+.services-heading h2 em,.about-content h2 em,.toolkit-heading h2 em,.recruiter-copy h2 em{color:#0F62FE}
+.services-heading>p{font-size:13px;line-height:1.85;color:#525252;max-width:520px;margin:0 0 4px}
+.about-consult{background:#E8E8E8}
+.about-content{max-width:920px}
+.about-intro{font-size:19px;line-height:1.65;color:#262626;max-width:800px}
+.about-columns{display:grid;grid-template-columns:1fr 1fr;gap:34px;margin-top:25px}
+.about-columns p{font-size:13px;line-height:1.9;color:#525252;margin:0}
+/* Service and method cards: white surfaces, hairline borders, blue indexing */
+.method-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#D1D1D1;border:1px solid #D1D1D1}
+.method-card{background:#fff;border:0;border-radius:0;padding:27px 25px;min-width:0;transition:background .2s,transform .2s}
+.method-card:hover{background:#F7FAFF;box-shadow:none;transform:translateY(-2px)}
+.method-card>span{font:600 9px "IBM Plex Mono",monospace;letter-spacing:.1em;color:#0F62FE}
+.method-card h3{font:600 19px/1.3 Manrope,sans-serif;letter-spacing:-.035em;color:#161616;margin:17px 0 13px}
+.method-card p{font-size:12px;line-height:1.8;color:#525252}
+.method-card p b{color:#262626}
+.method-card .links a{color:#0F62FE;font-size:11px}
+.lab-note{color:#6F6F6F;font-size:11px;line-height:1.7}
+.featured-case-section{background:#E8E8E8;padding:clamp(70px,8vw,104px) 0}
+.featured-case-section .container{width:min(1160px,calc(100% - 48px))}
+.featured-case-section .services-heading{display:block;max-width:850px}
+.featured-case-section .services-heading>p{max-width:800px;margin:18px 0}
+.featured-case{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center;background:#fff;border:1px solid #D1D1D1;padding:clamp(24px,4vw,44px);margin-top:30px}
+.featured-case h2{font:600 clamp(28px,3vw,40px)/1.12 Manrope;color:#161616;letter-spacing:-.05em}
+.featured-case h2 em{color:#0F62FE}
+.featured-case p{color:#525252;font-size:13px;line-height:1.85}
+.featured-label{display:inline-block;color:#0F62FE;background:#EDF5FF;border:1px solid #D0E2FF;padding:6px 9px;font:600 9px "IBM Plex Mono",monospace;letter-spacing:.07em}
+.featured-stats>div{border-top:1px solid #D1D1D1;padding:14px 0}
+.featured-stats b{color:#001D6C;font:600 23px "IBM Plex Mono",monospace}
+/* Portfolio case cards: consistent editorial card system */
+#case-studies{padding-top:clamp(78px,8vw,110px)}
+.project-filters{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 8px}
+.filter-chip{border:1px solid #A8A8A8;border-radius:0;background:#fff;color:#393939;padding:9px 13px;font:600 11px Inter,sans-serif;transition:.18s}
+.filter-chip:hover,.filter-chip.active{background:#0F62FE;border-color:#0F62FE;color:#fff}
+.filter-status{font:10px "IBM Plex Mono",monospace;color:#6F6F6F;margin:12px 0 18px}
+.projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.project{background:#fff;border:1px solid #D1D1D1;border-radius:0;overflow:hidden;transition:border-color .2s,box-shadow .2s,transform .2s}
+.project:hover{border-color:#78A9FF;box-shadow:0 16px 36px rgba(15,98,254,.09);transform:translateY(-3px)}
+.project.feature{grid-column:1/-1;display:grid;grid-template-columns:1.02fr .98fr}
+.project .visual{min-height:240px;background:#E8E8E8;border:0;border-radius:0}
+.project.feature .visual{height:100%;min-height:340px}
+.project .copy{padding:27px 29px 30px}
+.project .copy>small{font:600 9px "IBM Plex Mono",monospace;letter-spacing:.08em;color:#0F62FE}
+.project .copy h3{font:600 22px/1.25 Manrope,sans-serif;color:#161616;letter-spacing:-.04em;margin:13px 0 9px}
+.project .copy p{font-size:12px;line-height:1.8;color:#525252;min-height:0}
+.project .result{background:#EDF5FF;border-left:3px solid #0F62FE;padding:12px 14px;margin-top:17px}
+.project .result b{font:600 13px "IBM Plex Mono",monospace;color:#001D6C}
+.project .result span{font-size:10px;color:#525252}
+.project .links a{color:#0F62FE}
+/* Technical lab as a deliberate dark product interface */
+.lab-section{background:#001141;color:#fff;padding:clamp(76px,8vw,108px) 0}
+.lab-section .section-kicker{border-bottom-color:rgba(208,226,255,.22)}
+.lab-section .section-kicker span{color:#78A9FF}.lab-section .section-kicker p{color:#A6B5C5}
+.lab-heading{display:grid;grid-template-columns:1fr .8fr;gap:50px;align-items:end;margin-bottom:32px}
+.lab-heading h2{font:600 clamp(38px,4.8vw,60px)/1.05 Manrope;color:#fff;letter-spacing:-.06em}
+.lab-heading h2 em{color:#78A9FF}
+.lab-heading p{font-size:13px;line-height:1.8;color:#D0E2FF}
+.lab-heading a{color:#A6C8FF}
+.lab-tabs{display:flex;flex-wrap:wrap;gap:1px;border-bottom:1px solid #36516D}
+.lab-tab{border:1px solid #36516D;border-bottom:0;border-radius:0;background:#142B45;color:#D0E2FF;padding:13px 18px;font-size:11px;font-weight:600}
+.lab-tab.active{background:#0F62FE;color:#fff;border-color:#0F62FE}
+.lab-panel{background:#142B45;border:1px solid #36516D;border-top:0;border-radius:0;color:#fff}
+.lab-panel-copy{padding:28px}
+.lab-panel-copy h3{font:600 23px Manrope;color:#fff}
+.lab-panel-copy p{color:#D0E2FF;font-size:12px}
+.lab-metric{background:#001D6C;border:1px solid #36516D;color:#fff;padding:16px}
+.lab-metric small{color:#D0E2FF}
+.lab-visuals{background:#fff;border:1px solid #36516D}
+/* Method, workflow and profile: structured, aligned, quieter */
+#approach{background:#fff}
+#approach .method-grid{grid-template-columns:repeat(3,minmax(0,1fr));background:#D1D1D1}
+#approach .method-card{min-height:190px;padding:25px}
+#approach .method-card h3{font-size:18px}
+.workflow-panel{background:#E8E8E8;border:1px solid #D1D1D1;padding:30px;margin-top:24px}
+.workflow-heading span{font:600 9px "IBM Plex Mono",monospace;color:#0F62FE;letter-spacing:.1em}
+.workflow-heading p{font-size:13px;color:#525252}
+.workflow-steps>div{background:#fff;border:1px solid #D1D1D1;border-radius:0;padding:15px}
+.workflow-steps b{color:#0F62FE;font:600 10px "IBM Plex Mono",monospace}
+.workflow-steps strong{color:#161616}.workflow-steps small{color:#6F6F6F}
+.recruiter-section{background:#E8E8E8;padding:clamp(76px,8vw,108px) 0}
+.recruiter-grid{display:grid;grid-template-columns:1fr 1fr;gap:38px;align-items:start}
+.recruiter-copy p{font-size:13px;line-height:1.9;color:#525252}
+.target-roles{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.target-roles span{width:100%;font:600 9px "IBM Plex Mono",monospace;color:#0F62FE}
+.target-roles b{background:#fff;border:1px solid #D1D1D1;color:#393939;padding:8px 11px;font-size:10px;font-weight:500}
+.profile-evidence{background:#fff;border:1px solid #D1D1D1}
+.profile-panel-heading{background:#001D6C;color:#fff;padding:20px 23px}
+.profile-panel-heading span{font:600 10px "IBM Plex Mono",monospace;letter-spacing:.08em}
+.profile-panel-heading small{color:#D0E2FF}
+.career-history ol{padding:10px 24px 20px}
+.career-history li{border-bottom:1px solid #E0E0E0;padding:15px 0}
+.career-history li>span{color:#0F62FE;font:600 9px "IBM Plex Mono",monospace}
+.career-history li b{color:#161616}.career-history li small{color:#525252}
+/* Contact conversion section and footer */
+.contact-consult{background:#001141;color:#fff;padding:clamp(75px,8vw,110px) 0}
+.contact-inner{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(260px,.85fr);gap:55px;align-items:start}
+.contact h2{font:600 clamp(38px,4.8vw,60px)/1.08 Manrope;color:#fff;letter-spacing:-.055em}
+.contact h2 em{color:#78A9FF}.contact .eyebrow{color:#A6C8FF}
+.contact p:not(.eyebrow){color:#D0E2FF;font-size:13px;line-height:1.85}
+.contact-brief{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#36516D;border:1px solid #36516D;margin:28px 0}
+.contact-brief>div{background:#142B45;padding:16px}
+.contact-brief span{font:600 9px "IBM Plex Mono",monospace;color:#78A9FF}
+.contact-brief b{display:block;color:#fff;font-size:12px;margin:8px 0}
+.contact-brief small{color:#D0E2FF;font-size:10px;line-height:1.6}
+.contact-links .btn.light{background:#0F62FE;color:#fff;border:1px solid #0F62FE;border-radius:0}
+.contact-links .btn.light:hover{background:#0043CE}
+.contact-secondary{color:#D0E2FF}.contact-secondary:hover{color:#fff}
+.contact-aside{background:#142B45;border:1px solid #36516D;padding:25px}
+.contact-aside>span{color:#78A9FF}.contact-aside b{color:#fff}.contact-aside small{color:#D0E2FF}
+.site-footer,footer{background:#000E2B;color:#E0E8F2;border-top:1px solid #243B65}
+.site-footer .foot{color:#A6B5C5}.site-footer .foot-links a{color:#D0E2FF}.site-footer .foot-links a:hover{color:#fff}
+/* Consistent focus, reduced motion and responsive composition */
+:where(a,button,input,select,textarea):focus-visible{outline:3px solid #0F62FE;outline-offset:3px}
+@media(max-width:900px){
+ .consult-hero{grid-template-columns:1fr .72fr;gap:30px}
+ .proof-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.proof-item:nth-child(3){border-left:0;padding-left:0}
+ .method-grid,#approach .method-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .services-heading{gap:28px}.recruiter-grid{gap:24px}
+}
+@media(max-width:680px){
+ .header{height:64px}.nav{width:calc(100% - 32px)}
+ .consult-hero{grid-template-columns:1fr;padding:62px 22px 54px;gap:34px;min-height:0}
+ .consult-hero h1{font-size:clamp(43px,12vw,58px)}.consult-lead{font-size:14px}
+ .consult-hero-media{justify-self:start;max-width:340px}
+ .proof-grid{width:calc(100% - 36px);grid-template-columns:1fr 1fr;padding:18px 0}
+ .proof-item{padding:12px 14px}.proof-item:nth-child(odd){border-left:0;padding-left:0}
+ .proof-item strong{font-size:23px}.proof-item p{font-size:10px}
+ .section{padding-top:66px;padding-bottom:66px}
+ .services-heading,.lab-heading{grid-template-columns:1fr;gap:14px}
+ .about-columns,.featured-case,.projects,.project.feature,.recruiter-grid,.contact-inner{grid-template-columns:1fr}
+ .method-grid,#approach .method-grid{grid-template-columns:1fr}
+ .method-card{padding:23px}.project.feature .visual{min-height:230px}
+ .lab-section{padding:66px 0}.lab-panel-copy{padding:20px}
+ .contact-brief{grid-template-columns:1fr}.contact-brief>div{padding:13px 15px}
+ .workflow-panel{padding:20px}.section-kicker{gap:10px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.project,.method-card,.btn{transition:none}}
