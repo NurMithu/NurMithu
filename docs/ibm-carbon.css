@@ -4847,3 +4847,71 @@ body:has(.consult-hero) .proof-strip .proof-grid .proof-item p{
 body:has(.consult-hero) #services .service-details>.service-detail:nth-child(3){
   grid-column:1 / -1!important;
 }
+
+
+/* FINAL HOMEPAGE FRAME ALIGNMENT
+   Keep the main editorial sections on the same 1240px content frame.
+   Remove the previous double-inset on About, Case Studies and Approach. */
+body:has(.consult-hero) #about.section.container,
+body:has(.consult-hero) #services.section.container,
+body:has(.consult-hero) #case-studies.section.container,
+body:has(.consult-hero) #approach.section.container{
+  width:min(1240px,calc(100% - 64px))!important;
+  max-width:1240px!important;
+  margin-inline:auto!important;
+  padding-left:0!important;
+  padding-right:0!important;
+  padding-top:clamp(64px,6vw,84px)!important;
+  padding-bottom:clamp(64px,6vw,84px)!important;
+}
+@media(max-width:850px){
+  body:has(.consult-hero) #about.section.container,
+  body:has(.consult-hero) #services.section.container,
+  body:has(.consult-hero) #case-studies.section.container,
+  body:has(.consult-hero) #approach.section.container{
+    width:calc(100% - 40px)!important;
+    max-width:none!important;
+    padding-left:0!important;
+    padding-right:0!important;
+    padding-top:60px!important;
+    padding-bottom:60px!important;
+  }
+}
+@media(max-width:600px){
+  body:has(.consult-hero) #about.section.container,
+  body:has(.consult-hero) #services.section.container,
+  body:has(.consult-hero) #case-studies.section.container,
+  body:has(.consult-hero) #approach.section.container{
+    width:calc(100% - 36px)!important;
+    padding-top:48px!important;
+    padding-bottom:48px!important;
+  }
+}
+
+/* Services cards: equal desktop widths and consistent row heights.
+   The fifth card is centred at the same width as the other four. */
+@media(min-width:801px){
+  body:has(.consult-hero) #services .services-grid{
+    grid-auto-rows:1fr!important;
+    align-items:stretch!important;
+  }
+  body:has(.consult-hero) #services .service-card{
+    width:100%!important;
+    min-height:100%!important;
+    height:100%!important;
+  }
+  body:has(.consult-hero) #services .service-card-wide{
+    grid-column:1 / -1!important;
+    width:calc((100% - 20px)/2)!important;
+    justify-self:center!important;
+  }
+}
+@media(max-width:800px){
+  body:has(.consult-hero) #services .services-grid{
+    grid-auto-rows:auto!important;
+  }
+  body:has(.consult-hero) #services .service-card-wide{
+    grid-column:auto!important;
+    width:100%!important;
+  }
+}
