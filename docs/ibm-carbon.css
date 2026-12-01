@@ -2885,3 +2885,101 @@ body:has(.consult-hero) .proof-strip .proof-grid .proof-item::before{
     transition:none!important;
   }
 }
+
+
+/* --------------------------------------------------------------------------
+   IBM-style interaction standard for filters, text links and action buttons.
+   Keep feedback restrained: colour and border changes, no bouncing or scaling.
+   -------------------------------------------------------------------------- */
+:root{
+  --site-interactive-blue:#0F62FE;
+  --site-interactive-hover:#0043CE;
+  --site-interactive-tint:#EDF5FF;
+  --site-interactive-border:#8D8D8D;
+}
+@media(hover:hover){
+  /* Project and skill filters: white at rest, pale blue with a fine blue
+     outline on hover; the selected filter remains visibly selected. */
+  body:has(.consult-hero) .project-filters .filter-chip:not(.active):not([aria-pressed="true"]):hover,
+  body:has(.consult-hero) .skill-chip:not(.active):not([aria-pressed="true"]):hover,
+  body:has(.consult-hero) .lab-tab:not(.active):hover{
+    background:#EDF5FF!important;
+    color:#161616!important;
+    border-color:#0F62FE!important;
+    box-shadow:none!important;
+    transform:none!important;
+  }
+  body:has(.consult-hero) .project-filters .filter-chip.active:hover,
+  body:has(.consult-hero) .project-filters .filter-chip[aria-pressed="true"]:hover,
+  body:has(.consult-hero) .skill-chip.active:hover,
+  body:has(.consult-hero) .skill-chip[aria-pressed="true"]:hover{
+    background:#D0E2FF!important;
+    color:#161616!important;
+    border-color:#0F62FE!important;
+  }
+
+  /* Editorial text links: clear underline at rest, IBM blue on hover. */
+  body:has(.consult-hero) .project .links a,
+  body:has(.consult-hero) .more a,
+  body:has(.consult-hero) .lab-actions a,
+  body:has(.consult-hero) .repo-card>a,
+  body:has(.consult-hero) .insights-more a,
+  body:has(.consult-hero) .contact-links>a:not(.btn),
+  body:has(.consult-hero) .site-footer a,
+  body:has(.consult-hero) .plain{
+    text-decoration:underline!important;
+    text-decoration-thickness:1px!important;
+    text-underline-offset:4px!important;
+    text-decoration-color:#A8A8A8!important;
+    transition:color 150ms ease,text-decoration-color 150ms ease!important;
+  }
+  body:has(.consult-hero) .project .links a:hover,
+  body:has(.consult-hero) .more a:hover,
+  body:has(.consult-hero) .lab-actions a:hover,
+  body:has(.consult-hero) .repo-card>a:hover,
+  body:has(.consult-hero) .insights-more a:hover,
+  body:has(.consult-hero) .contact-links>a:not(.btn):hover,
+  body:has(.consult-hero) .site-footer a:hover,
+  body:has(.consult-hero) .plain:hover{
+    color:#0043CE!important;
+    text-decoration-color:#0043CE!important;
+  }
+
+  /* Primary and secondary actions follow the supplied IBM button examples. */
+  body:has(.consult-hero) .btn{
+    transition:background-color 150ms ease,border-color 150ms ease,color 150ms ease!important;
+    transform:none!important;
+  }
+  body:has(.consult-hero) .btn.dark:hover,
+  body:has(.consult-hero) .contact .btn.light:hover{
+    background:#0043CE!important;
+    border-color:#0043CE!important;
+    color:#FFFFFF!important;
+  }
+  body:has(.consult-hero) .btn.light:not(.contact .btn.light){
+    background:#FFFFFF!important;
+    border:1px solid #0F62FE!important;
+    color:#0F62FE!important;
+  }
+  body:has(.consult-hero) .btn.light:not(.contact .btn.light):hover{
+    background:#EDF5FF!important;
+    border-color:#0043CE!important;
+    color:#0043CE!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  body:has(.consult-hero) .project-filters .filter-chip,
+  body:has(.consult-hero) .skill-chip,
+  body:has(.consult-hero) .lab-tab,
+  body:has(.consult-hero) .btn,
+  body:has(.consult-hero) .project .links a,
+  body:has(.consult-hero) .more a,
+  body:has(.consult-hero) .lab-actions a,
+  body:has(.consult-hero) .repo-card>a,
+  body:has(.consult-hero) .insights-more a,
+  body:has(.consult-hero) .contact-links>a:not(.btn),
+  body:has(.consult-hero) .site-footer a,
+  body:has(.consult-hero) .plain{
+    transition:none!important;
+  }
+}
