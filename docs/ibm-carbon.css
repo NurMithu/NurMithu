@@ -719,3 +719,240 @@ body:has(.prose) footer{
   body:has(.prose) .cta{padding:22px}
   body:has(.prose) footer{display:flex;flex-direction:column;gap:8px}
 }
+
+
+/* --------------------------------------------------------------------------
+   IBM-inspired homepage and insights archive refinement
+   -------------------------------------------------------------------------- */
+body:has(.consult-hero) .header{
+  background:#FFFFFF!important;
+  border-bottom:1px solid #D1D1D1!important;
+  box-shadow:none!important;
+}
+body:has(.consult-hero) #primary-nav .nav-cta{
+  min-height:40px;
+  padding:9px 14px!important;
+  border:1px solid #0F62FE!important;
+  border-radius:0!important;
+  background:#0F62FE!important;
+  color:#FFFFFF!important;
+  font-weight:600;
+}
+body:has(.consult-hero) #primary-nav .nav-cta:hover{
+  background:#0043CE!important;
+  border-color:#0043CE!important;
+  color:#FFFFFF!important;
+}
+body:has(.consult-hero) .consult-hero{
+  min-height:0;
+  padding-top:clamp(62px,7vw,88px);
+  padding-bottom:clamp(58px,6vw,78px);
+}
+body:has(.consult-hero) .consult-hero h1{
+  color:#161616!important;
+  font:600 clamp(44px,5.8vw,70px)/1.08 "IBM Plex Sans",Arial,sans-serif!important;
+  letter-spacing:-.05em!important;
+  text-wrap:balance;
+}
+body:has(.consult-hero) .consult-hero h1 em{
+  color:#0F62FE!important;
+}
+body:has(.consult-hero) .consult-lead{
+  color:#393939!important;
+  font-size:16px;
+  line-height:1.8;
+}
+body:has(.consult-hero) .consult-hero-visual{
+  min-height:420px;
+  background:#E8E8E8!important;
+  border:1px solid #D1D1D1!important;
+  border-radius:0!important;
+}
+body:has(.consult-hero) .portrait-frame{
+  border:6px solid #FFFFFF!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  transform:none!important;
+}
+body:has(.consult-hero) .portrait-note{
+  border:1px solid #D1D1D1;
+  border-radius:0!important;
+  box-shadow:none!important;
+}
+body:has(.consult-hero) .portrait-note span,
+body:has(.consult-hero) .portrait-note small{
+  color:#525252!important;
+  font-family:"IBM Plex Mono",monospace!important;
+}
+body:has(.consult-hero) .portrait-note b{
+  color:#161616!important;
+  font-family:"IBM Plex Sans",Arial,sans-serif!important;
+}
+body:has(.consult-hero) .proof-strip{
+  background:#E8E8E8!important;
+  color:#161616!important;
+  border-block:1px solid #D1D1D1;
+}
+body:has(.consult-hero) .proof-grid .proof-item{
+  border-color:#D1D1D1!important;
+}
+body:has(.consult-hero) .proof-grid .proof-index{
+  color:#525252!important;
+}
+body:has(.consult-hero) .proof-grid .proof-item strong{
+  color:#161616!important;
+  font-family:"IBM Plex Mono",monospace!important;
+  font-weight:600!important;
+}
+body:has(.consult-hero) .proof-grid .proof-item h2{
+  color:#262626!important;
+  font-family:"IBM Plex Sans",Arial,sans-serif!important;
+}
+body:has(.consult-hero) .proof-grid .proof-item p{
+  color:#525252!important;
+}
+body:has(.consult-hero) .section-kicker span,
+body:has(.consult-hero) .about-facts b{
+  color:#0043CE!important;
+  font-family:"IBM Plex Mono",monospace!important;
+}
+body:has(.consult-hero) .service-card,
+body:has(.consult-hero) .method-card{
+  border-radius:0!important;
+  box-shadow:none!important;
+  transition:border-color .18s ease,background-color .18s ease!important;
+}
+body:has(.consult-hero) .service-card:hover,
+body:has(.consult-hero) .method-card:hover{
+  transform:none!important;
+  border-color:#0F62FE!important;
+  box-shadow:inset 3px 0 0 #0F62FE!important;
+}
+body:has(.consult-hero) .contact{
+  background:#001D6C!important;
+  color:#FFFFFF!important;
+}
+body:has(.consult-hero) .contact h2,
+body:has(.consult-hero) .contact h2 em{
+  color:#FFFFFF!important;
+}
+body:has(.consult-hero) .contact .eyebrow,
+body:has(.consult-hero) .contact p:not(.eyebrow),
+body:has(.consult-hero) .contact-links>a:not(.btn){
+  color:#D0E2FF!important;
+}
+
+/* Insights archive: editorial hierarchy, flat surfaces and consistent controls */
+body:has(.market-pulse) header{
+  background:#FFFFFF!important;
+  border-bottom:1px solid #D1D1D1!important;
+  backdrop-filter:none!important;
+}
+body:has(.market-pulse) .hero{
+  padding-top:clamp(56px,6vw,78px);
+  padding-bottom:clamp(38px,4vw,54px);
+}
+body:has(.market-pulse) .hero h1{
+  color:#161616!important;
+  font:600 clamp(42px,5.5vw,64px)/1.08 "IBM Plex Sans",Arial,sans-serif!important;
+  letter-spacing:-.05em!important;
+}
+body:has(.market-pulse) .hero h1 span{color:#0F62FE!important}
+body:has(.market-pulse) .hero p{
+  color:#525252!important;
+  font-size:16px;
+  line-height:1.8;
+}
+body:has(.market-pulse) .hero-art{
+  background:#E8E8E8!important;
+  border:1px solid #D1D1D1!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+}
+body:has(.market-pulse) .introline{
+  border-block:1px solid #D1D1D1;
+  color:#525252!important;
+}
+body:has(.market-pulse) .market-pulse{
+  padding:clamp(22px,3vw,32px);
+  background:#FFFFFF!important;
+  border:1px solid #D1D1D1!important;
+}
+body:has(.market-pulse) .pulse-stat{
+  border:1px solid #D1D1D1!important;
+  background:#F4F4F4!important;
+}
+body:has(.market-pulse) .pulse-stat b{color:#0F62FE!important}
+body:has(.market-pulse) .featured{
+  border:1px solid #D1D1D1!important;
+  background:#FFFFFF!important;
+}
+body:has(.market-pulse) .featured-visual{
+  background:#F4F4F4!important;
+}
+body:has(.market-pulse) .featured-copy h3{
+  color:#161616!important;
+  font:600 clamp(25px,3vw,36px)/1.16 "IBM Plex Sans",Arial,sans-serif!important;
+  letter-spacing:-.035em!important;
+}
+body:has(.market-pulse) .article{
+  border:1px solid #D1D1D1!important;
+  background:#FFFFFF!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  transition:border-color .18s ease,background-color .18s ease!important;
+}
+body:has(.market-pulse) .article:hover{
+  transform:none!important;
+  border-color:#0F62FE!important;
+  box-shadow:inset 3px 0 0 #0F62FE!important;
+}
+body:has(.market-pulse) .article-visual{background:#F4F4F4!important}
+body:has(.market-pulse) .article h3{
+  color:#161616!important;
+  font:600 19px/1.25 "IBM Plex Sans",Arial,sans-serif!important;
+  letter-spacing:-.025em!important;
+}
+body:has(.market-pulse) .filter{
+  border-radius:0!important;
+  border:1px solid #D1D1D1!important;
+  background:#FFFFFF!important;
+  color:#525252!important;
+}
+body:has(.market-pulse) .filter[aria-pressed="true"]{
+  background:#001D6C!important;
+  border-color:#001D6C!important;
+  color:#FFFFFF!important;
+}
+body:has(.market-pulse) .search{
+  border-radius:0!important;
+  background:#FFFFFF!important;
+  border:1px solid #8D8D8D!important;
+  box-shadow:none!important;
+}
+body:has(.market-pulse) .newsletter{
+  border-radius:0!important;
+  background:#001D6C!important;
+  border:1px solid #002D9C!important;
+}
+body:has(.market-pulse) .newsletter h2{color:#FFFFFF!important}
+body:has(.market-pulse) .newsletter p{color:#D0E2FF!important}
+body:has(.market-pulse) .newsletter a{
+  border-radius:0!important;
+  background:#FFFFFF!important;
+  color:#001D6C!important;
+}
+@media(max-width:850px){
+  body:has(.consult-hero) .consult-hero{gap:34px}
+  body:has(.consult-hero) .consult-hero-visual{min-height:350px}
+}
+@media(max-width:600px){
+  body:has(.consult-hero) .consult-hero{padding-top:48px;padding-bottom:46px}
+  body:has(.consult-hero) .consult-hero h1{font-size:clamp(38px,10vw,48px)!important}
+  body:has(.consult-hero) .consult-hero-visual{min-height:300px;padding:22px}
+  body:has(.consult-hero) .portrait-frame{height:285px}
+  body:has(.consult-hero) .proof-grid .proof-item{border-color:#D1D1D1!important}
+  body:has(.market-pulse) .hero{padding-top:42px;padding-bottom:32px}
+  body:has(.market-pulse) .hero h1{font-size:clamp(36px,10vw,46px)!important}
+  body:has(.market-pulse) .market-pulse{padding:20px}
+}
