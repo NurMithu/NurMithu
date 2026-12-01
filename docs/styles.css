@@ -6178,3 +6178,34 @@ h1,h2,h3,h4,.logo{font-weight:600}
 @media(max-width:850px){.challenge-options{grid-template-columns:repeat(3,minmax(0,1fr))}.challenge-detail{grid-template-columns:1fr}.challenge-evidence{border-left:0;border-top:1px solid #D1D1D1}}
 @media(max-width:560px){.challenge-explorer{padding:18px;margin:25px 0}.challenge-intro{display:block}.challenge-count{display:inline-block;margin-top:13px}.challenge-options{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.challenge-option{min-height:100px;padding:11px}.challenge-detail-main,.challenge-evidence{padding:19px}.challenge-links{gap:12px}}
 @media(prefers-reduced-motion:reduce){.challenge-option{transition:none}}
+
+
+/* Analytics Discovery Studio */
+.discovery-studio{margin:34px 0 42px;padding:30px;background:#001D6C;color:#fff;border:1px solid #0F3D91;box-shadow:0 16px 38px rgba(0,29,108,.13)}
+.studio-topline{display:flex;justify-content:space-between;gap:15px;padding-bottom:13px;border-bottom:1px solid rgba(208,226,255,.28);color:#A6C8FF;font:600 9px "IBM Plex Mono",monospace;letter-spacing:.12em}
+.studio-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:22px;padding:25px 0}
+.studio-heading h3{max-width:650px;margin:0 0 9px;color:#fff;font:600 clamp(24px,3vw,34px)/1.16 "IBM Plex Sans",Arial,sans-serif;letter-spacing:-.035em}
+.studio-heading p{max-width:700px;margin:0;color:#D0DDF0;font-size:13px;line-height:1.75}
+.studio-mark{flex:0 0 56px;width:56px;height:56px;display:grid;place-content:center;border:1px solid #78A9FF;color:#A6C8FF;font:600 14px/1.35 "IBM Plex Mono",monospace;text-align:center}
+.studio-builder{display:grid;grid-template-columns:minmax(220px,.7fr) minmax(0,1.5fr);background:#fff;color:#161616}
+.studio-controls{display:flex;flex-direction:column;gap:9px;padding:22px;background:#F4F4F4;border-right:1px solid #D1D1D1}
+.studio-controls label{margin-top:7px;color:#393939;font:600 9px "IBM Plex Mono",monospace;letter-spacing:.08em}
+.studio-controls select{width:100%;min-height:43px;padding:10px 34px 10px 11px;border:1px solid #A8A8A8;border-radius:0;background:#fff;color:#161616;font:500 12px "IBM Plex Sans",Arial,sans-serif}
+.studio-controls select:focus-visible,.studio-button:focus-visible{outline:3px solid #0F62FE;outline-offset:2px}
+.studio-button{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;padding:13px 15px;border:0;border-radius:0;background:#0F62FE;color:#fff;font:600 12px "IBM Plex Sans",Arial,sans-serif;cursor:pointer}
+.studio-button:hover{background:#0043CE}
+.studio-output{padding:24px 26px}
+.studio-output-label{color:#0F62FE;font:600 9px "IBM Plex Mono",monospace;letter-spacing:.12em}
+.studio-output h4{margin:9px 0;color:#161616;font:600 22px/1.3 "IBM Plex Sans",Arial,sans-serif;letter-spacing:-.025em}
+.studio-output>p{margin:0;color:#525252;font-size:12px;line-height:1.7}
+.studio-plan-grid{display:grid;grid-template-columns:1fr 1fr;gap:17px;margin-top:18px;padding-top:16px;border-top:1px solid #E0E0E0}
+.studio-plan-grid b{color:#0F3D91;font:600 9px "IBM Plex Mono",monospace;letter-spacing:.07em}
+.studio-plan-grid p{margin:7px 0 0;color:#525252;font-size:11px;line-height:1.7}
+.studio-evidence{margin-top:20px;padding:15px 17px;background:#EDF5FF;border-left:3px solid #0F62FE}
+.studio-evidence span{display:block;color:#0F3D91;font:600 9px "IBM Plex Mono",monospace;letter-spacing:.08em}
+.studio-evidence strong{display:block;margin:7px 0 3px;color:#001D6C;font:600 23px "IBM Plex Sans",Arial,sans-serif}
+.studio-evidence p{margin:0 0 9px;color:#393939;font-size:11px;line-height:1.65}
+.studio-evidence a{color:#0043CE;font-size:11px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.studio-disclaimer{margin:13px 0 0;color:#D0DDF0;font-size:10px;line-height:1.6}
+@media(max-width:760px){.studio-builder{grid-template-columns:1fr}.studio-controls{border-right:0;border-bottom:1px solid #D1D1D1}.studio-controls{display:grid;grid-template-columns:1fr 1fr;align-items:center}.studio-controls label{margin-top:3px}.studio-controls select,.studio-button{grid-column:1/-1}}
+@media(max-width:560px){.discovery-studio{padding:18px;margin:25px 0}.studio-topline{flex-direction:column;gap:7px}.studio-heading{padding:20px 0}.studio-mark{display:none}.studio-output{padding:19px}.studio-plan-grid{grid-template-columns:1fr;gap:12px}.studio-controls{padding:17px;display:flex}.studio-controls select,.studio-button{width:100%}}
