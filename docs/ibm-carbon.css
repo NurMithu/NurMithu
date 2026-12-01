@@ -5455,3 +5455,61 @@ body:has(.consult-hero) .consult-hero-copy .hero-positioning span:last-child{
     transform:none!important;
   }
 }
+
+
+/* Coordinated hero entrance: trigger only when the existing reveal observer
+   marks the hero visible. Motion is subtle, staggered, and disabled on request. */
+@keyframes hero-content-rise{
+  from{opacity:0;transform:translateY(12px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes hero-visual-arrive{
+  from{opacity:.55;transform:translateY(10px) scale(.992)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+body:has(.consult-hero) .consult-hero-copy .hero-positioning span{
+  animation:none!important;
+  opacity:0;
+  transform:translateY(8px);
+}
+body:has(.consult-hero) .consult-hero-copy.visible .hero-positioning span{
+  animation:hero-content-rise .55s cubic-bezier(.2,.7,.2,1) both!important;
+}
+body:has(.consult-hero) .consult-hero-copy.visible h1{
+  animation:hero-content-rise .7s cubic-bezier(.2,.7,.2,1) .16s both;
+}
+body:has(.consult-hero) .consult-hero-copy.visible .consult-lead{
+  animation:hero-content-rise .65s cubic-bezier(.2,.7,.2,1) .25s both;
+}
+body:has(.consult-hero) .consult-hero-copy.visible .consult-detail:nth-of-type(3){
+  animation:hero-content-rise .65s cubic-bezier(.2,.7,.2,1) .32s both;
+}
+body:has(.consult-hero) .consult-hero-copy.visible .consult-detail:nth-of-type(4){
+  animation:hero-content-rise .65s cubic-bezier(.2,.7,.2,1) .39s both;
+}
+body:has(.consult-hero) .consult-hero-copy.visible .actions{
+  animation:hero-content-rise .6s cubic-bezier(.2,.7,.2,1) .46s both;
+}
+body:has(.consult-hero) .consult-hero-copy.visible .hero-meta{
+  animation:hero-content-rise .6s cubic-bezier(.2,.7,.2,1) .52s both;
+}
+body:has(.consult-hero) .consult-hero-media.visible .hero-video-card{
+  animation:hero-visual-arrive .85s cubic-bezier(.2,.7,.2,1) .18s both;
+}
+body:has(.consult-hero) .consult-hero-media.visible .hero-visual-caption{
+  animation:hero-content-rise .6s cubic-bezier(.2,.7,.2,1) .42s both;
+}
+@media(prefers-reduced-motion:reduce){
+  body:has(.consult-hero) .consult-hero-copy .hero-positioning span,
+  body:has(.consult-hero) .consult-hero-copy.visible h1,
+  body:has(.consult-hero) .consult-hero-copy.visible .consult-lead,
+  body:has(.consult-hero) .consult-hero-copy.visible .consult-detail,
+  body:has(.consult-hero) .consult-hero-copy.visible .actions,
+  body:has(.consult-hero) .consult-hero-copy.visible .hero-meta,
+  body:has(.consult-hero) .consult-hero-media.visible .hero-video-card,
+  body:has(.consult-hero) .consult-hero-media.visible .hero-visual-caption{
+    animation:none!important;
+    opacity:1!important;
+    transform:none!important;
+  }
+}
