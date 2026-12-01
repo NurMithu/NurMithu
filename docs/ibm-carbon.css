@@ -3373,3 +3373,62 @@ body:has(.consult-hero) .site-footer .foot-bottom{
     flex-direction:column!important;
   }
 }
+
+
+/* SITE-WIDE TYPOGRAPHY RHYTHM
+   Keep IBM Plex, readable body copy and consistent line spacing across templates.
+   Headings, labels, metadata, metrics and compact card descriptions retain their
+   deliberate hierarchy. */
+body{
+  font-family:"IBM Plex Sans",Arial,sans-serif!important;
+  color:#161616!important;
+}
+p,li{
+  text-wrap:pretty;
+}
+body:has(.consult-hero) #about .about-intro,
+body:has(.consult-hero) #about .about-columns p,
+body:has(.consult-hero) #services .services-heading>p{
+  color:#393939!important;
+  font-size:15px!important;
+  line-height:1.75!important;
+}
+body:has(> .top) .hero>p,
+body:has(> .top) .section-intro,
+body:has(> .top) .columns p,
+body:has(> .top) .columns li{
+  color:#393939!important;
+  font-size:15px!important;
+  line-height:1.75!important;
+}
+body:has(.prose) .prose p,
+body:has(.prose) .prose li{
+  color:#393939!important;
+  font-size:15px!important;
+  line-height:1.78!important;
+}
+body:has(.prose) .dek{
+  color:#525252!important;
+  font-size:17px!important;
+  line-height:1.7!important;
+}
+body:has(.archive-hero) .archive-hero>p:not(.eyebrow){
+  color:#393939!important;
+  font-size:16px!important;
+  line-height:1.75!important;
+}
+body:has(.archive-hero) .archive-card p{
+  color:#525252!important;
+  font-size:14px!important;
+  line-height:1.7!important;
+}
+@media(max-width:600px){
+  body:has(.prose) .prose p,
+  body:has(.prose) .prose li{
+    font-size:15px!important;
+    line-height:1.75!important;
+  }
+  body:has(.prose) .dek{
+    font-size:16px!important;
+  }
+}
