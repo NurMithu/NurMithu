@@ -465,3 +465,31 @@ body:has(> .top) .columns>div{
     max-width:100%;
   }
 }
+
+
+/* Wider, consistent frame for detailed project case studies.
+   Keep paragraph measures and code blocks readable inside the wider grid. */
+body:has(> .top) .top .container,
+body:has(> .top) main.container,
+body:has(> .top) .foot .container{
+  width:min(1240px,calc(100% - 64px))!important;
+  max-width:1240px!important;
+}
+body:has(> .top) .hero-layout,
+body:has(> .top) .hero,
+body:has(> .top) .section{
+  min-width:0;
+}
+body:has(> .top) .hero>p,
+body:has(> .top) .section-intro,
+body:has(> .top) .columns p,
+body:has(> .top) .columns li{
+  max-width:75ch;
+}
+@media(max-width:700px){
+  body:has(> .top) .top .container,
+  body:has(> .top) main.container,
+  body:has(> .top) .foot .container{
+    width:calc(100% - 36px)!important;
+  }
+}
