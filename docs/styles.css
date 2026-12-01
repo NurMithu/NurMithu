@@ -5720,3 +5720,17 @@ footer,.site-footer{background:#0B1F33;color:#E0E8F2}
 .site-footer .foot-links a{color:#E8F1FF}
 .site-footer .foot-links a:hover{color:#A6C8FF}
 :where(a,button,input,select,textarea):focus-visible{outline-color:#0F62FE}
+
+
+ 
+/* Final micro-consistency: approach cards and technical grouping surfaces. */
+.method-card{background:#fff;border-color:#DDE1E6;color:#161616}
+.method-card>span,.method-card .method-index{color:#0F62FE}
+.method-card h3,.method-card h4{color:#142B45}
+.method-card p,.method-card small{color:#525252}
+.method-card:hover{border-color:#78A9FF;box-shadow:0 12px 30px rgba(15,98,254,.07)}
+.tool-group{border-top-color:#DDE1E6}
+.tool-group>span{color:#0F62FE}
+.tool-group p,.tool-group small{color:#525252}
+.skill-chip{border-color:#C6C6C6}
+.skill-chip.active,.skill-chip[aria-pressed="true"]{background:#0F62FE;border-color:#0F62FE;color:#fff}
