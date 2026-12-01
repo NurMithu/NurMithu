@@ -2742,3 +2742,74 @@ body:has(.consult-hero) .section-kicker p{
 @media(hover:hover){:where(.project,.archive-card,.additional-work,.additional-project,.service-card,.method-card,.toolkit-card,.repo-card,.lab-panel,.explain-card,.insight-card,.workflow-panel,.featured-case,.workflow-steps>div,.studio-plan-grid>*,.studio-evidence>*,.decision-story,.decision-story-grid>*,.evaluation-detail-grid>*,.evaluation-figure,.importance-panel,.importance-figure,.coefficient-evidence,.repro-grid>*,.driver-insights>*,.career-history>*,.profile-evidence>*,.credentials>*,.metric,.visual,.article,.featured,.case-study-card,.case-card,.evidence-card,.workflow-card,.result-card,.detail-card):hover{border-color:var(--site-card-border-hover)!important;border-left:1px solid var(--site-card-border-hover)!important;background-color:var(--site-card-hover-surface);box-shadow:none!important;transform:none!important}}
 :where(.project,.archive-card,.additional-work,.additional-project,.service-card,.method-card,.toolkit-card,.repo-card,.lab-panel,.explain-card,.insight-card,.workflow-panel,.featured-case,.workflow-steps>div,.studio-plan-grid>*,.studio-evidence>*,.decision-story,.decision-story-grid>*,.evaluation-detail-grid>*,.evaluation-figure,.importance-panel,.importance-figure,.coefficient-evidence,.repro-grid>*,.driver-insights>*,.career-history>*,.profile-evidence>*,.credentials>*,.metric,.visual,.article,.featured,.case-study-card,.case-card,.evidence-card,.workflow-card,.result-card,.detail-card):focus-within{outline:2px solid var(--site-focus)!important;outline-offset:2px!important}
 @media(prefers-reduced-motion:reduce){:where(.project,.archive-card,.additional-work,.additional-project,.service-card,.method-card,.toolkit-card,.repo-card,.lab-panel,.explain-card,.insight-card,.workflow-panel,.featured-case,.workflow-steps>div,.studio-plan-grid>*,.studio-evidence>*,.decision-story,.decision-story-grid>*,.evaluation-detail-grid>*,.evaluation-figure,.importance-panel,.importance-figure,.coefficient-evidence,.repro-grid>*,.driver-insights>*,.career-history>*,.profile-evidence>*,.credentials>*,.metric,.visual,.article,.featured,.case-study-card,.case-card,.evidence-card,.workflow-card,.result-card,.detail-card){transition:none!important}}
+
+
+/* FINAL SHARED CARD SYSTEM
+   This file is loaded last. Keep card borders, hover, focus and motion identical
+   across the homepage, archive, tools and individual case-study pages. */
+:root{
+  --site-card-border:#D1D1D1;
+  --site-card-border-hover:#0F62FE;
+  --site-card-surface:#FFFFFF;
+  --site-card-hover-surface:#F4F4F4;
+  --site-focus:#0F62FE;
+  --site-motion:150ms ease;
+}
+:is(
+  .project,.archive-card,.additional-project,.service-card,.method-card,
+  .toolkit-card,.repo-card,.lab-panel,.explain-card,.insight-card,
+  .workflow-panel,.featured-case,.case-study-card,.case-card,
+  .evidence-card,.workflow-card,.result-card,.detail-card,
+  .workflow-steps>div,.studio-plan-grid>*,.studio-evidence>*,
+  .decision-story-grid>*,.evaluation-detail-grid>*,.importance-panel,
+  .coefficient-evidence,.repro-grid>*,.driver-insights>*,
+  .career-history>*,.profile-evidence>*,.credentials
+){
+  box-sizing:border-box;
+  border:1px solid var(--site-card-border)!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  transition:background-color var(--site-motion),border-color var(--site-motion)!important;
+}
+@media(hover:hover){
+  :is(
+    .project,.archive-card,.additional-project,.service-card,.method-card,
+    .toolkit-card,.repo-card,.lab-panel,.explain-card,.insight-card,
+    .workflow-panel,.featured-case,.case-study-card,.case-card,
+    .evidence-card,.workflow-card,.result-card,.detail-card,
+    .workflow-steps>div,.studio-plan-grid>*,.studio-evidence>*,
+    .decision-story-grid>*,.evaluation-detail-grid>*,.importance-panel,
+    .coefficient-evidence,.repro-grid>*,.driver-insights>*,
+    .career-history>*,.profile-evidence>*,.credentials
+  ):hover{
+    border:1px solid var(--site-card-border-hover)!important;
+    background-color:var(--site-card-hover-surface)!important;
+    box-shadow:none!important;
+    transform:none!important;
+  }
+}
+:is(
+  .project,.archive-card,.additional-project,.service-card,.method-card,
+  .toolkit-card,.repo-card,.lab-panel,.explain-card,.insight-card,
+  .workflow-panel,.featured-case,.case-study-card,.case-card,
+  .evidence-card,.workflow-card,.result-card,.detail-card,
+  .workflow-steps>div,.studio-plan-grid>*,.studio-evidence>*,
+  .decision-story-grid>*,.evaluation-detail-grid>*,.importance-panel,
+  .coefficient-evidence,.repro-grid>*,.driver-insights>*,
+  .career-history>*,.profile-evidence>*,.credentials
+):focus-within{
+  outline:2px solid var(--site-focus)!important;
+  outline-offset:2px!important;
+}
+@media(prefers-reduced-motion:reduce){
+  :is(
+    .project,.archive-card,.additional-project,.service-card,.method-card,
+    .toolkit-card,.repo-card,.lab-panel,.explain-card,.insight-card,
+    .workflow-panel,.featured-case,.case-study-card,.case-card,
+    .evidence-card,.workflow-card,.result-card,.detail-card,
+    .workflow-steps>div,.studio-plan-grid>*,.studio-evidence>*,
+    .decision-story-grid>*,.evaluation-detail-grid>*,.importance-panel,
+    .coefficient-evidence,.repro-grid>*,.driver-insights>*,
+    .career-history>*,.profile-evidence>*,.credentials
+  ){transition:none!important}
+}
