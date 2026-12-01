@@ -5744,3 +5744,22 @@ body:has(.consult-hero) #services.services-section{
     padding-top:40px!important;
   }
 }
+
+
+/* Improve section caption legibility while retaining a clear hierarchy
+   beneath the hero and above each section heading. */
+body:has(.consult-hero) .section-kicker span,
+body:has(.consult-hero) .section-kicker p{
+  font-size:11px!important;
+  line-height:1.5!important;
+  letter-spacing:.32px!important;
+  font-weight:500!important;
+}
+@media(max-width:760px){
+  body:has(.consult-hero) .section-kicker span,
+  body:has(.consult-hero) .section-kicker p{
+    font-size:10px!important;
+    line-height:1.5!important;
+    letter-spacing:.22px!important;
+  }
+}
