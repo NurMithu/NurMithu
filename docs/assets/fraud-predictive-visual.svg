@@ -1,17 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700" role="img" aria-labelledby="title desc">
 <title id="title">Credit card fraud detection evaluation results</title>
 <desc id="desc">Evaluation dashboard showing untouched test results: precision 81.2 percent, recall 83.7 percent, F1 0.824 and PR-AUC 0.833, using a class-weighted Logistic Regression model on an enriched 50,000-transaction sample.</desc>
-<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#182e31"/><stop offset="1" stop-color="#294d4c"/></linearGradient><linearGradient id="bar" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#9bc4a5"/><stop offset="1" stop-color="#d5e6c9"/></linearGradient></defs>
-<rect width="1200" height="700" fill="#edf3ef"/><rect x="34" y="34" width="1132" height="632" rx="18" fill="url(#bg)"/>
-<text x="82" y="105" fill="#a9c9b0" font-family="Arial,sans-serif" font-size="18" font-weight="700" letter-spacing="4">FINANCIAL RISK / MODEL EVALUATION</text>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#161616"/><stop offset="1" stop-color="#002D9C"/></linearGradient><linearGradient id="bar" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#A6C8FF"/><stop offset="1" stop-color="#EDF5FF"/></linearGradient></defs>
+<rect width="1200" height="700" fill="#F4F4F4"/><rect x="34" y="34" width="1132" height="632" rx="18" fill="url(#bg)"/>
+<text x="82" y="105" fill="#D0E2FF" font-family="Arial,sans-serif" font-size="18" font-weight="700" letter-spacing="4">FINANCIAL RISK / MODEL EVALUATION</text>
 <text x="82" y="166" fill="#fff" font-family="Arial,sans-serif" font-size="42" font-weight="700">Credit card fraud detection</text>
-<text x="82" y="207" fill="#c0d0c5" font-family="Arial,sans-serif" font-size="20">Validation-led selection · untouched final test set</text>
+<text x="82" y="207" fill="#C6C6C6" font-family="Arial,sans-serif" font-size="20">Validation-led selection · untouched final test set</text>
 <g font-family="Arial,sans-serif">
-<rect x="82" y="270" width="492" height="145" rx="13" fill="#31594c"/><text x="116" y="313" fill="#bcd4c2" font-size="16" font-weight="700" letter-spacing="2">TEST PR-AUC</text><text x="116" y="388" fill="#fff" font-size="68" font-weight="700">0.833</text>
-<rect x="602" y="270" width="230" height="145" rx="13" fill="#31594c"/><text x="632" y="313" fill="#bcd4c2" font-size="15">PRECISION</text><text x="632" y="388" fill="#fff" font-size="48" font-weight="700">81.2%</text>
-<rect x="852" y="270" width="230" height="145" rx="13" fill="#31594c"/><text x="882" y="313" fill="#bcd4c2" font-size="15">RECALL</text><text x="882" y="388" fill="#fff" font-size="48" font-weight="700">83.7%</text>
-<text x="82" y="482" fill="#c4d9c8" font-size="17" font-weight="700" letter-spacing="2">FROZEN MODEL · FINAL TEST METRIC</text>
-<rect x="82" y="510" width="1036" height="12" rx="6" fill="#496b5e"/><rect x="82" y="510" width="853" height="12" rx="6" fill="url(#bar)"/>
-<text x="82" y="580" fill="#fff" font-size="28" font-weight="700">F1 0.824</text><text x="380" y="580" fill="#c0d0c5" font-size="17">Class-weighted Logistic Regression · 50,000-row enriched sample</text>
-<text x="82" y="625" fill="#a9c9b0" font-size="15">Sample is enriched for fraud; these results are not a production fraud-rate estimate.</text>
+<rect x="82" y="270" width="492" height="145" rx="13" fill="#002D9C"/><text x="116" y="313" fill="#D0E2FF" font-size="16" font-weight="700" letter-spacing="2">TEST PR-AUC</text><text x="116" y="388" fill="#fff" font-size="68" font-weight="700">0.833</text>
+<rect x="602" y="270" width="230" height="145" rx="13" fill="#002D9C"/><text x="632" y="313" fill="#D0E2FF" font-size="15">PRECISION</text><text x="632" y="388" fill="#fff" font-size="48" font-weight="700">81.2%</text>
+<rect x="852" y="270" width="230" height="145" rx="13" fill="#002D9C"/><text x="882" y="313" fill="#D0E2FF" font-size="15">RECALL</text><text x="882" y="388" fill="#fff" font-size="48" font-weight="700">83.7%</text>
+<text x="82" y="482" fill="#D0E2FF" font-size="17" font-weight="700" letter-spacing="2">FROZEN MODEL · FINAL TEST METRIC</text>
+<rect x="82" y="510" width="1036" height="12" rx="6" fill="#0043CE"/><rect x="82" y="510" width="853" height="12" rx="6" fill="url(#bar)"/>
+<text x="82" y="580" fill="#fff" font-size="28" font-weight="700">F1 0.824</text><text x="380" y="580" fill="#C6C6C6" font-size="17">Class-weighted Logistic Regression · 50,000-row enriched sample</text>
+<text x="82" y="625" fill="#D0E2FF" font-size="15">Sample is enriched for fraud; these results are not a production fraud-rate estimate.</text>
 </g></svg>
