@@ -3992,7 +3992,8 @@ body:has(.archive-hero) .archive-decision>p{
 /* Services: precise five-card alignment and consistent internal rhythm. */
 body:has(.consult-hero) #services .services-offer-grid{
   display:grid!important;
-  grid-template-columns:repeat(6,minmax(0,1fr))!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  grid-template-rows:repeat(2,minmax(560px,1fr))!important;
   align-items:stretch!important;
   gap:18px!important;
   margin-top:34px!important;
@@ -4011,9 +4012,11 @@ body:has(.consult-hero) #services .services-offer-grid>.method-card{
   border:1px solid #C6C6C6!important;
   box-shadow:none!important;
 }
-body:has(.consult-hero) #services .services-offer-grid>.method-card:nth-child(4),
+body:has(.consult-hero) #services .services-offer-grid>.method-card:nth-child(4){
+  grid-column:2;
+}
 body:has(.consult-hero) #services .services-offer-grid>.method-card:nth-child(5){
-  grid-column:span 3;
+  grid-column:3;
 }
 body:has(.consult-hero) #services .services-offer-grid>.method-card>span{
   display:block!important;
@@ -4081,6 +4084,7 @@ body:has(.consult-hero) #services .lab-note+.lab-note{
 @media(max-width:1000px){
   body:has(.consult-hero) #services .services-offer-grid{
     grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    grid-template-rows:repeat(3,minmax(500px,1fr))!important;
     gap:16px!important;
   }
   body:has(.consult-hero) #services .services-offer-grid>.method-card,
