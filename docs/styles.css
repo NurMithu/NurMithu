@@ -6899,12 +6899,12 @@ body:has(.consult-hero) .toolkit-card .toolkit-card-content p{
   inset:0;
   z-index:8;
   display:block;
-  padding:2px;
+  padding:1px;
   border-radius:inherit;
   background:conic-gradient(
     from var(--portfolio-border-angle),
-    #0F62FE 0deg 48deg,
-    transparent 48deg 360deg
+    #0F62FE 0deg 30deg,
+    transparent 30deg 360deg
   );
   -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
   -webkit-mask-composite:xor;
@@ -6923,7 +6923,7 @@ body:has(.consult-hero) .toolkit-card .toolkit-card-content p{
     .metric,.visual
   ):is(:hover,:focus-within)>.portfolio-border-ring{
     opacity:1;
-    animation:portfolio-border-orbit 3.2s linear infinite;
+    animation:portfolio-border-orbit 4.2s linear infinite;
   }
 }
 @media(hover:none){
@@ -6951,14 +6951,9 @@ body:has(.consult-hero) .toolkit-card .toolkit-card-content p{
   border-radius:3px;
   background:#FFFFFF;
 }
-#approach .method-card>.portfolio-border-ring{
-  background:conic-gradient(from var(--portfolio-border-angle),#0F62FE 0deg 48deg,transparent 48deg 360deg);
-}
+
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
-  #approach .method-card:is(:hover,:focus-within)>.portfolio-border-ring{
-    animation:portfolio-border-orbit 3.2s linear infinite;
-  }
-}
+  
 
 /* Method cards must not retain their older permanent left-edge accent. */
 #approach .method-card::before,
@@ -6972,4 +6967,3 @@ body:has(.consult-hero) .toolkit-card .toolkit-card-content p{
   border-color:#C6C6C6;
   box-shadow:0 5px 18px rgba(57,57,57,.025);
 }
-
