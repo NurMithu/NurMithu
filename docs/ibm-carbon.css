@@ -3513,3 +3513,53 @@ body:has(.consult-hero) .consult-hero .actions .plain::after{
     min-height:48px!important;
   }
 }
+
+
+/* PROJECT FILTERS: five equal, compact controls with consistent dimensions. */
+body:has(.consult-hero) #case-studies .project-filters{
+  display:grid!important;
+  grid-template-columns:repeat(5,minmax(132px,1fr))!important;
+  width:max-content!important;
+  max-width:100%!important;
+  align-items:stretch!important;
+  gap:8px!important;
+}
+body:has(.consult-hero) #case-studies .project-filters .filter-chip{
+  box-sizing:border-box!important;
+  display:flex!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:none!important;
+  height:48px!important;
+  min-height:48px!important;
+  padding:0 12px!important;
+  align-items:center!important;
+  justify-content:center!important;
+  white-space:nowrap!important;
+  font-family:"IBM Plex Sans",Arial,sans-serif!important;
+  font-size:14px!important;
+  font-weight:500!important;
+  line-height:1.35!important;
+  border-width:1px!important;
+  border-radius:0!important;
+}
+@media(max-width:760px){
+  body:has(.consult-hero) #case-studies .project-filters{
+    display:grid!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    width:100%!important;
+    gap:8px!important;
+    padding:8px!important;
+  }
+  body:has(.consult-hero) #case-studies .project-filters .filter-chip{
+    width:100%!important;
+    height:46px!important;
+    min-height:46px!important;
+    padding:0 8px!important;
+    font-size:13px!important;
+    white-space:normal!important;
+  }
+  body:has(.consult-hero) #case-studies .project-filters .filter-chip:last-child{
+    grid-column:1/-1!important;
+  }
+}
