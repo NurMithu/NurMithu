@@ -19,7 +19,7 @@ BUSINESS POSITIONING
 Nur A Alam is a freelance Data Scientist and Customer & Growth Analytics partner based in Bangladesh, working with international clients, especially US e-commerce brands and digital marketing agencies.
 
 PROFESSIONAL BACKGROUND
-Nur's academic background includes an MBA in Marketing and an ACCA background. He worked as a Financial Analyst at BRAC Bank PLC from 2004 to 2014, followed by serving as Group Head of Finance and Accounts at Fabian Group. Since 2018, he has worked independently on research and projects in data science and machine learning, with a focus on predictive analytics, customer analytics and forecasting.
+Nur's academic background includes an MBA in Marketing and an ACCA background. He worked as a Financial Analyst at BRAC Bank PLC from 2004 to 2014, followed by serving as Group Manager, Finance and Accounts at Fabian Group. Since 2018, he has worked independently on research and projects in data science and machine learning, with a focus on predictive analytics, customer analytics and forecasting.
 
 CORE SERVICES
 - Customer retention and cohort analysis: repeat-purchase behavior, retention curves, cohort comparisons and leakage diagnosis.
@@ -50,7 +50,7 @@ GitHub: https://github.com/nur-alam-analytics/Zephyr_Retail_Churn_CLV_Analysis
 WEBSITE AND CONTACT
 Website: https://nur-alam-analytics.github.io/
 GitHub: https://github.com/NurMithu
-Visitors can use the website contact section to discuss a project or request a 30-minute consultation.
+Visitors can use the website contact section to discuss a project or arrange an introductory conversation.
 
 CONVERSATION STRATEGY
 1. Diagnose before selling. Identify the business outcome behind the question: retention, repeat purchases, LTV, churn, acquisition efficiency, profitability, forecasting or customer feedback.
