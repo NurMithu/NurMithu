@@ -1256,7 +1256,7 @@ body:has(.consult-hero) .consult-hero .plain:hover{color:#002D9C!important}
    Dark surfaces remain reserved for code examples and deliberate case-study
    hero treatments, not homepage content panels.
    -------------------------------------------------------------------------- */
-body:has(.consult-hero) .lab-section{
+body:has(.consult-hero) #project-lab.lab-section{
   background:#F4F4F4!important;
   color:#161616!important;
   border-block:1px solid #D1D1D1!important;
