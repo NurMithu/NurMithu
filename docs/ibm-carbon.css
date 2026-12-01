@@ -4613,3 +4613,14 @@ body:has(.consult-hero) #about .about-label p{
     gap:12px!important;
   }
 }
+
+
+/* Homepage hero supporting copy: consistent IBM Carbon typography and readable rhythm. */
+body:has(.consult-hero) .consult-hero-copy .consult-detail{
+  max-width:59ch;
+  margin:12px 0 0;
+  color:#393939!important;
+  font-family:"IBM Plex Sans",Arial,sans-serif!important;
+  font-size:inherit;
+  line-height:1.68!important;
+}
