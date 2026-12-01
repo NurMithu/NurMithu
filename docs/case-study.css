@@ -302,51 +302,19 @@ main.container{width:min(1160px,calc(100% - 48px))}
  --ui-navy:#001D6C;--ui-deep:#001141;
 }
 
-
-/* One shared animation standard for every portfolio content card. */
-@property --portfolio-border-angle {
-  syntax:"<angle>";
-  inherits:false;
-  initial-value:0deg;
+/* IBM Carbon-inspired hover and focus states for standalone case-study cards. */
+:where(.case-study-card,.case-card,.evidence-card,.workflow-card,.result-card,.detail-card){
+  transition:background-color 150ms cubic-bezier(.2,0,.38,.9),border-color 150ms cubic-bezier(.2,0,.38,.9),box-shadow 150ms cubic-bezier(.2,0,.38,.9);
 }
-@keyframes portfolio-border-orbit {
-  to { --portfolio-border-angle:360deg; }
-}
-.portfolio-border-ring{
-  position:absolute;
-  inset:0;
-  z-index:8;
-  display:block;
-  padding:1px;
-  border-radius:inherit;
-  background:conic-gradient(
-    from var(--portfolio-border-angle),
-    #0F62FE 0deg 30deg,
-    transparent 30deg 360deg
-  );
-  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
-  -webkit-mask-composite:xor;
-  mask-composite:exclude;
-  opacity:0;
-  pointer-events:none;
-}
-@media(hover:hover) and (prefers-reduced-motion:no-preference){
-  :where(
-    .project,.service-card,.method-card,.toolkit-card,.repo-card,.lab-panel,
-    .explain-card,.insight-card,.skills-explorer,.workflow-panel,.featured-case,
-    .workflow-steps>div,.studio-plan-grid>*,.studio-evidence>*,.decision-story,
-    .decision-story-grid>*,.evaluation-detail-grid>*,.evaluation-figure,
-    .importance-panel,.importance-figure,.coefficient-evidence,.repro-grid>*,
-    .driver-insights>*,.career-history>*,.profile-evidence>*,.credentials>*,
-    .metric,.visual
-  ):is(:hover,:focus-within)>.portfolio-border-ring{
-    opacity:1;
-    animation:portfolio-border-orbit 4.2s linear infinite;
+@media(hover:hover){
+  :where(.case-study-card,.case-card,.evidence-card,.workflow-card,.result-card,.detail-card):hover{
+    background-color:#F4F4F4;
+    border-color:#0F62FE;
+    box-shadow:inset 0 0 0 1px #0F62FE;
   }
 }
-@media(hover:none){
-  .portfolio-border-ring{display:none}
+:where(.case-study-card,.case-card,.evidence-card,.workflow-card,.result-card,.detail-card):focus-within{
+  outline:2px solid #0F62FE;
+  outline-offset:2px;
 }
-@media(prefers-reduced-motion:reduce){
-  .portfolio-border-ring{animation:none!important;transition:none!important}
-}
+
