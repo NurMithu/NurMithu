@@ -1835,3 +1835,18 @@ body:has(.consult-hero) #project-lab .importance-copy h4{
   color:#6F6F6F!important;
   opacity:1!important;
 }
+
+
+/* Project Lab micro-labels: replace legacy pale text on the new light surfaces. */
+body:has(.consult-hero) #project-lab .lab-heading a,
+body:has(.consult-hero) #project-lab .studio-topline{
+  color:#0043CE!important;
+}
+body:has(.consult-hero) #project-lab .lab-heading a:hover{
+  color:#002D9C!important;
+}
+body:has(.consult-hero) #project-lab .studio-mark{
+  background:#EDF5FF!important;
+  color:#002D9C!important;
+  border-color:#A6C8FF!important;
+}
