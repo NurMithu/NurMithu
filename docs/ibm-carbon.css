@@ -5899,3 +5899,48 @@ body:has(.consult-hero) #services .services-footer{
     padding-right:15px!important;
   }
 }
+
+
+/* FINAL TEXT-INSET PASS: individual cards, evidence blocks and footer.
+   These rules complement the section gutters without changing grid widths. */
+body:has(.consult-hero) .proof-strip .proof-item,
+body:has(.consult-hero) #approach .method-card,
+body:has(.consult-hero) #case-studies .project .copy,
+body:has(.consult-hero) .toolkit-card .toolkit-card-content{
+  padding-left:clamp(18px,2vw,24px)!important;
+  padding-right:clamp(18px,2vw,24px)!important;
+  box-sizing:border-box!important;
+}
+
+/* Keep the project text and its metric/link rows on one consistent inset. */
+body:has(.consult-hero) #case-studies .project .copy .result,
+body:has(.consult-hero) #case-studies .project .copy .links{
+  max-width:100%!important;
+  box-sizing:border-box!important;
+}
+
+/* Contact information panel already has its own border; retain its inset. */
+body:has(.consult-hero) #contact .contact-aside{
+  box-sizing:border-box!important;
+  padding:26px!important;
+}
+
+/* Footer columns align to the same inner page grid. */
+body:has(.consult-hero) .site-footer .foot{
+  padding-left:clamp(18px,2.2vw,28px)!important;
+  padding-right:clamp(18px,2.2vw,28px)!important;
+  box-sizing:border-box!important;
+}
+@media(max-width:600px){
+  body:has(.consult-hero) .proof-strip .proof-item,
+  body:has(.consult-hero) #approach .method-card,
+  body:has(.consult-hero) #case-studies .project .copy,
+  body:has(.consult-hero) .toolkit-card .toolkit-card-content,
+  body:has(.consult-hero) .site-footer .foot{
+    padding-left:16px!important;
+    padding-right:16px!important;
+  }
+  body:has(.consult-hero) #contact .contact-aside{
+    padding:20px!important;
+  }
+}
