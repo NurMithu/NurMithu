@@ -3816,3 +3816,15 @@ body:has(.prose) .formula{
   background:#F4F4F4!important;
   color:#161616!important;
 }
+
+
+/* Keep the five homepage project filters inside tablet-width content gutters. */
+@media(max-width:800px){
+  body:has(.consult-hero) #case-studies .project-filters{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    width:100%!important;
+  }
+  body:has(.consult-hero) #case-studies .project-filters .filter-chip:last-child{
+    grid-column:1/-1!important;
+  }
+}
