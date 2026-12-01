@@ -4560,3 +4560,56 @@ body:has(.consult-hero) #services .services-grid>.service-card.reveal{
     transition:none!important;
   }
 }
+
+
+/* About typography: align the profile copy with the site's IBM Plex hierarchy. */
+body:has(.consult-hero) #about .about-content h2{
+  font-family:"IBM Plex Sans",Arial,sans-serif!important;
+  font-size:clamp(36px,3.8vw,48px)!important;
+  font-weight:400!important;
+  line-height:1.12!important;
+  letter-spacing:-.035em!important;
+  text-wrap:balance;
+}
+body:has(.consult-hero) #about .about-intro,
+body:has(.consult-hero) #about .about-columns p{
+  color:#525252!important;
+  font-family:"IBM Plex Sans",Arial,sans-serif!important;
+  font-size:15px!important;
+  font-weight:400!important;
+  line-height:1.75!important;
+  letter-spacing:0!important;
+}
+body:has(.consult-hero) #about .about-intro{
+  max-width:75ch!important;
+  margin:0 0 16px!important;
+}
+body:has(.consult-hero) #about .about-columns{
+  gap:24px!important;
+}
+body:has(.consult-hero) #about .about-columns p{
+  margin:0!important;
+  max-width:54ch;
+}
+body:has(.consult-hero) #about .about-label span,
+body:has(.consult-hero) #about .about-label p{
+  font-family:"IBM Plex Mono",monospace!important;
+  font-size:10px!important;
+  font-weight:500!important;
+  line-height:1.45!important;
+  letter-spacing:.07em!important;
+}
+@media(max-width:600px){
+  body:has(.consult-hero) #about .about-content h2{
+    font-size:clamp(32px,8vw,38px)!important;
+    line-height:1.14!important;
+  }
+  body:has(.consult-hero) #about .about-intro,
+  body:has(.consult-hero) #about .about-columns p{
+    font-size:14px!important;
+    line-height:1.75!important;
+  }
+  body:has(.consult-hero) #about .about-columns{
+    gap:12px!important;
+  }
+}
