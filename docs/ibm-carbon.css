@@ -3158,3 +3158,218 @@ body:has(.consult-hero) .consult-hero .actions .plain::after{
     transition:none!important;
   }
 }
+
+
+/* CONTACT AND FOOTER READABILITY PASS
+   Explicit contrast, spacing and responsive wrapping for every closing-page label. */
+body:has(.consult-hero) #contact .contact-main,
+body:has(.consult-hero) #contact .contact-aside,
+body:has(.consult-hero) .site-footer .foot,
+body:has(.consult-hero) .site-footer .foot-brand,
+body:has(.consult-hero) .site-footer .foot-links,
+body:has(.consult-hero) .site-footer .foot-bottom{
+  min-width:0;
+}
+body:has(.consult-hero) #contact .contact-main>.eyebrow{
+  display:block!important;
+  margin:0 0 18px!important;
+  color:#525252!important;
+  font-size:12px!important;
+  line-height:1.5!important;
+  letter-spacing:.12em!important;
+}
+body:has(.consult-hero) #contact .contact-main h2{
+  max-width:18ch!important;
+  margin:0 0 22px!important;
+  color:#161616!important;
+  font-size:clamp(34px,4.2vw,54px)!important;
+  line-height:1.12!important;
+  letter-spacing:-.045em!important;
+}
+body:has(.consult-hero) #contact .contact-main>p:not(.eyebrow){
+  max-width:68ch!important;
+  margin:0 0 24px!important;
+  color:#393939!important;
+  font-size:16px!important;
+  line-height:1.75!important;
+}
+body:has(.consult-hero) #contact .contact-brief{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:12px!important;
+  margin:28px 0!important;
+  border:0!important;
+  background:transparent!important;
+}
+body:has(.consult-hero) #contact .contact-brief>div,
+body:has(.consult-hero) #contact .contact-brief>div+div{
+  min-width:0!important;
+  padding:17px!important;
+  background:#FFFFFF!important;
+  border:1px solid #C6C6C6!important;
+}
+body:has(.consult-hero) #contact .contact-brief b{
+  display:block!important;
+  margin:0 0 8px!important;
+  color:#161616!important;
+  font-size:14px!important;
+  line-height:1.4!important;
+}
+body:has(.consult-hero) #contact .contact-brief small{
+  display:block!important;
+  color:#525252!important;
+  font-size:13px!important;
+  line-height:1.6!important;
+}
+body:has(.consult-hero) #contact .contact-links{
+  display:flex!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  gap:14px 24px!important;
+  margin:26px 0 18px!important;
+}
+body:has(.consult-hero) #contact .contact-links>a:not(.btn){
+  display:inline-flex!important;
+  align-items:center!important;
+  min-height:42px!important;
+  color:#0043CE!important;
+  font-size:14px!important;
+  line-height:1.5!important;
+  white-space:normal!important;
+}
+body:has(.consult-hero) #contact .contact-links>.btn{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-height:48px!important;
+  padding:13px 19px!important;
+  background:#0F62FE!important;
+  color:#FFFFFF!important;
+  border:1px solid #0F62FE!important;
+  font-size:14px!important;
+  line-height:1.4!important;
+  white-space:normal!important;
+}
+body:has(.consult-hero) #contact .contact-response-note{
+  margin:16px 0 0!important;
+  color:#525252!important;
+  font-size:13px!important;
+  line-height:1.65!important;
+}
+body:has(.consult-hero) #contact .contact-aside{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  justify-content:center!important;
+  gap:13px!important;
+  padding:26px!important;
+  background:#FFFFFF!important;
+  border:1px solid #C6C6C6!important;
+  border-left:1px solid #C6C6C6!important;
+}
+body:has(.consult-hero) #contact .contact-aside>span{
+  display:block!important;
+  color:#525252!important;
+  font-size:11px!important;
+  line-height:1.5!important;
+  letter-spacing:.1em!important;
+}
+body:has(.consult-hero) #contact .contact-aside>a{
+  display:block!important;
+  max-width:100%!important;
+  color:#0043CE!important;
+  font-size:clamp(18px,2vw,23px)!important;
+  line-height:1.35!important;
+  overflow-wrap:anywhere!important;
+}
+body:has(.consult-hero) #contact .contact-aside>small{
+  display:block!important;
+  color:#525252!important;
+  font-size:13px!important;
+  line-height:1.7!important;
+}
+body:has(.consult-hero) .site-footer .foot{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) auto!important;
+  gap:20px 32px!important;
+}
+body:has(.consult-hero) .site-footer .foot-brand{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  gap:8px!important;
+}
+body:has(.consult-hero) .site-footer .foot-name{
+  display:inline-block!important;
+  color:#161616!important;
+  font-size:21px!important;
+  line-height:1.3!important;
+}
+body:has(.consult-hero) .site-footer .foot-specialty{
+  display:block!important;
+  color:#525252!important;
+  font-size:13px!important;
+  line-height:1.6!important;
+}
+body:has(.consult-hero) .site-footer .foot-links{
+  display:flex!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  justify-content:flex-end!important;
+  gap:8px 22px!important;
+}
+body:has(.consult-hero) .site-footer .foot-links a{
+  display:inline-flex!important;
+  align-items:center!important;
+  gap:5px!important;
+  min-height:40px!important;
+  color:#393939!important;
+  font-size:13px!important;
+  line-height:1.5!important;
+}
+body:has(.consult-hero) .site-footer .foot-bottom{
+  display:flex!important;
+  flex-wrap:wrap!important;
+  justify-content:space-between!important;
+  gap:8px 24px!important;
+  grid-column:1/-1!important;
+  padding-top:16px!important;
+  border-top:1px solid #C6C6C6!important;
+  color:#525252!important;
+  font-size:12px!important;
+  line-height:1.6!important;
+}
+@media(max-width:760px){
+  body:has(.consult-hero) #contact .contact-inner{
+    grid-template-columns:1fr!important;
+    gap:28px!important;
+  }
+  body:has(.consult-hero) #contact .contact-main h2{max-width:20ch!important}
+  body:has(.consult-hero) #contact .contact-brief{
+    grid-template-columns:1fr!important;
+    gap:9px!important;
+  }
+  body:has(.consult-hero) #contact .contact-links{
+    align-items:stretch!important;
+    flex-direction:column!important;
+    gap:10px!important;
+  }
+  body:has(.consult-hero) #contact .contact-links>.btn{
+    width:100%!important;
+  }
+  body:has(.consult-hero) #contact .contact-links>a:not(.btn){
+    align-self:flex-start!important;
+  }
+  body:has(.consult-hero) .site-footer .foot{
+    grid-template-columns:1fr!important;
+    gap:16px!important;
+  }
+  body:has(.consult-hero) .site-footer .foot-links{
+    justify-content:flex-start!important;
+    gap:6px 18px!important;
+  }
+  body:has(.consult-hero) .site-footer .foot-bottom{
+    grid-column:1!important;
+    flex-direction:column!important;
+  }
+}
