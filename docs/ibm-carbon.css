@@ -3828,3 +3828,54 @@ body:has(.prose) .formula{
     grid-column:1/-1!important;
   }
 }
+
+
+/* ===== Unified wider content frame, preserving the existing page hierarchy =====
+   A 1240px editorial grid gives evidence, service cards and project layouts
+   room to breathe while keeping reading measure controlled within text blocks. */
+body:has(.consult-hero) .container,
+body:has(.archive-hero) .container{
+  width:min(1240px,calc(100% - 64px))!important;
+  max-width:1240px!important;
+}
+body:has(.consult-hero) #about.section.container,
+body:has(.consult-hero) #case-studies.section.container,
+body:has(.consult-hero) #approach.section.container{
+  padding-left:max(32px,calc((100vw - 1240px)/2))!important;
+  padding-right:max(32px,calc((100vw - 1240px)/2))!important;
+}
+body:has(.consult-hero) #services.section.container{
+  width:min(1240px,calc(100% - 64px))!important;
+  max-width:1240px!important;
+  padding-left:0!important;
+  padding-right:0!important;
+}
+body:has(.consult-hero) .consult-hero.container{
+  grid-template-columns:minmax(0,1.08fr) minmax(360px,.92fr);
+}
+body:has(.consult-hero) .consult-hero-copy{max-width:680px}
+body:has(.consult-hero) .consult-hero-media{max-width:540px}
+@media(max-width:850px){
+  body:has(.consult-hero) .container,
+  body:has(.archive-hero) .container{
+    width:calc(100% - 40px)!important;
+  }
+  body:has(.consult-hero) #about.section.container,
+  body:has(.consult-hero) #case-studies.section.container,
+  body:has(.consult-hero) #approach.section.container{
+    padding-left:20px!important;
+    padding-right:20px!important;
+  }
+}
+@media(max-width:600px){
+  body:has(.consult-hero) .container,
+  body:has(.archive-hero) .container{
+    width:calc(100% - 36px)!important;
+  }
+  body:has(.consult-hero) #about.section.container,
+  body:has(.consult-hero) #case-studies.section.container,
+  body:has(.consult-hero) #approach.section.container{
+    padding-left:18px!important;
+    padding-right:18px!important;
+  }
+}
