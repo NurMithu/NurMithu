@@ -2983,3 +2983,171 @@ body:has(.consult-hero) .proof-strip .proof-grid .proof-item::before{
     transition:none!important;
   }
 }
+
+
+/* FINAL MATCH TO THE PROVIDED IBM INTERACTION REFERENCES
+   Filters use the grey segmented-control tray, editorial links stay underlined,
+   and hero actions use equal-weight filled / outlined CTA surfaces. */
+body:has(.consult-hero) #case-studies .project-filters{
+  display:flex!important;
+  flex-wrap:wrap!important;
+  align-items:stretch!important;
+  gap:10px!important;
+  width:max-content;
+  max-width:100%;
+  padding:12px!important;
+  margin:26px 0 8px!important;
+  background:#E8E8E8!important;
+  border:1px solid #D1D1D1!important;
+  border-radius:12px!important;
+}
+body:has(.consult-hero) #case-studies .project-filters .filter-chip{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-height:64px!important;
+  padding:0 24px!important;
+  border:1px solid #8D8D8D!important;
+  border-radius:0!important;
+  background:#FFFFFF!important;
+  color:#393939!important;
+  font:600 16px/1.25 "IBM Plex Sans",Arial,sans-serif!important;
+  box-shadow:none!important;
+  transform:none!important;
+  transition:background-color 150ms ease,border-color 150ms ease,color 150ms ease!important;
+}
+body:has(.consult-hero) #case-studies .project-filters .filter-chip.active,
+body:has(.consult-hero) #case-studies .project-filters .filter-chip[aria-pressed="true"]{
+  background:#D0E2FF!important;
+  border-color:#0F62FE!important;
+  color:#161616!important;
+}
+@media(hover:hover){
+  body:has(.consult-hero) #case-studies .project-filters .filter-chip:not(.active):not([aria-pressed="true"]):hover{
+    background:#EDF5FF!important;
+    border-color:#0F62FE!important;
+    color:#161616!important;
+  }
+  body:has(.consult-hero) #case-studies .project-filters .filter-chip.active:hover,
+  body:has(.consult-hero) #case-studies .project-filters .filter-chip[aria-pressed="true"]:hover{
+    background:#A6C8FF!important;
+    border-color:#0F62FE!important;
+    color:#161616!important;
+  }
+}
+/* Links in project cards match the simple IBM editorial link treatment. */
+body:has(.consult-hero) #case-studies .project .copy .links a{
+  display:inline-block!important;
+  padding:0 0 2px!important;
+  border:0!important;
+  border-bottom:1px solid #A8A8A8!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#525252!important;
+  font:600 15px/1.45 "IBM Plex Sans",Arial,sans-serif!important;
+  text-decoration:none!important;
+  text-underline-offset:0!important;
+  box-shadow:none!important;
+  transition:color 150ms ease,border-color 150ms ease!important;
+}
+@media(hover:hover){
+  body:has(.consult-hero) #case-studies .project .copy .links a:hover{
+    color:#0043CE!important;
+    border-bottom-color:#0043CE!important;
+    background:transparent!important;
+  }
+}
+/* IBM promotional CTA treatment: solid blue primary and white outlined secondary. */
+body:has(.consult-hero) .consult-hero .actions{
+  display:flex!important;
+  flex-wrap:wrap!important;
+  align-items:stretch!important;
+  gap:12px!important;
+}
+body:has(.consult-hero) .consult-hero .actions .btn.dark,
+body:has(.consult-hero) .consult-hero .actions .plain{
+  position:relative!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:18px!important;
+  box-sizing:border-box!important;
+  width:calc(50% - 6px)!important;
+  min-width:245px!important;
+  min-height:84px!important;
+  margin:0!important;
+  padding:16px 20px!important;
+  border:1px solid #0F62FE!important;
+  border-radius:5px!important;
+  font:400 18px/1.45 "IBM Plex Sans",Arial,sans-serif!important;
+  text-align:left!important;
+  text-decoration:none!important;
+  box-shadow:none!important;
+  transform:none!important;
+  transition:background-color 150ms ease,border-color 150ms ease,color 150ms ease!important;
+}
+body:has(.consult-hero) .consult-hero .actions .btn.dark{
+  background:#0F62FE!important;
+  color:#FFFFFF!important;
+}
+body:has(.consult-hero) .consult-hero .actions .plain{
+  background:#FFFFFF!important;
+  color:#0F62FE!important;
+}
+body:has(.consult-hero) .consult-hero .actions .btn.dark::after,
+body:has(.consult-hero) .consult-hero .actions .plain::after{
+  content:""!important;
+  display:block!important;
+  flex:0 0 24px!important;
+  width:24px!important;
+  height:24px!important;
+  margin:0!important;
+  background:center/24px 24px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7'%3E%3Cpath d='M4 12h16M13 5l7 7-7 7'/%3E%3C/svg%3E")!important;
+  transform:none!important;
+  transition:transform 150ms ease!important;
+}
+@media(hover:hover){
+  body:has(.consult-hero) .consult-hero .actions .btn.dark:hover{
+    background:#0043CE!important;
+    border-color:#0043CE!important;
+    color:#FFFFFF!important;
+  }
+  body:has(.consult-hero) .consult-hero .actions .plain:hover{
+    background:#EDF5FF!important;
+    border-color:#0F62FE!important;
+    color:#0043CE!important;
+  }
+  body:has(.consult-hero) .consult-hero .actions .btn:hover::after,
+  body:has(.consult-hero) .consult-hero .actions .plain:hover::after{
+    transform:translateX(3px)!important;
+  }
+}
+@media(max-width:700px){
+  body:has(.consult-hero) .consult-hero .actions .btn.dark,
+  body:has(.consult-hero) .consult-hero .actions .plain{
+    width:100%!important;
+    min-width:0!important;
+    min-height:68px!important;
+  }
+}
+@media(max-width:600px){
+  body:has(.consult-hero) #case-studies .project-filters{
+    width:100%;
+    gap:7px!important;
+    padding:8px!important;
+  }
+  body:has(.consult-hero) #case-studies .project-filters .filter-chip{
+    flex:1 1 calc(50% - 7px);
+    min-height:52px!important;
+    padding:0 12px!important;
+    font-size:14px!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  body:has(.consult-hero) #case-studies .project-filters .filter-chip,
+  body:has(.consult-hero) #case-studies .project .copy .links a,
+  body:has(.consult-hero) .consult-hero .actions .btn,
+  body:has(.consult-hero) .consult-hero .actions .plain{
+    transition:none!important;
+  }
+}
