@@ -318,3 +318,41 @@ main.container{width:min(1160px,calc(100% - 48px))}
   }
 }
 
+/* Case-study pages load this stylesheet independently of the homepage CSS. */
+@property --portfolio-border-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+@keyframes portfolio-border-orbit {
+  to { --portfolio-border-angle: 360deg; }
+}
+:where(.metric,.visual) {
+  position:relative;
+  isolation:isolate;
+}
+:where(.metric,.visual)::before {
+  content:"";
+  position:absolute;
+  inset:-1px;
+  z-index:5;
+  padding:1.5px;
+  border-radius:inherit;
+  background:conic-gradient(from var(--portfolio-border-angle),transparent 0deg 250deg,#0F62FE 285deg,#78A9FF 315deg,#0F62FE 340deg,transparent 360deg);
+  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;
+  mask-composite:exclude;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .22s ease;
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference) {
+  :where(.metric,.visual):is(:hover,:focus-within)::before {
+    opacity:1;
+    animation:portfolio-border-orbit 2.8s linear infinite;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  :where(.metric,.visual)::before {animation:none!important;transition:none!important}
+}
+
