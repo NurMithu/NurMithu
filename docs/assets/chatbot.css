@@ -436,3 +436,24 @@
     height:min(660px,calc(100dvh - 102px));
   }
 }
+
+
+ 
+/* Align the floating portfolio assistant with the enterprise blue site palette. */
+#growth-chat-launcher{
+ border-color:rgba(166,200,255,.42);
+ background:rgba(20,43,69,.98);
+ color:#fff;
+ box-shadow:0 10px 28px rgba(11,31,51,.20),0 2px 7px rgba(11,31,51,.10),inset 0 1px 0 rgba(255,255,255,.10);
+}
+#growth-chat-launcher:hover{
+ border-color:rgba(166,200,255,.8);
+ box-shadow:0 15px 34px rgba(11,31,51,.24),0 0 0 4px rgba(15,98,254,.10);
+}
+.growth-chat-launcher-icon{
+ border-color:rgba(255,255,255,.72);
+ background:linear-gradient(145deg,#EDF5FF 0%,#A6C8FF 100%);
+ color:#142B45;
+}
+.growth-chat-launcher-arrow{color:#D0E2FF}
+#growth-chat-launcher:focus-visible{outline:3px solid #0F62FE;outline-offset:4px}
