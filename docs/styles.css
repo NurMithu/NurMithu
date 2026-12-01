@@ -5956,3 +5956,95 @@ h1,h2,h3,h4,.logo{font-weight:600}
 .foot-name{color:#fff;font-size:21px}
 .foot-name:hover{color:#A6C8FF}
 .foot-name::before{background:#78A9FF;height:21px}
+
+
+/* ===== Portfolio-wide alignment and IBM visual consistency pass ===== */
+/* Full-bleed section bands with the same 1160px content grid as the hero. */
+#about.section.container,
+#case-studies.section.container,
+#approach.section.container{
+  box-sizing:border-box;
+  width:100%;
+  max-width:none;
+  margin-inline:0;
+  padding-left:max(var(--page-gutter),calc((100vw - 1160px)/2));
+  padding-right:max(var(--page-gutter),calc((100vw - 1160px)/2));
+}
+#about.section.container{background:#E8E8E8}
+#case-studies.section.container{
+  background:#F4F4F4;
+  border-block:1px solid #D1D1D1;
+}
+#approach.section.container{background:#fff}
+#case-studies>.section-kicker{border-bottom-color:#D1D1D1}
+#case-studies>.section-kicker>span{color:#0F62FE}
+#case-studies>.services-heading h2 em{color:#0F62FE}
+#case-studies>.services-heading>p{color:#525252}
+#case-studies>.services-heading>.lab-note{
+  border-left-color:#0F62FE;
+  color:#525252;
+}
+#case-studies .project-filters{
+  background:#E8E8E8;
+  border-color:#D1D1D1;
+}
+#case-studies .filter-chip{
+  color:#393939;
+  font-family:"IBM Plex Sans",Inter,Arial,sans-serif;
+}
+#case-studies .filter-chip.active,
+#case-studies .filter-chip:hover{
+  background:#0F62FE;
+  border-color:#0F62FE;
+  color:#fff;
+}
+#case-studies .project{border-color:#D1D1D1}
+#case-studies .project:hover{border-color:#78A9FF}
+#approach .section-kicker>span,
+#approach .method-card>span{color:#0F62FE}
+#approach .services-heading h2 em{color:#0F62FE}
+#approach .services-heading>p{border-left-color:#0F62FE;color:#525252}
+#approach .method-card{
+  border-color:#D1D1D1;
+  background:#fff;
+  box-shadow:none;
+}
+#approach .method-card::before{background:#0F62FE}
+#approach .method-card::after{display:none}
+#approach .workflow-panel{background:#E8E8E8;border-color:#D1D1D1}
+#approach .workflow-steps>div{background:#fff;border-color:#D1D1D1}
+.toolkit-section{
+  background:#F4F4F4;
+  border-block-color:#D1D1D1;
+}
+.toolkit-section .section-kicker{border-bottom-color:#D1D1D1}
+.toolkit-section .section-kicker>span,
+.toolkit-section .toolkit-index{color:#0F62FE}
+.toolkit-section .toolkit-heading h2{color:#161616}
+.toolkit-section .toolkit-heading h2 em{color:#0F62FE}
+.toolkit-section .toolkit-heading>p{border-left-color:#0F62FE;color:#525252}
+.toolkit-grid .toolkit-card{
+  border-color:#D1D1D1;
+  border-radius:0;
+  background:#fff;
+  box-shadow:none;
+}
+.toolkit-grid .toolkit-card::before{background:#0F62FE}
+.toolkit-section .engineering-subsection{
+  border-color:#D1D1D1;
+  border-radius:0;
+  background:#E8E8E8;
+  box-shadow:none;
+}
+.toolkit-section .engineering-subsection::before{background:#0F62FE}
+.skills-explorer-section{background:#E8E8E8;border-color:#D1D1D1}
+.skills-explorer{border-color:#D1D1D1;border-radius:0}
+.recruiter-section{background:#E8E8E8}
+@media(max-width:600px){
+  #about.section.container,
+  #case-studies.section.container,
+  #approach.section.container{
+    padding-left:18px;
+    padding-right:18px;
+  }
+}
