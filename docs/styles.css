@@ -5683,7 +5683,7 @@ footer,.site-footer{background:#001141;color:#E8E8E8}
 .repo-card p,.github-proof span{color:#525252}
 .services-offer-grid .service-card>span,.toolkit-index,
 .toolkit-tags span,.repo-card .repo-meta,.featured-label{color:#0F62FE}
-.services-offer-grid .service-card:hover,.toolkit-card:hover,
+.services-offer-grid .service-card:hover,
 .repo-card:hover{border-color:#78A9FF;box-shadow:0 12px 30px rgba(15,98,254,.07)}
 .featured-case-section .featured-label{background:#EDF5FF;border-color:#D0E2FF;color:#0F62FE}
 .featured-case-section .featured-case-section-inner{background:#FFFFFF;border-color:#E0E0E0}
