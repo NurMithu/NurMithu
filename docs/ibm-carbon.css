@@ -5763,3 +5763,54 @@ body:has(.consult-hero) .section-kicker p{
     letter-spacing:.22px!important;
   }
 }
+
+
+/* Services closing statement: give the text a deliberate left inset
+   and a clearer editorial hierarchy, while keeping the CTA aligned. */
+body:has(.consult-hero) #services .services-footer{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) auto!important;
+  align-items:center!important;
+  column-gap:clamp(28px,4vw,56px)!important;
+  margin-top:36px!important;
+  padding:28px 0 0 24px!important;
+  border-top:1px solid #e0e0e0!important;
+  border-left:3px solid #0f62fe!important;
+}
+body:has(.consult-hero) #services .services-footer p{
+  max-width:760px!important;
+  color:#393939!important;
+  font-size:15px!important;
+  line-height:1.75!important;
+  text-wrap:pretty!important;
+}
+body:has(.consult-hero) #services .services-footer p strong{
+  display:block!important;
+  margin:0 0 10px!important;
+  color:#161616!important;
+  font-size:clamp(19px,1.7vw,23px)!important;
+  font-weight:600!important;
+  line-height:1.35!important;
+  letter-spacing:-.25px!important;
+}
+body:has(.consult-hero) #services .services-footer .btn{
+  justify-self:end!important;
+}
+@media(max-width:800px){
+  body:has(.consult-hero) #services .services-footer{
+    grid-template-columns:minmax(0,1fr)!important;
+    row-gap:20px!important;
+    padding:22px 0 0 18px!important;
+  }
+  body:has(.consult-hero) #services .services-footer p{
+    font-size:14px!important;
+    line-height:1.7!important;
+  }
+  body:has(.consult-hero) #services .services-footer p strong{
+    font-size:19px!important;
+    margin-bottom:8px!important;
+  }
+  body:has(.consult-hero) #services .services-footer .btn{
+    justify-self:start!important;
+  }
+}
