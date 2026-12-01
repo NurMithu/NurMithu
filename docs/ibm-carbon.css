@@ -5120,3 +5120,28 @@ body:has(.consult-hero) .site-footer .foot-bottom{
     line-height:36px!important;
   }
 }
+
+
+/* Final positioning refinement: make the commercial specialisation explicit. */
+body:has(.consult-hero) .consult-hero-copy .hero-positioning{
+  margin:0 0 22px!important;
+  color:#525252!important;
+  font-family:"IBM Plex Mono",monospace!important;
+  font-size:12px!important;
+  line-height:18px!important;
+  font-weight:500!important;
+  letter-spacing:.45px!important;
+  max-width:58ch!important;
+}
+body:has(.consult-hero) .consult-hero-copy .hero-positioning span{
+  color:#0F62FE!important;
+  padding:0 3px;
+}
+@media(max-width:600px){
+  body:has(.consult-hero) .consult-hero-copy .hero-positioning{
+    font-size:10px!important;
+    line-height:16px!important;
+    letter-spacing:.25px!important;
+    margin-bottom:16px!important;
+  }
+}
