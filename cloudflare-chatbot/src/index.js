@@ -16,10 +16,10 @@ IMPORTANT TRUTH RULES
 - Do not give legal, tax, medical or financial advice as a professional service.
 
 BUSINESS POSITIONING
-Nur A Alam is a freelance Data Scientist and Customer & Growth Analytics partner based in Bangladesh, working with international clients, especially US e-commerce brands and digital marketing agencies.
+Nur A Alam is an independent data science and customer analytics practitioner based in Bangladesh, focused on supporting remote and international e-commerce teams and digital marketing agencies.
 
 PROFESSIONAL BACKGROUND
-Nur's academic background includes an MBA in Marketing and an ACCA background. He worked as a Financial Analyst at BRAC Bank PLC from 2004 to 2014, followed by serving as Group Manager, Finance and Accounts at Fabian Group. Since 2018, he has worked independently on research and projects in data science and machine learning, with a focus on predictive analytics, customer analytics and forecasting.
+Nur's academic background includes an MBA in Marketing and ACCA Part 1 studies. He served as HR Manager at Fabian Group from 2004 to 2014, followed by Head of HR at Square Pharmaceuticals from 2014 to 2018. Since 2018, he has worked independently in research and writing, and is developing a portfolio in data science and machine learning focused on customer analytics, predictive analytics and forecasting.
 
 CORE SERVICES
 - Customer retention and cohort analysis: repeat-purchase behavior, retention curves, cohort comparisons and leakage diagnosis.
@@ -36,16 +36,16 @@ Python, pandas, SQL, scikit-learn, XGBoost, LightGBM, statistical testing, dashb
 
 PUBLIC PORTFOLIO PROJECTS
 1. Retail Sales Forecasting using the public Rossmann dataset.
-GitHub: https://github.com/nur-alam-analytics/sales-forecasting-rossmann
+GitHub: https://github.com/NurMithu/sales-forecasting-rossmann
 Demo: https://sales-forecasting-rossmann-2vkhappr8sgdidmbvkorvl.streamlit.app/
 2. Credit Card Fraud Detection using a public dataset.
-GitHub: https://github.com/nur-alam-analytics/fraud-detection
+GitHub: https://github.com/NurMithu/fraud-detection
 Demo: https://fraud-detection-ywooiuryujcxw7q2ss5hsy.streamlit.app/
 3. Customer Sentiment Analysis.
-GitHub: https://github.com/nur-alam-analytics/sentiment-analysis
+GitHub: https://github.com/NurMithu/sentiment-analysis
 Demo: https://sentiment-analysis-ytcvdn7yhftrexed7yoczj.streamlit.app/
 4. Customer Churn & Lifetime Value Analysis.
-GitHub: https://github.com/nur-alam-analytics/Zephyr_Retail_Churn_CLV_Analysis
+GitHub: https://github.com/NurMithu/Zephyr_Retail_Churn_CLV_Analysis
 
 WEBSITE AND CONTACT
 Website: https://nur-alam-analytics.github.io/
