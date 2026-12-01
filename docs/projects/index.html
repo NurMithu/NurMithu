@@ -62,6 +62,165 @@ body:has(.archive-hero) .archive-note{margin-top:26px;padding:17px 20px;border-l
 @media(max-width:760px){.archive-hero{padding:72px 0 42px}.archive-hero h1{font-size:clamp(43px,11vw,60px)}.archive-hero>p:not(.eyebrow){font-size:15px}.archive-meta{gap:9px 17px}.archive-content>.section-kicker{align-items:start;flex-direction:column;gap:7px}.archive-grid{grid-template-columns:1fr;gap:16px}body:has(.archive-hero) .archive-card{padding:20px}body:has(.archive-hero) .archive-visual{height:165px;margin:-20px -20px 18px}body:has(.archive-hero) .archive-card>p{min-height:0}body:has(.archive-hero) .archive-evidence{min-height:0}}
 @media(prefers-reduced-motion:reduce){body:has(.archive-hero) .archive-card,body:has(.archive-hero) .archive-visual img{transition:none}}
 
+
+/* Final archive polish: consistent card rhythm, clear evidence hierarchy and accessible interaction. */
+body:has(.archive-hero) .archive-hero{
+  scroll-margin-top:84px;
+}
+body:has(.archive-hero) .archive-hero>p:not(.eyebrow){
+  max-width:66ch;
+  font-size:16px;
+  line-height:1.75;
+}
+body:has(.archive-hero) .archive-meta{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:9px 24px;
+}
+body:has(.archive-hero) .archive-content{
+  padding-top:8px;
+}
+body:has(.archive-hero) .archive-grid{
+  align-items:stretch;
+  grid-auto-rows:1fr;
+  gap:20px;
+}
+body:has(.archive-hero) .archive-card{
+  min-width:0;
+  min-height:100%;
+  display:flex;
+  flex-direction:column;
+  padding:24px 25px 21px;
+  overflow:hidden;
+  transition:border-color .18s ease,box-shadow .18s ease;
+}
+body:has(.archive-hero) .archive-card:hover{
+  transform:none;
+  border-color:#0F62FE;
+  box-shadow:0 6px 20px rgba(15,98,254,.06);
+}
+body:has(.archive-hero) .archive-visual{
+  position:relative;
+  flex:0 0 auto;
+  height:184px;
+  margin:-24px -25px 20px;
+  background:#F4F4F4;
+}
+body:has(.archive-hero) .archive-visual img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  padding:14px 20px;
+  transition:transform .22s ease;
+}
+body:has(.archive-hero) .archive-card h2{
+  min-height:2.45em;
+  margin:9px 0 10px;
+  font-size:23px;
+  line-height:1.22;
+  letter-spacing:-.03em;
+  text-wrap:balance;
+}
+body:has(.archive-hero) .archive-card>p{
+  min-height:4.9em;
+  margin:0;
+  font-size:13px;
+  line-height:1.7;
+}
+body:has(.archive-hero) .archive-evidence{
+  min-height:94px;
+  margin-top:17px;
+  padding:12px 13px;
+}
+body:has(.archive-hero) .archive-evidence>strong{
+  font-size:18px;
+  line-height:1.3;
+  overflow-wrap:anywhere;
+}
+body:has(.archive-hero) .archive-decision{
+  min-height:82px;
+  margin-top:13px;
+  padding:10px 12px;
+}
+body:has(.archive-hero) .archive-decision>p{
+  font-size:12px;
+  line-height:1.6;
+}
+body:has(.archive-hero) .archive-tags{
+  min-height:31px;
+  margin-top:14px;
+  padding-top:12px;
+  line-height:1.6;
+}
+body:has(.archive-hero) .archive-links{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:10px 18px;
+  margin-top:auto;
+  padding-top:14px;
+  border-top:1px solid #E0E0E0;
+}
+body:has(.archive-hero) .archive-links a{
+  min-height:32px;
+  display:inline-flex;
+  align-items:center;
+  color:#525252;
+  font-size:12px;
+  font-weight:500;
+  text-decoration:none;
+  text-underline-offset:3px;
+}
+body:has(.archive-hero) .archive-links a:first-child{
+  color:#0F62FE;
+  font-weight:600;
+}
+body:has(.archive-hero) .archive-links a:hover{
+  color:#0043CE;
+  text-decoration:underline;
+}
+body:has(.archive-hero) .archive-note{
+  max-width:100%;
+  margin-top:28px;
+  padding:16px 19px;
+  border-left:3px solid #8D8D8D;
+  background:#F4F4F4;
+  font-size:12px;
+  line-height:1.7;
+}
+body:has(.archive-hero) .archive-back{
+  align-items:center;
+  flex-wrap:wrap;
+  gap:14px 24px;
+}
+body:has(.archive-hero) a:focus-visible{
+  outline:2px solid #0F62FE;
+  outline-offset:4px;
+}
+@media(max-width:760px){
+  body:has(.archive-hero) .archive-hero{padding:70px 0 40px}
+  body:has(.archive-hero) .archive-hero>p:not(.eyebrow){font-size:15px}
+  body:has(.archive-hero) .archive-content{padding-bottom:64px}
+  body:has(.archive-hero) .archive-grid{grid-template-columns:minmax(0,1fr);gap:15px}
+  body:has(.archive-hero) .archive-card{padding:20px}
+  body:has(.archive-hero) .archive-visual{height:170px;margin:-20px -20px 18px}
+  body:has(.archive-hero) .archive-card h2{min-height:0;font-size:22px}
+  body:has(.archive-hero) .archive-card>p{min-height:0}
+  body:has(.archive-hero) .archive-evidence,
+  body:has(.archive-hero) .archive-decision,
+  body:has(.archive-hero) .archive-tags{min-height:0}
+  body:has(.archive-hero) .archive-links{margin-top:8px}
+  body:has(.archive-hero) .archive-back{align-items:flex-start;flex-direction:column}
+}
+@media(hover:hover){
+  body:has(.archive-hero) .archive-card:hover .archive-visual img{transform:scale(1.025)}
+}
+@media(prefers-reduced-motion:reduce){
+  body:has(.archive-hero) .archive-card,
+  body:has(.archive-hero) .archive-visual img{transition:none}
+}
+
 </style><meta name="robots" content="index,follow,max-image-preview:large"><meta name="author" content="Nur A Alam"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:site_name" content="Nur A Alam | Data Science & Analytics"><meta property="og:title" content="Data Science & Machine Learning Projects | Nur A Alam"><meta property="og:description" content="Explore six documented data science projects in customer churn, retail sales forecasting, fraud detection, sentiment analysis, inventory planning and SQL analytics, with methods, evaluation and source code."><meta property="og:url" content="https://nur-alam-analytics.github.io/projects/"><meta property="og:image" content="https://nur-alam-analytics.github.io/assets/nur-a-alam-portrait.jpg?v=5"><meta property="og:image:alt" content="Nur A Alam, data science and machine learning practitioner"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Data Science & Machine Learning Projects | Nur A Alam"><meta name="twitter:description" content="Explore six documented data science projects in customer churn, retail sales forecasting, fraud detection, sentiment analysis, inventory planning and SQL analytics, with methods, evaluation and source code."><meta name="twitter:image" content="https://nur-alam-analytics.github.io/assets/nur-a-alam-portrait.jpg?v=5"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://nur-alam-analytics.github.io/projects/#webpage","url":"https://nur-alam-analytics.github.io/projects/","name":"Data Science & Machine Learning Projects | Nur A Alam","description":"Explore six documented data science projects in customer churn, retail sales forecasting, fraud detection, sentiment analysis, inventory planning and SQL analytics, with methods, evaluation and source code.","inLanguage":"en","author":{"@id":"https://nur-alam-analytics.github.io/#person"},"isPartOf":{"@id":"https://nur-alam-analytics.github.io/#website"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://nur-alam-analytics.github.io/"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://nur-alam-analytics.github.io/projects/"}]}]}</script><link rel="icon" type="image/svg+xml" href="/assets/favicon.svg"><link rel="stylesheet" href="../ibm-carbon.css">
 </head><body><header class="header"><div class="container nav"><a class="logo" href="../">N<span>.</span>A</a><a class="skip-link" href="#main-content">Skip to content</a><button class="menu" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation">☰</button><nav id="primary-nav" aria-label="Primary navigation"><a href="../#about">About</a><a href="../#services">What I Do</a><a href="../#case-studies">Case Studies</a><a href="./" aria-current="page">Project Archive</a><a class="nav-cta" href="../#contact">Let's Talk ↗</a></nav></div></header><main id="main-content"><section class="archive-hero container"><p class="eyebrow">PORTFOLIO / PROJECT INDEX</p><h1>Work you can <em>inspect.</em></h1><p>Six independent portfolio projects. Explore the question behind each analysis, inspect its evaluation evidence, and follow the methods through to the case study and source code. Selected projects also include live demonstrations.</p><div class="archive-meta"><span>06 CASE STUDIES</span><span>PUBLIC OR DOCUMENTED DATASETS</span><span>CODE · METHODS · LIMITATIONS</span></div></section><section class="container archive-content"><div class="section-kicker"><span>Explore the project library</span><p>01–06 / SELECT A CASE STUDY</p></div><div class="archive-grid">
 <article class="archive-card">
