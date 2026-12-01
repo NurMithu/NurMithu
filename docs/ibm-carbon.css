@@ -5844,3 +5844,58 @@ body:has(.consult-hero) #services .section-kicker{
     padding-inline:16px!important;
   }
 }
+
+
+/* HOMEPAGE TEXT GUTTER AUDIT
+   Apply balanced horizontal insets to editorial text groups so headings,
+   captions and paragraphs do not sit hard against their section frames.
+   Card layouts and the overall content widths remain unchanged. */
+body:has(.consult-hero) #about .about-content,
+body:has(.consult-hero) #services .services-intro,
+body:has(.consult-hero) #case-studies > .services-heading,
+body:has(.consult-hero) #approach > .services-heading,
+body:has(.consult-hero) .toolkit-section .toolkit-heading,
+body:has(.consult-hero) #profile .recruiter-copy,
+body:has(.consult-hero) #contact .contact-main{
+  padding-left:clamp(18px,2.2vw,28px)!important;
+  padding-right:clamp(18px,2.2vw,28px)!important;
+  box-sizing:border-box!important;
+}
+
+/* Keep section labels on the same balanced text grid. */
+body:has(.consult-hero) #about .section-kicker,
+body:has(.consult-hero) #case-studies .section-kicker,
+body:has(.consult-hero) #approach .section-kicker,
+body:has(.consult-hero) .toolkit-section .section-kicker,
+body:has(.consult-hero) #profile > .container > .section-kicker{
+  padding-left:clamp(18px,2.2vw,28px)!important;
+  padding-right:clamp(18px,2.2vw,28px)!important;
+  box-sizing:border-box!important;
+}
+
+/* Balance the Services closing statement on both sides. */
+body:has(.consult-hero) #services .services-footer{
+  padding-right:clamp(18px,2.2vw,28px)!important;
+}
+
+/* Smaller, consistent inner gutters on phones. */
+@media(max-width:600px){
+  body:has(.consult-hero) #about .about-content,
+  body:has(.consult-hero) #services .services-intro,
+  body:has(.consult-hero) #case-studies > .services-heading,
+  body:has(.consult-hero) #approach > .services-heading,
+  body:has(.consult-hero) .toolkit-section .toolkit-heading,
+  body:has(.consult-hero) #profile .recruiter-copy,
+  body:has(.consult-hero) #contact .contact-main,
+  body:has(.consult-hero) #about .section-kicker,
+  body:has(.consult-hero) #case-studies .section-kicker,
+  body:has(.consult-hero) #approach .section-kicker,
+  body:has(.consult-hero) .toolkit-section .section-kicker,
+  body:has(.consult-hero) #profile > .container > .section-kicker{
+    padding-left:15px!important;
+    padding-right:15px!important;
+  }
+  body:has(.consult-hero) #services .services-footer{
+    padding-right:15px!important;
+  }
+}
