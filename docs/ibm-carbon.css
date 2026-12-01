@@ -1466,3 +1466,186 @@ body:has(.consult-hero) .skill-chip.active *,
 body:has(.consult-hero) .filter-chip.active *{
   color:#161616!important;
 }
+
+
+/* Insight article pages: normalize legacy inline article systems to Carbon White. */
+body:has(.prose){
+  background:#F4F4F4!important;
+  color:#161616!important;
+  font-family:"IBM Plex Sans",Arial,sans-serif!important;
+}
+body:has(.prose) header{
+  background:rgba(244,244,244,.96)!important;
+  border-bottom:1px solid #C6C6C6!important;
+  box-shadow:none!important;
+}
+body:has(.prose) .brand,
+body:has(.prose) .nav a,
+body:has(.prose) .crumb,
+body:has(.prose) .crumb a{
+  color:#393939!important;
+  font-family:"IBM Plex Sans",Arial,sans-serif!important;
+}
+body:has(.prose) .brand i,
+body:has(.prose) .crumb a:hover{
+  color:#0F62FE!important;
+}
+body:has(.prose) .article-head h1,
+body:has(.prose) .prose h2,
+body:has(.prose) .prose h3,
+body:has(.prose) .prose h4{
+  color:#161616!important;
+  font-family:"IBM Plex Sans",Arial,sans-serif!important;
+}
+body:has(.prose) .prose{
+  color:#393939!important;
+  font-family:"IBM Plex Sans",Arial,sans-serif!important;
+  line-height:1.8!important;
+}
+body:has(.prose) .prose p,
+body:has(.prose) .prose li,
+body:has(.prose) .dek,
+body:has(.prose) .byline,
+body:has(.prose) footer{
+  color:#525252!important;
+}
+body:has(.prose) .category,
+body:has(.prose) .category[style]{
+  color:#0043CE!important;
+  font-family:"IBM Plex Mono",monospace!important;
+}
+body:has(.prose) .prose a,
+body:has(.prose) .related a,
+body:has(.prose) footer a{
+  color:#0043CE!important;
+  text-underline-offset:3px;
+}
+body:has(.prose) .prose a:hover,
+body:has(.prose) .related a:hover,
+body:has(.prose) footer a:hover{
+  color:#002D9C!important;
+}
+body:has(.prose) .cta{
+  background:#EDF5FF!important;
+  color:#161616!important;
+  border:1px solid #C6C6C6!important;
+  border-left:4px solid #0F62FE!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+}
+body:has(.prose) .cta h2,
+body:has(.prose) .cta strong{
+  color:#161616!important;
+}
+body:has(.prose) .cta p{
+  color:#525252!important;
+}
+body:has(.prose) .cta a,
+body:has(.prose) .cta a.primary{
+  background:#0F62FE!important;
+  color:#FFFFFF!important;
+  border:1px solid #0F62FE!important;
+  border-radius:0!important;
+}
+body:has(.prose) .cta a:hover,
+body:has(.prose) .cta a.primary:hover{
+  background:#0043CE!important;
+  border-color:#0043CE!important;
+  color:#FFFFFF!important;
+}
+body:has(.prose) .cover,
+body:has(.prose) .toc,
+body:has(.prose) .formula,
+body:has(.prose) .note{
+  background:#FFFFFF!important;
+  border-color:#C6C6C6!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+}
+body:has(.prose) .prose th{
+  background:#E8E8E8!important;
+  color:#161616!important;
+}
+body:has(.prose) .prose table,
+body:has(.prose) .prose td,
+body:has(.prose) .prose th{
+  border-color:#C6C6C6!important;
+}
+body:has(.prose) .note{
+  border-left:3px solid #0F62FE!important;
+  color:#393939!important;
+}
+body:has(.prose) footer{
+  border-color:#C6C6C6!important;
+}
+
+/* Insights archive: match the same type, action and selected-filter language. */
+body:has(.hero-art){
+  font-family:"IBM Plex Sans",Arial,sans-serif!important;
+}
+body:has(.hero-art) .navlinks .book{
+  background:#0F62FE!important;
+  color:#FFFFFF!important;
+  border:1px solid #0F62FE!important;
+}
+body:has(.hero-art) .navlinks .book:hover{
+  background:#0043CE!important;
+  border-color:#0043CE!important;
+}
+body:has(.hero-art) .hero h1,
+body:has(.hero-art) .sectionhead h2,
+body:has(.hero-art) .featured h3,
+body:has(.hero-art) .article h3{
+  font-family:"IBM Plex Sans",Arial,sans-serif!important;
+}
+body:has(.hero-art) .hero h1 span{
+  background:none!important;
+  color:#0043CE!important;
+  -webkit-text-fill-color:#0043CE!important;
+}
+body:has(.hero-art) .filter[aria-pressed="true"]{
+  background:#D0E2FF!important;
+  border-color:#0F62FE!important;
+  color:#161616!important;
+}
+body:has(.hero-art) .search:focus{
+  border-color:#0F62FE!important;
+  box-shadow:0 0 0 2px rgba(15,98,254,.18)!important;
+}
+
+/* 404 page: keep the recovery path visually and typographically consistent. */
+body:has(>main .eyebrow){
+  font-family:"IBM Plex Sans",Arial,sans-serif!important;
+  background:#F4F4F4!important;
+  color:#161616!important;
+}
+body:has(>main .eyebrow) main{
+  border:1px solid #C6C6C6!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+}
+body:has(>main .eyebrow) .eyebrow{
+  color:#0043CE!important;
+  font-family:"IBM Plex Mono",monospace!important;
+}
+body:has(>main .eyebrow) h1{
+  color:#161616!important;
+  font-family:"IBM Plex Sans",Arial,sans-serif!important;
+}
+body:has(>main .eyebrow) p{
+  color:#525252!important;
+}
+body:has(>main .eyebrow) .actions a{
+  background:#FFFFFF!important;
+  color:#0043CE!important;
+  border:1px solid #0F62FE!important;
+  border-radius:0!important;
+}
+body:has(>main .eyebrow) .actions a.primary{
+  background:#0F62FE!important;
+  color:#FFFFFF!important;
+}
+body:has(>main .eyebrow) .actions a:hover{
+  background:#0043CE!important;
+  color:#FFFFFF!important;
+}
