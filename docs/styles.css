@@ -5999,7 +5999,7 @@ h1,h2,h3,h4,.logo{font-weight:600}
   color:#FFFFFF;
 }
 #case-studies .project{border-color:#D1D1D1}
-#case-studies .project:hover{border-color:#78A9FF}
+#case-studies .project:hover{border-color:#0F62FE;background:#F4F4F4;box-shadow:none}
 #approach .section-kicker>span,
 #approach .method-card>span{color:#0F62FE}
 #approach .services-heading h2 em{color:#0F62FE}
@@ -6009,8 +6009,8 @@ h1,h2,h3,h4,.logo{font-weight:600}
   background:#FFFFFF;
   box-shadow:none;
 }
-#approach .method-card::before{background:#0F62FE}
-#approach .method-card::after{display:none}
+#approach .method-card::before,
+#approach .method-card::after{display:none!important;content:none!important}
 #approach .workflow-panel{background:#E8E8E8;border-color:#D1D1D1}
 #approach .workflow-steps>div{background:#FFFFFF;border-color:#D1D1D1}
 .toolkit-section{
