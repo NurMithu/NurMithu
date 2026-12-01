@@ -210,3 +210,48 @@ document.addEventListener("load",event=>{
   img.hidden=false;
   img.parentElement?.classList.remove("image-unavailable");
 },true);
+
+// Respect reduced-motion preferences and avoid running the decorative hero
+// video while it is outside the viewport or the page is in the background.
+(()=>{
+  const video=document.querySelector(".hero-data-video");
+  if(!video)return;
+  const reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)");
+  let shouldResume=false;
+  const pauseVideo=()=>{shouldResume=!video.paused;video.pause();};
+  const syncMotionPreference=()=>{
+    if(reduceMotion.matches){
+      video.pause();
+      video.removeAttribute("autoplay");
+    }else{
+      video.setAttribute("autoplay","");
+      if(document.visibilityState==="visible"&&video.getBoundingClientRect().bottom>0&&video.getBoundingClientRect().top<window.innerHeight){
+        const attempt=video.play();
+        if(attempt&&typeof attempt.catch==="function")attempt.catch(()=>{});
+      }
+    }
+  };
+  reduceMotion.addEventListener?.("change",syncMotionPreference);
+  document.addEventListener("visibilitychange",()=>{
+    if(document.visibilityState==="hidden")pauseVideo();
+    else if(shouldResume&&!reduceMotion.matches){
+      shouldResume=false;
+      const attempt=video.play();
+      if(attempt&&typeof attempt.catch==="function")attempt.catch(()=>{});
+    }
+  });
+  if("IntersectionObserver"in window){
+    const observer=new IntersectionObserver(entries=>{
+      const entry=entries[0];
+      if(!entry)return;
+      if(!entry.isIntersecting)pauseVideo();
+      else if(shouldResume&&!reduceMotion.matches&&document.visibilityState==="visible"){
+        shouldResume=false;
+        const attempt=video.play();
+        if(attempt&&typeof attempt.catch==="function")attempt.catch(()=>{});
+      }
+    },{threshold:0.1});
+    observer.observe(video);
+  }
+  syncMotionPreference();
+})();
