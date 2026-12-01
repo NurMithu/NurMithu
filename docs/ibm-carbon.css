@@ -5953,7 +5953,7 @@ body:has(.consult-hero) .consult-hero-copy .consult-lead,
 body:has(.consult-hero) .consult-hero-copy .consult-detail,
 body:has(.consult-hero) #about .about-intro,
 body:has(.consult-hero) #about .about-columns p,
-body:has(.consult-hero) #services .services-intro>p,
+body:has(.consult-hero) #services .services-intro>p:not(.services-intro-support),
 body:has(.consult-hero) #case-studies .project .copy>p,
 body:has(.consult-hero) .toolkit-section .toolkit-card-content>p,
 body:has(.consult-hero) #profile .recruiter-copy>p,
@@ -5971,7 +5971,7 @@ body:has(.consult-hero) #contact .contact-main>p:not(.eyebrow){
   body:has(.consult-hero) .consult-hero-copy .consult-detail,
   body:has(.consult-hero) #about .about-intro,
   body:has(.consult-hero) #about .about-columns p,
-  body:has(.consult-hero) #services .services-intro>p,
+  body:has(.consult-hero) #services .services-intro>p:not(.services-intro-support),
   body:has(.consult-hero) #case-studies .project .copy>p,
   body:has(.consult-hero) .toolkit-section .toolkit-card-content>p,
   body:has(.consult-hero) #profile .recruiter-copy>p,
@@ -5980,4 +5980,12 @@ body:has(.consult-hero) #contact .contact-main>p:not(.eyebrow){
     text-align-last:auto!important;
     hyphens:none;
   }
+}
+
+
+/* Services introduction: justify the two explanatory paragraphs only.
+   Keep the bold positioning statement left-aligned for a clean visual hierarchy. */
+body:has(.consult-hero) #services .services-intro>.services-intro-support{
+  text-align:left!important;
+  text-align-last:left!important;
 }
