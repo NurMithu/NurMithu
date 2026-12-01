@@ -301,3 +301,20 @@ main.container{width:min(1160px,calc(100% - 48px))}
  --ui-blue-hover:#0043CE;--ui-blue-10:#EDF5FF;--ui-blue-20:#D0E2FF;
  --ui-navy:#001D6C;--ui-deep:#001141;
 }
+
+/* Matching animated perimeter for case-study metric and evidence cards. */
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .hero .metric:is(:hover,:focus-within)::before,
+  .metrics .metric:is(:hover,:focus-within)::before,
+  .visual-grid .visual:is(:hover,:focus-within)::before {
+    opacity:1;
+    animation:portfolio-border-orbit 2.8s linear infinite;
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  .hero .metric::before,.metrics .metric::before,.visual-grid .visual::before {
+    animation:none!important;
+    transition:none!important;
+  }
+}
+
