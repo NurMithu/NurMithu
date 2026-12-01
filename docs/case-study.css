@@ -216,3 +216,45 @@ a{color:#0F62FE}
 @media(max-width:700px){
  .decision-story-grid article,.decision-story-grid article:first-child,.decision-story-grid article:last-child{border-bottom-color:#DDE1E6}
 }
+
+
+/* ===== IBM Carbon-informed case study design system v2 ===== */
+:root{--paper:#F4F4F4;--ink:#161616;--muted:#525252;--line:#D1D1D1;--green:#0F62FE;--dark:#001D6C;--blue:#0F62FE;--navy:#001141}
+body{background:#F4F4F4;color:#161616;font-family:Inter,Arial,sans-serif}
+.top{height:68px;background:#fff;border-bottom:1px solid #D1D1D1}
+.brand{font-family:Manrope,sans-serif;color:#161616}.brand span{color:#0F62FE}
+.top .back{color:#525252}.top .back:hover{color:#0F62FE}
+main.container{width:min(1120px,calc(100% - 48px))}
+.hero{position:relative;margin:34px 0 0;padding:clamp(34px,5vw,62px);background:linear-gradient(118deg,#001141 0%,#001D6C 65%,#0F3D91 100%);border:0;border-radius:0;box-shadow:none;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-130px;top:-260px;width:520px;height:520px;border:1px solid rgba(208,226,255,.18);border-radius:50%;box-shadow:0 0 0 40px rgba(208,226,255,.035),0 0 0 85px rgba(208,226,255,.025);pointer-events:none}
+.hero .eyebrow{color:#A6C8FF;font-family:"IBM Plex Mono",monospace}
+.hero h1{color:#fff;max-width:850px}.hero>p{color:#D0E2FF}
+.metrics{gap:1px;background:#36516D;border:1px solid #36516D}
+.hero .metric{background:#142B45;border:0;padding:20px}
+.hero .metric b{color:#fff;font-family:"IBM Plex Mono",monospace}.hero .metric span{color:#D0E2FF}
+.hero .action{background:#0F62FE;color:#fff;border:1px solid #0F62FE;border-radius:0}
+.hero .action:hover{background:#0043CE}.hero .action.secondary{background:transparent;border-color:#78A9FF;color:#fff}
+.section{background:transparent;border-top:1px solid #D1D1D1;padding:clamp(42px,5vw,64px) 0}
+h2{color:#161616}h3{color:#161616}
+.metric{background:#fff;border:1px solid #D1D1D1;border-radius:0}
+.metric b{color:#0F62FE;font-family:"IBM Plex Mono",monospace}
+.metric span{color:#6F6F6F}
+.visual-grid{gap:1px;background:#D1D1D1;border:1px solid #D1D1D1}
+.visual{background:#fff;border:0;border-radius:0;padding:16px}
+.visual img{background:#F4F4F4}
+.visual figcaption,.note,.foot{color:#6F6F6F}
+.codebox{background:#001141;border-radius:0}.codehead{background:#001D6C;color:#D0E2FF;border-bottom-color:#36516D}
+.codebox pre{color:#F4F4F4}
+.links{gap:8px}.links a{background:#fff;border:1px solid #D1D1D1;border-radius:0;color:#0F62FE;padding:10px 13px}
+.links a:hover{background:#EDF5FF;border-color:#0F62FE}
+.action{background:#0F62FE;border:1px solid #0F62FE;border-radius:0;color:#fff}.action:hover{background:#0043CE}
+.action.secondary{background:#fff;border:1px solid #A8A8A8;color:#161616}
+.callout{background:#EDF5FF;border-left:3px solid #0F62FE;border-radius:0;color:#354A62}
+.decision-story{background:#fff;border:1px solid #D1D1D1;border-radius:0}
+.decision-story-label{color:#0F62FE;font-family:"IBM Plex Mono",monospace}
+.decision-story-grid{gap:0}.decision-story-grid article{border-left-color:#D1D1D1}
+.decision-story-grid article>span{color:#0F62FE;font-family:"IBM Plex Mono",monospace}
+.decision-story-grid h3{color:#001D6C}.decision-story-grid p{color:#525252}
+.foot{border-top:1px solid #D1D1D1}
+:where(a,button,input,select,textarea):focus-visible{outline:3px solid #0F62FE;outline-offset:3px}
+@media(max-width:700px){main.container{width:calc(100% - 32px)}.hero{margin-top:18px;padding:28px 20px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.visual-grid{grid-template-columns:1fr}.section{padding:38px 0}}
