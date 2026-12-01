@@ -4624,3 +4624,83 @@ body:has(.consult-hero) .consult-hero-copy .consult-detail{
   font-size:inherit;
   line-height:1.68!important;
 }
+
+
+/* Homepage hero: balance the editorial copy block with the workflow visual. */
+body:has(.consult-hero) .consult-hero.container{
+  display:grid!important;
+  grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr)!important;
+  align-items:center!important;
+  column-gap:clamp(40px,5vw,72px)!important;
+}
+body:has(.consult-hero) .consult-hero-copy{
+  width:100%;
+  max-width:680px!important;
+  min-width:0;
+}
+body:has(.consult-hero) .consult-hero-copy h1{
+  max-width:16ch!important;
+  margin-bottom:24px!important;
+  text-wrap:balance;
+}
+body:has(.consult-hero) .consult-lead{
+  max-width:62ch!important;
+  margin-bottom:18px!important;
+}
+body:has(.consult-hero) .consult-hero-copy .consult-detail{
+  max-width:62ch!important;
+  margin-top:0!important;
+  margin-bottom:16px!important;
+}
+body:has(.consult-hero) .consult-hero-copy .actions{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:14px 22px!important;
+  margin-top:26px!important;
+}
+body:has(.consult-hero) .consult-hero-copy .hero-meta{
+  margin-top:22px!important;
+  line-height:1.6!important;
+}
+body:has(.consult-hero) .consult-hero-media{
+  width:100%;
+  max-width:540px!important;
+  justify-self:end!important;
+  align-self:center!important;
+}
+body:has(.consult-hero) .hero-video-card{
+  width:100%!important;
+  margin:0!important;
+}
+body:has(.consult-hero) .hero-data-video{
+  display:block;
+  width:100%!important;
+  aspect-ratio:16/9!important;
+  object-fit:cover!important;
+}
+@media(max-width:850px){
+  body:has(.consult-hero) .consult-hero.container{
+    grid-template-columns:minmax(0,1fr)!important;
+    row-gap:34px!important;
+    align-items:start!important;
+  }
+  body:has(.consult-hero) .consult-hero-copy{max-width:720px!important}
+  body:has(.consult-hero) .consult-hero-media{
+    max-width:620px!important;
+    justify-self:start!important;
+  }
+}
+@media(max-width:600px){
+  body:has(.consult-hero) .consult-hero.container{row-gap:26px!important}
+  body:has(.consult-hero) .consult-hero-copy h1{
+    max-width:100%!important;
+    margin-bottom:20px!important;
+  }
+  body:has(.consult-hero) .consult-hero-copy .actions{
+    align-items:flex-start;
+    flex-direction:column;
+    gap:12px!important;
+  }
+  body:has(.consult-hero) .consult-hero-copy .hero-meta{margin-top:18px!important}
+}
