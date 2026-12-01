@@ -418,3 +418,50 @@ body:has(.workflow-visual) .workflow-visual figcaption{
   body:has(.workflow-visual) .workflow-visual{padding:9px}
   body:has(.workflow-visual) .workflow-visual figcaption{padding:10px 3px 2px}
 }
+
+
+/* ===== Balanced case-study evidence and content grids =====
+   These pages load case-study.css directly, so keep their layout rules here
+   rather than relying on the homepage's shared IBM theme stylesheet. */
+body:has(> .top) .visual-grid{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  align-items:stretch;
+  gap:18px;
+  background:transparent;
+  border:0;
+}
+body:has(> .top) .visual-grid>.visual{
+  flex:0 1 calc(50% - 9px);
+  width:calc(50% - 9px);
+  max-width:calc(50% - 9px);
+  min-width:0;
+}
+body:has(> .top) .visual-grid:has(> .visual:only-child)>.visual{
+  flex-basis:100%;
+  width:100%;
+  max-width:100%;
+}
+body:has(> .top) .columns{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  align-items:flex-start;
+  gap:32px 35px;
+}
+body:has(> .top) .columns>div{
+  flex:0 1 calc(50% - 18px);
+  width:calc(50% - 18px);
+  max-width:calc(50% - 18px);
+  min-width:0;
+}
+@media(max-width:700px){
+  body:has(> .top) .visual-grid>.visual,
+  body:has(> .top) .visual-grid:has(> .visual:only-child)>.visual,
+  body:has(> .top) .columns>div{
+    flex-basis:100%;
+    width:100%;
+    max-width:100%;
+  }
+}
