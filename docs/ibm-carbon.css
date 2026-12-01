@@ -5644,3 +5644,41 @@ body:has(.consult-hero) .section-kicker p{
     text-align:left!important;
   }
 }
+
+
+/* Final specialisation-label animation: quiet, precise and limited to these three labels. */
+@keyframes specialism-label-enter{
+  0%{opacity:0;transform:translate3d(0,9px,0);filter:blur(2px)}
+  70%{filter:blur(0)}
+  100%{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}
+}
+body:has(.consult-hero) .consult-hero-copy .hero-positioning span{
+  opacity:1!important;
+  transform:none!important;
+  filter:none!important;
+  animation:none!important;
+  will-change:auto;
+}
+body:has(.consult-hero) .consult-hero-copy.visible .hero-positioning span{
+  animation:specialism-label-enter .62s cubic-bezier(.2,.7,.2,1) both!important;
+  will-change:opacity,transform,filter;
+}
+body:has(.consult-hero) .consult-hero-copy.visible .hero-positioning span:first-child{
+  animation-delay:.06s!important;
+}
+body:has(.consult-hero) .consult-hero-copy.visible .hero-positioning span:nth-child(2){
+  animation-delay:.18s!important;
+}
+body:has(.consult-hero) .consult-hero-copy.visible .hero-positioning span:last-child{
+  animation-delay:.30s!important;
+}
+@media(prefers-reduced-motion:reduce){
+  body:has(.consult-hero) .consult-hero-copy .hero-positioning span,
+  body:has(.consult-hero) .consult-hero-copy.visible .hero-positioning span{
+    animation:none!important;
+    opacity:1!important;
+    transform:none!important;
+    filter:none!important;
+    will-change:auto!important;
+  }
+}
