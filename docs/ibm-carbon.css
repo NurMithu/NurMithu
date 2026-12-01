@@ -2827,3 +2827,48 @@ body:has(.consult-hero) .toolkit-section .toolkit-card:focus-within{
   transform:none!important;
   transition:none!important;
 }
+
+/* Homepage proof cards: restrained, consistent hover feedback. */
+body:has(.consult-hero) .proof-strip .proof-grid .proof-item{
+  position:relative;
+  isolation:isolate;
+  min-width:0;
+  border:1px solid #D1D1D1;
+  border-top:2px solid #8D8D8D;
+  border-radius:5px;
+  background:#FFFFFF;
+  box-shadow:0 1px 2px rgba(22,22,22,.025);
+  transition:transform 180ms cubic-bezier(.2,0,.38,.9),
+             border-color 180ms cubic-bezier(.2,0,.38,.9),
+             box-shadow 180ms cubic-bezier(.2,0,.38,.9);
+}
+body:has(.consult-hero) .proof-strip .proof-grid .proof-item::before{
+  content:"";
+  position:absolute;
+  z-index:2;
+  top:-2px;
+  left:0;
+  right:0;
+  height:2px;
+  background:#0F62FE;
+  transform:scaleX(0);
+  transform-origin:left center;
+  transition:transform 220ms cubic-bezier(.2,0,.38,.9);
+  pointer-events:none;
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  body:has(.consult-hero) .proof-strip .proof-grid .proof-item:hover{
+    transform:translateY(-4px);
+    border-color:#A6C8FF;
+    box-shadow:0 10px 24px rgba(22,22,22,.09);
+  }
+  body:has(.consult-hero) .proof-strip .proof-grid .proof-item:hover::before{
+    transform:scaleX(1);
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  body:has(.consult-hero) .proof-strip .proof-grid .proof-item,
+  body:has(.consult-hero) .proof-strip .proof-grid .proof-item::before{
+    transition:none!important;
+  }
+}
