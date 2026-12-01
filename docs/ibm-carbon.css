@@ -3739,3 +3739,80 @@ body:has(.consult-hero) #case-studies .projects>.project:not(.feature){
     max-width:100%!important;
   }
 }
+
+
+/* ===== Final cross-template consistency pass =====
+   Align archive accents and editorial surfaces with the portfolio's IBM Plex,
+   IBM blue, neutral borders and restrained charcoal treatment. */
+body:has(.archive-hero) .archive-hero h1 em{
+  color:#0F62FE!important;
+  -webkit-text-fill-color:#0F62FE!important;
+}
+body:has(.archive-hero) .archive-hero .eyebrow{
+  color:#525252!important;
+  font-family:"IBM Plex Mono",monospace!important;
+}
+body:has(.archive-hero) .archive-meta,
+body:has(.archive-hero) .archive-card>span,
+body:has(.archive-hero) .archive-tags{
+  font-family:"IBM Plex Mono",monospace!important;
+}
+body:has(.archive-hero) .archive-card h2,
+body:has(.archive-hero) .archive-card p,
+body:has(.archive-hero) .archive-links a,
+body:has(.archive-hero) .archive-back a{
+  font-family:"IBM Plex Sans",Arial,sans-serif!important;
+}
+
+/* One consistent charcoal CTA surface on the insights archive and articles. */
+body:has(.hero-art) .newsletter,
+body:has(.prose) .cta{
+  background:#161616!important;
+  color:#FFFFFF!important;
+  border:1px solid #393939!important;
+  border-left:1px solid #393939!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+}
+body:has(.hero-art) .newsletter h2,
+body:has(.prose) .cta h2,
+body:has(.prose) .cta h3{
+  color:#FFFFFF!important;
+  font-family:"IBM Plex Sans",Arial,sans-serif!important;
+}
+body:has(.hero-art) .newsletter p,
+body:has(.prose) .cta p{color:#E0E0E0!important}
+body:has(.hero-art) .newsletter .eyebrow,
+body:has(.prose) .cta .category{color:#A6C8FF!important}
+body:has(.hero-art) .newsletter a,
+body:has(.prose) .cta a,
+body:has(.prose) .cta a.primary{
+  background:#0F62FE!important;
+  color:#FFFFFF!important;
+  border:1px solid #0F62FE!important;
+  border-radius:0!important;
+}
+body:has(.hero-art) .newsletter a:hover,
+body:has(.prose) .cta a:hover{
+  background:#0043CE!important;
+  border-color:#0043CE!important;
+}
+
+/* Editorial callouts: fine neutral borders, not heavy left-side stripes. */
+body:has(.prose) .note,
+body:has(.prose) .callout,
+body:has(.prose) .formula{
+  border:1px solid #C6C6C6!important;
+  border-left:1px solid #C6C6C6!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+}
+body:has(.prose) .note,
+body:has(.prose) .callout{
+  background:#EDF5FF!important;
+  color:#393939!important;
+}
+body:has(.prose) .formula{
+  background:#F4F4F4!important;
+  color:#161616!important;
+}
