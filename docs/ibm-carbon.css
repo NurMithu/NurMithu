@@ -2525,3 +2525,43 @@ body:has(.consult-hero) .hero-data-video{width:100%;aspect-ratio:16/9;object-fit
   body:has(.consult-hero) .consult-hero-copy h1{max-width:12ch}
   body:has(.consult-hero) .consult-hero-media{max-width:100%}
 }
+
+/* About section portrait: restrained, square editorial profile image */
+body:has(.consult-hero) #about .about-profile-layout{
+  display:grid;
+  grid-template-columns:minmax(150px,190px) minmax(0,1fr);
+  align-items:center;
+  gap:clamp(28px,4vw,52px);
+  min-width:0;
+}
+body:has(.consult-hero) #about .about-portrait{
+  margin:0;
+  width:100%;
+  aspect-ratio:1;
+  overflow:hidden;
+  background:#E8E8E8;
+  border:1px solid #C6C6C6;
+}
+body:has(.consult-hero) #about .about-portrait img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center 35%;
+}
+body:has(.consult-hero) #about .about-content{max-width:920px;min-width:0}
+@media(max-width:850px){
+  body:has(.consult-hero) #about .about-profile-layout{
+    grid-template-columns:minmax(130px,170px) minmax(0,1fr);
+    gap:26px;
+  }
+}
+@media(max-width:600px){
+  body:has(.consult-hero) #about .about-profile-layout{
+    grid-template-columns:1fr;
+    gap:22px;
+  }
+  body:has(.consult-hero) #about .about-portrait{
+    width:min(100%,180px);
+  }
+}
