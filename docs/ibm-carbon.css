@@ -3893,3 +3893,75 @@ body:has(.consult-hero) .consult-hero-media{max-width:540px}
     width:calc(100% - 36px)!important;
   }
 }
+
+
+/* ===== Services heading alignment and clean white section canvas ===== */
+body:has(.consult-hero) #services.section.container{
+  background:#FFFFFF!important;
+  background-image:none!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+body:has(.consult-hero) #services.section.container::before,
+body:has(.consult-hero) #services.section.container::after{
+  content:none!important;
+  display:none!important;
+}
+body:has(.consult-hero) #services .services-heading{
+  display:grid!important;
+  grid-template-columns:minmax(0,1.12fr) minmax(300px,.88fr)!important;
+  align-items:end!important;
+  justify-content:stretch!important;
+  gap:clamp(28px,4.5vw,64px)!important;
+  width:100%!important;
+  max-width:none!important;
+  margin:0 0 34px!important;
+  padding:0!important;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+body:has(.consult-hero) #services .services-heading h2{
+  max-width:760px!important;
+  margin:0!important;
+  text-align:left!important;
+  line-height:1.08!important;
+  text-wrap:balance;
+}
+body:has(.consult-hero) #services .services-heading>p{
+  align-self:end!important;
+  max-width:54ch!important;
+  margin:0 0 5px!important;
+  padding:0!important;
+  border:0!important;
+  background:transparent!important;
+  color:#525252!important;
+  text-align:left!important;
+  font-size:15px!important;
+  line-height:1.75!important;
+}
+body:has(.consult-hero) #services .services-offer-grid{
+  margin-top:0!important;
+}
+@media(max-width:850px){
+  body:has(.consult-hero) #services .services-heading{
+    grid-template-columns:minmax(0,1fr) minmax(250px,.9fr)!important;
+    gap:24px!important;
+  }
+}
+@media(max-width:700px){
+  body:has(.consult-hero) #services .services-heading{
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:13px!important;
+    margin-bottom:24px!important;
+  }
+  body:has(.consult-hero) #services .services-heading h2{
+    max-width:20ch!important;
+    text-align:left!important;
+  }
+  body:has(.consult-hero) #services .services-heading>p{
+    max-width:62ch!important;
+    margin:0!important;
+    font-size:14px!important;
+  }
+}
