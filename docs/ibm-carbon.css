@@ -4101,6 +4101,8 @@ body:has(.consult-hero) #services .lab-note+.lab-note{
 @media(max-width:700px){
   body:has(.consult-hero) #services .services-offer-grid{
     grid-template-columns:minmax(0,1fr)!important;
+    grid-template-rows:none!important;
+    grid-auto-rows:auto!important;
     gap:13px!important;
     margin-top:24px!important;
   }
@@ -4108,6 +4110,7 @@ body:has(.consult-hero) #services .lab-note+.lab-note{
   body:has(.consult-hero) #services .services-offer-grid>.method-card:nth-child(5){
     grid-column:1!important;
     width:100%!important;
+    height:auto!important;
     min-height:0!important;
     padding:23px 21px!important;
   }
