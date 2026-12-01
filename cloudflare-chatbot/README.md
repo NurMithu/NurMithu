@@ -18,24 +18,25 @@ Free allocation and plan limits can change. Confirm current limits in your Cloud
 1. Create/sign in to a Cloudflare account: https://dash.cloudflare.com/
 2. Keep the account on the **Workers Free** plan.
 3. Install Node.js (LTS) on your computer.
-4. Open a terminal in this `cloudflare-chatbot` folder.
-5. Run:
+4. Make sure you have the latest repository version. From the repository root, run `git pull origin main`, then open a terminal in the `cloudflare-chatbot` folder.
+5. Confirm that `src/index.js` contains the current model-response handling and the allowed website origin `https://nur-alam-analytics.github.io`.
+6. Run:
 
    ```bash
    npx wrangler login
    npx wrangler deploy
    ```
 
-6. Wrangler will deploy the Worker and print a URL similar to:
+7. Wrangler will deploy the Worker and print a URL similar to:
 
    `https://nur-growth-analytics-chatbot.YOUR-SUBDOMAIN.workers.dev`
 
-7. Open `docs/assets/chatbot.js` in the repository and replace:
+8. Open `docs/assets/chatbot.js` in the repository and confirm its `CHATBOT_API` value matches the exact deployed Worker URL. Replace it only if the URL changed:
 
    `https://YOUR-WORKER-NAME.YOUR-SUBDOMAIN.workers.dev`
 
    with the exact Worker URL from step 6. Commit the change to GitHub.
-8. Wait for GitHub Pages to deploy, then open the website and test the chat.
+9. Wait for GitHub Pages to deploy, then test both a normal chat question and the project inquiry form. If the assistant still fails, run `npx wrangler tail nur-growth-analytics-chatbot` from the Worker folder while sending one test message, and inspect the `CHATBOT_EMPTY_MODEL_REPLY` or `CHATBOT_BACKEND_ERROR` log entry.
 
 No Gemini/OpenAI API key is needed. The AI binding is managed by Cloudflare and is not exposed in the browser.
 
