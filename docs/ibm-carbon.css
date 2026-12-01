@@ -5122,26 +5122,57 @@ body:has(.consult-hero) .site-footer .foot-bottom{
 }
 
 
-/* Final positioning refinement: make the commercial specialisation explicit. */
+/* Homepage positioning line: distribute the three specialisms across the full copy width. */
 body:has(.consult-hero) .consult-hero-copy .hero-positioning{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  flex-wrap:nowrap!important;
+  width:100%!important;
+  max-width:none!important;
   margin:0 0 22px!important;
   color:#525252!important;
   font-family:"IBM Plex Mono",monospace!important;
-  font-size:12px!important;
+  font-size:clamp(9px,.78vw,11px)!important;
   line-height:18px!important;
   font-weight:500!important;
-  letter-spacing:.45px!important;
-  max-width:58ch!important;
+  letter-spacing:.35px!important;
+  white-space:nowrap!important;
+  gap:12px!important;
 }
 body:has(.consult-hero) .consult-hero-copy .hero-positioning span{
-  color:#0F62FE!important;
-  padding:0 3px;
+  display:inline-flex!important;
+  align-items:center!important;
+  color:#525252!important;
+  padding:0!important;
+}
+body:has(.consult-hero) .consult-hero-copy .hero-positioning span+span::before{
+  content:"";
+  display:inline-block;
+  width:4px;
+  height:4px;
+  flex:0 0 4px;
+  margin-right:10px;
+  border-radius:50%;
+  background:#0F62FE;
 }
 @media(max-width:600px){
   body:has(.consult-hero) .consult-hero-copy .hero-positioning{
-    font-size:10px!important;
-    line-height:16px!important;
-    letter-spacing:.25px!important;
+    display:grid!important;
+    grid-template-columns:1fr 1fr!important;
+    justify-content:start!important;
+    align-items:center!important;
+    gap:9px 12px!important;
+    font-size:9px!important;
+    line-height:15px!important;
+    letter-spacing:.15px!important;
+    white-space:normal!important;
     margin-bottom:16px!important;
+  }
+  body:has(.consult-hero) .consult-hero-copy .hero-positioning span+span::before{
+    display:none!important;
+  }
+  body:has(.consult-hero) .consult-hero-copy .hero-positioning span:last-child{
+    grid-column:1/-1;
   }
 }
