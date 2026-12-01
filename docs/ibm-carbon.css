@@ -1818,3 +1818,20 @@ body:has(>main .eyebrow) .actions a:hover{
   border:1px solid #E0E0E0!important;
 }
 #growth-chat-panel .growth-chat-typing i{background:#0F62FE!important}
+
+
+/* Final contrast and typography checks for supporting labels and notes. */
+body:has(.consult-hero) #project-lab .lab-section b,
+body:has(.consult-hero) #project-lab .evaluation-kpis b,
+body:has(.consult-hero) #project-lab .importance-copy h4{
+  font-family:"IBM Plex Sans",Arial,sans-serif!important;
+}
+.note,.foot,.decision-story-grid article>span,.additional-copy>span{
+  color:#6F6F6F!important;
+}
+#growth-chat-panel .growth-chat-form textarea::placeholder,
+#growth-chat-panel .growth-chat-lead-form input::placeholder,
+#growth-chat-panel .growth-chat-lead-form textarea::placeholder{
+  color:#6F6F6F!important;
+  opacity:1!important;
+}
