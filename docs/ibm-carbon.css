@@ -2710,3 +2710,28 @@ body:has(.consult-hero) .section-kicker p{
   ){transition:none!important}
 }
 
+/* Final card-hover correction: never simulate a blue border with a thick inset stripe. */
+@media(hover:hover){
+  :is(
+    .project,.archive-card,.additional-work,.additional-project,
+    .service-card,.method-card,.toolkit-card,.repo-card,.lab-panel,
+    .explain-card,.insight-card,.workflow-panel,.featured-case,
+    .workflow-steps>div,.studio-plan-grid>*,.studio-evidence>*,
+    .decision-story,.decision-story-grid>*,.evaluation-detail-grid>*,
+    .evaluation-figure,.importance-panel,.importance-figure,
+    .coefficient-evidence,.repro-grid>*,.driver-insights>*,
+    .career-history>*,.profile-evidence>*,.credentials>*,
+    .metric,.visual,.article,.featured
+  ):hover{
+    box-shadow:none!important;
+    border-left-width:1px!important;
+    border-left-style:solid!important;
+    border-left-color:#0F62FE!important;
+  }
+  body:has(.consult-hero) .method-card:hover::before,
+  body:has(.consult-hero) .method-card:hover::after{
+    display:none!important;
+    content:none!important;
+  }
+}
+
