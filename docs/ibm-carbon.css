@@ -4915,7 +4915,20 @@ body:has(.consult-hero) #approach.section.container{
   }
 }
 
-/* FINAL HOMEPAGE TYPOGRAPHY: one IBM Plex family across all homepage UI. */
+/* FINAL HOMEPAGE TYPOGRAPHY
+   IBM Plex family + Carbon-inspired expressive/productive type hierarchy.
+   Expressive styles lead the portfolio; compact styles support navigation and UI. */
+body:has(.consult-hero){
+  --type-display:clamp(42px,5.1vw,68px);
+  --type-section:clamp(32px,3.15vw,42px);
+  --type-body:16px;
+  --type-body-leading:24px;
+  font-family:"IBM Plex Sans",Arial,sans-serif!important;
+  font-size:16px!important;
+  line-height:1.5!important;
+  font-weight:400!important;
+  letter-spacing:0!important;
+}
 body:has(.consult-hero),
 body:has(.consult-hero) *{
   font-family:"IBM Plex Sans",Arial,sans-serif!important;
@@ -4934,6 +4947,139 @@ body:has(.consult-hero) :is(
 ){
   font-family:"IBM Plex Mono",monospace!important;
 }
-body:has(.consult-hero) :is(input,select,textarea,button){
+
+/* Expressive display and section hierarchy */
+body:has(.consult-hero) .consult-hero-copy h1,
+body:has(.consult-hero) h1{
+  font-size:var(--type-display)!important;
+  line-height:1.12!important;
+  font-weight:300!important;
+  letter-spacing:-.035em!important;
+}
+body:has(.consult-hero) #about h2,
+body:has(.consult-hero) #services h2,
+body:has(.consult-hero) #case-studies h2,
+body:has(.consult-hero) #approach h2,
+body:has(.consult-hero) .contact h2,
+body:has(.consult-hero) .section h2{
+  font-size:var(--type-section)!important;
+  line-height:1.2!important;
+  font-weight:400!important;
+  letter-spacing:-.025em!important;
+}
+body:has(.consult-hero) h3{
+  font-size:20px!important;
+  line-height:28px!important;
+  font-weight:600!important;
+  letter-spacing:-.01em!important;
+}
+body:has(.consult-hero) h4,
+body:has(.consult-hero) h5,
+body:has(.consult-hero) h6{
+  font-size:16px!important;
+  line-height:24px!important;
+  font-weight:600!important;
+  letter-spacing:0!important;
+}
+
+/* Editorial body copy and supporting text */
+body:has(.consult-hero) p,
+body:has(.consult-hero) li{
+  font-size:16px!important;
+  line-height:24px!important;
+  font-weight:400!important;
+  letter-spacing:0!important;
+}
+body:has(.consult-hero) .consult-lead{
+  max-width:59ch!important;
+  font-size:18px!important;
+  line-height:28px!important;
+  font-weight:400!important;
+}
+body:has(.consult-hero) .consult-hero-copy .consult-detail,
+body:has(.consult-hero) .service-card p,
+body:has(.consult-hero) .method-card p,
+body:has(.consult-hero) .about-columns p,
+body:has(.consult-hero) .proof-item p,
+body:has(.consult-hero) .hero-meta{
+  font-size:14px!important;
+  line-height:20px!important;
+}
+body:has(.consult-hero) .section-kicker,
+body:has(.consult-hero) .section-kicker *,
+body:has(.consult-hero) .eyebrow,
+body:has(.consult-hero) .proof-index,
+body:has(.consult-hero) .service-category,
+body:has(.consult-hero) .about-label,
+body:has(.consult-hero) .toolkit-index{
+  font-size:12px!important;
+  line-height:16px!important;
+  font-weight:500!important;
+  letter-spacing:.32px!important;
+}
+
+/* Navigation and controls use Carbon's compact interface rhythm */
+body:has(.consult-hero) .header nav,
+body:has(.consult-hero) .header nav a{
+  font-size:13px!important;
+  line-height:20px!important;
+  font-weight:500!important;
+  letter-spacing:0!important;
+}
+body:has(.consult-hero) :is(input,select,textarea,button,.btn,.nav-cta){
   font-family:"IBM Plex Sans",Arial,sans-serif!important;
+  font-size:14px!important;
+  line-height:20px!important;
+  font-weight:600!important;
+  letter-spacing:0!important;
+}
+body:has(.consult-hero) .proof-item strong{
+  font-size:32px!important;
+  line-height:40px!important;
+  font-weight:600!important;
+  letter-spacing:-.025em!important;
+}
+body:has(.consult-hero) .proof-item h2{
+  font-size:16px!important;
+  line-height:24px!important;
+  font-weight:600!important;
+}
+
+@media(max-width:850px){
+  body:has(.consult-hero){
+    --type-display:clamp(40px,6.2vw,54px);
+    --type-section:clamp(30px,4.2vw,36px);
+  }
+}
+@media(max-width:600px){
+  body:has(.consult-hero){
+    --type-display:clamp(38px,9vw,46px);
+    --type-section:30px;
+  }
+  body:has(.consult-hero) .consult-hero-copy h1,
+  body:has(.consult-hero) h1{
+    line-height:1.12!important;
+    letter-spacing:-.03em!important;
+  }
+  body:has(.consult-hero) .consult-lead{
+    font-size:17px!important;
+    line-height:26px!important;
+  }
+  body:has(.consult-hero) p,
+  body:has(.consult-hero) li{
+    font-size:16px!important;
+    line-height:24px!important;
+  }
+  body:has(.consult-hero) .service-card p,
+  body:has(.consult-hero) .method-card p,
+  body:has(.consult-hero) .about-columns p,
+  body:has(.consult-hero) .proof-item p,
+  body:has(.consult-hero) .consult-hero-copy .consult-detail{
+    font-size:14px!important;
+    line-height:21px!important;
+  }
+  body:has(.consult-hero) .proof-item strong{
+    font-size:28px!important;
+    line-height:36px!important;
+  }
 }
