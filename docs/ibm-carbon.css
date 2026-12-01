@@ -1942,3 +1942,35 @@ body:has(.archive-hero) .archive-links a,
 body:has(.archive-hero) .archive-back a{
   color:#0043CE!important;
 }
+
+
+/* Insight article calls to action: use Carbon White surfaces consistently. */
+body:has(.prose) .cta{
+  background:#F4F4F4!important;
+  color:#161616!important;
+  border:1px solid #C6C6C6!important;
+  border-left:4px solid #0F62FE!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+}
+body:has(.prose) .cta h2,
+body:has(.prose) .cta h3,
+body:has(.prose) .cta strong{
+  color:#161616!important;
+}
+body:has(.prose) .cta p{
+  color:#525252!important;
+}
+body:has(.prose) .cta a,
+body:has(.prose) .cta a.primary{
+  background:#0F62FE!important;
+  color:#FFFFFF!important;
+  border:1px solid #0F62FE!important;
+  border-radius:0!important;
+}
+body:has(.prose) .cta a:hover,
+body:has(.prose) .cta a.primary:hover{
+  background:#0043CE!important;
+  border-color:#0043CE!important;
+  color:#FFFFFF!important;
+}
