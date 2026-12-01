@@ -1850,3 +1850,36 @@ body:has(.consult-hero) #project-lab .studio-mark{
   color:#002D9C!important;
   border-color:#A6C8FF!important;
 }
+
+
+/* Insights archive newsletter: remove the last isolated dark conversion panel. */
+body:has(.hero-art) .newsletter{
+  background:#F4F4F4!important;
+  color:#161616!important;
+  border:1px solid #C6C6C6!important;
+  border-left:4px solid #0F62FE!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+}
+body:has(.hero-art) .newsletter h2,
+body:has(.hero-art) .newsletter h3,
+body:has(.hero-art) .newsletter strong{
+  color:#161616!important;
+}
+body:has(.hero-art) .newsletter p,
+body:has(.hero-art) .newsletter .eyebrow{
+  color:#525252!important;
+}
+body:has(.hero-art) .newsletter a,
+body:has(.hero-art) .newsletter a.primary{
+  background:#0F62FE!important;
+  color:#FFFFFF!important;
+  border:1px solid #0F62FE!important;
+  border-radius:0!important;
+}
+body:has(.hero-art) .newsletter a:hover,
+body:has(.hero-art) .newsletter a.primary:hover{
+  background:#0043CE!important;
+  border-color:#0043CE!important;
+  color:#FFFFFF!important;
+}
