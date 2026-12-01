@@ -2044,3 +2044,39 @@ body:has(.consult-hero) .workflow-steps>i{
 body:has(.consult-hero) .filter-chip:not(.active) span{
   color:#525252!important;
 }
+
+/* Final homepage typography normalization: remove legacy display-font drift. */
+body:has(.consult-hero) h1,
+body:has(.consult-hero) h2,
+body:has(.consult-hero) h3,
+body:has(.consult-hero) h4,
+body:has(.consult-hero) .logo,
+body:has(.consult-hero) nav,
+body:has(.consult-hero) .btn,
+body:has(.consult-hero) .plain,
+body:has(.consult-hero) .eyebrow,
+body:has(.consult-hero) .section-kicker,
+body:has(.consult-hero) .featured-label,
+body:has(.consult-hero) .method-card>span,
+body:has(.consult-hero) .toolkit-index,
+body:has(.consult-hero) .evaluation-head h3,
+body:has(.consult-hero) .evaluation-kpis b,
+body:has(.consult-hero) .importance-copy h4,
+body:has(.consult-hero) .repro-heading h3,
+body:has(.consult-hero) #project-lab .evaluation-head h3,
+body:has(.consult-hero) #project-lab .importance-copy h4,
+body:has(.consult-hero) #project-lab .repro-heading h3{
+  font-family:"IBM Plex Sans",Arial,sans-serif!important;
+}
+body:has(.consult-hero) .proof-grid strong,
+body:has(.consult-hero) .featured-stats strong,
+body:has(.consult-hero) .metric b,
+body:has(.consult-hero) .evaluation-kpis strong,
+body:has(.consult-hero) .result b,
+body:has(.consult-hero) .bigmetric strong,
+body:has(.consult-hero) code,
+body:has(.consult-hero) pre,
+body:has(.consult-hero) kbd,
+body:has(.consult-hero) samp{
+  font-family:"IBM Plex Mono",monospace!important;
+}
