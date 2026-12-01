@@ -2612,3 +2612,47 @@ body:has(.consult-hero) #services .services-offer-grid{
     margin-top:24px;
   }
 }
+
+
+/* Homepage section captions: one bold IBM Carbon label system with balanced alignment. */
+body:has(.consult-hero) .section-kicker{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:24px;
+  width:100%;
+  min-width:0;
+  margin:0 0 30px;
+  padding:0;
+  box-sizing:border-box;
+}
+body:has(.consult-hero) .section-kicker span,
+body:has(.consult-hero) .section-kicker p{
+  display:block;
+  flex:0 1 auto;
+  min-width:0;
+  margin:0;
+  color:#0043CE!important;
+  font:700 10px/1.4 "IBM Plex Mono",monospace!important;
+  letter-spacing:.085em!important;
+  text-transform:uppercase;
+}
+body:has(.consult-hero) .section-kicker p{
+  color:#393939!important;
+  text-align:right;
+}
+@media(max-width:600px){
+  body:has(.consult-hero) .section-kicker{
+    align-items:flex-start;
+    gap:12px;
+    margin-bottom:22px;
+  }
+  body:has(.consult-hero) .section-kicker span,
+  body:has(.consult-hero) .section-kicker p{
+    font-size:9px!important;
+    letter-spacing:.055em!important;
+  }
+  body:has(.consult-hero) .section-kicker p{
+    max-width:58%;
+  }
+}
