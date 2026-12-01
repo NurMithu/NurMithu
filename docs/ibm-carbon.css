@@ -5122,57 +5122,73 @@ body:has(.consult-hero) .site-footer .foot-bottom{
 }
 
 
-/* Homepage positioning line: distribute the three specialisms across the full copy width. */
+/* Homepage specialisation strip: a balanced, full-width editorial treatment. */
 body:has(.consult-hero) .consult-hero-copy .hero-positioning{
   display:flex!important;
   align-items:center!important;
-  justify-content:space-between!important;
-  flex-wrap:nowrap!important;
+  justify-content:stretch!important;
   width:100%!important;
   max-width:none!important;
-  margin:0 0 22px!important;
-  color:#525252!important;
+  margin:0 0 24px!important;
+  padding:11px 0!important;
+  border-top:1px solid #DDE1E6!important;
+  border-bottom:1px solid #DDE1E6!important;
+  color:#393939!important;
   font-family:"IBM Plex Mono",monospace!important;
-  font-size:clamp(9px,.78vw,11px)!important;
-  line-height:18px!important;
-  font-weight:500!important;
-  letter-spacing:.35px!important;
+  font-size:clamp(10px,.82vw,11.5px)!important;
+  line-height:17px!important;
+  font-weight:600!important;
+  letter-spacing:.45px!important;
   white-space:nowrap!important;
-  gap:12px!important;
 }
 body:has(.consult-hero) .consult-hero-copy .hero-positioning span{
-  display:inline-flex!important;
+  display:flex!important;
+  flex:1 1 0!important;
   align-items:center!important;
-  color:#525252!important;
+  min-width:0!important;
+  color:#393939!important;
   padding:0!important;
 }
-body:has(.consult-hero) .consult-hero-copy .hero-positioning span+span::before{
-  content:"";
-  display:inline-block;
-  width:4px;
-  height:4px;
-  flex:0 0 4px;
-  margin-right:10px;
-  border-radius:50%;
-  background:#0F62FE;
+body:has(.consult-hero) .consult-hero-copy .hero-positioning span:first-child{
+  justify-content:flex-start!important;
+}
+body:has(.consult-hero) .consult-hero-copy .hero-positioning span:nth-child(2){
+  justify-content:center!important;
+  border-left:1px solid #DDE1E6!important;
+  border-right:1px solid #DDE1E6!important;
+}
+body:has(.consult-hero) .consult-hero-copy .hero-positioning span:last-child{
+  justify-content:flex-end!important;
+}
+@media(max-width:850px){
+  body:has(.consult-hero) .consult-hero-copy .hero-positioning{
+    font-size:clamp(10px,1.25vw,11px)!important;
+    letter-spacing:.25px!important;
+  }
 }
 @media(max-width:600px){
   body:has(.consult-hero) .consult-hero-copy .hero-positioning{
     display:grid!important;
     grid-template-columns:1fr 1fr!important;
-    justify-content:start!important;
-    align-items:center!important;
-    gap:9px 12px!important;
+    gap:10px 12px!important;
+    padding:10px 0!important;
+    margin-bottom:18px!important;
     font-size:9px!important;
     line-height:15px!important;
     letter-spacing:.15px!important;
     white-space:normal!important;
-    margin-bottom:16px!important;
   }
-  body:has(.consult-hero) .consult-hero-copy .hero-positioning span+span::before{
-    display:none!important;
+  body:has(.consult-hero) .consult-hero-copy .hero-positioning span{
+    display:block!important;
+    min-width:0!important;
+    text-align:left!important;
+  }
+  body:has(.consult-hero) .consult-hero-copy .hero-positioning span:nth-child(2){
+    border:0!important;
   }
   body:has(.consult-hero) .consult-hero-copy .hero-positioning span:last-child{
     grid-column:1/-1;
+    padding-top:8px!important;
+    border-top:1px solid #DDE1E6!important;
   }
 }
