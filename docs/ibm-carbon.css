@@ -2080,3 +2080,112 @@ body:has(.consult-hero) kbd,
 body:has(.consult-hero) samp{
   font-family:"IBM Plex Mono",monospace!important;
 }
+
+/* Insights system consistency: Carbon White surfaces, one blue accent, restrained effects. */
+body:has(.archive-hero),
+body:has(.prose){
+  background:#FFFFFF!important;
+  color:#161616!important;
+}
+body:has(.archive-hero)::before,
+body:has(.prose)::before{
+  display:none!important;
+  content:none!important;
+}
+body:has(.archive-hero) header,
+body:has(.prose) header{
+  background:rgba(255,255,255,.97)!important;
+  border-bottom:1px solid #C6C6C6!important;
+  box-shadow:none!important;
+  backdrop-filter:none!important;
+}
+body:has(.archive-hero) .navlinks .book,
+body:has(.archive-hero) .hero h1 span,
+body:has(.prose) .share a.primary,
+body:has(.prose) .cta a.primary,
+body:has(.prose) .share a:first-child,
+body:has(.prose) .cta a{
+  background:#0F62FE!important;
+  background-image:none!important;
+  color:#FFFFFF!important;
+  border-color:#0F62FE!important;
+}
+body:has(.archive-hero) .navlinks .book:hover,
+body:has(.prose) .share a.primary:hover,
+body:has(.prose) .cta a:hover{
+  background:#0043CE!important;
+  border-color:#0043CE!important;
+  color:#FFFFFF!important;
+}
+body:has(.archive-hero) .hero-art,
+body:has(.archive-hero) .featured,
+body:has(.archive-hero) .article,
+body:has(.prose) .cover,
+body:has(.prose) .toc,
+body:has(.prose) .formula,
+body:has(.prose) .prose table{
+  background:#FFFFFF!important;
+  border:1px solid #C6C6C6!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+}
+body:has(.archive-hero) .hero-art{
+  background:#F4F4F4!important;
+}
+body:has(.archive-hero) .hero-art::before{
+  display:none!important;
+}
+body:has(.archive-hero) .featured-visual,
+body:has(.archive-hero) .article-visual,
+body:has(.archive-hero) .pulse-stat{
+  background:#F4F4F4!important;
+}
+body:has(.archive-hero) .filter,
+body:has(.archive-hero) .search{
+  background:#FFFFFF!important;
+  border:1px solid #C6C6C6!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+}
+body:has(.archive-hero) .filter[aria-pressed="true"]{
+  background:#0F62FE!important;
+  border-color:#0F62FE!important;
+  color:#FFFFFF!important;
+}
+body:has(.prose) .prose th{
+  background:#EDF5FF!important;
+  color:#161616!important;
+}
+body:has(.prose) .note,
+body:has(.prose) .callout{
+  background:#EDF5FF!important;
+  border-left:3px solid #0F62FE!important;
+  color:#393939!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+}
+body:has(.prose) .share a,
+body:has(.prose) .cta a:not(.primary){
+  background:#FFFFFF!important;
+  color:#0043CE!important;
+  border:1px solid #C6C6C6!important;
+  border-radius:0!important;
+}
+body:has(.prose) .cta{
+  background:#F4F4F4!important;
+  color:#161616!important;
+  border:1px solid #C6C6C6!important;
+  border-left:4px solid #0F62FE!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+}
+body:has(.prose) .cta h2,
+body:has(.prose) .cta h3,
+body:has(.prose) .cta strong{color:#161616!important}
+body:has(.prose) .cta p{color:#525252!important}
+body:has(.prose) .prose a,
+body:has(.prose) .toc a,
+body:has(.archive-hero) .archive-links a,
+body:has(.archive-hero) .archive-back a{color:#0043CE!important}
+body:has(.prose) .prose a:hover,
+body:has(.prose) .toc a:hover{color:#002D9C!important}
