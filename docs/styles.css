@@ -5660,3 +5660,63 @@ footer,.site-footer{background:#0B1F33;color:#E0E8F2}
 #project-lab .lab-panel-copy .lab-eyebrow{color:#D0E2FF}
 @media(max-width:600px){nav{background:#fff;border-bottom-color:#DDE1E6}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+
+ 
+/* Consistency pass: cover every major homepage section and interactive surface. */
+.about-consult,.featured-case-section,.toolkit-section,.recruiter-section{
+ background:#F4F4F4;
+}
+.about-consult .about-content h2,.toolkit-heading h2,.recruiter-copy h2,
+.services-heading h2{color:#161616}
+.about-consult .about-content h2 em,.toolkit-heading h2 em,
+.recruiter-copy h2 em,.services-heading h2 em{color:#0F62FE}
+.about-consult .about-content p,.toolkit-heading p,.recruiter-copy p,
+.services-heading p{color:#525252}
+.services-offer-grid .service-card,.toolkit-card,.repo-card,
+.github-proof,.featured-case-section .featured-case-card{
+ background:#fff;border-color:#DDE1E6;color:#161616;
+}
+.services-offer-grid .service-card h3,.toolkit-card h3,
+.repo-card h3,.github-proof b{color:#142B45}
+.services-offer-grid .service-card p,.toolkit-card p,
+.repo-card p,.github-proof span{color:#525252}
+.services-offer-grid .service-card>span,.toolkit-index,
+.toolkit-tags span,.repo-card .repo-meta,.featured-label{color:#0F62FE}
+.services-offer-grid .service-card:hover,.toolkit-card:hover,
+.repo-card:hover{border-color:#78A9FF;box-shadow:0 12px 30px rgba(15,98,254,.07)}
+.featured-case-section .featured-label{background:#EDF5FF;border-color:#C6D9F8;color:#0F62FE}
+.featured-case-section .featured-case-section-inner{background:#fff;border-color:#DDE1E6}
+.recruiter-grid,.recruiter-copy,.recruiter-facts{color:#161616}
+.recruiter-facts>div{background:#fff;border-color:#DDE1E6}
+.recruiter-facts span{color:#0F62FE}
+.recruiter-facts b{color:#142B45}
+.recruiter-facts small{color:#525252}
+.coefficient-lab{background:#142B45;border-color:#244B73;color:#fff}
+.coefficient-lab .lab-eyebrow{color:#A6C8FF}
+.coefficient-lab h3,.coefficient-lab h4{color:#fff}
+.coefficient-lab p,.coefficient-lab .lab-note{color:#DDE8F5}
+.coefficient-lab .coefficient-model-tag{background:rgba(15,98,254,.2);border-color:rgba(166,200,255,.35);color:#D0E2FF}
+.coefficient-lab input,.coefficient-lab select{accent-color:#0F62FE}
+.coefficient-lab button,.lab-tab{border-color:#78A9FF}
+.coefficient-lab button:hover,.lab-tab.active{background:#0F62FE;color:#fff;border-color:#0F62FE}
+.lab-panel,.lab-metric,.lab-visuals{border-color:#36516D}
+.lab-panel{background:#193653}
+.lab-metric{background:rgba(255,255,255,.06)}
+.lab-metric strong,.lab-metric b{color:#fff}
+.lab-metric span{color:#D0E2FF}
+.lab-tabs .lab-tab{background:rgba(255,255,255,.06);color:#DDE8F5}
+.lab-tabs .lab-tab.active{background:#0F62FE;color:#fff}
+.contact-consult .contact-brief,.contact-consult .contact-aside{
+ background:rgba(255,255,255,.06);border-color:rgba(208,226,255,.22)
+}
+.contact-consult .contact-brief b,.contact-consult .contact-aside b{color:#fff}
+.contact-consult .contact-brief span,.contact-consult .contact-aside span{color:#A6C8FF}
+.contact-consult .contact-brief small,.contact-consult .contact-aside small{color:#DDE8F5}
+.contact-consult .contact-links .btn.dark{background:#0F62FE;border-color:#0F62FE;color:#fff}
+.contact-consult .contact-links .btn.dark:hover{background:#0043CE}
+.site-footer .foot-name::before{background:rgba(15,98,254,.2);color:#A6C8FF;border-color:rgba(166,200,255,.55)}
+.site-footer .foot-specialty,.site-footer .foot-bottom{color:#C6D9F8}
+.site-footer .foot-links a{color:#E8F1FF}
+.site-footer .foot-links a:hover{color:#A6C8FF}
+:where(a,button,input,select,textarea):focus-visible{outline-color:#0F62FE}
