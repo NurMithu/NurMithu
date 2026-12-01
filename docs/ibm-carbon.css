@@ -3471,3 +3471,45 @@ body:has(.consult-hero) .consult-hero .actions .plain::after{
     height:48px!important;
   }
 }
+
+
+/* Keep the two homepage hero actions visually uniform. */
+body:has(.consult-hero) .consult-hero .actions{
+  display:flex!important;
+  align-items:center!important;
+  flex-wrap:wrap!important;
+  gap:12px!important;
+}
+body:has(.consult-hero) .consult-hero .actions .btn.dark,
+body:has(.consult-hero) .consult-hero .actions .plain{
+  box-sizing:border-box!important;
+  flex:0 0 232px!important;
+  width:232px!important;
+  min-width:232px!important;
+  max-width:232px!important;
+  height:48px!important;
+  min-height:48px!important;
+  padding:0 14px!important;
+  justify-content:space-between!important;
+  gap:10px!important;
+  font-size:14px!important;
+  line-height:1.4!important;
+}
+body:has(.consult-hero) .consult-hero .actions .btn.dark::after,
+body:has(.consult-hero) .consult-hero .actions .plain::after{
+  flex:0 0 18px!important;
+  width:18px!important;
+  height:18px!important;
+  background-size:18px 18px!important;
+}
+@media(max-width:700px){
+  body:has(.consult-hero) .consult-hero .actions .btn.dark,
+  body:has(.consult-hero) .consult-hero .actions .plain{
+    flex:1 1 100%!important;
+    width:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+    height:48px!important;
+    min-height:48px!important;
+  }
+}
