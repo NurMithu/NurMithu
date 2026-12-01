@@ -41,6 +41,7 @@
   const send = panel.querySelector(".growth-chat-send");
   const close = panel.querySelector(".growth-chat-close");
   const errorBox = panel.querySelector(".growth-chat-error");
+  errorBox.setAttribute("role", "alert");
   const history = [];
   let busy = false;
 
@@ -185,6 +186,8 @@
     send.disabled = true;
     const typing = document.createElement("div");
     typing.className = "growth-chat-typing";
+    typing.setAttribute("role", "status");
+    typing.setAttribute("aria-live", "polite");
     typing.setAttribute("aria-label", "Assistant is responding");
     typing.innerHTML = "<i></i><i></i><i></i>";
     messagesEl.appendChild(typing);
