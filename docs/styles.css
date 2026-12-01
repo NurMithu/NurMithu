@@ -6804,3 +6804,83 @@ body:has(.consult-hero) .toolkit-card .toolkit-card-content p{
   body:has(.consult-hero) .toolkit-card .toolkit-card-content h3{font-size:17px}
 }
 
+/* Six-stage analytical method: consistent, compact Carbon-inspired icon cards. */
+#approach .method-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:16px;
+  align-items:stretch;
+}
+#approach .method-card{
+  display:grid;
+  grid-template-columns:44px minmax(0,1fr);
+  grid-template-rows:auto auto 1fr;
+  column-gap:16px;
+  align-content:start;
+  align-items:start;
+  min-width:0;
+  min-height:190px;
+  padding:23px 22px;
+  background:#fff;
+  border:1px solid #c6c6c6;
+  border-radius:3px;
+  box-shadow:none;
+  overflow:hidden;
+}
+#approach .method-card .method-icon{
+  grid-column:1;
+  grid-row:1 / span 3;
+  display:flex;
+  width:40px;
+  height:40px;
+  align-items:center;
+  justify-content:center;
+  margin:0;
+  color:#0f62fe;
+}
+#approach .method-card .method-icon svg{
+  display:block;
+  width:36px;
+  height:36px;
+}
+#approach .method-card>span:not(.method-icon){
+  grid-column:2;
+  grid-row:1;
+  display:block;
+  margin:0 0 7px;
+  color:#0f62fe;
+  font:600 10px/1.4 "IBM Plex Mono",monospace;
+  letter-spacing:.08em;
+}
+#approach .method-card h3{
+  grid-column:2;
+  grid-row:2;
+  margin:0 0 9px;
+  color:#161616;
+  font:600 19px/1.3 "IBM Plex Sans",Arial,sans-serif;
+  letter-spacing:-.02em;
+}
+#approach .method-card p{
+  grid-column:2;
+  grid-row:3;
+  max-width:48ch;
+  margin:0;
+  color:#525252;
+  font:400 13px/1.7 "IBM Plex Sans",Arial,sans-serif;
+}
+@media(max-width:850px){
+  #approach .method-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+  #approach .method-card{min-height:175px;padding:20px 18px;grid-template-columns:38px minmax(0,1fr);column-gap:13px}
+  #approach .method-card .method-icon{width:36px;height:36px}
+  #approach .method-card .method-icon svg{width:32px;height:32px}
+}
+@media(max-width:600px){
+  #approach .method-grid{grid-template-columns:1fr;gap:11px}
+  #approach .method-card{min-height:0;padding:19px 17px;grid-template-columns:36px minmax(0,1fr);column-gap:13px}
+  #approach .method-card h3{font-size:18px}
+  #approach .method-card p{font-size:13px;line-height:1.68}
+}
+@media(prefers-reduced-motion:reduce){
+  #approach .method-card{transition:none}
+}
+
