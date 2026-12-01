@@ -5568,3 +5568,95 @@ body{background:var(--paper);color:var(--ink)}
 .filter-chip{border-color:#D7E0DC;color:#5D7071}.filter-chip:hover,.filter-chip.active{background:#214E52;border-color:#214E52;color:#fff}.filter-chip.active span{color:#D3E4DF}.project:focus-within{outline-color:#69A19A}:focus-visible{outline-color:#4F918A}
 .contact-consult,.contact{background:#18343B;color:#F7F8F5}.contact h2 em{color:#A9D0C8}.contact .eyebrow,.contact-aside>span{color:#A9D0C8}.contact p:not(.eyebrow),.contact-aside small{color:#C0D0CC}.contact-links>a:not(.btn),.contact-aside>a{color:#F2F6F3}.light,.btn.light{background:#E2EFEB;color:#1C3D42}footer{background:#122A30}.foot{color:#B7C7C3}.foot a:hover{color:#fff}.site-footer .foot-name::before{border-color:rgba(169,208,200,.55);background:rgba(169,208,200,.13);color:#B9DDD4}.site-footer .foot-specialty{color:#C7D6D1}
 @media(max-width:600px){nav{background:var(--paper);border-bottom-color:var(--line)}}
+
+
+ 
+/* IBM-inspired enterprise blue system: consistent portfolio-wide visual language. */
+:root{
+  --paper:#F4F4F4;
+  --ink:#161616;
+  --muted:#525252;
+  --line:#DDE1E6;
+  --green:#0F62FE;
+  --dark:#142B45;
+  --brand-blue:#0F62FE;
+  --navy:#142B45;
+  --surface:#FFFFFF;
+  --surface-soft:#F4F4F4;
+}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink)}
+.header{background:rgba(255,255,255,.94);border-bottom-color:#DDE1E6}
+.logo{color:#161616}
+.logo span,.monogram span{color:#0F62FE}
+nav{color:#525252}
+nav a:hover,.plain:hover{color:#0F62FE}
+.nav-cta{border-color:#A6C8FF;color:#0F62FE;background:#fff}
+.nav-cta:hover{background:#EDF5FF;border-color:#0F62FE}
+.menu{color:#161616}
+.consult-hero{color:#161616}
+.consult-hero .eyebrow,.eyebrow,.section-kicker span,.service-card>span,.method-card>span,.tool-group>span,.evidence-index{color:#0F62FE}
+.consult-hero h1,.consult-hero h2{color:#161616}
+.consult-hero h1 em,.about-content h2 em,.services-heading h2 em,.contact h2 em{color:#0F62FE}
+.consult-lead,.lead,.about-intro{color:#525252}
+.consult-hero-visual{background:linear-gradient(145deg,#E8F1FF,#DDEBFF);border-color:#C6D9F8}
+.portrait-frame{background:#D6E6FF;border-color:#fff}
+.portrait-note{background:#fff;color:#161616;border:1px solid #DDE1E6}
+.portrait-note span,.portrait-note small,.visual-index{color:#0F62FE}
+.btn.dark,.dark{background:#0F62FE;color:#fff;border:1px solid #0F62FE}
+.btn.dark:hover,.dark:hover{background:#0043CE;border-color:#0043CE}
+.btn.light,.light{background:#EDF5FF;color:#0F3D91;border:1px solid #C6D9F8}
+.plain{color:#0F62FE}
+.proof-strip{background:#142B45;color:#fff}
+.proof-grid strong{color:#A6C8FF}
+.proof-grid span{color:#E8F1FF}
+.proof-context{color:#C6D9F8}
+.section-kicker p{color:#525252}
+.services-section,.tools-section{background:#EDEFF2}
+.service-card{background:#fff;border-color:#DDE1E6}
+.service-card:hover,.method-card:hover{border-color:#78A9FF;box-shadow:0 12px 30px rgba(15,98,254,.07)}
+.method-card{border-color:#DDE1E6;background:#fff}
+.service-card small{color:#6F6F6F}
+.tool-group{border-top-color:#DDE1E6}
+.filter-chip{border-color:#C6C6C6;color:#393939;background:#fff}
+.filter-chip:hover,.filter-chip.active{background:#0F62FE;border-color:#0F62FE;color:#fff}
+.filter-chip.active span{color:#E8F1FF}
+.project:focus-within{outline-color:#0F62FE}
+:focus-visible{outline-color:#0F62FE}
+#case-studies .project{background:#fff;border-color:#DDE1E6}
+#case-studies .project:hover{border-color:#78A9FF;box-shadow:0 16px 36px rgba(15,98,254,.08)}
+#case-studies .project .result{background:#EDF5FF;border-left-color:#0F62FE}
+#case-studies .project .result b{color:#142B45}
+#case-studies .project .result span{color:#525252}
+#project-lab{background:#142B45}
+#project-lab .lab-panel-copy .lab-eyebrow{border-color:rgba(166,200,255,.45);background:rgba(15,98,254,.18);color:#D0E2FF;text-shadow:none}
+#project-lab a,#project-lab button{accent-color:#78A9FF}
+.contact-consult,.contact{background:#142B45;color:#fff}
+.contact h2 em{color:#A6C8FF}
+.contact .eyebrow,.contact-aside>span{color:#A6C8FF}
+.contact p:not(.eyebrow),.contact-aside small{color:#DDE1E6}
+.contact-links>a:not(.btn),.contact-aside>a{color:#fff}
+.contact .btn.light,.contact .light{background:#EDF5FF;color:#0F3D91;border-color:#C6D9F8}
+footer,.site-footer{background:#0B1F33;color:#E0E8F2}
+.foot{color:#C6D9F8}
+.foot a:hover,.site-footer .foot-links a:hover{color:#A6C8FF}
+.site-footer .foot-name{color:#fff}
+.site-footer .foot-name::before{border-color:rgba(166,200,255,.55);background:rgba(15,98,254,.18);color:#A6C8FF}
+.site-footer .foot-name:hover{color:#D0E2FF}
+.site-footer .foot-specialty{color:#C6D9F8}
+.site-footer .foot-links a{color:#E8F1FF}
+.site-footer .foot-bottom{color:#A6B5C5}
+.image-unavailable{background:linear-gradient(135deg,#EDF5FF,#DDEBFF)!important}
+.image-unavailable::after{color:#354A62}
+.skills-explorer-section{background:#EDEFF2}
+.skills-explorer{background:#fff;border-color:#DDE1E6}
+.skills-explorer h2{color:#161616}
+.skills-explorer h2 em{color:#0F62FE}
+.skills-explorer p,.skills-explorer .section-kicker p{color:#525252}
+.skills-explorer-section .section-kicker span{color:#0F62FE}
+.skills-explorer .skill-chip:not(.active):not([aria-pressed="true"]){color:#142B45;border-color:#C6C6C6;background:#fff}
+.skills-explorer .skill-chip.active,.skills-explorer .skill-chip[aria-pressed="true"]{color:#fff;background:#0F62FE;border-color:#0F62FE}
+.skills-explorer .skill-chips::before{color:#525252}
+#project-lab .lab-panel-copy .lab-eyebrow{color:#D0E2FF}
+@media(max-width:600px){nav{background:#fff;border-bottom-color:#DDE1E6}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
