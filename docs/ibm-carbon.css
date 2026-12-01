@@ -2656,3 +2656,57 @@ body:has(.consult-hero) .section-kicker p{
     max-width:58%;
   }
 }
+
+/* IBM Carbon-inspired card interaction: static, subtle and consistent. */
+:where(
+  .project,.service-card,.method-card,.toolkit-card,.repo-card,.lab-panel,
+  .explain-card,.insight-card,.skills-explorer,.workflow-panel,.featured-case,
+  .workflow-steps>div,.studio-plan-grid>*,.studio-evidence>*,.decision-story,
+  .decision-story-grid>*,.evaluation-detail-grid>*,.evaluation-figure,
+  .importance-panel,.importance-figure,.coefficient-evidence,.repro-grid>*,
+  .driver-insights>*,.career-history>*,.profile-evidence>*,.credentials>*,
+  .metric,.visual
+){
+  transition:background-color 150ms cubic-bezier(.2,0,.38,.9),
+             border-color 150ms cubic-bezier(.2,0,.38,.9),
+             box-shadow 150ms cubic-bezier(.2,0,.38,.9);
+}
+@media(hover:hover){
+  :where(
+    .project,.service-card,.method-card,.toolkit-card,.repo-card,.lab-panel,
+    .explain-card,.insight-card,.skills-explorer,.workflow-panel,.featured-case,
+    .workflow-steps>div,.studio-plan-grid>*,.studio-evidence>*,.decision-story,
+    .decision-story-grid>*,.evaluation-detail-grid>*,.evaluation-figure,
+    .importance-panel,.importance-figure,.coefficient-evidence,.repro-grid>*,
+    .driver-insights>*,.career-history>*,.profile-evidence>*,.credentials>*,
+    .metric,.visual
+  ):hover{
+    background-color:#F4F4F4;
+    border-color:#0F62FE;
+    box-shadow:inset 0 0 0 1px #0F62FE;
+  }
+}
+:where(
+  .project,.service-card,.method-card,.toolkit-card,.repo-card,.lab-panel,
+  .explain-card,.insight-card,.skills-explorer,.workflow-panel,.featured-case,
+  .workflow-steps>div,.studio-plan-grid>*,.studio-evidence>*,.decision-story,
+  .decision-story-grid>*,.evaluation-detail-grid>*,.evaluation-figure,
+  .importance-panel,.importance-figure,.coefficient-evidence,.repro-grid>*,
+  .driver-insights>*,.career-history>*,.profile-evidence>*,.credentials>*,
+  .metric,.visual
+):focus-within{
+  outline:2px solid #0F62FE;
+  outline-offset:2px;
+}
+@media(prefers-reduced-motion:reduce){
+  :where(
+    .project,.service-card,.method-card,.toolkit-card,.repo-card,.lab-panel,
+    .explain-card,.insight-card,.skills-explorer,.workflow-panel,.featured-case,
+    .workflow-steps>div,.studio-plan-grid>*,.studio-evidence>*,.decision-story,
+    .decision-story-grid>*,.evaluation-detail-grid>*,.evaluation-figure,
+    .importance-panel,.importance-figure,.coefficient-evidence,.repro-grid>*,
+    .driver-insights>*,.career-history>*,.profile-evidence>*,.credentials>*,
+    .metric,.visual
+  ){transition:none!important}
+}
+
