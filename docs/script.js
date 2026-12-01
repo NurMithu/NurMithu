@@ -1,5 +1,19 @@
 (()=>{
 document.documentElement.classList.add("js");
+const heroVideo=document.querySelector(".hero-data-video");
+if(heroVideo&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+ if("IntersectionObserver"in window){
+  const heroVideoObserver=new IntersectionObserver(entries=>{
+   if(entries.some(entry=>entry.isIntersecting)){
+    heroVideo.play().catch(()=>{});
+    heroVideoObserver.disconnect();
+   }
+  },{rootMargin:"150px 0px"});
+  heroVideoObserver.observe(heroVideo);
+ }else{
+  heroVideo.play().catch(()=>{});
+ }
+}
 const btn=document.querySelector(".menu"),nav=document.querySelector("#primary-nav");
 function setMenu(open,{restoreFocus=false}={}){
  if(!btn||!nav)return;
