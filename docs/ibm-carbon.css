@@ -3974,7 +3974,7 @@ body:has(.archive-hero) .archive-decision{
   gap:5px;
   margin-top:13px;
   padding:11px 12px 12px;
-  border-left:2px solid #0F62FE;
+  border-left:1px solid #0F62FE;
   background:#F4F4F4;
 }
 body:has(.archive-hero) .archive-decision>span{
