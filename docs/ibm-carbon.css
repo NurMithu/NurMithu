@@ -2840,7 +2840,15 @@ body:has(.consult-hero) .proof-strip .proof-grid .proof-item{
   box-shadow:0 1px 2px rgba(22,22,22,.025);
   transition:transform 180ms cubic-bezier(.2,0,.38,.9),
              border-color 180ms cubic-bezier(.2,0,.38,.9),
+             background-color 180ms cubic-bezier(.2,0,.38,.9),
              box-shadow 180ms cubic-bezier(.2,0,.38,.9);
+}
+body:has(.consult-hero) .proof-strip .proof-grid .proof-item strong{
+  display:inline-block;
+  transform:translateX(0);
+  color:#161616;
+  transition:color 180ms cubic-bezier(.2,0,.38,.9),
+             transform 180ms cubic-bezier(.2,0,.38,.9);
 }
 body:has(.consult-hero) .proof-strip .proof-grid .proof-item::before{
   content:"";
@@ -2860,7 +2868,12 @@ body:has(.consult-hero) .proof-strip .proof-grid .proof-item::before{
   body:has(.consult-hero) .proof-strip .proof-grid .proof-item:hover{
     transform:translateY(-4px);
     border-color:#A6C8FF;
-    box-shadow:0 10px 24px rgba(22,22,22,.09);
+    background-color:#FCFDFF;
+    box-shadow:0 9px 22px rgba(22,22,22,.085);
+  }
+  body:has(.consult-hero) .proof-strip .proof-grid .proof-item:hover strong{
+    color:#0F62FE;
+    transform:translateX(2px);
   }
   body:has(.consult-hero) .proof-strip .proof-grid .proof-item:hover::before{
     transform:scaleX(1);
