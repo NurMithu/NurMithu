@@ -382,3 +382,39 @@ main.container{width:min(1160px,calc(100% - 48px))}
   .hero-copy .action-row{display:grid;grid-template-columns:1fr}
   .hero-copy .action{width:100%;box-sizing:border-box}
 }
+
+
+/* Enterprise SQL visual evidence: use the full content width for its single
+   project-specific workflow diagram instead of leaving an unused grid column. */
+body:has(.workflow-visual) .visual-grid{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:0;
+  background:transparent;
+  border:0;
+}
+body:has(.workflow-visual) .workflow-visual{
+  width:100%;
+  max-width:100%;
+  padding:16px;
+  background:#FFFFFF;
+  border:1px solid #D1D1D1;
+}
+body:has(.workflow-visual) .workflow-visual img{
+  display:block;
+  width:100%;
+  height:auto;
+  max-height:560px;
+  object-fit:contain;
+  background:#F4F4F4;
+}
+body:has(.workflow-visual) .workflow-visual figcaption{
+  padding:13px 4px 2px;
+  color:#525252;
+  font-size:12px;
+  line-height:1.65;
+}
+@media(max-width:700px){
+  body:has(.workflow-visual) .workflow-visual{padding:9px}
+  body:has(.workflow-visual) .workflow-visual figcaption{padding:10px 3px 2px}
+}
