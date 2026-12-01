@@ -1907,3 +1907,38 @@ body:has(.hero-art) .hero>p{
 body:has(.hero-art) .hero .eyebrow{
   color:#0043CE!important;
 }
+
+
+/* Project archive: tighten typography, label contrast and hover behavior. */
+body:has(.archive-hero) .archive-hero{
+  background:#F4F4F4!important;
+  color:#161616!important;
+}
+body:has(.archive-hero) .archive-hero h1,
+body:has(.archive-hero) .archive-card h2{
+  color:#161616!important;
+  font-family:"IBM Plex Sans",Arial,sans-serif!important;
+}
+body:has(.archive-hero) .archive-hero h1 em{
+  color:#0043CE!important;
+}
+body:has(.archive-hero) .archive-hero>p:not(.eyebrow),
+body:has(.archive-hero) .archive-card p{
+  color:#525252!important;
+}
+body:has(.archive-hero) .archive-meta,
+body:has(.archive-hero) .archive-tags{
+  color:#6F6F6F!important;
+}
+body:has(.archive-hero) .archive-card>span{
+  color:#0043CE!important;
+}
+body:has(.archive-hero) .archive-card:hover{
+  transform:none!important;
+  border-color:#0F62FE!important;
+  box-shadow:inset 3px 0 0 #0F62FE!important;
+}
+body:has(.archive-hero) .archive-links a,
+body:has(.archive-hero) .archive-back a{
+  color:#0043CE!important;
+}
