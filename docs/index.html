@@ -90,6 +90,31 @@
  </div>
  <p class="challenge-footnote">These are portfolio analyses using project datasets. They demonstrate methods and evidence, not verified client outcomes or deployed business systems.</p>
 </section>
+
+<section class="discovery-studio" aria-labelledby="discovery-studio-title">
+ <div class="studio-topline"><span>ANALYTICS DISCOVERY STUDIO</span><span>01 / DEFINE · 02 / PLAN · 03 / VALIDATE</span></div>
+ <div class="studio-heading"><div><h3 id="discovery-studio-title">Turn a business question into a pilot plan.</h3><p>Choose a retail planning objective and review a practical starting blueprint. This is a planning aid, not a forecast or a promise of business impact.</p></div><div class="studio-mark" aria-hidden="true">A<br/>/S</div></div>
+ <div class="studio-builder">
+  <div class="studio-controls">
+   <label for="studio-objective">BUSINESS OBJECTIVE</label>
+   <select id="studio-objective"><option value="forecast">Improve sales forecast reliability</option><option value="availability">Reduce stockouts and lost sales</option><option value="excess">Review excess inventory</option><option value="promotion">Understand promotion demand</option></select>
+   <label for="studio-scope">PILOT SCOPE</label>
+   <select id="studio-scope"><option value="small">10–20 stores / selected SKUs</option><option value="medium" selected>30–50 stores / priority SKUs</option><option value="large">100 stores / broader evaluation</option></select>
+   <label for="studio-horizon">PLANNING HORIZON</label>
+   <select id="studio-horizon"><option value="14">14 days</option><option value="28" selected>28 days</option><option value="42">42 days</option></select>
+   <button type="button" id="studio-generate" class="studio-button">Build my pilot plan <span aria-hidden="true">↗</span></button>
+  </div>
+  <div class="studio-output" id="studio-output" aria-live="polite">
+   <span class="studio-output-label">YOUR STARTING BLUEPRINT</span>
+   <h4 id="studio-plan-title">Sales forecast reliability pilot</h4>
+   <p id="studio-plan-summary">Establish a time-based baseline, compare forecast errors across selected stores and review where performance varies by product and period.</p>
+   <div class="studio-plan-grid"><div><b>DATA TO PREPARE</b><p id="studio-data">Daily store and SKU sales, calendar, promotions, prices, stock availability and store identifiers.</p></div><div><b>SUCCESS MEASURES</b><p id="studio-kpis">WAPE or RMSPE, forecast bias, performance by store and SKU, and stockout context.</p></div></div>
+   <div class="studio-plan-grid"><div><b>VALIDATION APPROACH</b><p id="studio-validation">Use chronological holdout periods. Compare with a simple baseline and avoid using future information during training.</p></div><div><b>NEXT STEP</b><p id="studio-next">Review data completeness and establish a baseline before deciding whether a controlled pilot is justified.</p></div></div>
+   <div class="studio-evidence"><span>RELATED PORTFOLIO EVIDENCE</span><strong>R² 0.926</strong><p>Retail forecasting project · 100-store evaluation subset · chronological 42-day holdout · RMSPE 13.19%. Offline project evaluation, not a production guarantee.</p><a href="projects/retail-sales-forecasting/">Review the forecasting case study ↗</a></div>
+  </div>
+ </div>
+ <p class="studio-disclaimer">The scope, duration and KPI suggestions are planning assumptions for discussion. No live business data is connected and no outcome is calculated by this tool.</p>
+</section>
 <div class="lab-tabs" role="tablist" aria-label="Choose project visualizations" aria-orientation="horizontal"><button id="lab-tab-forecast" class="lab-tab active" type="button" role="tab" data-lab="forecast" aria-selected="true" aria-controls="lab-panel" tabindex="0">Sales forecasting</button><button id="lab-tab-sentiment" class="lab-tab" type="button" role="tab" data-lab="sentiment" aria-selected="false" aria-controls="lab-panel" tabindex="-1">Sentiment analysis</button><button id="lab-tab-fraud" class="lab-tab" type="button" role="tab" data-lab="fraud" aria-selected="false" aria-controls="lab-panel" tabindex="-1">Fraud detection</button></div>
 <div class="lab-panel reveal" id="lab-panel" role="tabpanel" aria-labelledby="lab-tab-forecast" tabindex="0" aria-live="polite"><div class="lab-panel-copy"><span class="lab-eyebrow" id="lab-kicker">RETAIL FORECASTING · XGBOOST</span><h3 id="lab-title">Model performance and feature contribution</h3><p id="lab-description">Chronological holdout evaluation and feature-importance outputs from the Rossmann sales forecasting repository.</p><div class="lab-metric" id="lab-metric">R² 0.926 <small>100-store reproducible subset · 42-day holdout</small></div><div class="lab-actions"><a id="lab-case" href="projects/retail-sales-forecasting/">Read case study ↗</a><a id="lab-source" href="https://github.com/NurMithu/sales-forecasting-rossmann" target="_blank" rel="noreferrer">Inspect source ↗</a><a id="lab-demo" href="https://sales-forecasting-rossmann-2vkhappr8sgdidmbvkorvl.streamlit.app/" target="_blank" rel="noreferrer">Open live demo ↗</a></div></div><div class="lab-visuals"><figure><img id="lab-image-one" src="https://raw.githubusercontent.com/NurMithu/sales-forecasting-rossmann/main/outputs/model_comparison.png" alt="Rossmann forecasting model comparison chart" loading="lazy" decoding="async"><figcaption id="lab-caption-one">Model comparison · repository output</figcaption></figure><figure><img id="lab-image-two" src="https://raw.githubusercontent.com/NurMithu/sales-forecasting-rossmann/main/outputs/feature_importance.png" alt="Rossmann forecasting feature importance chart" loading="lazy" decoding="async"><figcaption id="lab-caption-two">Feature importance · repository output</figcaption></figure></div></div><p class="lab-note">Visuals are loaded from the linked project repositories. Metrics and dataset scope are described in each case study; they are not client-performance claims.</p>
 
