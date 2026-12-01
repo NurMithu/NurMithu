@@ -317,12 +317,12 @@ main.container{width:min(1160px,calc(100% - 48px))}
   inset:0;
   z-index:8;
   display:block;
-  padding:2px;
+  padding:1px;
   border-radius:inherit;
   background:conic-gradient(
     from var(--portfolio-border-angle),
-    #0F62FE 0deg 48deg,
-    transparent 48deg 360deg
+    #0F62FE 0deg 30deg,
+    transparent 30deg 360deg
   );
   -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
   -webkit-mask-composite:xor;
@@ -341,7 +341,7 @@ main.container{width:min(1160px,calc(100% - 48px))}
     .metric,.visual
   ):is(:hover,:focus-within)>.portfolio-border-ring{
     opacity:1;
-    animation:portfolio-border-orbit 3.2s linear infinite;
+    animation:portfolio-border-orbit 4.2s linear infinite;
   }
 }
 @media(hover:none){
@@ -350,4 +350,3 @@ main.container{width:min(1160px,calc(100% - 48px))}
 @media(prefers-reduced-motion:reduce){
   .portfolio-border-ring{animation:none!important;transition:none!important}
 }
-
