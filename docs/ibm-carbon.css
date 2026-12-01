@@ -72,3 +72,159 @@ input,select,textarea{font-family:var(--body-font)!important;border-radius:0!imp
 .filter[aria-pressed="true"],.filter.active{background:var(--cds-blue-90)!important;color:#fff!important;border-color:var(--cds-blue-90)!important}
 @media(max-width:700px){.container{width:min(100% - 32px,1080px)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
+
+
+/* --------------------------------------------------------------------------
+   Portfolio finishing pass: align archive cards, project gallery and assistant
+   with the same restrained IBM Carbon-inspired visual system.
+   -------------------------------------------------------------------------- */
+
+/* Consistent page rhythm and typography */
+body{font-family:"IBM Plex Sans",Arial,sans-serif!important}
+h1,h2,h3,h4,h5,h6,.logo,.brand,.archive-card h2,.additional-copy h3{
+  font-family:"IBM Plex Sans",Arial,sans-serif!important;
+  letter-spacing:-.035em;
+}
+p,li{ text-wrap:pretty }
+::selection{background:#D0E2FF;color:#001D6C}
+
+/* Homepage project cards and project archive */
+.project,.archive-card,.additional-work,.additional-project,
+.workflow-panel,.toolkit-card,.repo-card,.method-card{
+  border-radius:0!important;
+  box-shadow:none!important;
+}
+.project,.archive-card,.additional-project{
+  border:1px solid #D1D1D1!important;
+  background:#FFFFFF!important;
+  transition:border-color .18s ease,background-color .18s ease!important;
+}
+.project:hover,.archive-card:hover,.additional-project:hover{
+  transform:none!important;
+  border-color:#0F62FE!important;
+  box-shadow:inset 3px 0 0 #0F62FE!important;
+}
+.archive-card{padding:28px!important}
+.archive-card>span,.archive-tags,.additional-copy>small{
+  color:#525252!important;
+  font-family:"IBM Plex Mono",monospace!important;
+  font-size:10px!important;
+  letter-spacing:.055em!important;
+}
+.archive-card h2,.additional-copy h3{
+  color:#161616!important;
+  font-weight:600!important;
+  line-height:1.25!important;
+}
+.archive-card p,.additional-copy p,.additional-work-head>p{
+  color:#525252!important;
+  font-size:14px!important;
+  line-height:1.7!important;
+}
+.archive-links,.additional-copy>div{
+  border-color:#D1D1D1!important;
+}
+.archive-links a,.additional-copy>div a,.archive-back a{
+  color:#0043CE!important;
+  text-decoration:underline;
+  text-underline-offset:3px;
+  text-decoration-thickness:1px;
+}
+.archive-note{background:#EDF5FF!important;border-left:3px solid #0F62FE;color:#393939!important}
+.additional-work{
+  padding:30px!important;
+  background:#F4F4F4!important;
+  border:1px solid #D1D1D1!important;
+}
+.additional-project{grid-template-columns:40% 60%!important;min-height:260px}
+.additional-image{background:#E8E8E8!important}
+.additional-image img{min-height:260px!important}
+.additional-copy{padding:24px!important}
+.additional-copy>strong{color:#002D9C!important;font-family:"IBM Plex Mono",monospace!important}
+.additional-copy>span{color:#525252!important}
+
+/* Flat, clear, enterprise-style portfolio assistant */
+#growth-chat-launcher{
+  border:0!important;border-radius:0!important;
+  padding:10px 17px 10px 12px!important;
+  background:#0F62FE!important;color:#FFFFFF!important;
+  box-shadow:none!important;
+  font-family:"IBM Plex Sans",Arial,sans-serif!important;
+  letter-spacing:0!important;
+}
+#growth-chat-launcher:hover{
+  transform:none!important;background:#0043CE!important;
+  border-color:transparent!important;box-shadow:none!important;
+}
+.growth-chat-launcher-icon{
+  border:1px solid rgba(255,255,255,.45)!important;
+  border-radius:0!important;background:#FFFFFF!important;
+  color:#0F62FE!important;box-shadow:none!important;
+}
+#growth-chat-panel{
+  border:1px solid #A8A8A8!important;border-radius:0!important;
+  background:#FFFFFF!important;box-shadow:0 8px 28px rgba(22,22,22,.16)!important;
+  font-family:"IBM Plex Sans",Arial,sans-serif!important;
+}
+.growth-chat-header{
+  background:#001D6C!important;border-radius:0!important;
+  border-bottom:0!important;
+}
+.growth-chat-header:after{display:none!important}
+.growth-chat-avatar{
+  border:1px solid #D0E2FF!important;border-radius:0!important;
+  background:#EDF5FF!important;color:#0F62FE!important;box-shadow:none!important;
+}
+.growth-chat-close{border-radius:0!important}
+.growth-chat-messages{background:#F4F4F4!important}
+.growth-chat-message{
+  border-radius:0!important;box-shadow:none!important;
+  font-size:13px!important;line-height:1.6!important;
+}
+.growth-chat-message.assistant{
+  border:1px solid #D1D1D1!important;background:#FFFFFF!important;color:#161616!important;
+}
+.growth-chat-message.user{
+  border:1px solid #0F62FE!important;background:#0F62FE!important;color:#FFFFFF!important;
+}
+.growth-chat-suggestions button{
+  border-radius:0!important;border:1px solid #A6C8FF!important;
+  background:#EDF5FF!important;color:#002D9C!important;
+}
+.growth-chat-suggestions button:hover{background:#D0E2FF!important}
+.growth-chat-form,.growth-chat-lead-form,.growth-chat-lead-card{
+  border-radius:0!important;box-shadow:none!important;
+}
+.growth-chat-form input,.growth-chat-form textarea,
+.growth-chat-lead-form input,.growth-chat-lead-form textarea,
+.growth-chat-send,.growth-chat-lead-submit{
+  border-radius:0!important;font-family:"IBM Plex Sans",Arial,sans-serif!important;
+}
+.growth-chat-send,.growth-chat-lead-submit{
+  background:#0F62FE!important;border-color:#0F62FE!important;color:#FFFFFF!important;
+}
+.growth-chat-send:hover,.growth-chat-lead-submit:hover{
+  background:#0043CE!important;border-color:#0043CE!important;
+}
+.growth-chat-consent{border-radius:0!important}
+
+/* Keep the same design language at tablet and mobile widths */
+@media(max-width:900px){
+  .additional-project{grid-template-columns:1fr!important}
+  .additional-image img{height:190px;min-height:190px!important}
+}
+@media(max-width:650px){
+  .archive-card{padding:22px!important}
+  .additional-work{padding:20px!important}
+  .additional-project{grid-template-columns:1fr!important}
+  .additional-image img{height:175px;min-height:175px!important}
+  #growth-chat-launcher{right:16px!important;bottom:16px!important;max-width:calc(100vw - 32px)}
+  #growth-chat-panel{
+    right:12px!important;bottom:78px!important;
+    width:calc(100vw - 24px)!important;height:min(620px,calc(100dvh - 100px))!important;
+    min-height:340px!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  #growth-chat-panel.is-open{animation:none!important}
+}
