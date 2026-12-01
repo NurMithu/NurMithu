@@ -5924,3 +5924,7 @@ nav a:hover,.plain:hover{color:var(--ui-blue)}
  .workflow-panel{padding:20px}.section-kicker{gap:10px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.project,.method-card,.btn{transition:none}}
+
+/* Carbon typography lock: IBM Plex is the shared voice across the homepage. */
+body,h1,h2,h3,h4,.logo,nav,.btn,.plain,.method-card,.project,.proof-item,.contact{font-family:"IBM Plex Sans",Inter,Arial,sans-serif}
+h1,h2,h3,h4,.logo{font-weight:600}
