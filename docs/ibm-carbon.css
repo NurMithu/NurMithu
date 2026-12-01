@@ -2483,23 +2483,10 @@ body:has(.prose) footer{
   display:block;width:100%;height:auto;aspect-ratio:16/9;
   object-fit:cover;background:#161616;border:0;
 }
-.hero-video-caption{
-  display:flex;flex-direction:column;gap:5px;padding:12px 5px 3px;
-  border-top:1px solid #E8E8E8;margin-top:9px;
-}
-.hero-video-caption span{
-  color:#525252;font:600 9px/1.4 "IBM Plex Mono",monospace;
-  letter-spacing:.12em;text-transform:uppercase;
-}
-.hero-video-caption b{
-  color:#161616;font:600 13px/1.45 "IBM Plex Sans",Arial,sans-serif;
-}
 @media(max-width:850px){
   .consult-hero-media{justify-content:flex-start}
   .hero-video-card{width:min(100%,520px)}
 }
 @media(max-width:600px){
   .hero-video-card{width:100%;padding:8px}
-  .hero-video-caption{padding:10px 3px 2px}
-  .hero-video-caption b{font-size:12px}
 }
