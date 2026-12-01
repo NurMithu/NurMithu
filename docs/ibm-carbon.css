@@ -1974,3 +1974,44 @@ body:has(.prose) .cta a.primary:hover{
   border-color:#0043CE!important;
   color:#FFFFFF!important;
 }
+
+
+/* Additional project cards: consistent Carbon geometry, borders and typography. */
+.additional-work{
+  background:#F4F4F4!important;
+  border:1px solid #C6C6C6!important;
+  border-radius:0!important;
+  padding:clamp(20px,3vw,34px)!important;
+}
+.additional-project{
+  background:#FFFFFF!important;
+  border:1px solid #C6C6C6!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+}
+.additional-project:hover{
+  border-color:#0F62FE!important;
+  box-shadow:inset 3px 0 0 #0F62FE!important;
+}
+.additional-image{background:#E8E8E8!important}
+.additional-image img{transition:transform .2s ease!important}
+.additional-image:hover img{transform:none!important}
+.additional-copy h3{
+  color:#161616!important;
+  font-family:"IBM Plex Sans",Arial,sans-serif!important;
+}
+.additional-copy p{color:#525252!important}
+.additional-copy>strong{color:#161616!important;font-family:"IBM Plex Sans",Arial,sans-serif!important}
+.additional-copy>span{color:#6F6F6F!important}
+.additional-copy>div a{color:#0043CE!important}
+.additional-copy>div a:hover{color:#002D9C!important}
+.additional-work-head h2{font-family:"IBM Plex Sans",Arial,sans-serif!important;color:#161616!important}
+.additional-work-head>p{color:#525252!important}
+.additional-work a:focus-visible{
+  outline:2px solid #0F62FE!important;
+  outline-offset:3px!important;
+}
+@media(prefers-reduced-motion:reduce){
+  .additional-image img{transition:none!important}
+  .additional-project,.additional-image img{transform:none!important}
+}
