@@ -3965,3 +3965,25 @@ body:has(.consult-hero) #services .services-offer-grid{
     font-size:14px!important;
   }
 }
+
+
+/* Project archive: connect each evidence card to the decision it can inform. */
+body:has(.archive-hero) .archive-decision{
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+  margin-top:13px;
+  padding:11px 12px 12px;
+  border-left:2px solid #0F62FE;
+  background:#F4F4F4;
+}
+body:has(.archive-hero) .archive-decision>span{
+  color:#525252;
+  font:600 9px/1.4 "IBM Plex Mono",monospace;
+  letter-spacing:.07em;
+}
+body:has(.archive-hero) .archive-decision>p{
+  margin:0;
+  color:#393939;
+  font:400 12px/1.6 "IBM Plex Sans",Arial,sans-serif;
+}
