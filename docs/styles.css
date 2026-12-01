@@ -5928,3 +5928,31 @@ nav a:hover,.plain:hover{color:var(--ui-blue)}
 /* Carbon typography lock: IBM Plex is the shared voice across the homepage. */
 body,h1,h2,h3,h4,.logo,nav,.btn,.plain,.method-card,.project,.proof-item,.contact{font-family:"IBM Plex Sans",Inter,Arial,sans-serif}
 h1,h2,h3,h4,.logo{font-weight:600}
+
+
+/* Personal wordmark: IBM Plex-inspired typography, not an imitation of IBM's logo. */
+.logo,.foot-name{
+  display:inline-flex;
+  align-items:center;
+  font-family:"IBM Plex Sans",Inter,Arial,sans-serif;
+  font-size:22px;
+  line-height:1.15;
+  font-weight:600;
+  letter-spacing:-.025em;
+  text-transform:none;
+  text-decoration:none;
+  text-shadow:none;
+}
+.logo{color:#161616}
+.logo::before,.foot-name::before{
+  content:"";
+  display:inline-block;
+  width:4px;
+  height:23px;
+  margin-right:11px;
+  background:#0F62FE;
+}
+.logo:hover{color:#0F62FE}
+.foot-name{color:#fff;font-size:21px}
+.foot-name:hover{color:#A6C8FF}
+.foot-name::before{background:#78A9FF;height:21px}
