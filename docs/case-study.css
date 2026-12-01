@@ -261,3 +261,32 @@ h2{color:#161616}h3{color:#161616}
 
 /* Carbon typography lock: shared IBM Plex type across all project case studies. */
 body,h1,h2,h3,h4,.brand,.back,.action,.metric,.decision-story{font-family:"IBM Plex Sans",Inter,Arial,sans-serif}
+
+
+/* ===== Shared portfolio alignment and wordmark ===== */
+main.container{width:min(1160px,calc(100% - 48px))}
+.brand{
+  display:inline-flex;
+  align-items:center;
+  color:#161616;
+  font-family:"IBM Plex Sans",Inter,Arial,sans-serif;
+  font-size:22px;
+  line-height:1.15;
+  font-weight:600;
+  letter-spacing:-.025em;
+  text-decoration:none;
+}
+.brand::before{
+  content:"";
+  display:inline-block;
+  flex:0 0 4px;
+  width:4px;
+  height:23px;
+  margin-right:11px;
+  background:#0F62FE;
+}
+.brand span{color:#0F62FE}
+.brand:hover{color:#0F62FE}
+@media(max-width:700px){
+  main.container{width:calc(100% - 32px)}
+}
