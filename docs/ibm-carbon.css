@@ -2451,3 +2451,23 @@ body:has(.prose) footer{
   body:has(.prose) .dek{font-size:16px!important}
   body:has(.prose) .prose{font-size:15px!important}
 }
+
+
+/* Homepage workflow video */
+.workflow-video-wrap{
+  width:100%;margin:26px 0 30px;padding:12px;
+  background:#FFFFFF;border:1px solid #C6C6C6;
+}
+.workflow-video{
+  display:block;width:100%;height:auto;aspect-ratio:16/9;
+  object-fit:cover;background:#161616;border:0;
+}
+.workflow-video-caption{
+  margin:10px 2px 0;color:#525252;
+  font:600 10px/1.5 "IBM Plex Mono",monospace;
+  letter-spacing:.09em;text-transform:uppercase;
+}
+@media(max-width:600px){
+  .workflow-video-wrap{margin:20px 0;padding:8px}
+  .workflow-video-caption{font-size:9px}
+}
