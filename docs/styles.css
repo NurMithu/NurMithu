@@ -6220,3 +6220,61 @@ h1,h2,h3,h4,.logo{font-weight:600}
  --ui-blue-hover:#0043CE;--ui-blue-10:#EDF5FF;--ui-blue-20:#D0E2FF;
  --ui-navy:#001D6C;--ui-deep:#001141;
 }
+
+/* Homepage section alignment correction: shared content grid and balanced captions. */
+body:has(.consult-hero) #services.section.container{
+  box-sizing:border-box;
+  width:100%;
+  max-width:none;
+  margin-inline:0;
+  padding-left:max(var(--page-gutter),calc((100vw - 1160px)/2));
+  padding-right:max(var(--page-gutter),calc((100vw - 1160px)/2));
+}
+body:has(.consult-hero) .section-kicker{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:24px;
+  width:100%;
+  min-width:0;
+}
+body:has(.consult-hero) .section-kicker>span{
+  flex:0 0 auto;
+  font-family:"IBM Plex Mono",monospace;
+  font-size:10px;
+  font-weight:600;
+  line-height:1.5;
+  letter-spacing:.08em;
+}
+body:has(.consult-hero) .section-kicker>p{
+  flex:0 1 auto;
+  max-width:48%;
+  margin:0;
+  color:#525252;
+  font-family:"IBM Plex Mono",monospace;
+  font-size:10px;
+  font-weight:600;
+  line-height:1.5;
+  letter-spacing:.08em;
+  text-align:right;
+  text-transform:uppercase;
+}
+@media(max-width:680px){
+  body:has(.consult-hero) #services.section.container{
+    padding-left:18px;
+    padding-right:18px;
+  }
+  body:has(.consult-hero) .section-kicker{
+    align-items:flex-start;
+    gap:8px 16px;
+  }
+  body:has(.consult-hero) .section-kicker>span,
+  body:has(.consult-hero) .section-kicker>p{
+    font-size:9px;
+    line-height:1.5;
+  }
+  body:has(.consult-hero) .section-kicker>p{
+    max-width:58%;
+  }
+}
+
