@@ -22,6 +22,11 @@ jobs:
       - name: Configure Pages
         uses: actions/configure-pages@v5
 
+      - name: Include uploaded homepage video
+        run: |
+          mkdir -p docs/assets
+          cp 'assets/Data_transforms_into_structured_…_49ae3d9b (1).mp4' 'docs/assets/Data_transforms_into_structured_…_49ae3d9b (1).mp4'
+
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@v3
         with:
