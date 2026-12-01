@@ -5944,3 +5944,40 @@ body:has(.consult-hero) .site-footer .foot{
     padding:20px!important;
   }
 }
+
+
+/* SELECTIVE PARAGRAPH JUSTIFICATION
+   Justify only substantial editorial paragraphs with enough line length.
+   Keep headings, labels, cards with narrow columns, metrics and links left-aligned. */
+body:has(.consult-hero) .consult-hero-copy .consult-lead,
+body:has(.consult-hero) .consult-hero-copy .consult-detail,
+body:has(.consult-hero) #about .about-intro,
+body:has(.consult-hero) #about .about-columns p,
+body:has(.consult-hero) #services .services-intro>p,
+body:has(.consult-hero) #case-studies .project .copy>p,
+body:has(.consult-hero) .toolkit-section .toolkit-card-content>p,
+body:has(.consult-hero) #profile .recruiter-copy>p,
+body:has(.consult-hero) #contact .contact-main>p:not(.eyebrow){
+  text-align:justify!important;
+  text-align-last:left!important;
+  text-justify:inter-word;
+  hyphens:auto;
+}
+
+/* On compact screens, ragged-right text is easier to read and avoids
+   stretched word spacing in narrow columns. */
+@media(max-width:760px){
+  body:has(.consult-hero) .consult-hero-copy .consult-lead,
+  body:has(.consult-hero) .consult-hero-copy .consult-detail,
+  body:has(.consult-hero) #about .about-intro,
+  body:has(.consult-hero) #about .about-columns p,
+  body:has(.consult-hero) #services .services-intro>p,
+  body:has(.consult-hero) #case-studies .project .copy>p,
+  body:has(.consult-hero) .toolkit-section .toolkit-card-content>p,
+  body:has(.consult-hero) #profile .recruiter-copy>p,
+  body:has(.consult-hero) #contact .contact-main>p:not(.eyebrow){
+    text-align:left!important;
+    text-align-last:auto!important;
+    hyphens:none;
+  }
+}
