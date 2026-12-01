@@ -457,3 +457,34 @@
 }
 .growth-chat-launcher-arrow{color:#D0E2FF}
 #growth-chat-launcher:focus-visible{outline:3px solid #0F62FE;outline-offset:4px}
+
+
+ 
+/* Full assistant interface palette alignment, not just the floating launcher. */
+#growth-chat-panel{background:#fff;border-color:#DDE1E6;box-shadow:0 20px 60px rgba(11,31,51,.22)}
+.growth-chat-header{background:#142B45;color:#fff;border-color:#244B73}
+.growth-chat-header strong,.growth-chat-heading strong{color:#fff}
+.growth-chat-heading span{color:#D0E2FF}
+.growth-chat-close{color:#D0E2FF;border-color:rgba(208,226,255,.3)}
+.growth-chat-close:hover{background:rgba(255,255,255,.12);color:#fff}
+.growth-chat-avatar{background:#EDF5FF;color:#0F62FE;border-color:#C6D9F8}
+.growth-chat-messages{background:#F4F4F4}
+.growth-chat-message.assistant{background:#fff;color:#161616;border-color:#DDE1E6}
+.growth-chat-message.user{background:#0F62FE;color:#fff;border-color:#0F62FE}
+.growth-chat-suggestions button{background:#EDF5FF;color:#0F3D91;border-color:#C6D9F8}
+.growth-chat-suggestions button:hover{background:#D0E2FF;border-color:#78A9FF}
+.growth-chat-form,.growth-chat-lead-form{background:#fff;border-color:#DDE1E6}
+.growth-chat-form input,.growth-chat-form textarea,.growth-chat-lead-form input,
+.growth-chat-lead-form textarea{border-color:#A8A8A8;color:#161616;background:#fff}
+.growth-chat-form input:focus,.growth-chat-form textarea:focus,
+.growth-chat-lead-form input:focus,.growth-chat-lead-form textarea:focus{border-color:#0F62FE;outline:2px solid rgba(15,98,254,.16)}
+.growth-chat-send,.growth-chat-lead-submit{background:#0F62FE;color:#fff;border-color:#0F62FE}
+.growth-chat-send:hover,.growth-chat-lead-submit:hover{background:#0043CE;border-color:#0043CE}
+.growth-chat-footnote,.growth-chat-lead-privacy,.growth-chat-optional{color:#525252}
+.growth-chat-error{background:#FFF1F1;color:#A2191F;border-color:#FA4D56}
+.growth-chat-typing{color:#525252}
+.growth-chat-consent{background:#EDF5FF;border-color:#C6D9F8;color:#354A62}
+.growth-chat-lead-card{background:#fff;border-color:#DDE1E6}
+.growth-chat-lead-intro{color:#525252}
+.growth-chat-launcher-icon{background:linear-gradient(145deg,#EDF5FF 0%,#A6C8FF 100%);color:#142B45}
+#growth-chat-launcher:focus-visible{outline:3px solid #0F62FE;outline-offset:4px}
