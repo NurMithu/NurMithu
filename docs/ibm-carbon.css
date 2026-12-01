@@ -5361,3 +5361,97 @@ body:has(.consult-hero) .hero-visual-caption{
     letter-spacing:.4px!important;
   }
 }
+
+
+/* Hero specialisms: clear three-column eyebrow with a restrained entrance motion.
+   Positioned directly above the headline so visitors understand the field before
+   reading the proposition. The animation runs once and respects reduced motion. */
+@keyframes hero-specialism-in{
+  from{opacity:0;transform:translateY(8px)}
+  to{opacity:1;transform:translateY(0)}
+}
+body:has(.consult-hero) .consult-hero-copy .hero-positioning{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  align-items:center!important;
+  width:100%!important;
+  max-width:100%!important;
+  margin:0 0 25px!important;
+  padding:12px 0!important;
+  border-top:1px solid #DDE1E6!important;
+  border-bottom:1px solid #DDE1E6!important;
+  white-space:normal!important;
+  column-gap:0!important;
+}
+body:has(.consult-hero) .consult-hero-copy .hero-positioning span{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-width:0!important;
+  min-height:18px!important;
+  padding:0 9px!important;
+  color:#393939!important;
+  font-family:"IBM Plex Mono",monospace!important;
+  font-size:clamp(9px,.76vw,10.5px)!important;
+  line-height:1.45!important;
+  font-weight:600!important;
+  letter-spacing:.12px!important;
+  text-align:center!important;
+  white-space:normal!important;
+  border:0!important;
+  animation:hero-specialism-in .65s cubic-bezier(.2,.7,.2,1) both;
+}
+body:has(.consult-hero) .consult-hero-copy .hero-positioning span:first-child{
+  justify-content:flex-start!important;
+  padding-left:0!important;
+  animation-delay:.08s;
+}
+body:has(.consult-hero) .consult-hero-copy .hero-positioning span:nth-child(2){
+  border-left:1px solid #DDE1E6!important;
+  border-right:1px solid #DDE1E6!important;
+  animation-delay:.18s;
+}
+body:has(.consult-hero) .consult-hero-copy .hero-positioning span:last-child{
+  justify-content:flex-end!important;
+  padding-right:0!important;
+  animation-delay:.28s;
+}
+@media(max-width:1000px) and (min-width:851px){
+  body:has(.consult-hero) .consult-hero-copy .hero-positioning span{
+    font-size:9px!important;
+    letter-spacing:0!important;
+    padding-inline:6px!important;
+  }
+}
+@media(max-width:600px){
+  body:has(.consult-hero) .consult-hero-copy .hero-positioning{
+    grid-template-columns:1fr 1fr!important;
+    gap:9px 12px!important;
+    padding:10px 0!important;
+    margin-bottom:20px!important;
+  }
+  body:has(.consult-hero) .consult-hero-copy .hero-positioning span{
+    justify-content:flex-start!important;
+    min-height:16px!important;
+    padding:0!important;
+    font-size:9px!important;
+    line-height:1.5!important;
+    text-align:left!important;
+  }
+  body:has(.consult-hero) .consult-hero-copy .hero-positioning span:nth-child(2){
+    border:0!important;
+  }
+  body:has(.consult-hero) .consult-hero-copy .hero-positioning span:last-child{
+    grid-column:1/-1!important;
+    justify-content:flex-start!important;
+    padding-top:8px!important;
+    border-top:1px solid #DDE1E6!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  body:has(.consult-hero) .consult-hero-copy .hero-positioning span{
+    animation:none!important;
+    opacity:1!important;
+    transform:none!important;
+  }
+}
