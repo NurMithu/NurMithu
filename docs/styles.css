@@ -5555,3 +5555,16 @@ h4{
     padding:13px 16px 12px;
   }
 }
+
+
+/* Refined visual identity: warm ivory, deep ink and restrained teal. */
+:root{--paper:#F7F6F2;--ink:#1D2B33;--muted:#66757B;--line:#E4E2DB;--green:#397A78;--dark:#183F46}
+body{background:var(--paper);color:var(--ink)}
+.header{background:rgba(247,246,242,.94);border-bottom-color:#E4E2DB}nav{color:#586970}nav a:hover,.plain:hover{color:#397A78}.nav-cta{border-color:#C9D8D5;color:#214E52}
+.consult-hero-visual{background:#E9EFEC;border-color:#D8E3DE}.portrait-frame{background:#DDE7E2;border-color:#F7F6F2}.portrait-note{background:#FFFEFB;color:#1D2B33}.portrait-note span,.portrait-note small,.visual-index{color:#54817D}
+.proof-strip{background:#18343B;color:#F7F8F5}.proof-grid strong{color:#A9D0C8}.proof-grid span{color:#D7E3DF}.proof-context{color:#B9CBC6}
+.section-kicker span,.eyebrow,.service-card>span,.method-card>span,.tool-group>span,.evidence-index{color:#397A78}.section-kicker p{color:#68777B}.about-content h2 em,.services-heading h2 em{color:#397A78}.about-intro{color:#53666B}
+.services-section,.tools-section{background:#EEF1ED}.service-card{background:#FCFBF8;border-color:#E0E4DE}.service-card:hover,.method-card:hover{border-color:#A9C8C1}.method-card{border-color:#E0E4DE;background:rgba(255,254,251,.72)}.service-card small{color:#74847F}.tool-group{border-top-color:#D8E1DC}
+.filter-chip{border-color:#D7E0DC;color:#5D7071}.filter-chip:hover,.filter-chip.active{background:#214E52;border-color:#214E52;color:#fff}.filter-chip.active span{color:#D3E4DF}.project:focus-within{outline-color:#69A19A}:focus-visible{outline-color:#4F918A}
+.contact-consult,.contact{background:#18343B;color:#F7F8F5}.contact h2 em{color:#A9D0C8}.contact .eyebrow,.contact-aside>span{color:#A9D0C8}.contact p:not(.eyebrow),.contact-aside small{color:#C0D0CC}.contact-links>a:not(.btn),.contact-aside>a{color:#F2F6F3}.light,.btn.light{background:#E2EFEB;color:#1C3D42}footer{background:#122A30}.foot{color:#B7C7C3}.foot a:hover{color:#fff}.site-footer .foot-name::before{border-color:rgba(169,208,200,.55);background:rgba(169,208,200,.13);color:#B9DDD4}.site-footer .foot-specialty{color:#C7D6D1}
+@media(max-width:600px){nav{background:var(--paper);border-bottom-color:var(--line)}}
