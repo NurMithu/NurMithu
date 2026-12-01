@@ -2015,3 +2015,32 @@ body:has(.prose) .cta a.primary:hover{
   .additional-image img{transition:none!important}
   .additional-project,.additional-image img{transform:none!important}
 }
+
+
+/* Homepage microcopy contrast: keep captions, helper labels and status text readable. */
+body:has(.consult-hero) .more,
+body:has(.consult-hero) .featured-stats small,
+body:has(.consult-hero) .featured-case-visual figcaption,
+body:has(.consult-hero) .filter-status,
+body:has(.consult-hero) .lab-metric small,
+body:has(.consult-hero) .lab-visuals figcaption,
+body:has(.consult-hero) .range-control small,
+body:has(.consult-hero) .contribution-heading span,
+body:has(.consult-hero) .coefficient-disclaimer,
+body:has(.consult-hero) .preset-note,
+body:has(.consult-hero) .driver-insights span,
+body:has(.consult-hero) .evaluation-kpis span,
+body:has(.consult-hero) .threshold-summary>div>span,
+body:has(.consult-hero) .evaluation-footnote,
+body:has(.consult-hero) .importance-figure figcaption,
+body:has(.consult-hero) .importance-copy small,
+body:has(.consult-hero) #case-studies .evidence-note .evidence-index,
+body:has(.consult-hero) .toolkit-section .repo-card .repo-links a::after{
+  color:#525252!important;
+}
+body:has(.consult-hero) .workflow-steps>i{
+  color:#6F6F6F!important;
+}
+body:has(.consult-hero) .filter-chip:not(.active) span{
+  color:#525252!important;
+}
