@@ -956,3 +956,248 @@ body:has(.market-pulse) .newsletter a{
   body:has(.market-pulse) .hero h1{font-size:clamp(36px,10vw,46px)!important}
   body:has(.market-pulse) .market-pulse{padding:20px}
 }
+
+
+/* ==========================================================================
+   Final contrast and layer audit
+   IBM Carbon White theme roles: white base, Gray 10 layers, Gray 100 text,
+   Gray 70 secondary text, Blue 60 interaction, accessible borders.
+   This block intentionally comes last to resolve legacy page-level conflicts.
+   ========================================================================== */
+:root{
+  --cds-background:#FFFFFF;
+  --cds-layer-01:#F4F4F4;
+  --cds-layer-02:#E8E8E8;
+  --cds-layer-03:#FFFFFF;
+  --cds-text-primary:#161616;
+  --cds-text-secondary:#525252;
+  --cds-text-helper:#6F6F6F;
+  --cds-border-subtle:#C6C6C6;
+  --cds-border-strong:#8D8D8D;
+  --cds-interactive:#0F62FE;
+  --cds-interactive-hover:#0043CE;
+  --cds-focus:#0F62FE;
+}
+html{background:#FFFFFF!important;color-scheme:light}
+body{
+  background:#FFFFFF!important;
+  color:#161616!important;
+  font-family:"IBM Plex Sans",Arial,sans-serif!important;
+}
+h1,h2,h3,h4,h5,h6,strong,b,label,legend,summary{color:inherit}
+p,li,dd,dt,figcaption,small{color:inherit}
+a{color:#0043CE}
+a:hover{color:#002D9C}
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{
+  outline:2px solid #0F62FE!important;
+  outline-offset:2px!important;
+}
+:where(input,select,textarea){
+  color:#161616!important;
+  background:#FFFFFF!important;
+  border:1px solid #8D8D8D!important;
+}
+:where(input,select,textarea)::placeholder{color:#6F6F6F!important;opacity:1}
+hr{border:0;border-top:1px solid #C6C6C6}
+
+/* Homepage: white base, Gray 10 proof/layer bands, readable cards. */
+body:has(.consult-hero) .consult-hero{
+  background:#FFFFFF!important;
+  color:#161616!important;
+}
+body:has(.consult-hero) .consult-hero h1,
+body:has(.consult-hero) .about-content h2,
+body:has(.consult-hero) .services-heading h2,
+body:has(.consult-hero) .featured-case-copy h2,
+body:has(.consult-hero) #case-studies h2,
+body:has(.consult-hero) .section h2,
+body:has(.consult-hero) .method-card h3{
+  color:#161616!important;
+}
+body:has(.consult-hero) .consult-lead,
+body:has(.consult-hero) .about-intro,
+body:has(.consult-hero) .about-columns p,
+body:has(.consult-hero) .services-heading>p,
+body:has(.consult-hero) .method-card p,
+body:has(.consult-hero) .featured-case-copy>p,
+body:has(.consult-hero) .lab-note,
+body:has(.consult-hero) .project .copy p{
+  color:#525252!important;
+}
+body:has(.consult-hero) .proof-strip{
+  background:#F4F4F4!important;
+  color:#161616!important;
+}
+body:has(.consult-hero) .proof-grid .proof-item strong,
+body:has(.consult-hero) .proof-grid .proof-item h2{
+  color:#161616!important;
+}
+body:has(.consult-hero) .proof-grid .proof-item p{color:#525252!important}
+body:has(.consult-hero) .section,
+body:has(.consult-hero) .featured-case-section{
+  background:#FFFFFF!important;
+}
+body:has(.consult-hero) .services-section,
+body:has(.consult-hero) .tools-section{
+  background:#F4F4F4!important;
+}
+body:has(.consult-hero) .method-card,
+body:has(.consult-hero) .service-card,
+body:has(.consult-hero) .project,
+body:has(.consult-hero) .featured-case{
+  background:#FFFFFF!important;
+  border-color:#C6C6C6!important;
+}
+body:has(.consult-hero) .method-card>span,
+body:has(.consult-hero) .service-card>span,
+body:has(.consult-hero) .section-kicker span,
+body:has(.consult-hero) .featured-label{
+  color:#0043CE!important;
+}
+body:has(.consult-hero) .project .copy small,
+body:has(.consult-hero) .featured-stats small,
+body:has(.consult-hero) .hero-meta{color:#525252!important}
+body:has(.consult-hero) .project .result{
+  background:#EDF5FF!important;
+  border-color:#C6C6C6!important;
+  color:#161616!important;
+}
+body:has(.consult-hero) .project .result b{color:#002D9C!important}
+body:has(.consult-hero) .project .result span{color:#393939!important}
+body:has(.consult-hero) .contact{
+  background:#001D6C!important;
+  color:#FFFFFF!important;
+}
+body:has(.consult-hero) .contact h2,
+body:has(.consult-hero) .contact h2 em{color:#FFFFFF!important}
+body:has(.consult-hero) .contact p,
+body:has(.consult-hero) .contact .eyebrow,
+body:has(.consult-hero) .contact-links>a:not(.btn){color:#D0E2FF!important}
+
+/* Insights landing page: prevent dark text from sitting on its dark legacy hero. */
+body:has(.market-pulse) .hero{
+  background:#FFFFFF!important;
+  color:#161616!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+body:has(.market-pulse) .hero h1,
+body:has(.market-pulse) .hero h2,
+body:has(.market-pulse) .hero h3{color:#161616!important}
+body:has(.market-pulse) .hero p{color:#525252!important}
+body:has(.market-pulse) .hero .eyebrow{color:#0043CE!important}
+body:has(.market-pulse) .hero-art,
+body:has(.market-pulse) .featured-visual,
+body:has(.market-pulse) .article-visual{background:#F4F4F4!important}
+body:has(.market-pulse) .market-pulse,
+body:has(.market-pulse) .featured,
+body:has(.market-pulse) .article{
+  background:#FFFFFF!important;
+  border-color:#C6C6C6!important;
+}
+body:has(.market-pulse) .featured h3,
+body:has(.market-pulse) .article h3{color:#161616!important}
+body:has(.market-pulse) .featured p,
+body:has(.market-pulse) .article p,
+body:has(.market-pulse) .pulse-head p{color:#525252!important}
+
+/* Project archive: keep its opening area in the same light editorial theme. */
+body:has(.archive-hero) .archive-hero{
+  background:#FFFFFF!important;
+  color:#161616!important;
+}
+body:has(.archive-hero) .archive-hero h1{color:#161616!important}
+body:has(.archive-hero) .archive-hero>p:not(.eyebrow){color:#525252!important}
+body:has(.archive-hero) .archive-meta{color:#525252!important;border-color:#C6C6C6!important}
+body:has(.archive-hero) .archive-card{
+  background:#FFFFFF!important;
+  border-color:#C6C6C6!important;
+}
+body:has(.archive-hero) .archive-card h2{color:#161616!important}
+body:has(.archive-hero) .archive-card p{color:#525252!important}
+body:has(.archive-hero) .archive-card>span,
+body:has(.archive-hero) .archive-tags{color:#0043CE!important}
+
+/* Individual case studies retain a dark blue hero, with clear white-on-blue text. */
+body:has(> .top) main.container{color:#161616}
+body:has(> .top) .hero{
+  background:#001D6C!important;
+  color:#FFFFFF!important;
+}
+body:has(> .top) .hero h1,
+body:has(> .top) .hero h2,
+body:has(> .top) .hero h3{color:#FFFFFF!important}
+body:has(> .top) .hero>p{color:#D0E2FF!important}
+body:has(> .top) .hero .eyebrow{color:#A6C8FF!important}
+body:has(> .top) .section{background:transparent!important}
+body:has(> .top) .section h2,
+body:has(> .top) .section h3{color:#161616!important}
+body:has(> .top) .section-intro,
+body:has(> .top) .columns p,
+body:has(> .top) .columns li{color:#393939!important}
+body:has(> .top) .metric,
+body:has(> .top) .visual,
+body:has(> .top) .decision-story,
+body:has(> .top) .links a{
+  background:#FFFFFF!important;
+  border-color:#C6C6C6!important;
+}
+body:has(> .top) .metric b{color:#0F62FE!important}
+body:has(> .top) .metric span,
+body:has(> .top) .visual figcaption,
+body:has(> .top) .note,
+body:has(> .top) .foot{color:#525252!important}
+body:has(> .top) .links a{color:#0043CE!important}
+body:has(> .top) .callout{
+  background:#EDF5FF!important;
+  color:#262626!important;
+  border-left-color:#0F62FE!important;
+}
+
+/* Long-form insights: readable white page and predictable article surfaces. */
+body:has(.prose){background:#FFFFFF!important;color:#161616!important}
+body:has(.prose) .prose,
+body:has(.prose) .prose p,
+body:has(.prose) .prose li{color:#393939!important}
+body:has(.prose) .prose h1,
+body:has(.prose) .prose h2,
+body:has(.prose) .prose h3{color:#161616!important}
+body:has(.prose) .toc,
+body:has(.prose) .cover,
+body:has(.prose) .formula{background:#F4F4F4!important}
+body:has(.prose) .toc a{color:#393939!important}
+body:has(.prose) .prose th{background:#E8F1FF!important;color:#161616!important}
+body:has(.prose) .prose td{color:#393939!important}
+body:has(.prose) .byline,
+body:has(.prose) .meta,
+body:has(.prose) footer{color:#525252!important}
+
+/* Shared controls, grids and assistant: no pale text on pale surfaces. */
+.filter-chip,.filter,.project-filters button{
+  color:#393939!important;
+  background:#FFFFFF!important;
+  border:1px solid #8D8D8D!important;
+}
+.filter-chip.active,.filter-chip[aria-pressed="true"],
+.filter.active,.filter[aria-pressed="true"],
+.project-filters button.active{
+  color:#FFFFFF!important;
+  background:#001D6C!important;
+  border-color:#001D6C!important;
+}
+.filter-chip span{color:inherit!important}
+.growth-chat-messages{background:#F4F4F4!important}
+.growth-chat-message.assistant{color:#161616!important;background:#FFFFFF!important}
+.growth-chat-message.user{color:#FFFFFF!important;background:#0F62FE!important}
+.growth-chat-form input,.growth-chat-form textarea,
+.growth-chat-lead-form input,.growth-chat-lead-form textarea{
+  color:#161616!important;background:#FFFFFF!important;
+}
+.growth-chat-form input::placeholder,
+.growth-chat-form textarea::placeholder,
+.growth-chat-lead-form input::placeholder,
+.growth-chat-lead-form textarea::placeholder{color:#6F6F6F!important}
+@media(max-width:700px){
+  body:has(.consult-hero) .services-section,
+  body:has(.consult-hero) .tools-section{background:#F4F4F4!important}
+}
