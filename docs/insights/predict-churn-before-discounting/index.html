@@ -35,7 +35,7 @@ SELECT CustomerID,
        DATEDIFF(day, FirstObservedOrder, @AsOfDate) AS ObservedTenureDays
 FROM customer_activity
 ORDER BY RecencyDays DESC;</code></pre>
-<h3>Turn the snapshot into a defensible modelling dataset</h3>
+<h3>Turn the snapshot into a defensible modeling dataset</h3>
 <ol><li>Choose a prediction date and calculate features using only data available on or before that date.</li><li>Define the target using a future window, such as no qualifying order in the next 60 or 90 days, adjusted to the product's natural reorder cycle.</li><li>Exclude customers who have not had the full future observation window. They are not confirmed negatives.</li><li>Split training and validation by time, not randomly across the same calendar period, to better reflect deployment.</li><li>Evaluate precision, recall, calibration and the value of actions at the chosen intervention capacity. Compare against a simple recency rule.</li></ol>
 <div class="note"><strong>Leakage warning:</strong> do not use future cancellations, later support outcomes or post-prediction purchases as model features. A high AUC is not a retention result. Measure whether the intervention improves incremental contribution in a randomized test.</div>
 </section>
