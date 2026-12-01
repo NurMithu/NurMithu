@@ -5682,3 +5682,53 @@ body:has(.consult-hero) .consult-hero-copy.visible .hero-positioning span:last-c
     will-change:auto!important;
   }
 }
+
+
+/* Section captions: align the category line and section descriptor as one
+   consistent editorial label across Services and Selected Work. */
+body:has(.consult-hero) .section-kicker{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) auto!important;
+  align-items:center!important;
+  column-gap:clamp(14px,2vw,28px)!important;
+  row-gap:5px!important;
+  width:100%!important;
+  margin:0 0 clamp(24px,2.6vw,32px)!important;
+  padding:0!important;
+  box-sizing:border-box!important;
+}
+body:has(.consult-hero) .section-kicker span,
+body:has(.consult-hero) .section-kicker p{
+  min-width:0!important;
+  margin:0!important;
+  font-family:"IBM Plex Mono",monospace!important;
+  font-size:clamp(9px,.72vw,10px)!important;
+  font-weight:500!important;
+  line-height:1.6!important;
+  letter-spacing:.28px!important;
+  text-transform:uppercase!important;
+}
+body:has(.consult-hero) .section-kicker span{
+  text-align:left!important;
+  overflow-wrap:anywhere!important;
+}
+body:has(.consult-hero) .section-kicker p{
+  max-width:100%!important;
+  text-align:right!important;
+  overflow-wrap:anywhere!important;
+}
+@media(max-width:760px){
+  body:has(.consult-hero) .section-kicker{
+    grid-template-columns:minmax(0,1fr)!important;
+    justify-items:start!important;
+    row-gap:3px!important;
+    margin-bottom:22px!important;
+  }
+  body:has(.consult-hero) .section-kicker span,
+  body:has(.consult-hero) .section-kicker p{
+    font-size:9px!important;
+    line-height:1.55!important;
+    letter-spacing:.2px!important;
+    text-align:left!important;
+  }
+}
