@@ -38,6 +38,14 @@ Free allocation and plan limits can change. Confirm current limits in your Cloud
    with the exact Worker URL from step 6. Commit the change to GitHub.
 9. Wait for GitHub Pages to deploy, then test both a normal chat question and the project inquiry form. If the assistant still fails, run `npx wrangler tail nur-growth-analytics-chatbot` from the Worker folder while sending one test message, and inspect the `CHATBOT_EMPTY_MODEL_REPLY` or `CHATBOT_BACKEND_ERROR` log entry.
 
+For the optional project inquiry email form, configure the Resend secret in the same Worker:
+
+```bash
+npx wrangler secret put RESEND_API_KEY
+```
+
+Paste a Resend API key when prompted. The Worker currently uses Resend's test sender, which is restricted to the email address registered with the Resend account. To deliver inquiries reliably to `zarictg@gmail.com`, verify a sending domain in Resend and update the `from` address in `src/index.js` to an address on that verified domain. If this email integration is not configured, the AI chat can still work, but the project inquiry form will ask visitors to use the website contact links instead.
+
 No Gemini/OpenAI API key is needed. The AI binding is managed by Cloudflare and is not exposed in the browser.
 
 ## Important configuration notes
