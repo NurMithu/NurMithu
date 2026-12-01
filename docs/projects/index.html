@@ -28,36 +28,42 @@ body:has(.archive-hero) .archive-note{margin-top:28px;padding:15px 18px;border-l
 <a class="archive-visual" href="customer-churn-clv/" aria-label="Open Customer churn and lifetime value case study"><img src="../assets/visual-churn-retention.svg" alt="Customer lifecycle, churn risk and retention review workflow" loading="lazy" decoding="async"></a>
 <span>01 / CUSTOMER ANALYTICS</span><h2>Customer churn &amp; lifetime value</h2><p>Churn classification and customer lifetime value analysis, with attention to class imbalance and precision-recall trade-offs.</p>
 <div class="archive-evidence"><span>HELD-OUT MODEL EVIDENCE</span><strong>ROC AUC 0.789</strong><small>Recall 0.61 · Precision 0.11 at the reported 0.5 threshold</small></div>
+<div class="archive-decision"><span>DECISION LENS</span><p>Use risk scores to prioritise retention review, while accounting for the low precision at the reported threshold.</p></div>
 <div class="archive-tags">PYTHON · CLASSIFICATION · CLV</div><div class="archive-links"><a href="customer-churn-clv/">Case study ↗</a><a href="https://github.com/NurMithu/Zephyr_Retail_Churn_CLV_Analysis" target="_blank" rel="noreferrer noopener">Source code ↗</a></div>
 </article>
 <article class="archive-card">
 <a class="archive-visual" href="retail-sales-forecasting/" aria-label="Open Retail sales forecasting case study"><img src="../assets/visual-retail-calendar.svg" alt="Retail demand forecasting and calendar feature illustration" loading="lazy" decoding="async"></a>
 <span>02 / RETAIL FORECASTING</span><h2>Retail sales forecasting</h2><p>Store-level sales prediction with engineered lag features, XGBoost and a chronological holdout.</p>
 <div class="archive-evidence"><span>42-DAY CHRONOLOGICAL HOLDOUT</span><strong>13.19% RMSPE</strong><small>Random Forest 14.99% · Linear Regression 22.32%</small></div>
+<div class="archive-decision"><span>DECISION LENS</span><p>Compare store-level forecasts with simple baselines before using them to inform short-term sales and inventory planning.</p></div>
 <div class="archive-tags">PYTHON · XGBOOST · FORECASTING</div><div class="archive-links"><a href="retail-sales-forecasting/">Case study ↗</a><a href="https://github.com/NurMithu/sales-forecasting-rossmann" target="_blank" rel="noreferrer noopener">Source code ↗</a><a href="https://sales-forecasting-rossmann-2vkhappr8sgdidmbvkorvl.streamlit.app/" target="_blank" rel="noreferrer noopener">Live demo ↗</a></div>
 </article>
 <article class="archive-card">
 <a class="archive-visual" href="fraud-detection/" aria-label="Open Credit card fraud detection case study"><img src="../assets/fraud-predictive-visual.svg" alt="Fraud detection model evaluation and transaction review workflow" loading="lazy" decoding="async"></a>
 <span>03 / FINANCIAL RISK</span><h2>Credit card fraud detection</h2><p>Rare-event classification with model comparison and threshold-sensitive precision-recall evaluation.</p>
 <div class="archive-evidence"><span>UNTOUCHED TEST SET</span><strong>81.2% precision · 83.7% recall</strong><small>PR-AUC 0.833 · sampled fraud prevalence 0.984% (original data ≈0.17%)</small></div>
+<div class="archive-decision"><span>DECISION LENS</span><p>Examine precision-recall trade-offs and model explanations before considering how rare-event alerts should be reviewed.</p></div>
 <div class="archive-tags">PYTHON · CLASSIFICATION · SHAP</div><div class="archive-links"><a href="fraud-detection/">Case study ↗</a><a href="https://github.com/NurMithu/fraud-detection" target="_blank" rel="noreferrer noopener">Source code ↗</a><a href="https://fraud-detection-ywooiuryujcxw7q2ss5hsy.streamlit.app/" target="_blank" rel="noreferrer noopener">Live demo ↗</a></div>
 </article>
 <article class="archive-card">
 <a class="archive-visual" href="customer-sentiment/" aria-label="Open Customer sentiment analysis case study"><img src="../assets/visual-sentiment-topics.svg" alt="Customer feedback themes and sentiment classification illustration" loading="lazy" decoding="async"></a>
 <span>04 / CUSTOMER VOICE</span><h2>Customer sentiment analysis</h2><p>Three-class airline feedback classification with baseline comparison and error-aware interpretation.</p>
 <div class="archive-evidence"><span>14,427 AIRLINE TWEETS</span><strong>Macro F1 0.713</strong><small>VADER rule-based baseline 0.513</small></div>
+<div class="archive-decision"><span>DECISION LENS</span><p>Use classified feedback themes to guide service investigation, while reviewing model errors and ambiguous comments.</p></div>
 <div class="archive-tags">NLP · TEXT CLASSIFICATION</div><div class="archive-links"><a href="customer-sentiment/">Case study ↗</a><a href="https://github.com/NurMithu/sentiment-analysis" target="_blank" rel="noreferrer noopener">Source code ↗</a><a href="https://sentiment-analysis-ytcvdn7yhftrexed7yoczj.streamlit.app/" target="_blank" rel="noreferrer noopener">Live demo ↗</a></div>
 </article>
 <article class="archive-card">
 <a class="archive-visual" href="stocksense-demand-planning/" aria-label="Open StockSense demand planning case study"><img src="../assets/visual-inventory-planning.svg" alt="Inventory planning workflow connecting demand forecasts, safety stock and reorder decisions" loading="lazy" decoding="async"></a>
 <span>05 / INVENTORY PLANNING</span><h2>StockSense demand planning</h2><p>SKU-level forecasting and reorder simulations that expose stockout and excess-inventory trade-offs.</p>
 <div class="archive-evidence"><span>THREE 21-DAY BACKTEST WINDOWS</span><strong>38.5% lower simulated lost sales</strong><small>WAPE improved 9.9% relatively · excess-stock cash increased 18.6%</small></div>
+<div class="archive-decision"><span>DECISION LENS</span><p>Compare lost-sales reduction with the extra cash tied up in stock before selecting a replenishment policy.</p></div>
 <div class="archive-tags">DEMAND FORECASTING · BACKTESTING</div><div class="archive-links"><a href="stocksense-demand-planning/">Case study ↗</a><a href="https://github.com/NurMithu/stocksense" target="_blank" rel="noreferrer noopener">Source code ↗</a></div>
 </article>
 <article class="archive-card">
 <a class="archive-visual" href="enterprise-sql-analytics/" aria-label="Open Enterprise SQL business analytics case study"><img src="../assets/ecommerce-data-quality.svg" alt="Eight retail source tables moving through SQL staging and validation into analytical views" loading="lazy" decoding="async"></a>
 <span>06 / BUSINESS ANALYTICS</span><h2>Enterprise SQL business analytics</h2><p>Documented SQL workflow for staging, data quality, analytical views, RFM, cohorts and profitability.</p>
 <div class="archive-evidence"><span>DOCUMENTED ANALYTICS WORKFLOW</span><strong>8 source files · 10 SQL scripts</strong><small>Customer, product and store analysis · fictional 1997–1998 data</small></div>
+<div class="archive-decision"><span>DECISION LENS</span><p>Build consistent customer, product and store views to support repeatable KPI analysis and commercial review.</p></div>
 <div class="archive-tags">SQL SERVER · DATA MODELLING</div><div class="archive-links"><a href="enterprise-sql-analytics/">Case study ↗</a><a href="https://github.com/NurMithu/Enterprise_SQL_Business_Analytics" target="_blank" rel="noreferrer noopener">Source code ↗</a></div>
 </article>
 </div><div class="archive-note">All six are independent portfolio projects. Reported metrics describe the stated datasets, evaluation splits and simulations; they are not client outcomes or guarantees of production performance.</div><div class="archive-back"><a href="../">← Return to portfolio homepage</a><a href="https://github.com/NurMithu?tab=repositories" target="_blank" rel="noreferrer noopener">Browse all GitHub repositories ↗</a></div></section></main><footer><div class="container foot"><span>© Nur A Alam</span><span>Data Science · Machine Learning · Analytics</span><a href="../">Back to homepage ↑</a></div></footer><script src="../script.js" defer></script></body></html>
