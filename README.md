@@ -34,7 +34,7 @@ I build practical analytical solutions that connect business questions with reli
 
 ## About
 
-I am based in Dhaka, Bangladesh, and hold an MBA in Marketing. My finance studies include ACCA training. I am interested in remote data science, machine learning and analytics projects where careful analysis can support a practical business decision.
+I am based in Dhaka, Bangladesh, and hold an MBA in Marketing. My finance studies include ACCA Part 1. I am interested in remote data science, machine learning and analytics projects where careful analysis can support a practical business decision.
 
 ## Contact
 
