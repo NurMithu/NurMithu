@@ -43,3 +43,24 @@ For project enquiries, please email [zarictg@gmail.com](mailto:zarictg@gmail.com
 ---
 
 *Project metrics above are taken from the respective repository documentation. Review each project README for dataset context, evaluation setup and limitations.*
+
+
+## Chatbot service
+
+The website chatbot interface is served by `docs/assets/chatbot.js` and `docs/assets/chatbot.css`. Its AI backend is a separate Cloudflare Worker in `cloudflare-chatbot/`; publishing the GitHub Pages site does not deploy the Worker.
+
+To deploy Worker changes from a local terminal:
+
+```bash
+cd cloudflare-chatbot
+npx wrangler login
+npx wrangler deploy
+```
+
+Configure the email integration secret when project inquiries should be delivered by email:
+
+```bash
+npx wrangler secret put RESEND_API_KEY
+```
+
+The current Worker uses Resend's shared testing sender. That sender can deliver only to the email address registered to the Resend account. For delivery to another address, verify a sending domain in Resend and update the `leadFromEmail` value in `cloudflare-chatbot/src/index.js` to an address on that verified domain before deploying.
