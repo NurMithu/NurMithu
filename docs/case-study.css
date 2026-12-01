@@ -258,3 +258,6 @@ h2{color:#161616}h3{color:#161616}
 .foot{border-top:1px solid #D1D1D1}
 :where(a,button,input,select,textarea):focus-visible{outline:3px solid #0F62FE;outline-offset:3px}
 @media(max-width:700px){main.container{width:calc(100% - 32px)}.hero{margin-top:18px;padding:28px 20px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.visual-grid{grid-template-columns:1fr}.section{padding:38px 0}}
+
+/* Carbon typography lock: shared IBM Plex type across all project case studies. */
+body,h1,h2,h3,h4,.brand,.back,.action,.metric,.decision-story{font-family:"IBM Plex Sans",Inter,Arial,sans-serif}
