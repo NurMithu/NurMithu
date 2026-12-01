@@ -3432,3 +3432,42 @@ body:has(.archive-hero) .archive-card p{
     font-size:16px!important;
   }
 }
+
+
+/* HERO ACTIONS: standard compact Carbon button proportions */
+body:has(.consult-hero) .consult-hero .actions{
+  align-items:center!important;
+  gap:10px!important;
+}
+body:has(.consult-hero) .consult-hero .actions .btn.dark,
+body:has(.consult-hero) .consult-hero .actions .plain{
+  display:inline-flex!important;
+  flex:0 0 auto!important;
+  width:auto!important;
+  min-width:0!important;
+  min-height:48px!important;
+  height:48px!important;
+  padding:0 16px!important;
+  gap:12px!important;
+  justify-content:center!important;
+  font-size:14px!important;
+  line-height:1.4!important;
+  font-weight:600!important;
+  border-radius:0!important;
+}
+body:has(.consult-hero) .consult-hero .actions .btn.dark::after,
+body:has(.consult-hero) .consult-hero .actions .plain::after{
+  flex:0 0 18px!important;
+  width:18px!important;
+  height:18px!important;
+  background-size:18px 18px!important;
+}
+@media(max-width:700px){
+  body:has(.consult-hero) .consult-hero .actions .btn.dark,
+  body:has(.consult-hero) .consult-hero .actions .plain{
+    width:auto!important;
+    min-width:0!important;
+    min-height:48px!important;
+    height:48px!important;
+  }
+}
