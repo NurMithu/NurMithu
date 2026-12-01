@@ -2813,3 +2813,17 @@ body:has(.consult-hero) .section-kicker p{
     .career-history>*,.profile-evidence>*,.credentials
   ){transition:none!important}
 }
+
+
+/* The technical toolkit is an informational reference, not an interactive card grid.
+   Keep its six cards visually stable: no hover border, lift, shadow or focus animation. */
+body:has(.consult-hero) .toolkit-section .toolkit-card,
+body:has(.consult-hero) .toolkit-section .toolkit-card:hover,
+body:has(.consult-hero) .toolkit-section .toolkit-card:focus-within{
+  border:1px solid #D1D1D1!important;
+  background:#FFFFFF!important;
+  box-shadow:none!important;
+  outline:none!important;
+  transform:none!important;
+  transition:none!important;
+}
