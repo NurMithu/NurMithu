@@ -1380,3 +1380,89 @@ body:has(.consult-hero) .site-footer .foot-links a span{
 .archive-meta,.archive-tags,.archive-card>span,.additional-copy>small{
   font-family:"IBM Plex Mono",monospace!important;
 }
+
+
+/* Homepage interactive panels: neutral surfaces with IBM Blue state indicators. */
+body:has(.consult-hero) #project-lab .lab-panel,
+body:has(.consult-hero) #project-lab .coefficient-lab,
+body:has(.consult-hero) #approach .workflow-panel{
+  background:#FFFFFF!important;
+  color:#161616!important;
+  border-color:#C6C6C6!important;
+  box-shadow:none!important;
+}
+body:has(.consult-hero) #project-lab .lab-panel h2,
+body:has(.consult-hero) #project-lab .lab-panel h3,
+body:has(.consult-hero) #project-lab .lab-panel h4,
+body:has(.consult-hero) #project-lab .coefficient-lab h3,
+body:has(.consult-hero) #approach .workflow-panel h3,
+body:has(.consult-hero) #approach .workflow-panel strong{
+  color:#161616!important;
+}
+body:has(.consult-hero) #project-lab .lab-panel p,
+body:has(.consult-hero) #project-lab .lab-panel small,
+body:has(.consult-hero) #project-lab .coefficient-lab p,
+body:has(.consult-hero) #project-lab .coefficient-lab small,
+body:has(.consult-hero) #approach .workflow-panel p,
+body:has(.consult-hero) #approach .workflow-panel small{
+  color:#525252!important;
+}
+body:has(.consult-hero) #project-lab .lab-tab{
+  background:#E8E8E8!important;
+  color:#393939!important;
+  border-color:#C6C6C6!important;
+}
+body:has(.consult-hero) #project-lab .lab-tab.active,
+body:has(.consult-hero) #project-lab .lab-tab:hover{
+  background:#D0E2FF!important;
+  color:#161616!important;
+  border-color:#0F62FE!important;
+}
+body:has(.consult-hero) #project-lab .lab-metric{
+  background:#EDF5FF!important;
+  color:#161616!important;
+  border-color:#C6C6C6!important;
+}
+body:has(.consult-hero) #project-lab .lab-metric strong,
+body:has(.consult-hero) #project-lab .lab-metric b{
+  color:#002D9C!important;
+}
+body:has(.consult-hero) #project-lab .lab-metric span,
+body:has(.consult-hero) #project-lab .lab-metric small{
+  color:#525252!important;
+}
+body:has(.consult-hero) #approach .workflow-steps>div{
+  background:#F4F4F4!important;
+  color:#161616!important;
+  border-color:#D1D1D1!important;
+}
+body:has(.consult-hero) #approach .workflow-steps>div *{
+  color:#393939!important;
+}
+body:has(.consult-hero) #profile .profile-panel-heading{
+  background:#E8E8E8!important;
+  color:#161616!important;
+}
+body:has(.consult-hero) #profile .profile-panel-heading span,
+body:has(.consult-hero) #profile .profile-panel-heading small{
+  color:#393939!important;
+}
+body:has(.consult-hero) #profile .career-history,
+body:has(.consult-hero) #profile .credentials{
+  background:#FFFFFF!important;
+  color:#161616!important;
+  border-color:#C6C6C6!important;
+}
+body:has(.consult-hero) .skill-chip.active,
+body:has(.consult-hero) .skill-chip[aria-pressed="true"],
+body:has(.consult-hero) .filter-chip.active,
+body:has(.consult-hero) .filter-chip[aria-pressed="true"]{
+  background:#D0E2FF!important;
+  color:#161616!important;
+  border-color:#0F62FE!important;
+  box-shadow:none!important;
+}
+body:has(.consult-hero) .skill-chip.active *,
+body:has(.consult-hero) .filter-chip.active *{
+  color:#161616!important;
+}
