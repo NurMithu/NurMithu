@@ -4537,3 +4537,26 @@ body:has(.consult-hero) #services .services-footer .btn{
     gap:18px!important;
   }
 }
+
+
+/* Services cards: one consistent entrance sequence and a restrained, even hover response. */
+body:has(.consult-hero) #services .services-grid>.service-card.reveal{
+  transition-delay:var(--reveal-delay,0ms)!important;
+}
+@media(hover:hover){
+  body:has(.consult-hero) #services .services-grid>.service-card:hover{
+    transition-delay:0ms!important;
+    border-color:#0f62fe!important;
+    border-width:1px!important;
+    border-left-width:1px!important;
+    box-shadow:none!important;
+    transform:none!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  body:has(.consult-hero) #services .services-grid>.service-card.reveal{
+    opacity:1!important;
+    transform:none!important;
+    transition:none!important;
+  }
+}
