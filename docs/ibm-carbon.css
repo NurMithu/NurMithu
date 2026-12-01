@@ -4704,3 +4704,71 @@ body:has(.consult-hero) .hero-data-video{
   }
   body:has(.consult-hero) .consult-hero-copy .hero-meta{margin-top:18px!important}
 }
+
+
+/* Final hero balance: compact editorial copy with a clear text-to-visual hierarchy. */
+body:has(.consult-hero) .consult-hero.container{
+  grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr)!important;
+  column-gap:clamp(36px,4.5vw,64px)!important;
+  align-items:center!important;
+}
+body:has(.consult-hero) .consult-hero-copy{
+  max-width:660px!important;
+}
+body:has(.consult-hero) .consult-hero-copy h1{
+  max-width:17ch!important;
+  margin:0 0 22px!important;
+  font-size:clamp(42px,4.15vw,58px)!important;
+  line-height:1.06!important;
+  letter-spacing:-.045em!important;
+  text-wrap:balance;
+}
+body:has(.consult-hero) .consult-lead{
+  max-width:58ch!important;
+  margin:0 0 16px!important;
+  font-size:16px!important;
+  line-height:1.65!important;
+}
+body:has(.consult-hero) .consult-hero-copy .consult-detail{
+  max-width:58ch!important;
+  margin:0 0 13px!important;
+  font-size:14px!important;
+  line-height:1.65!important;
+}
+body:has(.consult-hero) .consult-hero-copy .actions{
+  margin-top:22px!important;
+}
+body:has(.consult-hero) .consult-hero-copy .hero-meta{
+  margin-top:18px!important;
+  font-size:11px!important;
+  line-height:1.6!important;
+}
+body:has(.consult-hero) .consult-hero-media{
+  max-width:530px!important;
+}
+body:has(.consult-hero) .hero-video-card{
+  padding:7px!important;
+}
+@media(max-width:850px){
+  body:has(.consult-hero) .consult-hero.container{
+    grid-template-columns:minmax(0,1fr)!important;
+    row-gap:30px!important;
+  }
+  body:has(.consult-hero) .consult-hero-copy h1{
+    max-width:19ch!important;
+    font-size:clamp(40px,6.5vw,54px)!important;
+  }
+  body:has(.consult-hero) .consult-hero-media{
+    max-width:620px!important;
+    justify-self:start!important;
+  }
+}
+@media(max-width:600px){
+  body:has(.consult-hero) .consult-hero-copy h1{
+    font-size:clamp(36px,9vw,44px)!important;
+    line-height:1.1!important;
+    margin-bottom:18px!important;
+  }
+  body:has(.consult-hero) .consult-lead{font-size:15px!important}
+  body:has(.consult-hero) .consult-hero-copy .consult-detail{font-size:14px!important}
+}
