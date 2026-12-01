@@ -145,3 +145,13 @@ a{overflow-wrap:anywhere}
   .hero .metric{transition:transform .2s ease,border-color .2s ease,background .2s ease}
   .hero .metric:hover{transform:translateY(-3px);background:rgba(247,251,247,.11);border-color:rgba(223,239,225,.36)}
 }
+
+
+/* Matching refined palette for all individual case studies. */
+:root{--paper:#F7F6F2;--ink:#1D2B33;--muted:#66757B;--line:#E4E2DB;--green:#397A78;--dark:#183F46}
+body{background:var(--paper);color:var(--ink)}a{color:#245F60}.top{border-bottom-color:#E4E2DB;background:rgba(247,246,242,.96)}.top .back{color:#5D7071}
+.metric{background:#FFFEFB;border-color:#E4E2DB}.metric b{color:#245F60}.metric span{color:#718084}.visual{background:#FFFEFB;border-color:#E4E2DB}.visual img{background:#F0F1EC}.visual figcaption,.note,.foot{color:#748187}
+.codebox{background:#172F36;color:#E5EFEB}.codehead{border-bottom-color:#365159;color:#C2D4CE}.links a{background:#FFFEFB;border-color:#E0E4DE;color:#245F60}.links a:hover{border-color:#70A39A}.callout{background:#EAF1ED;border-left-color:#397A78;color:#526B6B}
+.decision-story{background:#EDF2EE;border-color:#DCE6E0}.decision-story-label{color:#397A78}.decision-story-grid article{border-left-color:#D7E2DC}.decision-story-grid article>span{color:#748781}.decision-story-grid h3{color:#23474C}.decision-story-grid p{color:#627477}:where(a,button,input,select,textarea):focus-visible{outline-color:#4F918A}
+.hero{color:#F5F8F5;background:radial-gradient(ellipse at 88% 8%,rgba(113,177,163,.22),transparent 38%),linear-gradient(128deg,#142D35 0%,#1D4148 58%,#24565A 100%);border-color:#315A5D;box-shadow:0 18px 46px rgba(20,45,53,.12)}
+.hero .eyebrow{color:#B8DCD2}.hero h1{color:#fff}.hero>p{color:#D3E1DD}.hero .metric{background:rgba(247,251,247,.075);border-color:rgba(223,239,225,.19)}.hero .metric b{color:#fff}.hero .metric span{color:#C6D9D3}.hero .action{background:#E7F1ED;color:#1C4146;border-color:#E7F1ED}.hero .action:hover{background:#D3E6DF;border-color:#D3E6DF}.hero .action.secondary{color:#F4F8F6;background:rgba(255,255,255,.07);border-color:rgba(231,242,232,.35)}.hero .action.secondary:hover{background:rgba(255,255,255,.15);border-color:#B8DCD2}
