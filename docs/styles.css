@@ -6568,3 +6568,69 @@ body:has(.consult-hero) #services>.featured-actions{
   }
 }
 
+/* Services card layout safeguard: prevent narrow or uneven cards at any viewport size. */
+body:has(.consult-hero) #services .services-offer-grid{
+  display:grid !important;
+  grid-template-columns:repeat(6,minmax(0,1fr)) !important;
+  gap:18px !important;
+  width:100%;
+  min-width:0;
+  align-items:stretch;
+}
+body:has(.consult-hero) #services .services-offer-grid>.method-card,
+body:has(.consult-hero) #services .services-offer-grid>.method-card:last-child{
+  grid-column:span 2 !important;
+  width:100% !important;
+  max-width:none !important;
+  min-width:0 !important;
+  min-height:100% !important;
+  box-sizing:border-box;
+  overflow-wrap:anywhere;
+}
+body:has(.consult-hero) #services .services-offer-grid>.method-card:nth-child(4){
+  grid-column:2 / span 2 !important;
+}
+body:has(.consult-hero) #services .services-offer-grid>.method-card:nth-child(5){
+  grid-column:4 / span 2 !important;
+}
+body:has(.consult-hero) #services .services-offer-grid>.method-card h3,
+body:has(.consult-hero) #services .services-offer-grid>.method-card p,
+body:has(.consult-hero) #services .services-offer-grid>.method-card .links,
+body:has(.consult-hero) #services .services-offer-grid>.method-card .links a{
+  min-width:0;
+  max-width:100%;
+  overflow-wrap:anywhere;
+  word-break:normal;
+}
+@media(max-width:1000px){
+  body:has(.consult-hero) #services .services-offer-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  }
+  body:has(.consult-hero) #services .services-offer-grid>.method-card,
+  body:has(.consult-hero) #services .services-offer-grid>.method-card:last-child,
+  body:has(.consult-hero) #services .services-offer-grid>.method-card:nth-child(4),
+  body:has(.consult-hero) #services .services-offer-grid>.method-card:nth-child(5){
+    grid-column:auto !important;
+    width:100% !important;
+  }
+  body:has(.consult-hero) #services .services-offer-grid>.method-card:last-child{
+    grid-column:1 / -1 !important;
+    width:100% !important;
+  }
+}
+@media(max-width:620px){
+  body:has(.consult-hero) #services .services-offer-grid{
+    grid-template-columns:minmax(0,1fr) !important;
+    gap:12px !important;
+  }
+  body:has(.consult-hero) #services .services-offer-grid>.method-card,
+  body:has(.consult-hero) #services .services-offer-grid>.method-card:last-child,
+  body:has(.consult-hero) #services .services-offer-grid>.method-card:nth-child(4),
+  body:has(.consult-hero) #services .services-offer-grid>.method-card:nth-child(5){
+    grid-column:1 / -1 !important;
+    width:100% !important;
+    min-height:0 !important;
+    padding:22px 21px !important;
+  }
+}
+
