@@ -3563,3 +3563,121 @@ body:has(.consult-hero) #case-studies .project-filters .filter-chip{
     grid-column:1/-1!important;
   }
 }
+
+
+/* IBM-INSPIRED HOMEPAGE FOOTER
+   Dark Carbon surface, grouped navigation, restrained link treatment and a
+   single hairline utility row. Uses the site's own identity and destinations. */
+body:has(.consult-hero) .site-footer{
+  background:#161616!important;
+  color:#FFFFFF!important;
+  border-top:0!important;
+  padding:56px 0 22px!important;
+}
+body:has(.consult-hero) .site-footer .foot{
+  display:grid!important;
+  grid-template-columns:minmax(210px,1.55fr) repeat(3,minmax(120px,1fr))!important;
+  align-items:start!important;
+  gap:36px 42px!important;
+}
+body:has(.consult-hero) .site-footer .foot-brand{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  gap:12px!important;
+}
+body:has(.consult-hero) .site-footer .foot-name{
+  color:#FFFFFF!important;
+  font-size:23px!important;
+  font-weight:600!important;
+  line-height:1.25!important;
+  text-decoration:none!important;
+}
+body:has(.consult-hero) .site-footer .foot-name::before{display:none!important}
+body:has(.consult-hero) .site-footer .foot-specialty{
+  max-width:230px!important;
+  color:#C6C6C6!important;
+  font-size:13px!important;
+  line-height:1.65!important;
+}
+body:has(.consult-hero) .site-footer .foot-group{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  gap:12px!important;
+  min-width:0!important;
+}
+body:has(.consult-hero) .site-footer .foot-group h2{
+  margin:0 0 4px!important;
+  color:#FFFFFF!important;
+  font-family:"IBM Plex Sans",Arial,sans-serif!important;
+  font-size:14px!important;
+  font-weight:600!important;
+  line-height:1.4!important;
+}
+body:has(.consult-hero) .site-footer .foot-group a{
+  display:inline-flex!important;
+  align-items:center!important;
+  gap:6px!important;
+  min-height:24px!important;
+  color:#C6C6C6!important;
+  font-size:14px!important;
+  line-height:1.5!important;
+  text-decoration:none!important;
+  text-decoration-color:transparent!important;
+  transition:color 150ms ease!important;
+}
+body:has(.consult-hero) .site-footer .foot-group a span{
+  color:#8D8D8D!important;
+  font-size:12px!important;
+}
+body:has(.consult-hero) .site-footer .foot-group a:hover,
+body:has(.consult-hero) .site-footer .foot-group a:hover span{
+  color:#78A9FF!important;
+}
+body:has(.consult-hero) .site-footer .foot-bottom{
+  display:flex!important;
+  grid-column:1/-1!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  flex-wrap:wrap!important;
+  gap:12px 24px!important;
+  margin-top:16px!important;
+  padding-top:20px!important;
+  border-top:1px solid #525252!important;
+  color:#C6C6C6!important;
+  font-size:12px!important;
+  line-height:1.6!important;
+}
+body:has(.consult-hero) .site-footer .foot-bottom a{
+  color:#FFFFFF!important;
+  font-size:12px!important;
+  text-decoration:none!important;
+}
+body:has(.consult-hero) .site-footer .foot-bottom a:hover{
+  color:#78A9FF!important;
+}
+@media(max-width:900px){
+  body:has(.consult-hero) .site-footer .foot{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:30px 36px!important;
+  }
+  body:has(.consult-hero) .site-footer .foot-brand{
+    grid-column:1/-1!important;
+  }
+}
+@media(max-width:560px){
+  body:has(.consult-hero) .site-footer{padding:40px 0 20px!important}
+  body:has(.consult-hero) .site-footer .foot{
+    grid-template-columns:1fr 1fr!important;
+    gap:28px 20px!important;
+  }
+  body:has(.consult-hero) .site-footer .foot-brand{
+    grid-column:1/-1!important;
+  }
+  body:has(.consult-hero) .site-footer .foot-bottom{
+    align-items:flex-start!important;
+    flex-direction:column!important;
+    gap:8px!important;
+  }
+}
