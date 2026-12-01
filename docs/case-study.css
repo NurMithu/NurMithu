@@ -302,57 +302,8 @@ main.container{width:min(1160px,calc(100% - 48px))}
  --ui-navy:#001D6C;--ui-deep:#001141;
 }
 
-/* Matching animated perimeter for case-study metric and evidence cards. */
-@media (hover:hover) and (prefers-reduced-motion:no-preference) {
-  .hero .metric:is(:hover,:focus-within)::before,
-  .metrics .metric:is(:hover,:focus-within)::before,
-  .visual-grid .visual:is(:hover,:focus-within)::before {
-    opacity:1;
-    animation:portfolio-border-orbit 2.8s linear infinite;
-  }
-}
-@media (prefers-reduced-motion:reduce) {
-  .hero .metric::before,.metrics .metric::before,.visual-grid .visual::before {
-    animation:none!important;
-    transition:none!important;
-  }
-}
-
-/* Case-study pages load this stylesheet independently of the homepage CSS. */
-@property --portfolio-border-angle {
-  syntax: "<angle>";
-  inherits: false;
-  initial-value: 0deg;
-}
-@keyframes portfolio-border-orbit {
-  to { --portfolio-border-angle: 360deg; }
-}
-:where(.metric,.visual) {
-  position:relative;
-  isolation:isolate;
-}
-:where(.metric,.visual)::before {
-  content:"";
-  position:absolute;
-  inset:-1px;
-  z-index:5;
-  padding:1.5px;
-  border-radius:inherit;
-  background:conic-gradient(from var(--portfolio-border-angle),transparent 0deg 250deg,#0F62FE 285deg,#78A9FF 315deg,#0F62FE 340deg,transparent 360deg);
-  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
-  -webkit-mask-composite:xor;
-  mask-composite:exclude;
-  opacity:0;
-  pointer-events:none;
-  transition:opacity .22s ease;
-}
-@media(hover:hover) and (prefers-reduced-motion:no-preference) {
-  :where(.metric,.visual):is(:hover,:focus-within)::before {
-    opacity:1;
-    animation:portfolio-border-orbit 2.8s linear infinite;
-  }
-}
-@media(prefers-reduced-motion:reduce) {
-  :where(.metric,.visual)::before {animation:none!important;transition:none!important}
-}
-
+/* Same full-perimeter hover ring on standalone case-study cards. */
+.portfolio-border-ring{position:absolute;inset:0;z-index:8;display:block;padding:1.5px;border-radius:inherit;background:conic-gradient(from var(--portfolio-border-angle,0deg),#0F62FE 0deg 34deg,#D1D1D1 34deg 360deg);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;pointer-events:none}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){:where(.metric,.visual):is(:hover,:focus-within)>.portfolio-border-ring{opacity:1;animation:portfolio-border-orbit 2.8s linear infinite}}
+@media(hover:none){.portfolio-border-ring{display:none}}
+@media(prefers-reduced-motion:reduce){.portfolio-border-ring{animation:none!important}}
