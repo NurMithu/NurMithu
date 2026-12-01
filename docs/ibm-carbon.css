@@ -3681,3 +3681,108 @@ body:has(.consult-hero) .site-footer .foot-bottom a:hover{
     gap:8px!important;
   }
 }
+
+
+/* ===== Site-wide whitespace and grid balance audit =====
+   Keep intentional editorial breathing room. Centre incomplete final rows
+   and use available width for evidence instead of leaving orphaned columns. */
+
+/* Homepage: five service cards balance as 3 + 2, with the final row centred. */
+body:has(.consult-hero) #services .services-offer-grid{
+  display:flex!important;
+  flex-wrap:wrap!important;
+  justify-content:center!important;
+  align-items:stretch!important;
+  gap:18px!important;
+  width:100%!important;
+}
+body:has(.consult-hero) #services .services-offer-grid>.method-card{
+  flex:0 1 calc(33.333% - 12px)!important;
+  width:calc(33.333% - 12px)!important;
+  max-width:calc(33.333% - 12px)!important;
+  min-width:0!important;
+}
+
+/* Homepage: the five non-featured projects wrap into balanced, centred rows.
+   Flex also keeps filtered subsets centred when the visitor selects a category. */
+body:has(.consult-hero) #case-studies .projects{
+  display:flex!important;
+  flex-wrap:wrap!important;
+  justify-content:center!important;
+  align-items:stretch!important;
+  gap:18px!important;
+}
+body:has(.consult-hero) #case-studies .projects>.project.feature{
+  flex:0 0 100%!important;
+  width:100%!important;
+  max-width:100%!important;
+}
+body:has(.consult-hero) #case-studies .projects>.project:not(.feature){
+  flex:0 1 calc(50% - 9px)!important;
+  width:calc(50% - 9px)!important;
+  max-width:calc(50% - 9px)!important;
+  min-width:0!important;
+}
+
+@media(max-width:900px){
+  body:has(.consult-hero) #services .services-offer-grid>.method-card{
+    flex-basis:calc(50% - 9px)!important;
+    width:calc(50% - 9px)!important;
+    max-width:calc(50% - 9px)!important;
+  }
+}
+@media(max-width:620px){
+  body:has(.consult-hero) #services .services-offer-grid>.method-card,
+  body:has(.consult-hero) #case-studies .projects>.project:not(.feature){
+    flex-basis:100%!important;
+    width:100%!important;
+    max-width:100%!important;
+  }
+}
+
+/* Case-study evidence: two-column image layouts with the final odd item centred.
+   A page with one figure, such as Enterprise SQL, uses the full content width. */
+body:has(> .top) .visual-grid{
+  display:flex!important;
+  flex-wrap:wrap!important;
+  justify-content:center!important;
+  align-items:stretch!important;
+  gap:18px!important;
+  background:transparent!important;
+  border:0!important;
+}
+body:has(> .top) .visual-grid>.visual{
+  flex:0 1 calc(50% - 9px)!important;
+  width:calc(50% - 9px)!important;
+  max-width:calc(50% - 9px)!important;
+  min-width:0!important;
+}
+body:has(> .top) .visual-grid:has(> .visual:only-child)>.visual{
+  flex-basis:100%!important;
+  width:100%!important;
+  max-width:100%!important;
+}
+
+/* Case-study content columns: two-up where possible, with an odd final card centred. */
+body:has(> .top) .columns{
+  display:flex!important;
+  flex-wrap:wrap!important;
+  justify-content:center!important;
+  align-items:flex-start!important;
+  gap:32px 35px!important;
+}
+body:has(> .top) .columns>div{
+  flex:0 1 calc(50% - 18px)!important;
+  width:calc(50% - 18px)!important;
+  max-width:calc(50% - 18px)!important;
+  min-width:0!important;
+}
+@media(max-width:700px){
+  body:has(> .top) .visual-grid>.visual,
+  body:has(> .top) .visual-grid:has(> .visual:only-child)>.visual,
+  body:has(> .top) .columns>div{
+    flex-basis:100%!important;
+    width:100%!important;
+    max-width:100%!important;
+  }
+}
