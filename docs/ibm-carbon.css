@@ -1249,3 +1249,134 @@ body:has(.consult-hero) .consult-hero .plain{
 }
 body:has(.consult-hero) .contact .contact-secondary:hover,
 body:has(.consult-hero) .consult-hero .plain:hover{color:#002D9C!important}
+
+
+/* --------------------------------------------------------------------------
+   Final homepage consistency audit: keep every homepage section on Carbon White.
+   Dark surfaces remain reserved for code examples and deliberate case-study
+   hero treatments, not homepage content panels.
+   -------------------------------------------------------------------------- */
+body:has(.consult-hero) .lab-section{
+  background:#F4F4F4!important;
+  color:#161616!important;
+  border-block:1px solid #D1D1D1!important;
+}
+body:has(.consult-hero) .lab-section h2,
+body:has(.consult-hero) .lab-section h3,
+body:has(.consult-hero) .lab-section h4,
+body:has(.consult-hero) .lab-section strong{
+  color:#161616!important;
+}
+body:has(.consult-hero) .lab-section p,
+body:has(.consult-hero) .lab-section li,
+body:has(.consult-hero) .lab-section small{
+  color:#525252!important;
+}
+body:has(.consult-hero) .lab-section .section-kicker,
+body:has(.consult-hero) .lab-section .section-kicker p{
+  color:#525252!important;
+}
+body:has(.consult-hero) .lab-section .section-kicker span,
+body:has(.consult-hero) .lab-section .toolkit-index,
+body:has(.consult-hero) .lab-section .challenge-label,
+body:has(.consult-hero) .lab-section .studio-output-label{
+  color:#0043CE!important;
+}
+body:has(.consult-hero) .discovery-studio{
+  background:#FFFFFF!important;
+  color:#161616!important;
+  border:1px solid #C6C6C6!important;
+  box-shadow:none!important;
+}
+body:has(.consult-hero) .discovery-studio h2,
+body:has(.consult-hero) .discovery-studio h3,
+body:has(.consult-hero) .discovery-studio h4,
+body:has(.consult-hero) .discovery-studio b{
+  color:#161616!important;
+}
+body:has(.consult-hero) .discovery-studio p,
+body:has(.consult-hero) .discovery-studio small,
+body:has(.consult-hero) .discovery-studio li{
+  color:#525252!important;
+}
+body:has(.consult-hero) .challenge-option.active{
+  background:#D0E2FF!important;
+  border-color:#0F62FE!important;
+  box-shadow:inset 0 -3px #0F62FE!important;
+}
+body:has(.consult-hero) .challenge-option.active b,
+body:has(.consult-hero) .challenge-option.active small{
+  color:#161616!important;
+}
+body:has(.consult-hero) .challenge-option.active>span{
+  color:#0043CE!important;
+}
+body:has(.consult-hero) .studio-builder,
+body:has(.consult-hero) .studio-output,
+body:has(.consult-hero) .challenge-detail,
+body:has(.consult-hero) .challenge-explorer,
+body:has(.consult-hero) .decision-story{
+  background:#FFFFFF!important;
+  color:#161616!important;
+  border-color:#C6C6C6!important;
+  box-shadow:none!important;
+}
+body:has(.consult-hero) .studio-controls,
+body:has(.consult-hero) .challenge-option{
+  background:#F4F4F4!important;
+  color:#161616!important;
+  border-color:#D1D1D1!important;
+}
+body:has(.consult-hero) #contact .contact-aside{
+  background:#FFFFFF!important;
+  color:#161616!important;
+  border:1px solid #C6C6C6!important;
+  border-left:3px solid #0F62FE!important;
+  box-shadow:none!important;
+}
+body:has(.consult-hero) #contact .contact-aside>span{
+  color:#0043CE!important;
+}
+body:has(.consult-hero) #contact .contact-aside>a{
+  color:#0043CE!important;
+}
+body:has(.consult-hero) #contact .contact-aside small{
+  color:#525252!important;
+}
+body:has(.consult-hero) .site-footer,
+body:has(.consult-hero) footer{
+  background:#E8E8E8!important;
+  color:#393939!important;
+  border-top:1px solid #C6C6C6!important;
+}
+body:has(.consult-hero) .site-footer .foot,
+body:has(.consult-hero) .site-footer .foot-bottom{
+  color:#525252!important;
+  border-color:#C6C6C6!important;
+}
+body:has(.consult-hero) .site-footer .foot-name{
+  color:#161616!important;
+  text-shadow:none!important;
+  font-family:"IBM Plex Sans",Arial,sans-serif!important;
+}
+body:has(.consult-hero) .site-footer .foot-name::before{
+  background:#D0E2FF!important;
+  color:#0043CE!important;
+  border:1px solid #A6C8FF!important;
+  border-radius:0!important;
+}
+body:has(.consult-hero) .site-footer .foot-specialty,
+body:has(.consult-hero) .site-footer .foot-bottom,
+body:has(.consult-hero) .site-footer .foot-links a{
+  color:#525252!important;
+}
+body:has(.consult-hero) .site-footer .foot-links a:hover,
+body:has(.consult-hero) .site-footer .foot-name:hover{
+  color:#0043CE!important;
+}
+body:has(.consult-hero) .site-footer .foot-links a span{
+  color:#0043CE!important;
+}
+.archive-meta,.archive-tags,.archive-card>span,.additional-copy>small{
+  font-family:"IBM Plex Mono",monospace!important;
+}
