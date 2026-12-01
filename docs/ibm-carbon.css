@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap');
 /* IBM Carbon-inspired shared design system. Keep this file last in each page head. */
 :root{
   color-scheme:light;
@@ -4914,4 +4913,27 @@ body:has(.consult-hero) #approach.section.container{
     grid-column:auto!important;
     width:100%!important;
   }
+}
+
+/* FINAL HOMEPAGE TYPOGRAPHY: one IBM Plex family across all homepage UI. */
+body:has(.consult-hero),
+body:has(.consult-hero) *{
+  font-family:"IBM Plex Sans",Arial,sans-serif!important;
+}
+body:has(.consult-hero) :is(
+  code,code *,pre,pre *,kbd,kbd *,samp,samp *,
+  .data,.data *,
+  .metric b,
+  .studio-mark,
+  .codehead,
+  .proof-index,
+  .about-label span,
+  .about-label p,
+  .toolkit-index,
+  .method-card>span:not(.method-icon)
+){
+  font-family:"IBM Plex Mono",monospace!important;
+}
+body:has(.consult-hero) :is(input,select,textarea,button){
+  font-family:"IBM Plex Sans",Arial,sans-serif!important;
 }
