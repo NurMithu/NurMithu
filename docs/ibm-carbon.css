@@ -2502,13 +2502,13 @@ body:has(.consult-hero) .consult-hero.container{
 }
 body:has(.consult-hero) .consult-hero-copy{max-width:620px}
 body:has(.consult-hero) .consult-hero-copy h1{
-  max-width:11ch;font-family:"IBM Plex Sans",Arial,sans-serif!important;
+  max-width:100%;font-family:"IBM Plex Sans",Arial,sans-serif!important;
   font-weight:500!important;letter-spacing:-.055em!important;line-height:1.04!important;
 }
 body:has(.consult-hero) .consult-lead{
   max-width:59ch;color:#393939!important;line-height:1.68!important;
 }
-body:has(.consult-hero) .consult-hero-media{max-width:460px;justify-self:end}
+body:has(.consult-hero) .consult-hero-media{max-width:500px;justify-self:end}
 body:has(.consult-hero) .hero-video-card{
   width:100%;padding:8px;border:1px solid #C6C6C6;
   box-shadow:0 8px 24px rgba(22,22,22,.06);
@@ -2522,7 +2522,7 @@ body:has(.consult-hero) .hero-data-video{width:100%;aspect-ratio:16/9;object-fit
 }
 @media(max-width:600px){
   body:has(.consult-hero) .consult-hero.container{padding-top:52px;padding-bottom:48px;row-gap:24px}
-  body:has(.consult-hero) .consult-hero-copy h1{max-width:12ch}
+  body:has(.consult-hero) .consult-hero-copy h1{max-width:100%}
   body:has(.consult-hero) .consult-hero-media{max-width:100%}
 }
 
