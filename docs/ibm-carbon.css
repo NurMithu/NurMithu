@@ -5989,3 +5989,23 @@ body:has(.consult-hero) #services .services-intro>.services-intro-support{
   text-align:left!important;
   text-align-last:left!important;
 }
+
+
+/* Services intro: use the available right-hand space for the two long-form
+   paragraphs, rather than leaving them constrained to the 760px text measure. */
+body:has(.consult-hero) #services .services-intro>p:not(.services-intro-support){
+  width:100%!important;
+  max-width:none!important;
+  box-sizing:border-box!important;
+  text-align:justify!important;
+  text-align-last:left!important;
+  text-justify:inter-word;
+}
+@media(max-width:760px){
+  body:has(.consult-hero) #services .services-intro>p:not(.services-intro-support){
+    width:100%!important;
+    max-width:none!important;
+    text-align:left!important;
+    text-align-last:auto!important;
+  }
+}
