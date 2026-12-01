@@ -35,17 +35,21 @@ TOOLS
 Python, pandas, SQL, scikit-learn, XGBoost, LightGBM, statistical testing, dashboards and data visualisation.
 
 PUBLIC PORTFOLIO PROJECTS
-1. Retail Sales Forecasting using the public Rossmann dataset.
+1. Customer Churn & Lifetime Value Analysis.
+GitHub: https://github.com/NurMithu/Zephyr_Retail_Churn_CLV_Analysis
+2. Retail Sales Forecasting using the public Rossmann dataset.
 GitHub: https://github.com/NurMithu/sales-forecasting-rossmann
 Demo: https://sales-forecasting-rossmann-2vkhappr8sgdidmbvkorvl.streamlit.app/
-2. Credit Card Fraud Detection using a public dataset.
+3. Credit Card Fraud Detection using a public dataset.
 GitHub: https://github.com/NurMithu/fraud-detection
 Demo: https://fraud-detection-ywooiuryujcxw7q2ss5hsy.streamlit.app/
-3. Customer Sentiment Analysis.
+4. Customer Sentiment Analysis.
 GitHub: https://github.com/NurMithu/sentiment-analysis
 Demo: https://sentiment-analysis-ytcvdn7yhftrexed7yoczj.streamlit.app/
-4. Customer Churn & Lifetime Value Analysis.
-GitHub: https://github.com/NurMithu/Zephyr_Retail_Churn_CLV_Analysis
+5. StockSense Demand Planning.
+GitHub: https://github.com/NurMithu/stocksense
+6. Enterprise SQL Business Analytics.
+GitHub: https://github.com/NurMithu/Enterprise_SQL_Business_Analytics
 
 WEBSITE AND CONTACT
 Website: https://nur-alam-analytics.github.io/
