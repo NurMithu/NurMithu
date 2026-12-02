@@ -6865,3 +6865,87 @@ body:has(.consult-hero) .toolkit-card .toolkit-card-content p{
   }
 }
 
+
+
+/* Independent consulting engagement packages */
+.engagement-section{padding-top:96px;padding-bottom:100px;background:#ECECEC;max-width:none}
+.engagement-section>.section-kicker,.engagement-intro,.engagement-grid,.engagement-foot{width:min(1160px,calc(100% - 48px));margin-left:auto;margin-right:auto}
+.engagement-intro{display:grid;grid-template-columns:1fr .75fr;gap:50px;align-items:end;margin-bottom:42px}
+.engagement-intro h2{font:700 clamp(38px,4.5vw,58px)/1.08 Manrope;letter-spacing:-.06em;margin:0}
+.engagement-intro h2 em{font-style:normal;color:var(--green)}
+.engagement-intro>p{font-size:15px;line-height:1.8;color:var(--muted);margin:0 0 5px}
+.engagement-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.engagement-card{background:#F8F8F8;border:1px solid #DCDCDC;padding:30px 30px 27px;display:flex;flex-direction:column;min-height:100%}
+.engagement-number{font:700 9px Manrope;letter-spacing:.14em;color:var(--green)}
+.engagement-card h3{font:700 25px/1.2 Manrope;letter-spacing:-.035em;margin:17px 0 10px}
+.engagement-for{font-size:14px;line-height:1.65;color:#626262;margin:0 0 17px;max-width:510px}
+.engagement-card ul{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:9px}
+.engagement-card li{font-size:13px;line-height:1.6;color:#4F4F4F;padding-left:19px;position:relative}
+.engagement-card li:before{content:"";position:absolute;left:0;top:.65em;width:6px;height:6px;border-radius:50%;background:#777}
+.engagement-output{border-top:1px solid #DCDCDC;padding-top:15px;margin:auto 0 0;font-size:13px;line-height:1.65;color:#525252}
+.engagement-output b{display:block;font:700 9px Manrope;letter-spacing:.13em;color:#777;margin-bottom:5px}
+.engagement-foot{display:flex;align-items:center;justify-content:space-between;gap:35px;padding-top:30px}
+.engagement-foot p{max-width:720px;color:#555;font-size:14px;line-height:1.75;margin:0}
+.engagement-foot p strong{color:#262626}
+.engagement-foot .btn{white-space:nowrap}
+@media(max-width:760px){.engagement-intro{grid-template-columns:1fr;gap:18px}.engagement-grid{grid-template-columns:1fr}.engagement-foot{align-items:flex-start;flex-direction:column;gap:18px}.engagement-section{padding-top:75px;padding-bottom:75px}}
+@media(max-width:600px){.engagement-section>.section-kicker,.engagement-intro,.engagement-grid,.engagement-foot{width:calc(100% - 36px)}.engagement-card{padding:24px 21px}.engagement-card h3{font-size:23px}}
+
+
+/* Clear purpose, mission and vision block: concise buyer-facing orientation. */
+.purpose-section{
+  padding:82px 24px 76px;
+  background:#F4F4F4;
+  border-top:1px solid #E0E0E0;
+  border-bottom:1px solid #E0E0E0;
+}
+.purpose-inner{width:min(1160px,100%);margin:0 auto}
+.purpose-heading{max-width:790px;margin-bottom:34px}
+.purpose-heading .section-kicker{margin-bottom:19px}
+.purpose-heading h2{
+  max-width:760px;
+  margin:0 0 17px;
+  color:#161616;
+  font:600 clamp(32px,4.1vw,48px)/1.13 "IBM Plex Sans",Arial,sans-serif;
+  letter-spacing:-.045em;
+}
+.purpose-heading h2 em{color:#0F62FE;font-style:normal}
+.purpose-heading>p:last-child{
+  max-width:690px;margin:0;color:#525252;
+  font:400 16px/1.75 "IBM Plex Sans",Arial,sans-serif;
+}
+.purpose-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.purpose-card{
+  min-width:0;padding:25px 24px 26px;background:#fff;
+  border:1px solid #DCDCDC;border-radius:3px;
+}
+.purpose-card>span{
+  display:block;margin:0 0 18px;color:#0F62FE;
+  font:600 10px/1.4 "IBM Plex Mono",monospace;letter-spacing:.08em;
+}
+.purpose-card h3{
+  margin:0 0 11px;color:#161616;
+  font:600 22px/1.25 "IBM Plex Sans",Arial,sans-serif;letter-spacing:-.025em;
+}
+.purpose-card p{margin:0;color:#525252;font:400 14px/1.75 "IBM Plex Sans",Arial,sans-serif}
+.purpose-audience{
+  display:grid;grid-template-columns:170px minmax(0,1fr);gap:20px;
+  align-items:start;margin-top:15px;padding:19px 22px;
+  background:#E8E8E8;border-left:3px solid #0F62FE;
+}
+.purpose-audience b{
+  color:#393939;font:600 10px/1.5 "IBM Plex Mono",monospace;letter-spacing:.07em;
+}
+.purpose-audience p{margin:0;color:#393939;font:500 13px/1.7 "IBM Plex Sans",Arial,sans-serif}
+@media(max-width:800px){
+  .purpose-section{padding:68px 22px 62px}
+  .purpose-grid{grid-template-columns:1fr;gap:11px}
+  .purpose-card{padding:22px}
+  .purpose-audience{grid-template-columns:1fr;gap:7px}
+}
+@media(max-width:520px){
+  .purpose-section{padding:58px 18px}
+  .purpose-heading h2{font-size:32px}
+  .purpose-heading>p:last-child{font-size:14px}
+  .purpose-card h3{font-size:20px}
+}
