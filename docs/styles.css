@@ -7193,6 +7193,24 @@ body:has(.consult-hero) .toolkit-card .toolkit-card-content p{
 }
 
 
+
+/* CARD FINISH — align the remaining primary card borders and corner geometry. */
+body:has(.consult-hero) #services .services-offer-grid>.method-card,
+body:has(.consult-hero) #approach .method-card,
+body:has(.consult-hero) .toolkit-section .toolkit-grid .toolkit-card,
+body .service-card{
+  border-radius:var(--card-radius);
+  border-color:#D1D1D1;
+}
+@media(hover:hover){
+  body:has(.consult-hero) #services .services-offer-grid>.method-card:hover,
+  body:has(.consult-hero) #approach .method-card:hover,
+  body:has(.consult-hero) .toolkit-section .toolkit-grid .toolkit-card:hover,
+  body .service-card:hover{
+    border-color:#0F62FE;
+  }
+}
+
 /* SITE-WIDE CARD SYSTEM — shared geometry, motion and keyboard feedback.
    Surface colours and content-specific layouts remain owned by each component. */
 :root{
