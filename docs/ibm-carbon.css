@@ -6070,3 +6070,105 @@ body:has(.consult-hero) .toolkit-section .toolkit-card-content>p{
     min-height:0!important;
   }
 }
+
+
+/* FINAL CARD-MOTION STANDARD
+   All content cards share one hover response. Decorative and interactive
+   controls (including the chatbot) keep their own motion systems. */
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  :is(
+    body:has(.consult-hero) #case-studies .project,
+    body:has(.consult-hero) #services .method-card,
+    body:has(.consult-hero) #approach .method-card,
+    body:has(.consult-hero) .service-card,
+    body:has(.consult-hero) .toolkit-card,
+    body:has(.consult-hero) .repo-card,
+    body:has(.consult-hero) .explain-card,
+    body:has(.consult-hero) .insight-card,
+    body:has(.consult-hero) .archive-card,
+    body:has(.consult-hero) .purpose-card,
+    body:has(.consult-hero) .engagement-card,
+    body:has(.consult-hero) .proof-item,
+    body:has(.consult-hero) .decision-story-grid article,
+    body:has(.consult-hero) .project-shortcuts a,
+    body:has(.consult-hero) .workflow-steps>div,
+    body:has(.consult-hero) .contact-next li,
+    body:has(.consult-hero) .additional-project,
+    body:has(.consult-hero) .card,
+    body:has(.consult-hero) .panel
+  ){
+    transition:transform 220ms cubic-bezier(.2,.75,.25,1),
+      box-shadow 220ms cubic-bezier(.2,.75,.25,1),
+      border-color 220ms ease!important;
+  }
+  :is(
+    body:has(.consult-hero) #case-studies .project,
+    body:has(.consult-hero) #services .method-card,
+    body:has(.consult-hero) #approach .method-card,
+    body:has(.consult-hero) .service-card,
+    body:has(.consult-hero) .toolkit-card,
+    body:has(.consult-hero) .repo-card,
+    body:has(.consult-hero) .explain-card,
+    body:has(.consult-hero) .insight-card,
+    body:has(.consult-hero) .archive-card,
+    body:has(.consult-hero) .purpose-card,
+    body:has(.consult-hero) .engagement-card,
+    body:has(.consult-hero) .proof-item,
+    body:has(.consult-hero) .decision-story-grid article,
+    body:has(.consult-hero) .project-shortcuts a,
+    body:has(.consult-hero) .workflow-steps>div,
+    body:has(.consult-hero) .contact-next li,
+    body:has(.consult-hero) .additional-project,
+    body:has(.consult-hero) .card,
+    body:has(.consult-hero) .panel
+  ):hover{
+    transform:translateY(-3px)!important;
+    box-shadow:0 9px 22px rgba(22,34,51,.09)!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  :is(
+    body:has(.consult-hero) #case-studies .project,
+    body:has(.consult-hero) #services .method-card,
+    body:has(.consult-hero) #approach .method-card,
+    body:has(.consult-hero) .service-card,
+    body:has(.consult-hero) .toolkit-card,
+    body:has(.consult-hero) .repo-card,
+    body:has(.consult-hero) .explain-card,
+    body:has(.consult-hero) .insight-card,
+    body:has(.consult-hero) .archive-card,
+    body:has(.consult-hero) .purpose-card,
+    body:has(.consult-hero) .engagement-card,
+    body:has(.consult-hero) .proof-item,
+    body:has(.consult-hero) .decision-story-grid article,
+    body:has(.consult-hero) .project-shortcuts a,
+    body:has(.consult-hero) .workflow-steps>div,
+    body:has(.consult-hero) .contact-next li,
+    body:has(.consult-hero) .additional-project,
+    body:has(.consult-hero) .card,
+    body:has(.consult-hero) .panel
+  ){
+    transition:none!important;
+  }
+  :is(
+    body:has(.consult-hero) #case-studies .project,
+    body:has(.consult-hero) #services .method-card,
+    body:has(.consult-hero) #approach .method-card,
+    body:has(.consult-hero) .service-card,
+    body:has(.consult-hero) .toolkit-card,
+    body:has(.consult-hero) .repo-card,
+    body:has(.consult-hero) .explain-card,
+    body:has(.consult-hero) .insight-card,
+    body:has(.consult-hero) .archive-card,
+    body:has(.consult-hero) .purpose-card,
+    body:has(.consult-hero) .engagement-card,
+    body:has(.consult-hero) .proof-item,
+    body:has(.consult-hero) .decision-story-grid article,
+    body:has(.consult-hero) .project-shortcuts a,
+    body:has(.consult-hero) .workflow-steps>div,
+    body:has(.consult-hero) .contact-next li,
+    body:has(.consult-hero) .additional-project,
+    body:has(.consult-hero) .card,
+    body:has(.consult-hero) .panel
+  ):hover{transform:none!important;box-shadow:none!important}
+}
