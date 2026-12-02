@@ -6974,3 +6974,12 @@ body:has(.consult-hero) .toolkit-card .toolkit-card-content p{
 .consult-hero .consult-detail{max-width:650px}
 @media(max-width:900px){.hero-market-card{max-width:620px}}
 @media(max-width:600px){.hero-visual-caption{font-size:8px;letter-spacing:.08em}.hero-market-visual{aspect-ratio:1000/780}}
+
+/* Featured case study: make the business decision and evidence limits visible at a glance. */
+#case-studies .project.feature .copy{display:flex;flex-direction:column;align-items:flex-start}
+#case-studies .project.feature .featured-decision{width:100%;margin:16px 0 2px;padding:15px 17px;background:#F4F7FA;border:1px solid #D8E1EA;border-left:3px solid #0F62FE}
+#case-studies .project.feature .featured-decision>span{display:block;margin-bottom:7px;color:#0F62FE;font:600 9px/1.4 "IBM Plex Mono",monospace;letter-spacing:.1em}
+#case-studies .project.feature .featured-decision p{margin:0;color:#262626;font-size:12px;line-height:1.75}
+#case-studies .project.feature .featured-decision small{display:block;margin-top:10px;color:#6F6F6F;font:500 9px/1.5 "IBM Plex Mono",monospace;letter-spacing:.04em}
+#case-studies .project.feature .links{margin-top:17px}
+@media(max-width:680px){#case-studies .project.feature .copy{padding:22px 20px}#case-studies .project.feature .featured-decision{padding:13px 14px}}
