@@ -22,11 +22,13 @@ a{color:inherit}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
 .status{margin:16px 0 0;padding:12px;border-left:3px solid var(--blue);background:#f4f4f4;font-size:14px}.formula{font-size:13px;color:var(--muted);margin-top:18px}.note{border-top:1px solid var(--line);padding:22px 0 42px;color:var(--muted);font-size:13px}.note strong{color:var(--ink)}.note p{max-width:900px}.foot{padding:20px 0 35px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
 @media(max-width:800px){.layout{grid-template-columns:1fr}.results{position:static}.hero{padding-top:42px}}
 @media(max-width:520px){.wrap{width:min(100% - 28px,1120px)}.panel{padding:18px}.fields{grid-template-columns:1fr}.group-label{grid-column:1}.top .wrap{align-items:flex-start;flex-direction:column}.metrics{grid-template-columns:1fr 1fr}}
+.skip-link{position:absolute;left:16px;top:-60px;z-index:100;padding:10px 14px;background:#161616;color:#FFFFFF;border-radius:3px;font-size:13px}.skip-link:focus{top:12px;outline:3px solid #0F62FE;outline-offset:3px}
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main-content">Skip to content</a>
 <header class="top"><div class="wrap"><a class="brand" href="../">Nur A Alam · Business Analytics</a><a class="back" href="../#free-tools">← Back to portfolio</a></div></header>
-<main class="wrap">
+<main id="main-content" class="wrap">
 <section class="hero"><div class="eyebrow">FREE E-COMMERCE PLANNING TOOL</div><h1>Is each customer contributing enough to cover acquisition cost?</h1><p>Use a few business inputs to estimate contribution per order, customer contribution over your chosen period and how many orders it takes to recover acquisition cost. No upload or account required.</p></section>
 <div class="layout">
 <section class="panel" aria-labelledby="inputs-title">
