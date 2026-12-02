@@ -6966,3 +6966,11 @@ body:has(.consult-hero) .toolkit-card .toolkit-card-content p{
   width:min(1160px,calc(100% - 48px));
   margin:0 auto 36px;
 }
+
+/* Homepage hero: replace the generic motion placeholder with a sourced market-data visual. */
+.hero-market-card{width:100%;overflow:hidden;border:1px solid #D9E0E2;background:#E9EEF0;box-shadow:0 22px 60px rgba(26,39,48,.10)}
+.hero-market-visual{display:block;width:100%;height:auto;aspect-ratio:1000/780;object-fit:contain}
+.hero-visual-caption{max-width:100%;text-align:center;font:700 9px/1.6 "IBM Plex Mono",monospace;letter-spacing:.12em;color:#6F6F6F}
+.consult-hero .consult-detail{max-width:650px}
+@media(max-width:900px){.hero-market-card{max-width:620px}}
+@media(max-width:600px){.hero-visual-caption{font-size:8px;letter-spacing:.08em}.hero-market-visual{aspect-ratio:1000/780}}
