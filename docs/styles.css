@@ -7042,3 +7042,49 @@ body:has(.consult-hero) .toolkit-card .toolkit-card-content p{
  #case-studies .project-shortcuts a{transition:none}
  #case-studies .project-shortcuts a:hover{transform:none}
 }
+
+
+/* Make the headline evidence in each project card readable before the detail text. */
+#case-studies .project .result{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:6px;
+  min-height:0;
+  padding:15px 17px 16px;
+  background:#F4F7FA;
+  border:1px solid #D8E1EA;
+  border-left:4px solid #0F62FE;
+  border-radius:5px;
+}
+#case-studies .project .result::before{
+  content:"KEY RESULT";
+  display:block;
+  color:#0F62FE;
+  font:600 9px/1.4 "IBM Plex Mono",monospace;
+  letter-spacing:.12em;
+}
+#case-studies .project .result b{
+  display:block;
+  margin:0;
+  color:#161616;
+  font:700 17px/1.35 "IBM Plex Sans",sans-serif;
+  letter-spacing:-.025em;
+  font-variant-numeric:tabular-nums;
+}
+#case-studies .project .result span{
+  display:block;
+  color:#454545;
+  font:400 12px/1.65 "IBM Plex Sans",sans-serif;
+}
+#case-studies .project.feature .result{
+  padding:17px 19px 18px;
+}
+#case-studies .project.feature .result b{font-size:20px}
+#case-studies .project.feature .result span{font-size:12px}
+@media(max-width:600px){
+  #case-studies .project .result{padding:13px 14px 14px}
+  #case-studies .project .result b{font-size:16px}
+  #case-studies .project.feature .result{padding:14px 15px}
+  #case-studies .project.feature .result b{font-size:18px}
+}
