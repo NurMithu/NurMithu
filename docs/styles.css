@@ -6862,27 +6862,6 @@ body:has(.consult-hero) .toolkit-card .toolkit-card-content p{
   #approach .method-card h3{font-size:18px}
   #approach .method-card p{font-size:13px;line-height:1.68}
 }
-@media(prefers-reduced-motion:reduce){
-  #approach .method-card{transition:none}
-}
-
-/* Consistent, fine card borders across all primary portfolio sections. */
-@media(hover:hover){
-  body:has(.consult-hero) #case-studies .project:hover,
-  body:has(.consult-hero) #services .method-card:hover,
-  body:has(.consult-hero) #approach .method-card:hover,
-  :where(.project,.service-card,.method-card,.toolkit-card,.repo-card,.lab-panel,
-    .explain-card,.insight-card,.workflow-panel,.featured-case,.metric,.visual,
-    .additional-project):hover{
-    border:1px solid #0F62FE!important;
-    border-left:1px solid #0F62FE!important;
-    box-shadow:none!important;
-    transform:none;
-  }
-}
-
-
-
 /* Independent consulting engagement packages */
 .engagement-section{padding-top:96px;padding-bottom:100px;background:#ECECEC;max-width:none}
 .engagement-section>.section-kicker,.engagement-intro,.engagement-grid,.engagement-foot{width:min(1160px,calc(100% - 48px));margin-left:auto;margin-right:auto}
@@ -7050,12 +7029,6 @@ body:has(.consult-hero) .toolkit-card .toolkit-card-content p{
  #case-studies .project-shortcuts a{min-height:0;padding:16px 17px}
  #case-studies .project-shortcuts strong{margin:8px 0 9px;font-size:15px}
 }
-@media(prefers-reduced-motion:reduce){
- #case-studies .project-shortcuts a{transition:none}
- #case-studies .project-shortcuts a:hover{transform:none}
-}
-
-
 /* Make the headline evidence in each project card readable before the detail text. */
 #case-studies .project .result{
   display:flex;
