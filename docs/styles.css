@@ -4988,12 +4988,15 @@ h4{
 }
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
   .toolkit-section .repo-card{
-    transition:transform .23s ease,border-color .23s ease,box-shadow .23s ease;
+    transition:
+      transform var(--card-motion-duration) ease,
+      border-color var(--card-motion-duration) ease,
+      box-shadow var(--card-motion-duration) ease;
   }
   .toolkit-section .repo-card:hover{
-    transform:translateY(-4px);
+    transform:translateY(calc(-1 * var(--card-hover-lift)));
     border-color:#C6C6C6;
-    box-shadow:0 14px 28px rgba(38,38,38,.09);
+    box-shadow:var(--card-hover-shadow);
   }
   .toolkit-section .repo-card .repo-links a:hover{color:#393939;text-decoration-color:#6F6F6F}
   .toolkit-section .github-proof>a:hover{
@@ -6997,12 +7000,15 @@ body:has(.consult-hero) .toolkit-card .toolkit-card-content p{
  background:#FFFFFF;
  border:1px solid #D1D1D1;
  text-decoration:none;
- transition:border-color .18s ease,transform .18s ease,box-shadow .18s ease;
+ transition:
+   border-color var(--card-motion-duration) ease,
+   transform var(--card-motion-duration) ease,
+   box-shadow var(--card-motion-duration) ease;
 }
 #case-studies .project-shortcuts a:hover{
  border-color:#6F6F6F;
- transform:translateY(-2px);
- box-shadow:0 8px 22px rgba(38,38,38,.07);
+ transform:translateY(calc(-1 * var(--card-hover-lift)));
+ box-shadow:var(--card-hover-shadow);
 }
 #case-studies .project-shortcuts span{
  color:#6F6F6F;
