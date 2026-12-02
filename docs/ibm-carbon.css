@@ -6009,3 +6009,64 @@ body:has(.consult-hero) #services .services-intro>p:not(.services-intro-support)
     text-align-last:auto!important;
   }
 }
+
+
+/* TECHNICAL TOOLKIT ALIGNMENT FIX
+   The homepage currently contains three text-only toolkit cards, not the
+   older six-card illustration layout. Give each card one full-width column. */
+body:has(.consult-hero) .toolkit-section .toolkit-grid{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  align-items:stretch!important;
+  gap:18px!important;
+}
+body:has(.consult-hero) .toolkit-section .toolkit-grid>.toolkit-card{
+  display:flex!important;
+  flex-direction:column!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  align-items:stretch!important;
+  min-width:0!important;
+  height:100%!important;
+  padding:26px 24px!important;
+  box-sizing:border-box!important;
+}
+body:has(.consult-hero) .toolkit-section .toolkit-card-content{
+  display:flex!important;
+  flex:1 1 auto!important;
+  flex-direction:column!important;
+  width:100%!important;
+  min-width:0!important;
+  padding:0!important;
+  box-sizing:border-box!important;
+}
+body:has(.consult-hero) .toolkit-section .toolkit-card-content h3{
+  min-height:2.5em!important;
+  margin:0 0 14px!important;
+}
+body:has(.consult-hero) .toolkit-section .toolkit-card-content .toolkit-tags{
+  align-content:flex-start!important;
+  align-items:flex-start!important;
+}
+body:has(.consult-hero) .toolkit-section .toolkit-card-content>p{
+  margin:18px 0 0!important;
+  padding:16px 0 0!important;
+  border-top:1px solid #e0e0e0!important;
+  text-align:left!important;
+}
+@media(max-width:900px){
+  body:has(.consult-hero) .toolkit-section .toolkit-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+}
+@media(max-width:600px){
+  body:has(.consult-hero) .toolkit-section .toolkit-grid{
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:14px!important;
+  }
+  body:has(.consult-hero) .toolkit-section .toolkit-grid>.toolkit-card{
+    padding:22px 20px!important;
+  }
+  body:has(.consult-hero) .toolkit-section .toolkit-card-content h3{
+    min-height:0!important;
+  }
+}
