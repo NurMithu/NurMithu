@@ -7220,28 +7220,6 @@ body:has(.consult-hero) .toolkit-card .toolkit-card-content p{
 }
 
 
-/* Contact journey cards: match the site's restrained card interaction system. */
-#contact .contact-next li{
-  border-radius:3px;
-  transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease;
-}
-#contact .contact-next li:hover,
-#contact .contact-next li:focus-within{
-  transform:translateY(-3px);
-  border-color:var(--step-accent);
-  box-shadow:0 10px 24px rgba(22,34,51,.10);
-}
-#contact .contact-next li:focus-within{
-  outline:2px solid var(--step-accent);
-  outline-offset:3px;
-}
-@media(prefers-reduced-motion:reduce){
-  #contact .contact-next li{transition:none}
-  #contact .contact-next li:hover,
-  #contact .contact-next li:focus-within{transform:none}
-}
-
-
 /* SITE-WIDE CARD SYSTEM — shared geometry, motion and keyboard feedback.
    Surface colours and content-specific layouts remain owned by each component. */
 :root{
@@ -7283,7 +7261,8 @@ body:has(.consult-hero) .toolkit-card .toolkit-card-content p{
   body .insight-card,
   body .archive-card,
   body .project-shortcuts a,
-  body .workflow-steps>div
+  body .workflow-steps>div,
+  body .contact-next li
 ){
   transition:
     transform var(--card-motion-duration) ease,
@@ -7301,7 +7280,8 @@ body:has(.consult-hero) .toolkit-card .toolkit-card-content p{
   body .insight-card:hover,
   body .archive-card:hover,
   body .project-shortcuts a:hover,
-  body .workflow-steps>div:hover
+  body .workflow-steps>div:hover,
+  body .contact-next li:hover
 ){
   transform:translateY(calc(-1 * var(--card-hover-lift)));
   box-shadow:var(--card-hover-shadow);
@@ -7317,7 +7297,8 @@ body:has(.consult-hero) .toolkit-card .toolkit-card-content p{
   body .insight-card,
   body .archive-card,
   body .project-shortcuts a,
-  body .workflow-steps>div
+  body .workflow-steps>div,
+  body .contact-next li
 ):focus-within{
   outline:2px solid #0F62FE;
   outline-offset:3px;
