@@ -7240,3 +7240,119 @@ body:has(.consult-hero) .toolkit-card .toolkit-card-content p{
   #contact .contact-next li:hover,
   #contact .contact-next li:focus-within{transform:none}
 }
+
+
+/* SITE-WIDE CARD SYSTEM — shared geometry, motion and keyboard feedback.
+   Surface colours and content-specific layouts remain owned by each component. */
+:root{
+  --card-radius:4px;
+  --card-motion-duration:220ms;
+  --card-hover-lift:3px;
+  --card-hover-shadow:0 9px 22px rgba(22,34,51,.09);
+}
+:is(
+  body #case-studies .project,
+  body #services .method-card,
+  body #approach .method-card,
+  body .service-card,
+  body .toolkit-card,
+  body .repo-card,
+  body .explain-card,
+  body .insight-card,
+  body .archive-card,
+  body .purpose-card,
+  body .engagement-card,
+  body .proof-item,
+  body .decision-story-grid article,
+  body .project-shortcuts a,
+  body .workflow-steps>div,
+  body .contact-next li,
+  body .card,
+  body .panel
+){
+  border-radius:var(--card-radius);
+}
+:is(
+  body #case-studies .project,
+  body #services .method-card,
+  body #approach .method-card,
+  body .service-card,
+  body .toolkit-card,
+  body .repo-card,
+  body .explain-card,
+  body .insight-card,
+  body .archive-card,
+  body .project-shortcuts a,
+  body .workflow-steps>div
+){
+  transition:
+    transform var(--card-motion-duration) ease,
+    border-color var(--card-motion-duration) ease,
+    box-shadow var(--card-motion-duration) ease;
+}
+:is(
+  body #case-studies .project:hover,
+  body #services .method-card:hover,
+  body #approach .method-card:hover,
+  body .service-card:hover,
+  body .toolkit-card:hover,
+  body .repo-card:hover,
+  body .explain-card:hover,
+  body .insight-card:hover,
+  body .archive-card:hover,
+  body .project-shortcuts a:hover,
+  body .workflow-steps>div:hover
+){
+  transform:translateY(calc(-1 * var(--card-hover-lift)));
+  box-shadow:var(--card-hover-shadow);
+}
+:is(
+  body #case-studies .project,
+  body #services .method-card,
+  body #approach .method-card,
+  body .service-card,
+  body .toolkit-card,
+  body .repo-card,
+  body .explain-card,
+  body .insight-card,
+  body .archive-card,
+  body .project-shortcuts a,
+  body .workflow-steps>div
+):focus-within{
+  outline:2px solid #0F62FE;
+  outline-offset:3px;
+}
+@media(prefers-reduced-motion:reduce){
+  :is(
+    body #case-studies .project,
+    body #services .method-card,
+    body #approach .method-card,
+    body .service-card,
+    body .toolkit-card,
+    body .repo-card,
+    body .explain-card,
+    body .insight-card,
+    body .archive-card,
+    body .project-shortcuts a,
+    body .workflow-steps>div,
+    body .contact-next li
+  ){
+    transition:none;
+  }
+  :is(
+    body #case-studies .project:hover,
+    body #services .method-card:hover,
+    body #approach .method-card:hover,
+    body .service-card:hover,
+    body .toolkit-card:hover,
+    body .repo-card:hover,
+    body .explain-card:hover,
+    body .insight-card:hover,
+    body .archive-card:hover,
+    body .project-shortcuts a:hover,
+    body .workflow-steps>div:hover,
+    body .contact-next li:hover
+  ){
+    transform:none;
+  }
+}
