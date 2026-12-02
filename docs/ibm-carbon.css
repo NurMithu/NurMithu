@@ -6245,8 +6245,6 @@ body:has(.consult-hero) .toolkit-section .toolkit-card-content>p{
 
 
 /* Shared corner geometry for standalone case-study evidence cards and callouts. */
-@media (min-width:0px){
-  body:has(> .top) :is(.metric,.visual,.workflow-visual,.decision-story,.callout,.codebox){
-    border-radius:4px!important;
-  }
+body:has(> .top) :is(.metric,.visual,.workflow-visual,.decision-story,.callout,.codebox){
+  border-radius:4px!important;
 }
