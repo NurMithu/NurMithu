@@ -33,6 +33,7 @@ a{color:inherit}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
 <h2 id="inputs-title">Your business assumptions</h2><p class="intro">Enter figures in one currency. Use average values for the same customer group and measurement period.</p>
 <form id="calc-form">
 <div class="fields">
+<div class="field"><label for="currency">Currency</label><select id="currency" style="width:100%;padding:12px;border:1px solid #8d8d8d;border-radius:6px;background:#fff;font:inherit"><option value="USD">USD · US dollar</option><option value="GBP">GBP · British pound</option><option value="EUR">EUR · Euro</option><option value="BDT">BDT · Bangladeshi taka</option><option value="CAD">CAD · Canadian dollar</option><option value="AUD">AUD · Australian dollar</option></select><div class="hint">Use the same currency for every amount.</div></div>
 <div class="group-label">ORDER ECONOMICS</div>
 <div class="field"><label for="revenue">Net revenue per order</label><input id="revenue" type="number" min="0" step="0.01" value="75" required><div class="hint">After discounts and refunds, before product cost.</div></div>
 <div class="field"><label for="margin">Gross margin (%)</label><input id="margin" type="number" min="0" max="100" step="0.1" value="55" required><div class="hint">After product cost; enter 55 for 55%.</div></div>
@@ -68,7 +69,7 @@ a{color:inherit}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
  const ids=["revenue","margin","fulfilment","fees","service","cac","orders","period"];
  const form=document.getElementById("calc-form");
  const el=id=>document.getElementById(id);
- const money=n=>new Intl.NumberFormat(undefined,{style:"currency",currency:"USD",maximumFractionDigits:2}).format(n);
+ const money=n=>new Intl.NumberFormat(undefined,{style:"currency",currency:el("currency").value,maximumFractionDigits:2}).format(n);
  function calculate(){
   const v={};ids.forEach(id=>v[id]=Number(el(id).value));
   const valid=ids.every(id=>Number.isFinite(v[id])&&v[id]>=0)&&v.margin<=100&&v.orders>0&&v.period>0;
@@ -92,6 +93,7 @@ a{color:inherit}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
  }
  form.addEventListener("submit",e=>{e.preventDefault();calculate();});
  form.addEventListener("input",calculate);
+ el("currency").addEventListener("change",calculate);
  form.addEventListener("reset",()=>setTimeout(calculate,0));
  calculate();
 })();
