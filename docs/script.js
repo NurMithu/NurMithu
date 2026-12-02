@@ -34,7 +34,7 @@ document.addEventListener("keydown",event=>{
 document.addEventListener("click",event=>{
  if(btn?.getAttribute("aria-expanded")==="true"&&!nav?.contains(event.target)&&!btn.contains(event.target))setMenu(false);
 });
-const desktopNav=window.matchMedia("(min-width: 601px)");
+const desktopNav=window.matchMedia("(min-width: 1001px)");
 desktopNav.addEventListener?.("change",event=>{if(event.matches)setMenu(false)});
 const categoryButtons=[...document.querySelectorAll("[data-filter]")],techButtons=[...document.querySelectorAll("[data-skill]")],cards=[...document.querySelectorAll(".project[data-category]")];
 let category="all",technology="";
