@@ -7218,3 +7218,25 @@ body:has(.consult-hero) .toolkit-card .toolkit-card-content p{
   #contact .contact-next li{min-height:0;padding:17px 17px 16px}
   #contact .contact-next li:before{margin-bottom:12px}
 }
+
+
+/* Contact journey cards: match the site's restrained card interaction system. */
+#contact .contact-next li{
+  border-radius:3px;
+  transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease;
+}
+#contact .contact-next li:hover,
+#contact .contact-next li:focus-within{
+  transform:translateY(-3px);
+  border-color:var(--step-accent);
+  box-shadow:0 10px 24px rgba(22,34,51,.10);
+}
+#contact .contact-next li:focus-within{
+  outline:2px solid var(--step-accent);
+  outline-offset:3px;
+}
+@media(prefers-reduced-motion:reduce){
+  #contact .contact-next li{transition:none}
+  #contact .contact-next li:hover,
+  #contact .contact-next li:focus-within{transform:none}
+}
