@@ -1,10 +1,10 @@
 # Nur A Alam | Data Science & Machine Learning
 
-**Data Scientist · Machine Learning · Business Analytics**
+**Data Science Engineer · E-commerce Analytics · Machine Learning**
 
 I build practical analytical solutions that connect business questions with reliable data, statistical reasoning and machine learning.
 
-[View my portfolio](https://nur-alam-analytics.github.io/) · [GitHub repositories](https://github.com/NurMithu) · [LinkedIn](https://www.linkedin.com/in/nur-a-alam-b8935a215/) · [Email](mailto:zarictg@gmail.com)
+[View my portfolio](https://nur-alam-analytics.github.io/) · [GitHub repositories](https://github.com/NurMithu) · [LinkedIn](https://www.linkedin.com/in/nur-a-alam-a5b293453/) · [Email](mailto:zarictg@gmail.com)
 
 ## Selected work
 
@@ -34,11 +34,11 @@ I build practical analytical solutions that connect business questions with reli
 
 ## About
 
-I am based in Dhaka, Bangladesh, and hold an MBA in Marketing. My finance studies include ACCA Part 1. I am interested in remote data science, machine learning and analytics projects where careful analysis can support a practical business decision.
+I am based in Dhaka, Bangladesh. My professional background includes financial analysis at BRAC Bank PLC (2004–2014), data science engineering at DATACENTRIC (2015–2018), and independent data analytics and machine learning work from 2018 onward. I hold an MBA in Marketing and have an ACCA background. I focus on customer intelligence, e-commerce analytics, predictive modelling and demand forecasting, using careful analysis to support practical business decisions.
 
 ## Contact
 
-For project enquiries, please email [zarictg@gmail.com](mailto:zarictg@gmail.com) or connect on [LinkedIn](https://www.linkedin.com/in/nur-a-alam-b8935a215/).
+For project enquiries, please email [zarictg@gmail.com](mailto:zarictg@gmail.com) or connect on [LinkedIn](https://www.linkedin.com/in/nur-a-alam-a5b293453/).
 
 ---
 
