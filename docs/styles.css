@@ -7155,3 +7155,66 @@ body:has(.consult-hero) .toolkit-card .toolkit-card-content p{
 @media(max-width:600px){
   #contact .contact-next li{min-height:0;padding:15px 16px}
 }
+
+
+/* Contact journey: high-contrast light cards on the light contact surface. */
+#contact .contact-next{max-width:100%;margin-top:34px}
+#contact .contact-next h3{
+  margin:0 0 17px;
+  color:#161616;
+  font:600 18px/1.35 "IBM Plex Sans",sans-serif;
+  letter-spacing:-.015em;
+}
+#contact .contact-next ol{gap:14px}
+#contact .contact-next li{
+  min-height:190px;
+  padding:20px 19px 18px;
+  border:1px solid #D8DEE8;
+  border-left:4px solid var(--step-accent);
+  border-radius:5px;
+  background:var(--step-surface);
+  box-shadow:0 5px 16px rgba(22,34,51,.055);
+}
+#contact .contact-next li:nth-child(1){
+  --step-accent:#0F62FE;
+  --step-surface:#F0F5FF;
+}
+#contact .contact-next li:nth-child(2){
+  --step-accent:#008A83;
+  --step-surface:#EDF8F6;
+}
+#contact .contact-next li:nth-child(3){
+  --step-accent:#B28600;
+  --step-surface:#FFF8E3;
+}
+#contact .contact-next li:before{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:42px;
+  height:36px;
+  margin:0 0 17px;
+  border:0;
+  border-radius:4px;
+  background:var(--step-accent);
+  color:#FFFFFF;
+  font:700 12px/1 "IBM Plex Mono",monospace;
+  box-shadow:0 2px 5px rgba(22,34,51,.12);
+}
+#contact .contact-next li:nth-child(3):before{color:#161616}
+#contact .contact-next li b{
+  margin:0 0 8px;
+  color:#161616;
+  font:600 15px/1.4 "IBM Plex Sans",sans-serif;
+}
+#contact .contact-next li span{
+  color:#454F5B;
+  font:400 13px/1.7 "IBM Plex Sans",sans-serif;
+}
+@media(max-width:600px){
+  #contact .contact-next{margin-top:28px}
+  #contact .contact-next h3{font-size:17px}
+  #contact .contact-next ol{gap:11px}
+  #contact .contact-next li{min-height:0;padding:17px 17px 16px}
+  #contact .contact-next li:before{margin-bottom:12px}
+}
