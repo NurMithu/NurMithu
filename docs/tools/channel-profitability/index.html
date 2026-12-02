@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Marketing Channel Profitability Analyzer | Nur A Alam</title>
+<meta name="description" content="Compare e-commerce customer acquisition channels using CAC, first-order contribution, repeat-purchase contribution and payback—not ROAS alone. Free browser-based tool.">
+<meta name="robots" content="index,follow"><link rel="canonical" href="https://nur-alam-analytics.github.io/tools/channel-profitability/">
+<meta property="og:type" content="website"><meta property="og:title" content="Marketing Channel Profitability Analyzer"><meta property="og:description" content="Compare acquisition channels using customer contribution and repeat buying, not revenue attributed alone."><meta property="og:url" content="https://nur-alam-analytics.github.io/tools/channel-profitability/">
+<style>
+:root{--bg:#f4f4f4;--paper:#fff;--ink:#161616;--muted:#525252;--line:#d8d8d8;--blue:#0f62fe;--pale:#edf5ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Arial,Helvetica,sans-serif}a{color:inherit}.wrap{width:min(1180px,calc(100% - 36px));margin:auto}
+header{background:#fff;border-bottom:1px solid var(--line)}.nav{min-height:66px;display:flex;justify-content:space-between;align-items:center;gap:15px}.brand{font-weight:700;text-decoration:none}.back{font-size:14px}
+.hero{padding:48px 0 28px}.eyebrow{font:700 12px monospace;letter-spacing:.12em;color:var(--muted)}h1{font-size:clamp(34px,5vw,58px);line-height:1.04;letter-spacing:-.05em;margin:12px 0}.hero p{max-width:800px;color:var(--muted);font-size:17px;margin:0}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:22px;margin-bottom:18px}.panel h2{font-size:21px;margin:0 0 5px}.intro{color:var(--muted);font-size:13px;margin:0 0 17px}
+.currency{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.currency label{font-size:13px;font-weight:700}.currency select,.channel-name,.cell input{font:inherit;border:1px solid #888;border-radius:5px;padding:9px;background:#fff;color:var(--ink)}.currency select{min-width:180px}
+.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:850px}th,td{text-align:left;padding:11px 9px;border-bottom:1px solid #e1e1e1;vertical-align:middle}th{font-size:12px;color:var(--muted);font-weight:700;background:#fafafa}td:first-child{min-width:160px}.channel-name{width:150px}.cell input{width:115px}.cell input:focus,.channel-name:focus,select:focus{outline:3px solid #a6c8ff;border-color:var(--blue)}
+.help{font-size:12px;color:var(--muted);margin-top:4px}.period{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:16px 0 0}.period label{font-weight:700;font-size:13px}.period input{width:90px;padding:9px;border:1px solid #888;border-radius:5px;font:inherit}
+.btn{background:var(--blue);color:#fff;border:0;border-radius:5px;padding:11px 15px;font-weight:700;cursor:pointer}.btn.secondary{background:#e8e8e8;color:var(--ink)}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:17px}
+.results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.result{border:1px solid var(--line);border-radius:8px;padding:15px}.result span{display:block;color:var(--muted);font-size:12px}.result strong{font-size:22px;display:block;margin-top:5px;overflow-wrap:anywhere}.winner{background:var(--pale);border-color:#a6c8ff}
+.summary{padding:14px;background:#f4f4f4;border-left:3px solid var(--blue);font-size:14px;margin-top:15px}.table-results{min-width:850px}.table-results td,.table-results th{font-size:13px}.table-results .best{background:#edf5ff;font-weight:700}
+.note{color:var(--muted);font-size:13px;padding:8px 0 35px}.note strong{color:var(--ink)}footer{border-top:1px solid var(--line);padding:22px 0 32px;color:var(--muted);font-size:13px}
+@media(max-width:720px){.wrap{width:calc(100% - 26px)}.nav{align-items:flex-start;flex-direction:column;padding:14px 0}.panel{padding:16px}.results{grid-template-columns:1fr 1fr}.hero{padding-top:36px}}
+@media(max-width:420px){.results{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="../../">Nur A Alam · Business Analytics</a><a class="back" href="../../resources/">← All free resources</a></div></header>
+<main class="wrap">
+<section class="hero"><div class="eyebrow">FREE E-COMMERCE MARKETING TOOL</div><h1>Which acquisition channel brings more valuable customers?</h1><p>Compare channels using acquisition cost and customer contribution—including repeat orders. A lower cost per click or higher attributed revenue does not automatically mean a more profitable customer.</p></section>
+<section class="panel">
+<h2>1. Enter channel performance</h2><p class="intro">Use the same reporting period, customer definition, attribution rule and currency for every channel. Enter figures for customers acquired in the period.</p>
+<div class="currency"><label for="currency">Currency</label><select id="currency"><option value="USD">USD · US dollar</option><option value="GBP">GBP · British pound</option><option value="EUR">EUR · Euro</option><option value="BDT">BDT · Bangladeshi taka</option><option value="CAD">CAD · Canadian dollar</option><option value="AUD">AUD · Australian dollar</option></select></div>
+<div class="table-wrap" style="margin-top:16px"><table><thead><tr><th>Channel</th><th>Acquisition spend</th><th>New customers</th><th>First-order contribution / customer</th><th>Repeat orders / customer</th><th>Contribution / repeat order</th></tr></thead><tbody id="inputs">
+<tr><td><input class="channel-name" aria-label="Channel 1 name" value="Paid Search"></td><td class="cell"><input type="number" min="0" step=".01" value="12000" aria-label="Paid Search acquisition spend"></td><td class="cell"><input type="number" min="0" step="1" value="400" aria-label="Paid Search new customers"></td><td class="cell"><input type="number" step=".01" value="18" aria-label="Paid Search first-order contribution per customer"></td><td class="cell"><input type="number" min="0" step=".01" value=".8" aria-label="Paid Search repeat orders per customer"></td><td class="cell"><input type="number" step=".01" value="22" aria-label="Paid Search contribution per repeat order"></td></tr>
+<tr><td><input class="channel-name" aria-label="Channel 2 name" value="Paid Social"></td><td class="cell"><input type="number" min="0" step=".01" value="15000" aria-label="Paid Social acquisition spend"></td><td class="cell"><input type="number" min="0" step="1" value="750" aria-label="Paid Social new customers"></td><td class="cell"><input type="number" step=".01" value="12" aria-label="Paid Social first-order contribution per customer"></td><td class="cell"><input type="number" min="0" step=".01" value=".5" aria-label="Paid Social repeat orders per customer"></td><td class="cell"><input type="number" step=".01" value="20" aria-label="Paid Social contribution per repeat order"></td></tr>
+<tr><td><input class="channel-name" aria-label="Channel 3 name" value="Affiliate"></td><td class="cell"><input type="number" min="0" step=".01" value="6000" aria-label="Affiliate acquisition spend"></td><td class="cell"><input type="number" min="0" step="1" value="250" aria-label="Affiliate new customers"></td><td class="cell"><input type="number" step=".01" value="24" aria-label="Affiliate first-order contribution per customer"></td><td class="cell"><input type="number" min="0" step=".01" value="1.1" aria-label="Affiliate repeat orders per customer"></td><td class="cell"><input type="number" step=".01" value="23" aria-label="Affiliate contribution per repeat order"></td></tr>
+</tbody></table></div>
+<div class="help">Contribution inputs should already deduct product cost, discounts/refunds and relevant variable costs such as fulfilment, payment fees and commissions. Do not subtract acquisition spend again from contribution per order.</div>
+<div class="period"><label for="months">Customer observation window</label><input id="months" type="number" min="1" max="60" step="1" value="6"><span class="help">Months; compare cohorts at the same age.</span></div>
+<div class="actions"><button class="btn" id="calculate" type="button">Compare channels</button><button class="btn secondary" id="reset" type="button">Reset example</button><button class="btn secondary" id="export" type="button">Export comparison CSV</button></div>
+</section>
+<section class="panel" aria-live="polite">
+<h2>2. Compare the economics</h2><p class="intro">The ranking uses estimated contribution after acquisition cost over the selected observation window—not attributed revenue.</p>
+<div class="results">
+<div class="result"><span>Strongest estimated contribution after CAC</span><strong id="top-channel">—</strong></div>
+<div class="result"><span>Highest contribution-to-CAC ratio</span><strong id="top-ratio">—</strong></div>
+<div class="result"><span>Lowest customer acquisition cost</span><strong id="top-cac">—</strong></div>
+</div>
+<div class="table-wrap" style="margin-top:18px"><table class="table-results"><thead><tr><th>Channel</th><th>CAC</th><th>First-order contribution after CAC</th><th>Estimated cohort contribution before CAC</th><th>Estimated contribution after CAC</th><th>Contribution / CAC</th><th>Additional repeat orders to recover CAC</th></tr></thead><tbody id="output"><tr><td colspan="7">Enter your figures and compare channels.</td></tr></tbody></table></div>
+<p class="summary" id="interpretation">The results will appear here.</p>
+</section>
+<section class="note"><strong>Definitions and limits</strong><p><strong>CAC</strong> = channel acquisition spend ÷ new customers attributed to that channel. <strong>First-order contribution after CAC</strong> = first-order contribution per customer − CAC. <strong>Estimated cohort contribution before CAC</strong> = first-order contribution + (repeat orders per customer × contribution per repeat order). <strong>Estimated contribution after CAC</strong> = cohort contribution before CAC − CAC. <strong>Contribution-to-CAC</strong> = cohort contribution before CAC ÷ CAC. Additional repeat orders to recover CAC = (CAC − first-order contribution) ÷ contribution per repeat order, floored at zero; shown only when repeat-order contribution is positive.</p><p>This is a scenario comparison, not a causal incrementality test or a forecast. Repeat-order inputs must reflect the same observation window and comparable cohort maturity. Channel attribution can double-count customers or over-credit touchpoints; use a consistent, documented rule and deduplicate new customers. Results omit any costs not included in your contribution inputs and should not be treated as accounting profit. The sample values are illustrative—replace them with your own validated figures.</p><p>All calculations happen in this browser. Your inputs are not uploaded or sent to a server.</p></section>
+</main>
+<footer><div class="wrap">© 2026 Nur A Alam · <a href="../../resources/">Free resources</a> · <a href="../../#contact">Discuss a marketing analytics project</a></div></footer>
+<script>
+(function(){
+const body=document.getElementById("inputs"),out=document.getElementById("output"),el=id=>document.getElementById(id);
+const defaults=[["Paid Search",12000,400,18,.8,22],["Paid Social",15000,750,12,.5,20],["Affiliate",6000,250,24,1.1,23]];
+const fields=row=>({name:row.querySelector(".channel-name").value.trim()||"Unnamed channel",spend:Number(row.cells[1].querySelector("input").value),customers:Number(row.cells[2].querySelector("input").value),first:Number(row.cells[3].querySelector("input").value),repeat:Number(row.cells[4].querySelector("input").value),repeatContribution:Number(row.cells[5].querySelector("input").value)});
+let latest=[];
+function money(n){return new Intl.NumberFormat(undefined,{style:"currency",currency:el("currency").value,maximumFractionDigits:2}).format(n)}
+function read(){
+ const rows=[...body.rows].map(fields);
+ if(!rows.every(r=>[r.spend,r.customers,r.first,r.repeat,r.repeatContribution].every(Number.isFinite)&&r.spend>=0&&r.customers>0&&r.repeat>=0))throw Error("Enter non-negative amounts, at least one new customer per channel, and valid repeat-order values.");
+ const months=Number(el("months").value);if(!Number.isInteger(months)||months<1||months>60)throw Error("Choose an observation window from 1 to 60 months.");
+ return rows.map(r=>{const cac=r.spend/r.customers;const cohort=r.first+r.repeat*r.repeatContribution;const after=cohort-cac;return {...r,cac,firstAfter:r.first-cac,cohort,after,ratio:cac>0?cohort/cac:null,payback:r.repeatContribution>0?Math.max(0,(cac-r.first)/r.repeatContribution):null,months};});
+}
+function compare(){
+ try{
+  latest=read().sort((a,b)=>b.after-a.after);
+  const byRatio=[...latest].filter(x=>x.ratio!==null).sort((a,b)=>b.ratio-a.ratio);
+  const byCac=[...latest].sort((a,b)=>a.cac-b.cac);
+  el("top-channel").textContent=latest[0].name+" · "+money(latest[0].after);
+  el("top-ratio").textContent=byRatio.length?byRatio[0].name+" · "+byRatio[0].ratio.toFixed(2)+"×":"Not defined";
+  el("top-cac").textContent=byCac[0].name+" · "+money(byCac[0].cac);
+  out.innerHTML=latest.map((r,i)=>'<tr class="'+(i===0?'best':'')+'"><td>'+safe(r.name)+'</td><td>'+money(r.cac)+'</td><td>'+money(r.firstAfter)+'</td><td>'+money(r.cohort)+'</td><td>'+money(r.after)+'</td><td>'+(r.ratio===null?'Not defined':r.ratio.toFixed(2)+'×')+'</td><td>'+(r.payback===null?'Not reached':r.payback.toFixed(2))+'</td></tr>').join("");
+  el("interpretation").textContent=latest[0].name+" has the highest estimated contribution after CAC in this comparison over "+latest[0].months+" months. This result depends on the entered repeat-purchase assumptions and attribution rules; validate cohort maturity, variable costs and incrementality before shifting budget.";
+ }catch(e){el("interpretation").textContent=e.message;out.innerHTML='<tr><td colspan="7">Correct the inputs to see the comparison.</td></tr>';latest=[];el("top-channel").textContent="—";el("top-ratio").textContent="—";el("top-cac").textContent="—";}
+}
+function safe(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+el("calculate").addEventListener("click",compare);body.addEventListener("input",compare);el("months").addEventListener("input",compare);el("currency").addEventListener("change",compare);
+el("reset").addEventListener("click",()=>{[...body.rows].forEach((row,i)=>{const d=defaults[i];row.querySelector(".channel-name").value=d[0];[...row.querySelectorAll("td input[type=number]")].forEach((x,j)=>x.value=d[j+1]);});el("months").value=6;el("currency").value="USD";compare();});
+el("export").addEventListener("click",()=>{if(!latest.length)compare();if(!latest.length)return;const cols=["Channel","Observation window (months)","Acquisition spend","New customers","CAC","First-order contribution per customer","First-order contribution after CAC","Repeat orders per customer","Contribution per repeat order","Estimated cohort contribution before CAC","Estimated contribution after CAC","Contribution-to-CAC ratio","Orders to recover CAC"];const rows=latest.map(r=>[r.name,r.months,r.spend,r.customers,r.cac,r.first,r.firstAfter,r.repeat,r.repeatContribution,r.cohort,r.after,r.ratio??"",r.payback??""]);const csv=[cols,...rows].map(row=>row.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(",")).join("\r\n");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8"}));a.download="channel-profitability-comparison.csv";a.click();URL.revokeObjectURL(a.href);});
+compare();
+})();
+</script>
+</body></html>
