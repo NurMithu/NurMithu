@@ -1,1 +1,59 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700"><defs><linearGradient id="a" x1="0" x2="1"><stop stop-color="#5b3df5"/><stop offset="1" stop-color="#0891b2"/></linearGradient><linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#e8edf8"/></linearGradient></defs><rect width="1200" height="700" rx="34" fill="#edf1f8"/><circle cx="1000" cy="110" r="210" fill="#dce8f5"/><rect x="90" y="75" width="1020" height="550" rx="28" fill="url(#b)" stroke="#d7deeb" stroke-width="3"/><text x="145" y="145" fill="#586078" font-family="Arial" font-size="22" letter-spacing="4">CUSTOMER RETENTION</text><text x="145" y="205" fill="#0d1220" font-family="Arial" font-size="42" font-weight="700">The second order is a turning point</text><g transform="translate(150 260)"><path d="M0 250H850M0 180H850M0 110H850M0 40H850" stroke="#dce2ec" stroke-width="2"/><path d="M0 30C110 70 140 105 220 125S380 170 470 185S700 215 850 225" fill="none" stroke="#5b3df5" stroke-width="9" stroke-linecap="round"/><path d="M0 30C110 65 160 80 230 88S390 110 480 115S700 140 850 150" fill="none" stroke="#0891b2" stroke-width="9" stroke-linecap="round"/><g fill="#0d1220" font-family="Arial" font-size="19"><text x="0" y="292">First order</text><text x="250" y="292">30 days</text><text x="500" y="292">60 days</text><text x="760" y="292">90 days</text></g><circle cx="230" cy="88" r="12" fill="#0891b2"/><circle cx="470" cy="185" r="12" fill="#5b3df5"/></g><rect x="780" y="165" width="260" height="62" rx="15" fill="url(#a)"/><text x="910" y="205" text-anchor="middle" fill="#fff" font-family="Arial" font-size="20" font-weight="700">COHORT VIEW</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-labelledby="title desc">
+<title id="title">The first 90 days after a first order</title>
+<desc id="desc">A practical customer retention framework showing what to measure and review during days 1 to 30, 31 to 60 and 61 to 90. No business performance figures are implied.</desc>
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#101827"/><stop offset="1" stop-color="#172b46"/></linearGradient>
+ <linearGradient id="blue" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#0f62fe"/><stop offset="1" stop-color="#4589ff"/></linearGradient>
+ <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#07111f" flood-opacity=".18"/></filter>
+</defs>
+<rect width="1200" height="700" rx="30" fill="#edf3fb"/>
+<circle cx="1090" cy="90" r="220" fill="#dbe8fb"/>
+<circle cx="90" cy="660" r="210" fill="#dce8f8"/>
+<rect x="48" y="42" width="1104" height="616" rx="26" fill="url(#bg)" filter="url(#shadow)"/>
+<text x="92" y="105" fill="#9dbdf5" font-family="Arial,sans-serif" font-size="16" font-weight="700" letter-spacing="4">CUSTOMER RETENTION / FIELD GUIDE</text>
+<text x="92" y="160" fill="#fff" font-family="Arial,sans-serif" font-size="43" font-weight="700" letter-spacing="-1.5">The first 90 days shape the next order.</text>
+<text x="92" y="196" fill="#b9c8dc" font-family="Arial,sans-serif" font-size="19">A measurement plan for first-time buyers — not a one-size-fits-all retention curve.</text>
+<path d="M170 278H1028" stroke="#49617e" stroke-width="4" stroke-linecap="round"/>
+<path d="M170 278H1028" stroke="url(#blue)" stroke-width="4" stroke-linecap="round"/>
+<g font-family="Arial,sans-serif">
+ <g transform="translate(92 238)">
+  <circle cx="78" cy="40" r="22" fill="#0f62fe" stroke="#c9dcff" stroke-width="5"/>
+  <text x="78" y="86" text-anchor="middle" fill="#fff" font-size="18" font-weight="700">01–30 DAYS</text>
+  <rect x="0" y="116" width="300" height="210" rx="18" fill="#fff"/>
+  <text x="24" y="155" fill="#0f62fe" font-size="13" font-weight="700" letter-spacing="1.5">ONBOARD &amp; OBSERVE</text>
+  <text x="24" y="190" fill="#18243a" font-size="23" font-weight="700">Did the first order</text>
+  <text x="24" y="218" fill="#18243a" font-size="23" font-weight="700">meet expectations?</text>
+  <path d="M24 239H276" stroke="#e3eaf4"/>
+  <text x="24" y="270" fill="#53647b" font-size="15">Delivery · returns · product</text>
+  <text x="24" y="294" fill="#53647b" font-size="15">experience · first feedback</text>
+  <text x="24" y="316" fill="#0f62fe" font-size="13" font-weight="700">REVIEW: valid first orders</text>
+ </g>
+ <g transform="translate(450 238)">
+  <circle cx="78" cy="40" r="22" fill="#2878fa" stroke="#c9dcff" stroke-width="5"/>
+  <text x="78" y="86" text-anchor="middle" fill="#fff" font-size="18" font-weight="700">31–60 DAYS</text>
+  <rect x="0" y="116" width="300" height="210" rx="18" fill="#fff"/>
+  <text x="24" y="155" fill="#0f62fe" font-size="13" font-weight="700" letter-spacing="1.5">FIND THE NEXT REASON</text>
+  <text x="24" y="190" fill="#18243a" font-size="23" font-weight="700">Who is ready to</text>
+  <text x="24" y="218" fill="#18243a" font-size="23" font-weight="700">buy again?</text>
+  <path d="M24 239H276" stroke="#e3eaf4"/>
+  <text x="24" y="270" fill="#53647b" font-size="15">Time to second order · product</text>
+  <text x="24" y="294" fill="#53647b" font-size="15">replenishment · cohort movement</text>
+  <text x="24" y="316" fill="#0f62fe" font-size="13" font-weight="700">REVIEW: repeat-purchase timing</text>
+ </g>
+ <g transform="translate(808 238)">
+  <circle cx="78" cy="40" r="22" fill="#4589ff" stroke="#c9dcff" stroke-width="5"/>
+  <text x="78" y="86" text-anchor="middle" fill="#fff" font-size="18" font-weight="700">61–90 DAYS</text>
+  <rect x="0" y="116" width="300" height="210" rx="18" fill="#fff"/>
+  <text x="24" y="155" fill="#0f62fe" font-size="13" font-weight="700" letter-spacing="1.5">ASSESS CUSTOMER VALUE</text>
+  <text x="24" y="190" fill="#18243a" font-size="23" font-weight="700">Which customers</text>
+  <text x="24" y="218" fill="#18243a" font-size="23" font-weight="700">are contributing?</text>
+  <path d="M24 239H276" stroke="#e3eaf4"/>
+  <text x="24" y="270" fill="#53647b" font-size="15">Net revenue · refunds · variable</text>
+  <text x="24" y="294" fill="#53647b" font-size="15">costs · acquisition cost</text>
+  <text x="24" y="316" fill="#0f62fe" font-size="13" font-weight="700">REVIEW: contribution by cohort</text>
+ </g>
+</g>
+<rect x="92" y="604" width="1016" height="1" fill="#405773"/>
+<text x="92" y="631" fill="#aebfd5" font-family="Arial,sans-serif" font-size="14">Measure against your product’s natural reorder cycle. Exclude cancelled and refunded orders consistently.</text>
+<text x="1108" y="631" text-anchor="end" fill="#8eaddc" font-family="Arial,sans-serif" font-size="13" font-weight="700">NUR A ALAM</text>
+</svg>
