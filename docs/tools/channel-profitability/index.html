@@ -21,11 +21,13 @@ header{background:#fff;border-bottom:1px solid var(--line)}.nav{min-height:66px;
 .note{color:var(--muted);font-size:13px;padding:8px 0 35px}.note strong{color:var(--ink)}footer{border-top:1px solid var(--line);padding:22px 0 32px;color:var(--muted);font-size:13px}
 @media(max-width:720px){.wrap{width:calc(100% - 26px)}.nav{align-items:flex-start;flex-direction:column;padding:14px 0}.panel{padding:16px}.results{grid-template-columns:1fr 1fr}.hero{padding-top:36px}}
 @media(max-width:420px){.results{grid-template-columns:1fr}}
+.skip-link{position:absolute;left:16px;top:-60px;z-index:100;padding:10px 14px;background:#161616;color:#FFFFFF;border-radius:3px;font-size:13px}.skip-link:focus{top:12px;outline:3px solid #0F62FE;outline-offset:3px}
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main-content">Skip to content</a>
 <header><div class="wrap nav"><a class="brand" href="../../">Nur A Alam · Business Analytics</a><a class="back" href="../../resources/">← All free resources</a></div></header>
-<main class="wrap">
+<main id="main-content" class="wrap">
 <section class="hero"><div class="eyebrow">FREE E-COMMERCE MARKETING TOOL</div><h1>Which acquisition channel brings more valuable customers?</h1><p>Compare channels using acquisition cost and customer contribution—including repeat orders. A lower cost per click or higher attributed revenue does not automatically mean a more profitable customer.</p></section>
 <section class="panel">
 <h2>1. Enter channel performance</h2><p class="intro">Use the same reporting period, customer definition, attribution rule and currency for every channel. Enter figures for customers acquired in the period.</p>
