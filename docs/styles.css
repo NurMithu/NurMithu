@@ -1330,6 +1330,10 @@ nav{font-size:12px;letter-spacing:.005em}
 }
 #case-studies .project .result b{line-height:1.45}
 #case-studies .project .result span{line-height:1.5}
+#case-studies .project-decision{width:100%;margin:13px 0 2px;padding:12px 14px;background:#F4F7FA;border:1px solid #D8E1EA;border-left:3px solid #0F62FE}
+#case-studies .project-decision>span{display:block;margin-bottom:5px;color:#0F62FE;font:600 9px/1.4 "IBM Plex Mono",monospace;letter-spacing:.1em}
+#case-studies .project-decision p{margin:0;color:#262626;font-size:11px;line-height:1.65;min-height:0}
+
 #case-studies .project .copy .links{
   display:flex;
   flex-wrap:wrap;
