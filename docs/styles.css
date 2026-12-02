@@ -1003,6 +1003,18 @@ nav{font-size:12px;letter-spacing:.005em}
  color:#6F6F6F;
  font:400 10px/1.7 "Inter",sans-serif;
 }
+.proof-grid .proof-link{
+ display:inline-block;
+ margin-top:11px;
+ color:#245B57;
+ font:600 10px/1.5 "IBM Plex Sans",sans-serif;
+ text-decoration:underline;
+ text-decoration-color:#A8C2BE;
+ text-underline-offset:3px;
+}
+.proof-grid .proof-link:hover{color:#173F3C;text-decoration-color:currentColor}
+.proof-grid .proof-link:focus-visible{outline:2px solid #245B57;outline-offset:3px}
+
 @media(max-width:850px){
  .proof-grid{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:24px;padding:25px 0}
  .proof-grid .proof-item{padding:0 20px 0 0;border-right:1px solid #E0E0E0}
