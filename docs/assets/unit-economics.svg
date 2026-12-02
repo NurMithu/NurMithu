@@ -1,1 +1,43 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700"><defs><linearGradient id="g" x1="0" x2="1"><stop stop-color="#0891b2"/><stop offset="1" stop-color="#5b3df5"/></linearGradient></defs><rect width="1200" height="700" rx="34" fill="#10182b"/><circle cx="1010" cy="100" r="260" fill="#202c49"/><text x="90" y="115" fill="#9dd9e5" font-family="Arial" font-size="22" letter-spacing="5">CUSTOMER ECONOMICS</text><text x="90" y="185" fill="#fff" font-family="Arial" font-size="48" font-weight="700">Revenue is not the same as value.</text><g transform="translate(100 255)"><rect width="285" height="275" rx="22" fill="#1c2942" stroke="#42506c" stroke-width="2"/><text x="35" y="60" fill="#aab5ca" font-family="Arial" font-size="20">ACQUISITION</text><text x="35" y="130" fill="#fff" font-family="Arial" font-size="42" font-weight="700">CAC</text><path d="M35 190H245" stroke="#5b3df5" stroke-width="12" stroke-linecap="round"/><text x="35" y="235" fill="#aab5ca" font-family="Arial" font-size="18">Cost to win a customer</text><rect x="355" width="285" height="275" rx="22" fill="#1c2942" stroke="#42506c" stroke-width="2"/><text x="390" y="60" fill="#aab5ca" font-family="Arial" font-size="20">CONTRIBUTION</text><text x="390" y="130" fill="#fff" font-family="Arial" font-size="42" font-weight="700">Margin</text><path d="M390 190H600" stroke="#0891b2" stroke-width="12" stroke-linecap="round"/><text x="390" y="235" fill="#aab5ca" font-family="Arial" font-size="18">Value after variable costs</text><rect x="710" width="285" height="275" rx="22" fill="#1c2942" stroke="#42506c" stroke-width="2"/><text x="745" y="60" fill="#aab5ca" font-family="Arial" font-size="20">RECOVERY</text><text x="745" y="130" fill="#fff" font-family="Arial" font-size="42" font-weight="700">Payback</text><path d="M745 190H955" stroke="url(#g)" stroke-width="12" stroke-linecap="round"/><text x="745" y="235" fill="#aab5ca" font-family="Arial" font-size="18">Time to recover CAC</text></g><text x="100" y="610" fill="#d6deeb" font-family="Arial" font-size="23">Compare customer cohorts, not just blended averages.</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 760" role="img" aria-labelledby="title desc">
+<title id="title">LTV to CAC customer acquisition decision dashboard</title>
+<desc id="desc">A customer economics framework for U.S. e-commerce teams. It distinguishes observed contribution lifetime value from revenue, compares it with acquisition cost, and adds payback time and cohort maturity. A conceptual example contrasts two channels with the same revenue but different contribution and acquisition costs. No market benchmark or actual business result is represented.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#101a31"/><stop offset="1" stop-color="#183b59"/></linearGradient><pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#fff" stroke-opacity=".055"/></pattern></defs>
+<rect width="1440" height="760" rx="30" fill="url(#bg)"/><rect width="1440" height="760" rx="30" fill="url(#grid)"/>
+<g font-family="Arial,Helvetica,sans-serif">
+<text x="76" y="72" fill="#82d9ce" font-size="15" font-weight="700" letter-spacing="3">U.S. E-COMMERCE • CUSTOMER UNIT ECONOMICS</text>
+<text x="76" y="130" fill="#fff" font-size="43" font-weight="700" letter-spacing="-1.2">A strong LTV:CAC ratio can still hide risk.</text>
+<text x="76" y="169" fill="#c0cede" font-size="19">Look beyond the ratio: check contribution, payback speed and cohort maturity.</text>
+<g transform="translate(76 210)">
+<rect width="1288" height="142" rx="20" fill="#fff"/>
+<text x="30" y="39" fill="#596b80" font-size="12" font-weight="700" letter-spacing="2">THE THREE QUESTIONS BEHIND A USEFUL CUSTOMER VALUE VIEW</text>
+<g transform="translate(30 60)">
+<rect width="382" height="58" rx="10" fill="#eef3ff"/><text x="18" y="24" fill="#254b86" font-size="14" font-weight="700">1  How much contribution?</text><text x="18" y="43" fill="#62748a" font-size="11">Net sales after relevant variable costs</text>
+<rect x="422" width="382" height="58" rx="10" fill="#f2f6fa"/><text x="440" y="24" fill="#253a55" font-size="14" font-weight="700">2  How much did acquisition cost?</text><text x="440" y="43" fill="#62748a" font-size="11">Consistent spend scope ÷ new customers</text>
+<rect x="844" width="384" height="58" rx="10" fill="#eaf8f5"/><text x="862" y="24" fill="#12665e" font-size="14" font-weight="700">3  How long to recover CAC?</text><text x="862" y="43" fill="#547a75" font-size="11">Track cumulative contribution by cohort age</text>
+</g></g>
+<g transform="translate(76 382)">
+<rect width="610" height="300" rx="20" fill="#fff"/>
+<text x="28" y="40" fill="#596b80" font-size="12" font-weight="700" letter-spacing="2">SAME REVENUE. DIFFERENT ECONOMICS.</text>
+<text x="28" y="65" fill="#8996a6" font-size="11">Conceptual example per acquired customer • figures omitted</text>
+<g fill="#53657a" font-size="11" font-weight="700"><text x="28" y="105">MEASURE</text><text x="320" y="105" text-anchor="middle">CHANNEL A</text><text x="500" y="105" text-anchor="middle">CHANNEL B</text></g>
+<path d="M28 116H582" stroke="#e2e8f0"/>
+<g font-size="13"><text x="28" y="148" fill="#253a55">180-day revenue</text><text x="320" y="148" fill="#253a55" text-anchor="middle" font-weight="700">Same</text><text x="500" y="148" fill="#253a55" text-anchor="middle" font-weight="700">Same</text>
+<text x="28" y="184" fill="#253a55">Variable costs</text><text x="320" y="184" fill="#b6781f" text-anchor="middle" font-weight="700">Higher</text><text x="500" y="184" fill="#178b80" text-anchor="middle" font-weight="700">Lower</text>
+<text x="28" y="220" fill="#253a55">Contribution</text><text x="320" y="220" fill="#b6781f" text-anchor="middle" font-weight="700">Lower</text><text x="500" y="220" fill="#178b80" text-anchor="middle" font-weight="700">Higher</text>
+<text x="28" y="256" fill="#253a55">Acquisition cost</text><text x="320" y="256" fill="#b6781f" text-anchor="middle" font-weight="700">Higher</text><text x="500" y="256" fill="#178b80" text-anchor="middle" font-weight="700">Lower</text></g>
+<rect x="28" y="270" width="554" height="1" fill="#e2e8f0"/>
+<text x="28" y="290" fill="#62748a" font-size="10">A ratio is meaningful only when value and cost use matching definitions and windows.</text>
+</g>
+<g transform="translate(712 382)">
+<rect width="652" height="300" rx="20" fill="#fff"/>
+<text x="28" y="40" fill="#596b80" font-size="12" font-weight="700" letter-spacing="2">READ THE RATIO WITH ITS CONTEXT</text>
+<g transform="translate(28 65)">
+<rect width="180" height="78" rx="11" fill="#eef3ff"/><text x="16" y="28" fill="#254b86" font-size="12" font-weight="700">CONTRIBUTION LTV</text><text x="16" y="52" fill="#62748a" font-size="11">Not gross revenue</text>
+<rect x="202" width="180" height="78" rx="11" fill="#f2f6fa"/><text x="218" y="28" fill="#253a55" font-size="12" font-weight="700">CAC</text><text x="218" y="52" fill="#62748a" font-size="11">Same cost boundary</text>
+<rect x="404" width="192" height="78" rx="11" fill="#eaf8f5"/><text x="420" y="28" fill="#12665e" font-size="12" font-weight="700">PAYBACK</text><text x="420" y="52" fill="#547a75" font-size="11">Time to recover CAC</text>
+</g>
+<text x="28" y="180" fill="#253a55" font-size="14" font-weight="700">Before comparing channels, check:</text>
+<g fill="#62748a" font-size="12"><text x="28" y="208">• Equal cohort age and fully observed windows</text><text x="28" y="233">• Discounts, refunds and variable costs included</text><text x="28" y="258">• Historical contribution kept separate from forecast LTV</text><text x="28" y="283">• Customer mix and acquisition spend properly attributed</text></g>
+</g>
+<text x="76" y="722" fill="#f0c77f" font-size="12" font-weight="700" letter-spacing="1.2">ILLUSTRATIVE FRAMEWORK • NOT AN INDUSTRY BENCHMARK OR MEASURED BUSINESS RESULT</text>
+</g></svg>
