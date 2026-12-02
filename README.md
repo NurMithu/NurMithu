@@ -1,8 +1,8 @@
-# Nur A Alam | Data Science & Machine Learning
+# Nur A Alam | Independent Business Analytics & Customer Intelligence Consultant
 
-**Data Science Engineer · E-commerce Analytics · Machine Learning**
+**E-commerce Analytics · Customer Intelligence · Commercial Decision Support**
 
-I build practical analytical solutions that connect business questions with reliable data, statistical reasoning and machine learning.
+I work directly with e-commerce, retail and growth-focused businesses to make customer, sales and financial data more useful. My focus is customer retention, lifetime value, demand forecasting, marketing performance and business intelligence—supported by reproducible analysis, transparent evaluation and practical recommendations.
 
 [View my portfolio](https://nur-alam-analytics.github.io/) · [GitHub repositories](https://github.com/NurMithu) · [LinkedIn](https://www.linkedin.com/in/nur-a-alam-a5b293453/) · [Email](mailto:zarictg@gmail.com)
 
@@ -16,6 +16,17 @@ I build practical analytical solutions that connect business questions with reli
 | [Customer Sentiment](https://github.com/NurMithu/sentiment-analysis) | Text classification and complaint analysis | Macro F1 0.714 |
 | [StockSense](https://github.com/NurMithu/stocksense) | SKU demand forecasting and inventory decisions | 30 SKU-window backtests with trade-offs disclosed |
 | [Enterprise SQL Analytics](https://github.com/NurMithu/Enterprise_SQL_Business_Analytics) | SQL Server, data quality, RFM and cohorts | Reusable SQL analytics workflow |
+
+## Consulting services
+
+- **Customer intelligence and retention:** RFM, cohorts, repeat-purchase behaviour, churn-risk analysis and customer lifetime value estimation.
+- **Demand and inventory planning:** SKU/store-level forecasting, time-based backtesting, forecast-error analysis and planning insights.
+- **Marketing and commercial performance:** KPI analysis, customer and campaign performance, commercial trends and decision support.
+- **Business intelligence:** SQL analysis, data-quality checks, reusable reporting layers and management-ready summaries.
+
+## Ways to work together
+
+Engagements can begin with a focused analytics diagnostic, a defined customer-intelligence project, a forecasting/performance project or ongoing analytics support. Scope, deliverables, timing and fees are agreed after understanding the business question and reviewing the available data. No fixed outcome is promised before the evidence and scope are assessed.
 
 ## Tools and methods
 
@@ -34,7 +45,11 @@ I build practical analytical solutions that connect business questions with reli
 
 ## About
 
-I am based in Dhaka, Bangladesh. My professional background includes financial analysis at BRAC Bank PLC (2004–2014), data science engineering at DATACENTRIC (2015–2018), and independent data analytics and machine learning work from 2018 onward. I hold an MBA in Marketing and have an ACCA background. I focus on customer intelligence, e-commerce analytics, predictive modelling and demand forecasting, using careful analysis to support practical business decisions.
+I am based in Dhaka, Bangladesh and work remotely with data-driven organisations. My professional background includes financial analysis at BRAC Bank PLC (2004–2014), data science engineering at DATACENTRIC (2015–2018), and independent data analytics and machine learning work from 2018 onward. I hold an MBA in Marketing, have an ACCA background and am undertaking postgraduate study in data science. This combination informs a business-first analytical approach: define the decision, assess the evidence, explain uncertainty and communicate practical next steps.
+
+## Evidence and transparency
+
+The projects in this portfolio are independent case studies based on the datasets and evaluation setups described in their repositories. Their metrics demonstrate project-level technical results; they are not presented as paid client outcomes or guarantees of business impact.
 
 ## Contact
 
