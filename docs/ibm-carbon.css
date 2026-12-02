@@ -6172,3 +6172,73 @@ body:has(.consult-hero) .toolkit-section .toolkit-card-content>p{
     body:has(.consult-hero) .panel
   ):hover{transform:none!important;box-shadow:none!important}
 }
+
+
+/* CROSS-TEMPLATE CARD MOTION
+   The previous homepage rule was scoped to .consult-hero and therefore did
+   not reach insight archives, project archives, articles, tools and resources.
+   This shared rule covers the card families used by every IBM Carbon template. */
+:where(
+  .project,.archive-card,.additional-project,.service-card,.method-card,
+  .toolkit-card,.repo-card,.lab-panel,.explain-card,.insight-card,
+  .workflow-panel,.featured-case,.case-study-card,.case-card,
+  .evidence-card,.workflow-card,.result-card,.detail-card,
+  .workflow-steps>div,.studio-plan-grid>*,.studio-evidence>*,
+  .decision-story,.decision-story-grid>*,.evaluation-detail-grid>*,
+  .evaluation-figure,.importance-panel,.importance-figure,
+  .coefficient-evidence,.repro-grid>*,.driver-insights>*,
+  .career-history>*,.profile-evidence>*,.credentials>*,
+  .metric,.visual,.article,.featured,.card,.panel
+){
+  transition:transform 220ms cubic-bezier(.2,.75,.25,1),
+    box-shadow 220ms cubic-bezier(.2,.75,.25,1),
+    border-color 220ms ease!important;
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  :where(
+    .project,.archive-card,.additional-project,.service-card,.method-card,
+    .toolkit-card,.repo-card,.lab-panel,.explain-card,.insight-card,
+    .workflow-panel,.featured-case,.case-study-card,.case-card,
+    .evidence-card,.workflow-card,.result-card,.detail-card,
+    .workflow-steps>div,.studio-plan-grid>*,.studio-evidence>*,
+    .decision-story,.decision-story-grid>*,.evaluation-detail-grid>*,
+    .evaluation-figure,.importance-panel,.importance-figure,
+    .coefficient-evidence,.repro-grid>*,.driver-insights>*,
+    .career-history>*,.profile-evidence>*,.credentials>*,
+    .metric,.visual,.article,.featured,.card,.panel
+  ):hover{
+    transform:translateY(-3px)!important;
+    box-shadow:0 9px 22px rgba(22,34,51,.09)!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  :where(
+    .project,.archive-card,.additional-project,.service-card,.method-card,
+    .toolkit-card,.repo-card,.lab-panel,.explain-card,.insight-card,
+    .workflow-panel,.featured-case,.case-study-card,.case-card,
+    .evidence-card,.workflow-card,.result-card,.detail-card,
+    .workflow-steps>div,.studio-plan-grid>*,.studio-evidence>*,
+    .decision-story,.decision-story-grid>*,.evaluation-detail-grid>*,
+    .evaluation-figure,.importance-panel,.importance-figure,
+    .coefficient-evidence,.repro-grid>*,.driver-insights>*,
+    .career-history>*,.profile-evidence>*,.credentials>*,
+    .metric,.visual,.article,.featured,.card,.panel
+  ){
+    transition:none!important;
+  }
+  :where(
+    .project,.archive-card,.additional-project,.service-card,.method-card,
+    .toolkit-card,.repo-card,.lab-panel,.explain-card,.insight-card,
+    .workflow-panel,.featured-case,.case-study-card,.case-card,
+    .evidence-card,.workflow-card,.result-card,.detail-card,
+    .workflow-steps>div,.studio-plan-grid>*,.studio-evidence>*,
+    .decision-story,.decision-story-grid>*,.evaluation-detail-grid>*,
+    .evaluation-figure,.importance-panel,.importance-figure,
+    .coefficient-evidence,.repro-grid>*,.driver-insights>*,
+    .career-history>*,.profile-evidence>*,.credentials>*,
+    .metric,.visual,.article,.featured,.card,.panel
+  ):hover{
+    transform:none!important;
+    box-shadow:none!important;
+  }
+}
