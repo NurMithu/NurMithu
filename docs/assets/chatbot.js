@@ -83,6 +83,10 @@
     messagesEl.appendChild(card);
     messagesEl.scrollTop = messagesEl.scrollHeight;
 
+    // Move focus into the newly revealed form so keyboard and screen-reader
+    // users are not left on the suggestion that opened it.
+    card.querySelector('input[name="name"]').focus();
+
     const leadForm = card.querySelector("form");
     const submit = card.querySelector(".growth-chat-lead-submit");
     leadForm.addEventListener("submit", async event => {
@@ -112,6 +116,7 @@
         if (!response.ok) throw new Error(data.error || "Your inquiry couldn't be sent. Please try again.");
         card.remove();
         addMessage("assistant", "Thank you for sharing your project details. Your inquiry has been sent successfully. Nur will review it and follow up using the email address you provided.");
+        input.focus();
       } catch (error) {
         showError(error.message || "We couldn't send your inquiry. Please try again.");
         submit.disabled = false;
