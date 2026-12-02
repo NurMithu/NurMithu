@@ -6248,3 +6248,11 @@ body:has(.consult-hero) .toolkit-section .toolkit-card-content>p{
 body:has(> .top) :is(.metric,.visual,.workflow-visual,.decision-story,.callout,.codebox){
   border-radius:4px!important;
 }
+
+
+/* Shared keyboard focus treatment for controls across every page family.
+   More specific component and chatbot focus styles remain in control. */
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{
+  outline:3px solid #0F62FE;
+  outline-offset:3px;
+}
