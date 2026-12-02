@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Customer Retention Opportunity Calculator | Nur A Alam</title>
+<meta name="description" content="Estimate the contribution opportunity from a repeat-purchase improvement using your customer base, repeat rate, order frequency, contribution and campaign cost.">
+<meta name="robots" content="index,follow"><link rel="canonical" href="https://nur-alam-analytics.github.io/tools/retention-opportunity/">
+<meta property="og:type" content="website"><meta property="og:title" content="Customer Retention Opportunity Calculator"><meta property="og:description" content="Model what a repeat-purchase improvement could mean for customer contribution—using your own assumptions."><meta property="og:url" content="https://nur-alam-analytics.github.io/tools/retention-opportunity/">
+<style>
+:root{--bg:#f4f4f4;--paper:#fff;--ink:#161616;--muted:#525252;--line:#d8d8d8;--blue:#0f62fe;--pale:#edf5ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Arial,Helvetica,sans-serif}a{color:inherit}.wrap{width:min(1120px,calc(100% - 36px));margin:auto}
+header{background:#fff;border-bottom:1px solid var(--line)}.nav{min-height:66px;display:flex;justify-content:space-between;align-items:center;gap:15px}.brand{font-weight:700;text-decoration:none}.back{font-size:14px}
+.hero{padding:48px 0 28px}.eyebrow{font:700 12px monospace;letter-spacing:.12em;color:var(--muted)}h1{font-size:clamp(34px,5vw,58px);line-height:1.04;letter-spacing:-.05em;margin:12px 0}.hero p{max-width:780px;color:var(--muted);font-size:17px;margin:0}
+.layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(310px,.95fr);gap:18px;align-items:start}.panel{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:22px;margin-bottom:18px}.panel h2{font-size:21px;margin:0 0 5px}.intro{color:var(--muted);font-size:13px;margin:0 0 18px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:15px}.field label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}.field input,.currency select{width:100%;padding:11px;border:1px solid #888;border-radius:5px;background:#fff;color:var(--ink);font:inherit}.field input:focus,.currency select:focus{outline:3px solid #a6c8ff;border-color:var(--blue)}.hint{font-size:12px;color:var(--muted);margin-top:4px}.group{grid-column:1/-1;font:700 11px monospace;letter-spacing:.1em;color:var(--muted);border-top:1px solid var(--line);padding-top:14px;margin-top:3px}
+.currency{display:flex;gap:12px;align-items:center;max-width:300px;margin-bottom:18px}.currency label{font-size:13px;font-weight:700;white-space:nowrap}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.btn{background:var(--blue);color:#fff;border:0;border-radius:5px;padding:11px 15px;font-weight:700;cursor:pointer}.btn.secondary{background:#e8e8e8;color:var(--ink)}
+.results{position:sticky;top:16px}.lead-result{background:var(--pale);border-radius:8px;padding:17px;margin:16px 0}.lead-result span,.metric span{display:block;color:var(--muted);font-size:12px}.lead-result strong{display:block;font-size:clamp(28px,4vw,40px);line-height:1.2;margin-top:5px;overflow-wrap:anywhere}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px}.metric{border:1px solid var(--line);border-radius:8px;padding:13px}.metric strong{display:block;font-size:20px;margin-top:5px;overflow-wrap:anywhere}.interpretation{padding:13px;background:#f4f4f4;border-left:3px solid var(--blue);margin-top:14px;font-size:14px}
+.note{font-size:13px;color:var(--muted);padding:8px 0 36px}.note strong{color:var(--ink)}.note p{margin:8px 0}
+footer{border-top:1px solid var(--line);padding:22px 0 32px;color:var(--muted);font-size:13px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.results{position:static}}@media(max-width:520px){.wrap{width:calc(100% - 26px)}.nav{align-items:flex-start;flex-direction:column;padding:14px 0}.panel{padding:16px}.fields{grid-template-columns:1fr}.group{grid-column:1}.metrics{grid-template-columns:1fr 1fr}.hero{padding-top:36px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="../../">Nur A Alam · Business Analytics</a><a class="back" href="../../resources/">← All free resources</a></div></header>
+<main class="wrap">
+<section class="hero"><div class="eyebrow">FREE CUSTOMER RETENTION TOOL</div><h1>What could more repeat purchases mean for your business?</h1><p>Model a repeat-purchase improvement using your own customer numbers, order contribution and campaign cost. See the assumptions behind the opportunity—not just a headline percentage.</p></section>
+<div class="layout">
+<section class="panel">
+<h2>1. Set your retention scenario</h2><p class="intro">Use one defined customer cohort and the same observation window for both repeat-purchase rates.</p>
+<div class="currency"><label for="currency">Currency</label><select id="currency"><option value="USD">USD · US dollar</option><option value="GBP">GBP · British pound</option><option value="EUR">EUR · Euro</option><option value="BDT">BDT · Bangladeshi taka</option><option value="CAD">CAD · Canadian dollar</option><option value="AUD">AUD · Australian dollar</option></select></div>
+<div class="fields">
+<div class="group">CUSTOMER COHORT</div>
+<div class="field"><label for="customers">Eligible first-time customers</label><input id="customers" type="number" min="1" step="1" value="5000"><div class="hint">Customers in the cohort being assessed.</div></div>
+<div class="field"><label for="window">Observation window (days)</label><input id="window" type="number" min="1" max="730" step="1" value="90"><div class="hint">For example, 60, 90 or 180 days after first order.</div></div>
+<div class="field"><label for="baseline">Current repeat-purchase rate (%)</label><input id="baseline" type="number" min="0" max="100" step=".1" value="22"><div class="hint">Share of eligible customers placing another order.</div></div>
+<div class="field"><label for="scenario">Scenario repeat-purchase rate (%)</label><input id="scenario" type="number" min="0" max="100" step=".1" value="27"><div class="hint">Your proposed rate—not a guaranteed outcome.</div></div>
+<div class="group">INCREMENTAL CUSTOMER VALUE</div>
+<div class="field"><label for="orders">Additional repeat orders per additional repeat buyer</label><input id="orders" type="number" min="0" step=".01" value="1.2"><div class="hint">Average extra orders within the same observation window.</div></div>
+<div class="field"><label for="contribution">Contribution per repeat order</label><input id="contribution" type="number" min="0" step=".01" value="24"><div class="hint">After product, discount, refund and variable service costs.</div></div>
+<div class="field"><label for="cost">Campaign / retention cost</label><input id="cost" type="number" min="0" step=".01" value="2500"><div class="hint">Total incremental cost to deliver the scenario.</div></div>
+</div>
+<div class="actions"><button class="btn" id="calculate" type="button">Calculate opportunity</button><button class="btn secondary" id="reset" type="button">Reset example</button><button class="btn secondary" id="export" type="button">Export scenario CSV</button></div>
+</section>
+<section class="panel results" aria-live="polite">
+<h2>2. Estimated opportunity</h2><p class="intro">Difference between the scenario and current baseline, based on your inputs.</p>
+<div class="lead-result"><span>Estimated contribution after campaign cost</span><strong id="net">—</strong></div>
+<div class="metrics">
+<div class="metric"><span>Repeat-rate improvement</span><strong id="uplift">—</strong></div>
+<div class="metric"><span>Additional repeat buyers</span><strong id="buyers">—</strong></div>
+<div class="metric"><span>Additional repeat orders</span><strong id="extra-orders">—</strong></div>
+<div class="metric"><span>Contribution before campaign cost</span><strong id="gross">—</strong></div>
+<div class="metric"><span>Break-even campaign cost</span><strong id="breakeven">—</strong></div>
+<div class="metric"><span>Campaign cost per additional repeat buyer</span><strong id="cost-buyer">—</strong></div>
+</div>
+<p class="interpretation" id="interpretation">Enter your cohort and scenario assumptions to estimate the opportunity.</p>
+</section>
+</div>
+<section class="note">
+<strong>How the estimate works—and what it cannot tell you</strong>
+<p><strong>Additional repeat buyers</strong> = eligible customers × (scenario repeat rate − baseline repeat rate). <strong>Additional repeat orders</strong> = additional repeat buyers × additional repeat orders per additional repeat buyer. <strong>Contribution before campaign cost</strong> = additional repeat orders × contribution per repeat order. <strong>Contribution after campaign cost</strong> = contribution before campaign cost − campaign / retention cost. <strong>Break-even campaign cost</strong> equals the estimated incremental contribution before campaign cost.</p>
+<p>This is a scenario model, not evidence that a campaign will cause the repeat-rate change. It assumes the difference in repeat rates is incremental, that additional buyers generate the stated extra orders, and that contribution per order remains stable. Validate lift with a suitable holdout or controlled experiment where possible. Use comparable cohorts with equal maturity; account for seasonality, organic repeat buying, discounts, returns and all relevant variable costs. The estimate does not include fixed overhead or unentered costs.</p>
+<p>All calculations happen in this browser. Your inputs are not uploaded or sent to a server. Example values are illustrative; replace them with your own validated figures.</p>
+</section>
+</main>
+<footer><div class="wrap">© 2026 Nur A Alam · <a href="../../resources/">Free resources</a> · <a href="../../#contact">Discuss a customer analytics project</a></div></footer>
+<script>
+(function(){
+const $=id=>document.getElementById(id),ids=["customers","window","baseline","scenario","orders","contribution","cost"];let last=null;
+function money(n){return new Intl.NumberFormat(undefined,{style:"currency",currency:$("currency").value,maximumFractionDigits:2}).format(n)}
+function calculate(){
+ const v={};ids.forEach(id=>v[id]=Number($(id).value));
+ const valid=Number.isFinite(v.customers)&&Number.isInteger(v.customers)&&v.customers>=1&&Number.isFinite(v.window)&&Number.isInteger(v.window)&&v.window>=1&&v.window<=730&&Number.isFinite(v.baseline)&&v.baseline>=0&&v.baseline<=100&&Number.isFinite(v.scenario)&&v.scenario>=v.baseline&&v.scenario<=100&&Number.isFinite(v.orders)&&v.orders>=0&&Number.isFinite(v.contribution)&&v.contribution>=0&&Number.isFinite(v.cost)&&v.cost>=0;
+ if(!valid){$("interpretation").textContent="Check the inputs: customer count and observation window must be positive whole numbers; rates must be between 0% and 100%, and the scenario rate must be at least the current rate. Costs and contribution cannot be negative.";last=null;["net","uplift","buyers","extra-orders","gross","breakeven","cost-buyer"].forEach(id=>$(id).textContent="—");return;}
+ const uplift=v.scenario-v.baseline,buyers=v.customers*uplift/100,orders=buyers*v.orders,gross=orders*v.contribution,net=gross-v.cost,costBuyer=buyers>0?v.cost/buyers:null;
+ last={...v,uplift,buyers,extraOrders:orders,gross,net,costBuyer};
+ $("net").textContent=money(net);$("uplift").textContent="+"+uplift.toFixed(1)+" pp";$("buyers").textContent=Math.round(buyers).toLocaleString();$("extra-orders").textContent=orders.toLocaleString(undefined,{maximumFractionDigits:1});$("gross").textContent=money(gross);$("breakeven").textContent=money(gross);$("cost-buyer").textContent=costBuyer===null?"No additional buyers":money(costBuyer);
+ $("interpretation").textContent=buyers===0?"There is no repeat-rate improvement in this scenario, so the model estimates no additional repeat buyers or contribution.":net>=0?"Under these assumptions, the scenario produces an estimated "+money(net)+" after the entered campaign cost. Treat this as a planning case; confirm incremental lift before attributing the change to a retention action.":"Under these assumptions, the entered campaign cost exceeds the estimated incremental contribution by "+money(Math.abs(net))+". Review the cost, repeat-order and contribution assumptions before proceeding.";
+}
+ids.forEach(id=>$(id).addEventListener("input",calculate));$("currency").addEventListener("change",calculate);$("calculate").addEventListener("click",calculate);
+$("reset").addEventListener("click",()=>{const d={customers:5000,window:90,baseline:22,scenario:27,orders:1.2,contribution:24,cost:2500};ids.forEach(id=>$(id).value=d[id]);$("currency").value="USD";calculate();});
+$("export").addEventListener("click",()=>{if(!last)calculate();if(!last)return;const r=last,rows=[["Measure","Value"],["Currency",$("currency").value],["Eligible first-time customers",r.customers],["Observation window (days)",r.window],["Current repeat-purchase rate (%)",r.baseline],["Scenario repeat-purchase rate (%)",r.scenario],["Repeat-rate improvement (percentage points)",r.uplift],["Additional repeat buyers (estimate)",r.buyers],["Additional repeat orders (estimate)",r.extraOrders],["Contribution per repeat order",r.contribution],["Contribution before campaign cost",r.gross],["Campaign / retention cost",r.cost],["Contribution after campaign cost",r.net],["Break-even campaign cost",r.gross],["Campaign cost per additional repeat buyer",r.costBuyer??"Not applicable"]];const csv=rows.map(row=>row.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(",")).join("\r\n");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8"}));a.download="customer-retention-opportunity.csv";a.click();URL.revokeObjectURL(a.href);});
+calculate();
+})();
+</script>
+</body></html>
