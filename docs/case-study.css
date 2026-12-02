@@ -508,3 +508,26 @@ body:has(.hero-layout) .hero-copy .metrics{grid-template-columns:repeat(4,minmax
     grid-template-columns:repeat(2,minmax(0,1fr));
   }
 }
+
+
+/* FINAL CASE-STUDY CARD-MOTION STANDARD */
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  body:has(> .top) :is(.metric,.visual,.workflow-visual,.decision-story,.callout,.codebox){
+    transition:transform 220ms cubic-bezier(.2,.75,.25,1),
+      box-shadow 220ms cubic-bezier(.2,.75,.25,1),
+      border-color 220ms ease;
+  }
+  body:has(> .top) :is(.metric,.visual,.workflow-visual,.decision-story,.callout,.codebox):hover{
+    transform:translateY(-3px);
+    box-shadow:0 9px 22px rgba(22,34,51,.09);
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  body:has(> .top) :is(.metric,.visual,.workflow-visual,.decision-story,.callout,.codebox){
+    transition:none!important;
+  }
+  body:has(> .top) :is(.metric,.visual,.workflow-visual,.decision-story,.callout,.codebox):hover{
+    transform:none!important;
+    box-shadow:none!important;
+  }
+}
