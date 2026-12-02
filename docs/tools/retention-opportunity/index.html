@@ -20,11 +20,13 @@ header{background:#fff;border-bottom:1px solid var(--line)}.nav{min-height:66px;
 .next-step{background:#e8f1ff;border:1px solid #c6dcff;border-radius:9px;padding:22px;margin:0 0 30px;display:flex;justify-content:space-between;align-items:center;gap:20px}.next-step h2{font-size:20px;line-height:1.2;margin:0 0 6px}.next-step p{color:var(--muted);margin:0;max-width:720px}.next-step a{display:inline-block;flex-shrink:0;background:var(--blue);color:#fff;text-decoration:none;padding:11px 14px;border-radius:5px;font-weight:700;font-size:14px}
 footer{border-top:1px solid var(--line);padding:22px 0 32px;color:var(--muted);font-size:13px}
 @media(max-width:800px){.layout{grid-template-columns:1fr}.results{position:static}.next-step{align-items:flex-start;flex-direction:column}}@media(max-width:520px){.wrap{width:calc(100% - 26px)}.nav{align-items:flex-start;flex-direction:column;padding:14px 0}.panel{padding:16px}.fields{grid-template-columns:1fr}.group{grid-column:1}.metrics{grid-template-columns:1fr 1fr}.hero{padding-top:36px}}
+.skip-link{position:absolute;left:16px;top:-60px;z-index:100;padding:10px 14px;background:#161616;color:#FFFFFF;border-radius:3px;font-size:13px}.skip-link:focus{top:12px;outline:3px solid #0F62FE;outline-offset:3px}
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main-content">Skip to content</a>
 <header><div class="wrap nav"><a class="brand" href="../../">Nur A Alam · Business Analytics</a><a class="back" href="../../resources/">← All free resources</a></div></header>
-<main class="wrap">
+<main id="main-content" class="wrap">
 <section class="hero"><div class="eyebrow">FREE CUSTOMER RETENTION TOOL</div><h1>What could more repeat purchases mean for your business?</h1><p>Model a repeat-purchase improvement using your own customer numbers, order contribution and campaign cost. See the assumptions behind the opportunity—not just a headline percentage.</p></section>
 <div class="layout">
 <section class="panel">
