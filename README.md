@@ -2,7 +2,7 @@
 
 **E-commerce Analytics · Customer Intelligence · Commercial Decision Support**
 
-I work directly with e-commerce, retail and growth-focused businesses to make customer, sales and financial data more useful. My focus is customer retention, lifetime value, demand forecasting, marketing performance and business intelligence—supported by reproducible analysis, transparent evaluation and practical recommendations.
+I help e-commerce and retail businesses turn customer, sales and financial data into practical answers about retention, customer value, demand and commercial performance. My work combines financial analysis, marketing knowledge and applied data science, supported by reproducible analysis, transparent evaluation and practical recommendations.
 
 [View my portfolio](https://nur-alam-analytics.github.io/) · [GitHub repositories](https://github.com/NurMithu) · [LinkedIn](https://www.linkedin.com/in/nur-a-alam-a5b293453/) · [Email](mailto:zarictg@gmail.com)
 
@@ -12,8 +12,8 @@ I work directly with e-commerce, retail and growth-focused businesses to make cu
 |---|---|---|
 | [Customer Churn & CLV](https://github.com/NurMithu/Zephyr_Retail_Churn_CLV_Analysis) | Customer risk, value estimation and retention analysis | ROC AUC 0.789 for the documented churn model |
 | [Retail Sales Forecasting](https://github.com/NurMithu/sales-forecasting-rossmann) | Store-level forecasting and promotion analysis | R² 0.926 on the documented time-based holdout |
-| [Fraud Detection](https://github.com/NurMithu/fraud-detection) | Imbalanced classification and anomaly detection | Documented precision/recall operating point |
-| [Customer Sentiment](https://github.com/NurMithu/sentiment-analysis) | Text classification and complaint analysis | Macro F1 0.714 |
+| [Fraud Detection](https://github.com/NurMithu/fraud-detection) | Imbalanced fraud classification | Documented precision/recall operating point |
+| [Customer Sentiment](https://github.com/NurMithu/sentiment-analysis) | Text classification and complaint analysis | Macro F1 0.713 |
 | [StockSense](https://github.com/NurMithu/stocksense) | SKU demand forecasting and inventory decisions | 30 SKU-window backtests with trade-offs disclosed |
 | [Enterprise SQL Analytics](https://github.com/NurMithu/Enterprise_SQL_Business_Analytics) | SQL Server, data quality, RFM and cohorts | Reusable SQL analytics workflow |
 
@@ -45,7 +45,7 @@ Engagements can begin with a focused analytics diagnostic, a defined customer-in
 
 ## About
 
-I am based in Dhaka, Bangladesh and work remotely with data-driven organisations. My professional background includes financial analysis at BRAC Bank PLC (2004–2014), data science engineering at DATACENTRIC (2015–2018), and independent data analytics and machine learning work from 2018 onward. I hold an MBA in Marketing, have an ACCA background and am undertaking postgraduate study in data science. This combination informs a business-first analytical approach: define the decision, assess the evidence, explain uncertainty and communicate practical next steps.
+I am based in Dhaka, Bangladesh and work remotely with data-driven organisations. My professional background includes financial analysis at BRAC Bank PLC (2004–2014), data science engineering at DATACENTRIC (2015–2018), and independent analytics work since 2018. I hold an MBA in Marketing, have an ACCA background and am undertaking postgraduate study in data science. This combination informs a business-first analytical approach: define the decision, assess the evidence, explain uncertainty and communicate practical next steps.
 
 ## Evidence and transparency
 
