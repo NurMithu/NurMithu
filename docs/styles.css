@@ -6960,3 +6960,9 @@ body:has(.consult-hero) .toolkit-card .toolkit-card-content p{
 #contact .contact-next b{display:block;margin-bottom:5px;color:#F4F4F4;font-size:12px}
 #contact .contact-next span{display:block;color:#D1D1D1;font-size:11px;line-height:1.6}
 @media(max-width:600px){#contact .contact-next ol{grid-template-columns:1fr;gap:12px}#contact .contact-next li{padding-top:9px}}
+
+/* Client-value principles reuse the existing purpose-card visual language. */
+.engagement-section .engagement-principles{
+  width:min(1160px,calc(100% - 48px));
+  margin:0 auto 36px;
+}
