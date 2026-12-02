@@ -7100,3 +7100,30 @@ body:has(.consult-hero) .toolkit-card .toolkit-card-content p{
   #case-studies .project.feature .result{padding:14px 15px}
   #case-studies .project.feature .result b{font-size:18px}
 }
+
+
+/* Contact journey: add restrained colour and card structure for the three steps. */
+#contact .contact-next{max-width:760px;margin-top:30px}
+#contact .contact-next h3{margin-bottom:16px;font-size:15px;letter-spacing:.01em}
+#contact .contact-next ol{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#contact .contact-next li{
+  position:relative;min-height:174px;padding:17px 15px 15px;
+  border:1px solid rgba(255,255,255,.14);border-top:3px solid var(--step-accent);
+  border-radius:5px;background:linear-gradient(145deg,var(--step-tint),rgba(255,255,255,.035));
+}
+#contact .contact-next li:nth-child(1){--step-accent:#78A9FF;--step-tint:rgba(15,98,254,.16)}
+#contact .contact-next li:nth-child(2){--step-accent:#42BEAE;--step-tint:rgba(8,130,115,.16)}
+#contact .contact-next li:nth-child(3){--step-accent:#F1C21B;--step-tint:rgba(241,194,27,.12)}
+#contact .contact-next li:before{
+  display:inline-flex;align-items:center;justify-content:center;width:34px;height:30px;
+  margin-bottom:17px;border:1px solid color-mix(in srgb,var(--step-accent) 55%,transparent);
+  border-radius:4px;background:color-mix(in srgb,var(--step-accent) 17%,transparent);
+  color:var(--step-accent);font-size:11px;font-weight:600;
+}
+#contact .contact-next li b{margin-bottom:8px;font-size:13px;line-height:1.45}
+#contact .contact-next li span{font-size:11px;line-height:1.65;color:#D8DEE5}
+@media(max-width:600px){
+  #contact .contact-next ol{grid-template-columns:1fr;gap:10px}
+  #contact .contact-next li{min-height:0;padding:15px 16px}
+  #contact .contact-next li:before{margin-bottom:10px}
+}
