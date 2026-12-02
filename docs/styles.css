@@ -7100,3 +7100,16 @@ body:has(.consult-hero) .toolkit-card .toolkit-card-content p{
   #case-studies .project.feature .result{padding:14px 15px}
   #case-studies .project.feature .result b{font-size:18px}
 }
+
+
+/* Consolidated credibility proof within the existing About section */
+.credibility-kicker{margin:34px 0 14px}
+.credibility-heading{max-width:760px;margin:0 0 18px;font:600 clamp(22px,2.4vw,29px)/1.25 Manrope;letter-spacing:-.035em;color:#161616}
+.credibility-grid{margin:0 0 18px}
+.credibility-grid .purpose-card{padding:20px 20px 22px}
+.credibility-grid .purpose-card>span{margin-bottom:12px}
+.credibility-grid .purpose-card h3{margin:0 0 10px}
+.credibility-grid .purpose-card p{margin-bottom:12px}
+.credibility-grid .purpose-card .plain{display:inline-block;margin-top:2px}
+.credibility-disclosure{margin:0 0 24px;padding:14px 16px;border-left:3px solid var(--green);background:#F5F7F4;color:#454545;font-size:13px;line-height:1.7}
+.credibility-disclosure strong{color:#161616}
