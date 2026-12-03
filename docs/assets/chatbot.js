@@ -188,7 +188,7 @@
     if (!busy) setOrbState("listening");
     launcher.setAttribute("aria-expanded", "true");
     if (!messagesEl.childElementCount) {
-      addMessage("assistant", "Welcome. I’m the AI assistant for Nur A Alam’s portfolio. Ask me about the projects, analytical methods, services, or how data science can help with a business challenge. If you would like to discuss a project, I can help you get started.");
+      addMessage("assistant", "Hi! I'm here to help you explore Nur A Alam's work. Curious about a project, an analytical approach, or how data science could help your business? Feel free to ask. I'll help you find what you're looking for.");
       addSuggestions();
       if (!configured) {
         showError("The chat interface is installed. The AI service will become available after the website owner connects the free Cloudflare Worker.");
