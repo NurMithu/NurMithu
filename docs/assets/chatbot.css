@@ -958,3 +958,33 @@
   #growth-chat-launcher .growth-chat-orb{width:58px;height:58px;flex-basis:58px}
   .growth-chat-greeting{right:82px;bottom:28px;min-height:30px;padding:0 11px}
 }
+
+/* Visibility correction: keep the orb visibly filled while only its outer rim moves */
+#growth-chat-launcher{opacity:1!important;visibility:visible!important;z-index:10001!important}
+#growth-chat-launcher .growth-chat-orb{
+  display:grid!important;visibility:visible!important;opacity:1!important;
+  position:relative!important;isolation:isolate!important;
+  width:62px!important;height:62px!important;min-width:62px!important;
+  border-radius:50%!important;background:#0F62FE!important;
+  box-shadow:0 0 0 1px rgba(15,98,254,.22),0 8px 24px rgba(15,98,254,.32)!important;
+}
+#growth-chat-launcher .growth-chat-orb:before{
+  display:block!important;opacity:1!important;visibility:visible!important;
+  inset:-2px!important;border:2px solid rgba(120,169,255,.95);
+  border-radius:50%!important;background:conic-gradient(from 0deg,#78A9FF,#0F62FE,#002D9C,#A6C8FF,#78A9FF)!important;
+  animation:growthOrbRingRotate 16s linear infinite!important;
+}
+#growth-chat-launcher .growth-chat-orb:after{
+  display:block!important;opacity:1!important;visibility:visible!important;
+  inset:3px!important;border-radius:50%!important;
+  background:radial-gradient(circle at 32% 24%,#4589FF 0,#0F62FE 52%,#0043CE 100%)!important;
+}
+#growth-chat-launcher .growth-chat-orb-core{
+  display:grid!important;opacity:1!important;visibility:visible!important;
+  width:42px!important;height:42px!important;z-index:2!important;
+  border:1px solid rgba(255,255,255,.55)!important;
+  background:rgba(0,45,156,.28)!important;color:#FFFFFF!important;
+}
+@media(max-width:600px){
+  #growth-chat-launcher .growth-chat-orb{width:58px!important;height:58px!important}
+}
