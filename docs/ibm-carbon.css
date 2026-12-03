@@ -7984,24 +7984,22 @@ body:has(.consult-hero) .header .menu:hover{
 }
 
 
-/* Refined striped wordmark: deep navy with a clearly visible Carbon blue accent. */
+/* IBM-inspired personal wordmark: strong Plex Serif lettering with restrained Carbon-blue striping. */
 body:has(.consult-hero) .header .logo{
   padding-left:0!important;
-  font-family:"IBM Plex Sans",Arial,sans-serif!important;
+  font-family:"IBM Plex Serif",Georgia,serif!important;
   font-size:24px!important;
   font-weight:700!important;
   line-height:1.1!important;
-  letter-spacing:-.03em!important;
+  letter-spacing:-.035em!important;
   white-space:nowrap!important;
   color:transparent!important;
   background-image:repeating-linear-gradient(
     to bottom,
     #071F3D 0,
-    #071F3D 6px,
-    #0F62FE 6px,
-    #0F62FE 8px,
-    #071F3D 8px,
-    #071F3D 14px
+    #071F3D 4px,
+    #0F62FE 4px,
+    #0F62FE 5px
   )!important;
   -webkit-background-clip:text!important;
   background-clip:text!important;
@@ -8015,6 +8013,6 @@ body:has(.consult-hero) .header .logo:after{
 @media(max-width:600px){
   body:has(.consult-hero) .header .logo{
     font-size:21px!important;
-    letter-spacing:-.025em!important;
+    letter-spacing:-.03em!important;
   }
 }
