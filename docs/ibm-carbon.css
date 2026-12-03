@@ -7997,11 +7997,11 @@ body:has(.consult-hero) .header .logo{
   background-image:repeating-linear-gradient(
     to bottom,
     #071F3D 0,
-    #071F3D 5px,
-    #0F62FE 5px,
-    #0F62FE 7px,
-    transparent 7px,
-    transparent 9px
+    #071F3D 6px,
+    #0F62FE 6px,
+    #0F62FE 8px,
+    #071F3D 8px,
+    #071F3D 14px
   )!important;
   -webkit-background-clip:text!important;
   background-clip:text!important;
