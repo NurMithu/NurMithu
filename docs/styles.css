@@ -7816,3 +7816,50 @@ html body #contact.contact-consult .contact-main > p:not(.eyebrow){
   .nav-frame::before {animation:none!important}
   #primary-nav a,#primary-nav .nav-cta {transition:none!important}
 }
+
+
+/* AI Halo navigation — visibility refinement: clearer frame and brighter signal. */
+@media (min-width:1001px) {
+  .nav-frame {
+    border-color:rgba(15,98,254,.48);
+    box-shadow:
+      0 2px 10px rgba(15,98,254,.075),
+      0 0 0 1px rgba(15,98,254,.035),
+      inset 0 1px rgba(255,255,255,.98);
+  }
+  .nav-frame::before {
+    background:conic-gradient(from 0deg,
+      transparent 0deg 270deg,
+      rgba(15,98,254,.18) 292deg,
+      rgba(15,98,254,.88) 320deg,
+      #4589FF 334deg,
+      rgba(120,169,255,.72) 342deg,
+      transparent 355deg 360deg);
+    opacity:1;
+    animation-duration:10s;
+  }
+  .nav-frame:hover,
+  .nav-frame:focus-within {
+    border-color:rgba(15,98,254,.62);
+    box-shadow:
+      0 3px 14px rgba(15,98,254,.10),
+      0 0 0 1px rgba(15,98,254,.055),
+      inset 0 1px rgba(255,255,255,.98);
+  }
+  .nav-frame:hover::before,
+  .nav-frame:focus-within::before {
+    animation-duration:6.5s;
+    filter:drop-shadow(0 0 2px rgba(15,98,254,.42));
+  }
+  #primary-nav a:not(.nav-cta) {
+    color:#26384D;
+    font-weight:500;
+  }
+  #primary-nav a:not(.nav-cta):hover,
+  #primary-nav a:not(.nav-cta):focus-visible,
+  #primary-nav a:not(.nav-cta).is-active {
+    color:#0043CE;
+    background:rgba(15,98,254,.085);
+    border-color:rgba(15,98,254,.22);
+  }
+}
