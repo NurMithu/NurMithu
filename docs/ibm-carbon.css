@@ -8057,3 +8057,51 @@ body:has(.consult-hero) #contact .contact-links .consultation-button:hover{
     text-align:center!important;
   }
 }
+
+
+/* Contact layout: one clear message column, with the consultation CTA and social icons on a shared baseline. */
+body:has(.consult-hero) #contact .contact-inner{
+  display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:0!important;max-width:900px!important;
+}
+body:has(.consult-hero) #contact .contact-main{width:100%!important;max-width:820px!important}
+body:has(.consult-hero) #contact .contact-links{
+  display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;align-items:center!important;
+  justify-content:flex-start!important;gap:12px!important;width:100%!important;margin-top:28px!important;
+}
+body:has(.consult-hero) #contact .contact-links .consultation-button{
+  flex:0 0 auto!important;min-height:48px!important;padding:0 20px!important;border:1px solid #FFFFFF!important;
+  background:#FFFFFF!important;color:#0F62FE!important;font:600 13px/1.2 "IBM Plex Sans",Arial,sans-serif!important;
+  letter-spacing:.005em!important;
+}
+body:has(.consult-hero) #contact .contact-links .consultation-button:hover{
+  background:#E8F1FF!important;border-color:#E8F1FF!important;color:#0043CE!important;
+}
+body:has(.consult-hero) #contact .contact-social{
+  display:flex!important;flex:0 0 auto!important;align-items:center!important;gap:10px!important;margin-left:auto!important;
+}
+body:has(.consult-hero) #contact .contact-social a{
+  display:grid!important;place-items:center!important;width:48px!important;height:48px!important;
+  border:1px solid rgba(255,255,255,.72)!important;border-radius:2px!important;background:transparent!important;
+  color:#FFFFFF!important;text-decoration:none!important;transition:background .16s ease,border-color .16s ease,color .16s ease!important;
+}
+body:has(.consult-hero) #contact .contact-social a:hover{
+  background:rgba(255,255,255,.14)!important;border-color:#FFFFFF!important;color:#FFFFFF!important;
+}
+body:has(.consult-hero) #contact .contact-social svg{
+  display:block!important;width:20px!important;height:20px!important;fill:currentColor!important;stroke:none!important;
+}
+body:has(.consult-hero) #contact .contact-social a:first-child svg{
+  fill:none!important;stroke:currentColor!important;stroke-width:1.7!important;stroke-linecap:round!important;stroke-linejoin:round!important;
+}
+body:has(.consult-hero) #contact .contact-response-note{margin-top:17px!important}
+@media(max-width:760px){
+  body:has(.consult-hero) #contact .contact-links{align-items:center!important;flex-wrap:wrap!important;gap:12px!important}
+  body:has(.consult-hero) #contact .contact-links .consultation-button{
+    width:100%!important;flex:1 1 100%!important;justify-content:center!important;text-align:center!important;
+  }
+  body:has(.consult-hero) #contact .contact-social{margin-left:0!important}
+}
+@media(prefers-reduced-motion:reduce){
+  body:has(.consult-hero) #contact .contact-links .consultation-button,
+  body:has(.consult-hero) #contact .contact-social a{transition:none!important}
+}
