@@ -8595,11 +8595,16 @@ body:has(.consult-hero) .contact.contact-consult{
 }
 
 
-/* Services intro: use the full right-hand column instead of leaving unused space. */
+/* Services intro: one integrated editorial composition, not a detached two-column block. */
 body:has(.consult-hero) .services-intro{
-  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
-  gap:38px;
-  align-items:end;
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:16px;
+  align-items:start;
+  margin-bottom:32px;
+}
+body:has(.consult-hero) .services-intro h2{
+  max-width:900px;
 }
 body:has(.consult-hero) .services-intro-copy{
   width:100%;
@@ -8607,16 +8612,8 @@ body:has(.consult-hero) .services-intro-copy{
 }
 body:has(.consult-hero) .services-intro-copy p{
   max-width:none;
-  font-size:14px;
+  margin:0;
+  font-size:15px;
   line-height:1.75;
-}
-body:has(.consult-hero) .services-intro-copy .services-intro-support{
-  font-size:16px;
-  line-height:1.6;
-}
-@media(max-width:900px){
-  body:has(.consult-hero) .services-intro{
-    grid-template-columns:minmax(0,1fr);
-    gap:17px;
-  }
+  color:var(--muted);
 }
