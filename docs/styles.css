@@ -7583,7 +7583,9 @@ html body #contact.contact-consult .contact-main > p:not(.eyebrow){
   transition:transform .2s ease,opacity .2s ease;
 }
 #primary-nav a:not(.nav-cta):hover,
-#primary-nav a:not(.nav-cta):focus-visible,
+#primary-nav a:not(.nav-cta):focus-visible{
+  color:#d7193f;
+}
 #primary-nav a:not(.nav-cta).is-active{
   color:#8f1d36;
   background:transparent;
@@ -7595,6 +7597,10 @@ html body #contact.contact-consult .contact-main > p:not(.eyebrow){
 #primary-nav a:not(.nav-cta):focus-visible::after,
 #primary-nav a:not(.nav-cta).is-active::after{
   opacity:1;transform:scaleX(1);
+}
+#primary-nav a:not(.nav-cta):hover::after,
+#primary-nav a:not(.nav-cta):focus-visible::after{
+  background:#d7193f;
 }
 #primary-nav .nav-cta{
   min-height:40px;
