@@ -8429,3 +8429,32 @@ html body #contact.contact-consult .contact-main > p:not(.eyebrow){
   .decision-flow li,.decision-flow li .decision-flow-icon,
   .decision-flow li:not(:last-child)::after{animation:none!important}
 }
+
+
+/* Services: three focused business-outcome cards */
+.services-intro{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:end;margin:0 0 42px}
+.services-intro h2{font-size:clamp(38px,4.2vw,56px);max-width:620px}
+.services-intro-copy{max-width:470px}
+.services-intro-copy p{font-size:13px;line-height:1.85;color:var(--muted);margin:0 0 12px}
+.services-intro-copy .services-intro-support{font-size:15px;line-height:1.65;color:var(--ink);margin-bottom:12px}
+.services-grid-three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+.services-grid-three .service-card{display:flex;flex-direction:column;min-height:100%;padding:27px 25px;background:#fff;border:1px solid var(--line);transition:border-color .25s,box-shadow .25s}
+.services-grid-three .service-card:hover{transform:none;border-color:#A8A8A8;box-shadow:0 8px 24px rgba(0,0,0,.045)}
+.service-category{display:block;font:700 9px Manrope,sans-serif;letter-spacing:.13em;color:#6F6F6F}
+.services-grid-three .service-card h3{font:700 22px/1.25 Manrope,sans-serif;letter-spacing:-.04em;margin:19px 0 12px}
+.services-grid-three .service-card p{font-size:12px;line-height:1.8;color:var(--muted);margin:0 0 13px}
+.services-grid-three .service-card .service-outcome{font-size:14px;line-height:1.55;font-weight:700;color:var(--ink);margin-bottom:12px}
+.service-details{border-top:1px solid var(--line);margin-top:14px;padding-top:15px}
+.service-detail{margin-bottom:14px}
+.service-detail>span,.service-evidence>span{display:block;font:700 8px Manrope,sans-serif;letter-spacing:.14em;color:#6F6F6F;margin-bottom:6px}
+.service-detail p{margin:0!important}
+.service-evidence{border-top:1px solid var(--line);margin-top:auto;padding-top:15px}
+.services-grid-three .service-evidence .service-link{display:block;font-size:11px;line-height:1.65;font-weight:600;color:#393939;margin:8px 0 0;transition:color .2s}
+.services-grid-three .service-evidence .service-link:hover{color:#0F62FE}
+.services-footer{display:flex;justify-content:space-between;align-items:center;gap:35px;border-top:1px solid var(--line);margin-top:28px;padding-top:24px}
+.services-footer p{max-width:760px;font-size:12px;line-height:1.9;color:var(--muted);margin:0}
+.services-footer p strong{color:var(--ink)}
+.services-footer .btn{flex-shrink:0;white-space:nowrap}
+@media(max-width:900px){.services-grid-three{grid-template-columns:1fr 1fr}.services-grid-three .service-card:last-child{grid-column:1/-1}.services-intro{grid-template-columns:1fr;gap:17px}}
+@media(max-width:600px){.services-grid-three{grid-template-columns:1fr}.services-grid-three .service-card:last-child{grid-column:auto}.services-grid-three .service-card{padding:24px}.services-footer{align-items:flex-start;flex-direction:column;gap:18px}.services-footer .btn{white-space:normal}}
+@media(prefers-reduced-motion:reduce){.services-grid-three .service-card,.services-grid-three .service-evidence .service-link{transition:none}}
