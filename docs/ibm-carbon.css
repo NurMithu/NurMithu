@@ -8106,24 +8106,3 @@ body:has(.consult-hero) #contact .contact-response-note{margin-top:17px!importan
   body:has(.consult-hero) #contact .contact-social a{transition:none!important}
 }
 
-
-/* StockSense demand chart: a restrained left-to-right reveal as the lazy-loaded
-   chart enters view, suggesting the forecast is being plotted without
-   changing the underlying evidence or its values. */
-body:has(.consult-hero) #project-stocksense .visual-figure{
-  overflow:hidden!important;
-}
-body:has(.consult-hero) #project-stocksense .visual-figure img{
-  clip-path:inset(0 100% 0 0);
-  animation:stocksense-chart-reveal 1.8s cubic-bezier(.2,0,.38,.9) 180ms forwards;
-}
-@keyframes stocksense-chart-reveal{
-  from{clip-path:inset(0 100% 0 0)}
-  to{clip-path:inset(0 0 0 0)}
-}
-@media(prefers-reduced-motion:reduce){
-  body:has(.consult-hero) #project-stocksense .visual-figure img{
-    clip-path:none;
-    animation:none;
-  }
-}
