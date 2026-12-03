@@ -7071,3 +7071,176 @@ body:has(.consult-hero) #profile .credentials>div:last-child{
     padding-bottom:15px!important;
   }
 }
+
+
+/* HOMEPAGE LEADSPACE — rebalance the full editorial grid.
+   Give the portrait a deliberate, substantial role instead of a small card
+   floating inside an oversized empty panel. */
+body:has(.consult-hero) .consult-hero.container{
+  width:min(1584px,calc(100% - 96px))!important;
+  max-width:1584px!important;
+  margin-inline:auto!important;
+  grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr)!important;
+  column-gap:clamp(44px,5.2vw,88px)!important;
+  align-items:center!important;
+  padding-top:clamp(54px,5.5vw,82px)!important;
+  padding-bottom:clamp(54px,5.5vw,82px)!important;
+}
+body:has(.consult-hero) .consult-hero-copy{
+  max-width:720px!important;
+  min-width:0!important;
+}
+body:has(.consult-hero) .consult-hero-copy h1{
+  max-width:16ch!important;
+  font-size:clamp(44px,4.4vw,68px)!important;
+  line-height:1.055!important;
+  letter-spacing:-.05em!important;
+}
+body:has(.consult-hero) .consult-hero-visual{
+  position:relative!important;
+  display:grid!important;
+  grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr)!important;
+  align-items:center!important;
+  gap:0!important;
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+  min-height:clamp(500px,39vw,620px)!important;
+  padding:clamp(24px,3vw,46px)!important;
+  overflow:hidden!important;
+  background:#E8E8E8!important;
+  border:1px solid #C6C6C6!important;
+  border-radius:0!important;
+}
+body:has(.consult-hero) .consult-hero-visual .visual-index{
+  position:absolute!important;
+  top:18px!important;
+  left:clamp(24px,3vw,46px)!important;
+  z-index:3!important;
+  color:#525252!important;
+  font:500 10px/1.5 "IBM Plex Mono",monospace!important;
+  letter-spacing:.07em!important;
+}
+body:has(.consult-hero) .consult-hero-visual .portrait-frame{
+  position:relative!important;
+  z-index:1!important;
+  display:block!important;
+  align-self:stretch!important;
+  width:100%!important;
+  height:100%!important;
+  min-height:420px!important;
+  margin:28px 0 0!important;
+  padding:0!important;
+  overflow:hidden!important;
+  background:#D1D1D1!important;
+  border:6px solid #FFFFFF!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+}
+body:has(.consult-hero) .consult-hero-visual .portrait-frame img{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  min-height:420px!important;
+  object-fit:cover!important;
+  object-position:center 22%!important;
+}
+body:has(.consult-hero) .consult-hero-visual .portrait-note{
+  position:relative!important;
+  z-index:2!important;
+  align-self:end!important;
+  width:calc(100% + 18px)!important;
+  min-width:0!important;
+  margin:0 0 42px -18px!important;
+  padding:clamp(20px,2.2vw,30px)!important;
+  background:#FFFFFF!important;
+  border:1px solid #C6C6C6!important;
+  border-left:3px solid #0F62FE!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+}
+body:has(.consult-hero) .consult-hero-visual .portrait-note span{
+  display:block!important;
+  margin-bottom:12px!important;
+  color:#525252!important;
+  font:500 10px/1.55 "IBM Plex Mono",monospace!important;
+  letter-spacing:.07em!important;
+}
+body:has(.consult-hero) .consult-hero-visual .portrait-note b{
+  display:block!important;
+  margin-bottom:12px!important;
+  color:#161616!important;
+  font:600 clamp(23px,2.3vw,30px)/1.15 "IBM Plex Sans",Arial,sans-serif!important;
+  letter-spacing:-.035em!important;
+}
+body:has(.consult-hero) .consult-hero-visual .portrait-note small{
+  display:block!important;
+  color:#525252!important;
+  font:400 13px/1.65 "IBM Plex Sans",Arial,sans-serif!important;
+}
+@media(max-width:980px){
+  body:has(.consult-hero) .consult-hero.container{
+    width:calc(100% - 64px)!important;
+    grid-template-columns:minmax(0,1fr) minmax(0,.9fr)!important;
+    column-gap:32px!important;
+  }
+  body:has(.consult-hero) .consult-hero-visual{
+    min-height:440px!important;
+    padding:22px!important;
+  }
+  body:has(.consult-hero) .consult-hero-visual .portrait-frame,
+  body:has(.consult-hero) .consult-hero-visual .portrait-frame img{
+    min-height:360px!important;
+  }
+}
+@media(max-width:760px){
+  body:has(.consult-hero) .consult-hero.container{
+    width:calc(100% - 44px)!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    row-gap:34px!important;
+    padding-top:48px!important;
+    padding-bottom:48px!important;
+  }
+  body:has(.consult-hero) .consult-hero-copy{max-width:720px!important}
+  body:has(.consult-hero) .consult-hero-visual{
+    width:100%!important;
+    min-height:440px!important;
+    grid-template-columns:minmax(0,1fr) minmax(0,.8fr)!important;
+  }
+  body:has(.consult-hero) .consult-hero-visual .portrait-frame,
+  body:has(.consult-hero) .consult-hero-visual .portrait-frame img{
+    min-height:360px!important;
+  }
+}
+@media(max-width:520px){
+  body:has(.consult-hero) .consult-hero.container{width:calc(100% - 36px)!important}
+  body:has(.consult-hero) .consult-hero-copy h1{
+    font-size:clamp(38px,10vw,46px)!important;
+    max-width:100%!important;
+  }
+  body:has(.consult-hero) .consult-hero-visual{
+    min-height:0!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:0!important;
+    padding:20px!important;
+  }
+  body:has(.consult-hero) .consult-hero-visual .visual-index{
+    top:12px!important;
+    left:20px!important;
+    font-size:9px!important;
+  }
+  body:has(.consult-hero) .consult-hero-visual .portrait-frame{
+    height:390px!important;
+    min-height:390px!important;
+    margin-top:30px!important;
+  }
+  body:has(.consult-hero) .consult-hero-visual .portrait-frame img{
+    height:390px!important;
+    min-height:390px!important;
+  }
+  body:has(.consult-hero) .consult-hero-visual .portrait-note{
+    width:calc(100% - 18px)!important;
+    margin:-34px 0 0 18px!important;
+    padding:20px!important;
+  }
+}
