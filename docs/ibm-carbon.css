@@ -6527,3 +6527,45 @@ body:has(.consult-hero) :is(
   }
 }
 
+/* HOMEPAGE PROJECT GRID BALANCE
+   Put the featured case study first, then use the full row for the three
+   supporting studies. This avoids a lone half-width card being centred
+   above a full-width featured card. */
+body:has(.consult-hero) #case-studies .projects{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  align-items:stretch!important;
+  justify-content:stretch!important;
+  gap:18px!important;
+}
+body:has(.consult-hero) #case-studies .projects>.project.feature{
+  grid-column:1/-1!important;
+  order:-1!important;
+  width:auto!important;
+  max-width:none!important;
+  flex:none!important;
+}
+body:has(.consult-hero) #case-studies .projects>.project:not(.feature){
+  grid-column:auto!important;
+  width:auto!important;
+  max-width:none!important;
+  min-width:0!important;
+  flex:none!important;
+}
+@media(max-width:900px){
+  body:has(.consult-hero) #case-studies .projects{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+  body:has(.consult-hero) #case-studies .projects>.project:not(.feature):last-of-type{
+    grid-column:1/-1!important;
+  }
+}
+@media(max-width:620px){
+  body:has(.consult-hero) #case-studies .projects{
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:14px!important;
+  }
+  body:has(.consult-hero) #case-studies .projects>.project:not(.feature):last-of-type{
+    grid-column:auto!important;
+  }
+}
