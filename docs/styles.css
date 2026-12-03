@@ -7395,3 +7395,12 @@ body .service-card{
 @media (min-width:601px) and (max-width:1000px) and (prefers-reduced-motion:reduce){
   #primary-nav{transition:none}
 }
+
+ 
+/* Contact enquiry copy: force the complete project-conversation message to white
+   so it remains clearly visible against the dark IBM Carbon panel. */
+html body #contact.contact-consult .contact-main > .eyebrow,
+html body #contact.contact-consult .contact-main > h2,
+html body #contact.contact-consult .contact-main > p:not(.eyebrow){
+  color:#FFFFFF;
+}
