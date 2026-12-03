@@ -6430,3 +6430,36 @@ body:has(.consult-hero) #engagement-options{
 body:has(.consult-hero) #contact{
   background:#001D6C!important;
 }
+
+/* HOMEPAGE COMPONENT SURFACE ALIGNMENT
+   Keep nested neutral surfaces on Carbon's White / Gray 10 / Gray 20 palette.
+   Preserve blue-tinted evidence states as a separate semantic layer. */
+body:has(.consult-hero) #case-studies .project-filters{
+  background:#E0E0E0!important;
+}
+body:has(.consult-hero) #case-studies .project .visual.evidence-visual,
+body:has(.consult-hero) #case-studies .project.feature .visual.evidence-visual,
+body:has(.consult-hero) #case-studies .project .visual.evidence-visual .visual-figure{
+  background-color:#F4F4F4!important;
+}
+body:has(.consult-hero) #case-studies .project .result{
+  background:#EDF5FF!important;
+  border-color:#C6C6C6!important;
+}
+body:has(.consult-hero) #project-lab .lab-tabs,
+body:has(.consult-hero) #project-lab .lab-tab{
+  background-color:#E0E0E0!important;
+}
+body:has(.consult-hero) #project-lab .lab-tab.active,
+body:has(.consult-hero) #project-lab .lab-tab:hover{
+  background:#D0E2FF!important;
+}
+body:has(.consult-hero) #profile .profile-panel-heading,
+body:has(.consult-hero) .purpose-audience{
+  background:#F4F4F4!important;
+}
+body:has(.consult-hero) .engagement-card{
+  background:#FFFFFF!important;
+  border-color:#C6C6C6!important;
+}
+
