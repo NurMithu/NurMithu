@@ -7538,3 +7538,35 @@ html body #contact.contact-consult .contact-main > p:not(.eyebrow){
   #primary-nav a,#primary-nav a::before,#primary-nav a::after,
   #primary-nav .nav-cta,#primary-nav .nav-cta::before,.logo{transition:none;animation:none}
 }
+
+
+/* NAVIGATION CONCEPT: an editorial command dock with live reading progress.
+   Keeps the IBM-inspired restraint while making the navigation feel responsive. */
+@media (min-width:1001px){
+  .header{background:rgba(244,244,244,.94);box-shadow:0 4px 22px rgba(22,34,51,.035)}
+  .header::after{
+    content:"";position:absolute;left:0;bottom:-1px;width:var(--page-progress,0%);
+    height:2px;background:linear-gradient(90deg,#8F1834,#D24A68);
+    box-shadow:0 0 9px rgba(165,29,61,.25);animation:none;
+    transition:width .08s linear;
+  }
+  #primary-nav{padding:5px;background:rgba(232,232,232,.72);border:1px solid #E0E0E0;border-radius:7px;gap:3px}
+  #primary-nav a:not(.nav-cta){position:relative;min-height:38px;padding:0 10px;border-radius:4px;font-size:11px;letter-spacing:-.015em}
+  #primary-nav a:not(.nav-cta).is-active{
+    color:#FFFFFF;background:#262626;border-color:#262626;
+    box-shadow:0 2px 8px rgba(22,34,51,.12);transform:translateY(-1px)
+  }
+  #primary-nav a:not(.nav-cta).is-active::after{
+    left:9px;right:9px;bottom:3px;height:2px;background:#D24A68;
+    transform:scaleX(1);opacity:1
+  }
+  #primary-nav .nav-cta{margin-left:5px;min-height:38px;padding:0 13px;font-size:11px}
+  .logo{white-space:nowrap;letter-spacing:-.075em}
+}
+@media (max-width:1000px){
+  .header::after{animation:none;width:var(--page-progress,0%);transition:width .08s linear}
+  #primary-nav a.is-active:not(.nav-cta){color:#8F1834;border-left:3px solid #A51D3D;background:rgba(165,29,61,.055)}
+}
+@media(prefers-reduced-motion:reduce){
+  .header::after{transition:none}
+}
