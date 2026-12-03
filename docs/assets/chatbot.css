@@ -1032,3 +1032,14 @@
   font:750 15px/1 "IBM Plex Sans",Arial,sans-serif!important;
   letter-spacing:.015em!important;box-shadow:none!important;
 }
+
+
+/* Round AI mark: circular white badge, centred inside the blue assistant orb. */
+#growth-chat-launcher .growth-chat-orb-core{
+  width:32px!important;height:32px!important;min-width:32px!important;min-height:32px!important;
+  padding:0!important;display:grid!important;place-items:center!important;
+  border:1px solid rgba(255,255,255,.96)!important;border-radius:50%!important;
+  background:#FFFFFF!important;color:#0F62FE!important;
+  font:750 12px/1 "IBM Plex Sans",Arial,sans-serif!important;
+  letter-spacing:.01em!important;box-shadow:0 2px 9px rgba(0,45,156,.24)!important;
+}
