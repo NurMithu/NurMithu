@@ -6975,3 +6975,99 @@ body:has(.consult-hero) #profile .credentials>div:nth-child(2){
     padding:14px 16px!important;
   }
 }
+
+
+/* PROFILE EVIDENCE — remove nested-card appearance.
+   Use open editorial sections, precise rules and a single restrained accent. */
+body:has(.consult-hero) #profile .profile-evidence{
+  gap:30px!important;
+}
+body:has(.consult-hero) #profile .career-history,
+body:has(.consult-hero) #profile .credentials{
+  border:0!important;
+  border-top:2px solid #161616!important;
+  background:transparent!important;
+  overflow:visible!important;
+}
+body:has(.consult-hero) #profile .profile-panel-heading{
+  min-height:0!important;
+  padding:17px 0 16px!important;
+  border:0!important;
+  border-bottom:1px solid #A8A8A8!important;
+  background:transparent!important;
+}
+body:has(.consult-hero) #profile .profile-panel-heading>span{
+  font-size:11px!important;
+  letter-spacing:.075em!important;
+}
+body:has(.consult-hero) #profile .profile-panel-heading small{
+  color:#6F6F6F!important;
+  font-size:11px!important;
+}
+body:has(.consult-hero) #profile .career-history ol{
+  padding:5px 0 0 28px!important;
+}
+body:has(.consult-hero) #profile .career-history ol:before{
+  left:7px!important;
+  top:25px!important;
+  bottom:24px!important;
+  background:#A8A8A8!important;
+}
+body:has(.consult-hero) #profile .career-history li{
+  padding:17px 12px 17px 18px!important;
+  border-bottom:1px solid #E0E0E0!important;
+  background:transparent!important;
+}
+body:has(.consult-hero) #profile .career-history li:last-child{
+  border:0!important;
+  border-bottom:1px solid #E0E0E0!important;
+  background:transparent!important;
+}
+body:has(.consult-hero) #profile .career-history li:before{
+  left:-25px!important;
+  top:23px!important;
+  width:7px!important;
+  height:7px!important;
+  background:#6F6F6F!important;
+  box-shadow:0 0 0 1px #6F6F6F!important;
+}
+body:has(.consult-hero) #profile .career-history li:last-child:before{
+  background:#0F62FE!important;
+  box-shadow:0 0 0 1px #0F62FE!important;
+}
+body:has(.consult-hero) #profile .career-history li>b,
+body:has(.consult-hero) #profile .credentials b{
+  font-size:15px!important;
+  font-weight:600!important;
+}
+body:has(.consult-hero) #profile .career-history li>small,
+body:has(.consult-hero) #profile .credentials small{
+  font-size:12px!important;
+}
+body:has(.consult-hero) #profile .credentials>div:not(.profile-panel-heading){
+  min-height:0!important;
+  padding:17px 12px 17px 18px!important;
+  border:0!important;
+  border-bottom:1px solid #E0E0E0!important;
+  background:transparent!important;
+}
+body:has(.consult-hero) #profile .credentials>div:nth-child(2){
+  border-left:0!important;
+  background:transparent!important;
+}
+body:has(.consult-hero) #profile .credentials>div:last-child{
+  border-bottom:1px solid #E0E0E0!important;
+}
+@media(max-width:680px){
+  body:has(.consult-hero) #profile .profile-evidence{gap:24px!important}
+  body:has(.consult-hero) #profile .profile-panel-heading{
+    flex-direction:column!important;
+    align-items:flex-start!important;
+    gap:5px!important;
+  }
+  body:has(.consult-hero) #profile .career-history li,
+  body:has(.consult-hero) #profile .credentials>div:not(.profile-panel-heading){
+    padding-top:15px!important;
+    padding-bottom:15px!important;
+  }
+}
