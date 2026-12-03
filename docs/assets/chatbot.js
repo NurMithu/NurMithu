@@ -13,7 +13,7 @@
   launcher.title = "Ask about analytics";
   launcher.setAttribute("aria-expanded", "false");
   launcher.setAttribute("aria-controls", "growth-chat-panel");
-  launcher.innerHTML = '<span class="growth-chat-orb" aria-hidden="true"><span class="growth-chat-orb-core">AI</span></span><span class="growth-chat-sr-only">Ask about analytics</span>';
+  launcher.innerHTML = '<span class="growth-chat-orb" aria-hidden="true"><span class="growth-chat-orb-core"><span class="growth-chat-data-mark"><svg viewBox="0 0 32 32" focusable="false"><path d="M7 8.5 16 4l9 4.5v15L16 28l-9-4.5zM7 8.5l9 4.7 9-4.7M16 13.2V28M7 8.5v15M25 8.5v15" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/><circle cx="7" cy="8.5" r="2" fill="currentColor"/><circle cx="16" cy="4" r="2" fill="currentColor"/><circle cx="25" cy="8.5" r="2" fill="currentColor"/><circle cx="16" cy="13.2" r="2" fill="currentColor"/><circle cx="7" cy="23.5" r="2" fill="currentColor"/><circle cx="16" cy="28" r="2" fill="currentColor"/><circle cx="25" cy="23.5" r="2" fill="currentColor"/></svg></span><span class="growth-chat-ai-mark">AI</span></span></span><span class="growth-chat-sr-only">Ask about analytics</span>';
   const greeting = document.createElement("aside");
   greeting.className = "growth-chat-greeting";
   greeting.setAttribute("aria-label", "AI assistant introduction");
