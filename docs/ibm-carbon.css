@@ -6256,3 +6256,109 @@ body:has(> .top) :is(.metric,.visual,.workflow-visual,.decision-story,.callout,.
   outline:3px solid #0F62FE;
   outline-offset:3px;
 }
+
+
+/* --------------------------------------------------------------------------
+   Carbon foundation alignment — typography and spacing tokens
+   Reference: Carbon expressive typography for editorial pages and productive
+   typography for tools, forms and controls.
+   -------------------------------------------------------------------------- */
+:root{
+  /* Carbon spacing scale */
+  --cds-spacing-01:2px;
+  --cds-spacing-02:4px;
+  --cds-spacing-03:8px;
+  --cds-spacing-04:12px;
+  --cds-spacing-05:16px;
+  --cds-spacing-06:24px;
+  --cds-spacing-07:32px;
+  --cds-spacing-08:40px;
+  --cds-spacing-09:48px;
+  --cds-spacing-10:64px;
+  --cds-spacing-11:80px;
+  --cds-spacing-12:96px;
+
+  /* Carbon expressive type styles */
+  --cds-body-02-size:16px;
+  --cds-body-02-line:24px;
+  --cds-body-01-size:14px;
+  --cds-body-01-line:20px;
+  --cds-heading-02-size:16px;
+  --cds-heading-02-line:24px;
+  --cds-heading-03-size:20px;
+  --cds-heading-03-line:28px;
+  --cds-heading-04-size:28px;
+  --cds-heading-04-line:36px;
+  --cds-heading-05-size:32px;
+  --cds-heading-05-line:40px;
+  --cds-heading-06-size:42px;
+  --cds-heading-06-line:50px;
+}
+
+/* Editorial pages: use Carbon expressive body rhythm and natural ragged-right
+   alignment. Keep compact component copy on the productive 14/20 pairing. */
+body:has(.consult-hero) #about .about-intro,
+body:has(.consult-hero) #about .about-columns p,
+body:has(.consult-hero) #services .services-intro>p,
+body:has(.consult-hero) #case-studies .project .copy>p,
+body:has(.consult-hero) #profile .recruiter-copy>p,
+body:has(.consult-hero) #contact .contact-main>p:not(.eyebrow){
+  font-size:var(--cds-body-02-size)!important;
+  line-height:var(--cds-body-02-line)!important;
+  letter-spacing:0!important;
+  text-align:left!important;
+  text-align-last:auto!important;
+  text-justify:auto!important;
+  hyphens:none!important;
+}
+body:has(.consult-hero) .consult-hero-copy .consult-lead,
+body:has(.consult-hero) .consult-hero-copy .consult-detail{
+  text-align:left!important;
+  text-align-last:auto!important;
+  text-justify:auto!important;
+  hyphens:none!important;
+}
+
+/* Carbon-style section hierarchy: responsive expressive headings, regular
+   body copy, and semibold reserved for meaningful headings. */
+body:has(.consult-hero) #about h2,
+body:has(.consult-hero) #services .services-intro h2,
+body:has(.consult-hero) #case-studies > .services-heading h2,
+body:has(.consult-hero) #approach > .services-heading h2,
+body:has(.consult-hero) .toolkit-section .toolkit-heading h2,
+body:has(.consult-hero) #profile .recruiter-copy h2,
+body:has(.consult-hero) #contact .contact-main h2{
+  font-family:"IBM Plex Sans",Arial,sans-serif!important;
+  font-size:clamp(28px,3vw,42px)!important;
+  line-height:1.2!important;
+  font-weight:600!important;
+  letter-spacing:-.02em!important;
+}
+
+/* Carbon spacing tokens: align common homepage section and component rhythm. */
+body:has(.consult-hero) #about,
+body:has(.consult-hero) #services,
+body:has(.consult-hero) #case-studies,
+body:has(.consult-hero) #approach,
+body:has(.consult-hero) .toolkit-section,
+body:has(.consult-hero) #profile,
+body:has(.consult-hero) #contact{
+  scroll-margin-top:var(--cds-spacing-10);
+}
+body:has(.consult-hero) #about .about-columns,
+body:has(.consult-hero) #services .services-grid,
+body:has(.consult-hero) #approach .method-grid,
+body:has(.consult-hero) .toolkit-section .toolkit-grid{
+  row-gap:var(--cds-spacing-06)!important;
+  column-gap:var(--cds-spacing-06)!important;
+}
+
+/* Productive typography for interactive controls and compact data labels. */
+body:has(.consult-hero) button,
+body:has(.consult-hero) input,
+body:has(.consult-hero) select,
+body:has(.consult-hero) textarea{
+  font-family:"IBM Plex Sans",Arial,sans-serif!important;
+  font-size:14px!important;
+  line-height:20px!important;
+}
