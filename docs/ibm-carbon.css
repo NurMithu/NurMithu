@@ -3,7 +3,7 @@
   color-scheme:light;
   --cds-blue-60:#0F62FE; --cds-blue-70:#0043CE; --cds-blue-80:#002D9C;
   --cds-blue-90:#001D6C; --cds-blue-100:#001141;
-  --cds-gray-10:#F4F4F4; --cds-gray-20:#E8E8E8; --cds-gray-30:#D1D1D1;
+  --cds-gray-10:#F4F4F4; --cds-gray-20:#E0E0E0; --cds-gray-30:#C6C6C6;
   --cds-gray-50:#8D8D8D; --cds-gray-60:#6F6F6F; --cds-gray-70:#525252;
   --cds-gray-80:#393939; --cds-gray-90:#262626; --cds-gray-100:#161616;
   --cds-white:#FFFFFF;
@@ -6361,4 +6361,72 @@ body:has(.consult-hero) textarea{
   font-family:"IBM Plex Sans",Arial,sans-serif!important;
   font-size:14px!important;
   line-height:20px!important;
+}
+
+
+/* HOMEPAGE WHITE-THEME LAYERING
+   Use Carbon's White / Gray 10 section rhythm. Full-bleed pseudo-surfaces
+   preserve the existing 1240px content frames and do not alter section sizing. */
+body:has(.consult-hero){
+  background:#FFFFFF!important;
+}
+body:has(.consult-hero) :is(
+  .proof-strip,
+  .purpose-section,
+  #services,
+  #case-studies,
+  #free-tools,
+  #engagements,
+  #approach,
+  .toolkit-section,
+  #profile,
+  #engagement-options,
+  #faq
+){
+  position:relative!important;
+  isolation:isolate!important;
+  background:transparent!important;
+}
+body:has(.consult-hero) :is(
+  .proof-strip,
+  .purpose-section,
+  #services,
+  #case-studies,
+  #free-tools,
+  #engagements,
+  #approach,
+  .toolkit-section,
+  #profile,
+  #engagement-options,
+  #faq
+)::before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset-block:0;
+  left:50%;
+  width:100vw;
+  transform:translateX(-50%);
+  pointer-events:none;
+  background:var(--homepage-section-background,#FFFFFF);
+}
+body:has(.consult-hero) .proof-strip,
+body:has(.consult-hero) #services,
+body:has(.consult-hero) #free-tools,
+body:has(.consult-hero) #approach,
+body:has(.consult-hero) #profile,
+body:has(.consult-hero) #faq{
+  --homepage-section-background:#F4F4F4;
+}
+body:has(.consult-hero) .purpose-section,
+body:has(.consult-hero) #case-studies,
+body:has(.consult-hero) #engagements,
+body:has(.consult-hero) .toolkit-section,
+body:has(.consult-hero) #engagement-options{
+  --homepage-section-background:#FFFFFF;
+}
+
+/* Keep the primary dark conversion area and footer as intentional contrast zones. */
+body:has(.consult-hero) #contact{
+  background:#001D6C!important;
 }
