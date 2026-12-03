@@ -8376,8 +8376,8 @@ html body #contact.contact-consult .contact-main > p:not(.eyebrow){
   5%,12%{border-color:#8DB5F8;background:#F0F5FF;box-shadow:0 0 0 3px rgba(15,98,254,.07),0 0 12px rgba(15,98,254,.11)}
 }
 @keyframes pipelineArrowFocus{
-  0%,17%,100%{color:#8AADE8;border-color:#D7E5FA;background:transparent;box-shadow:0 1px 4px rgba(15,98,254,.045)}
-  5%,12%{color:#0F62FE;border-color:#9DBCF0;background:#F2F6FF;box-shadow:0 0 0 2px rgba(15,98,254,.055)}
+  0%,3%,14%,100%{color:#8AADE8;border-color:#D7E5FA;background:transparent;box-shadow:0 1px 4px rgba(15,98,254,.045)}
+  5%,8%,11%{color:#0F62FE;border-color:#9DBCF0;background:#F2F6FF;box-shadow:0 0 0 2px rgba(15,98,254,.055)}
 }
 .decision-flow{overflow:visible}
 .decision-flow::before{
@@ -8410,10 +8410,11 @@ html body #contact.contact-consult .contact-main > p:not(.eyebrow){
 .decision-flow li:nth-child(3),.decision-flow li:nth-child(3) .decision-flow-icon{animation-delay:3.5s}
 .decision-flow li:nth-child(4),.decision-flow li:nth-child(4) .decision-flow-icon{animation-delay:5.25s}
 .decision-flow li:nth-child(5),.decision-flow li:nth-child(5) .decision-flow-icon{animation-delay:7s}
-.decision-flow li:nth-child(1)::after{animation-delay:0s}
-.decision-flow li:nth-child(2)::after{animation-delay:1.75s}
-.decision-flow li:nth-child(3)::after{animation-delay:3.5s}
-.decision-flow li:nth-child(4)::after{animation-delay:5.25s}
+/* Each connector flashes only as the signal reaches the box immediately after it. */
+.decision-flow li:nth-child(1)::after{animation-delay:1.75s}
+.decision-flow li:nth-child(2)::after{animation-delay:3.5s}
+.decision-flow li:nth-child(3)::after{animation-delay:5.25s}
+.decision-flow li:nth-child(4)::after{animation-delay:7s}
 @media(max-width:900px){
   .decision-flow::after{display:none}
   .decision-flow::before{display:none}
