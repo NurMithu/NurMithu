@@ -988,3 +988,37 @@
 @media(max-width:600px){
   #growth-chat-launcher .growth-chat-orb{width:58px!important;height:58px!important}
 }
+
+/* IBM Carbon-inspired AI launcher: visible rotating halo + boxed AI marker */
+#growth-chat-launcher{width:72px!important;height:72px!important;min-width:72px!important}
+#growth-chat-launcher .growth-chat-orb{
+  width:64px!important;height:64px!important;flex:0 0 64px!important;
+  border-radius:50%!important;background:#0F62FE!important;
+  box-shadow:0 0 0 1px rgba(15,98,254,.25),0 8px 26px rgba(15,98,254,.34)!important;
+}
+#growth-chat-launcher .growth-chat-orb:before{
+  inset:-5px!important;border:3px solid transparent!important;
+  background:conic-gradient(from 0deg,#FFFFFF 0deg,#78A9FF 38deg,#0F62FE 88deg,#002D9C 150deg,#FFFFFF 205deg,#4589FF 270deg,#A6C8FF 325deg,#FFFFFF 360deg)!important;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0)!important;
+  -webkit-mask-composite:xor!important;mask-composite:exclude!important;
+  animation:growthOrbRingRotate 4.2s linear infinite!important;
+}
+#growth-chat-launcher .growth-chat-orb:after{
+  inset:2px!important;background:radial-gradient(circle at 32% 23%,#4589FF 0,#0F62FE 53%,#0043CE 100%)!important;
+}
+#growth-chat-launcher .growth-chat-orb-core{
+  width:30px!important;height:26px!important;min-width:30px!important;
+  display:grid!important;place-items:center!important;
+  border:1px solid rgba(255,255,255,.95)!important;border-radius:3px!important;
+  background:#FFFFFF!important;color:#0F62FE!important;
+  font:700 12px/1 IBM Plex Sans,Arial,sans-serif!important;
+  letter-spacing:.02em!important;box-shadow:0 2px 8px rgba(0,45,156,.25)!important;
+}
+.growth-chat-greeting{display:none!important}
+@media(max-width:600px){
+ #growth-chat-launcher{width:66px!important;height:66px!important;min-width:66px!important}
+ #growth-chat-launcher .growth-chat-orb{width:58px!important;height:58px!important;flex-basis:58px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #growth-chat-launcher .growth-chat-orb:before{animation:none!important}
+}
