@@ -7863,3 +7863,70 @@ html body #contact.contact-consult .contact-main > p:not(.eyebrow){
     border-color:rgba(15,98,254,.22);
   }
 }
+
+
+/* AI intelligence signature: data signals converge into a precise outlined mark. */
+@keyframes nav-data-converge {
+  0%,12% { opacity:0; transform:translate3d(-27px,3px,0) scale(.78); }
+  22% { opacity:.9; }
+  66% { opacity:.95; transform:translate3d(-3px,0,0) scale(1); }
+  82%,100% { opacity:0; transform:translate3d(2px,-1px,0) scale(.72); }
+}
+@keyframes nav-ai-confirm {
+  0%,58%,100% { border-color:rgba(15,98,254,.48); color:#0F62FE; box-shadow:0 0 0 rgba(15,98,254,0); }
+  68%,82% { border-color:#0F62FE; color:#0043CE; box-shadow:0 0 10px rgba(15,98,254,.16),inset 0 0 7px rgba(15,98,254,.06); }
+}
+@media (min-width:1001px) {
+  .nav-frame { position:relative; }
+  .nav-ai-mark {
+    position:absolute;
+    z-index:3;
+    top:-12px;
+    right:19px;
+    width:34px;
+    height:23px;
+    display:grid;
+    place-items:center;
+    background:#fff;
+    pointer-events:none;
+  }
+  .nav-ai-box {
+    position:relative;
+    z-index:2;
+    width:29px;
+    height:19px;
+    display:grid;
+    place-items:center;
+    border:1px solid rgba(15,98,254,.58);
+    border-radius:2px;
+    background:#fff;
+    color:#0F62FE;
+    font:700 9px/1 "IBM Plex Sans",Arial,sans-serif;
+    letter-spacing:.055em;
+    animation:nav-ai-confirm 5.8s ease-in-out infinite;
+  }
+  .nav-data-glyph {
+    position:absolute;
+    z-index:1;
+    left:3px;
+    top:5px;
+    color:#0F62FE;
+    font:600 8px/1 ui-monospace,monospace;
+    opacity:0;
+    animation:nav-data-converge 5.8s cubic-bezier(.22,.7,.25,1) infinite;
+  }
+  .glyph-two { animation-delay:.12s; top:8px; }
+  .glyph-three { animation-delay:.24s; top:2px; }
+  .glyph-four { animation-delay:.36s; top:11px; }
+  .nav-frame:hover .nav-ai-box,
+  .nav-frame:focus-within .nav-ai-box { animation-duration:3.8s; }
+  .nav-frame:hover .nav-data-glyph,
+  .nav-frame:focus-within .nav-data-glyph { animation-duration:3.8s; }
+}
+@media (max-width:1000px) {
+  .nav-ai-mark { display:none; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .nav-data-glyph { display:none!important; animation:none!important; }
+  .nav-ai-box { animation:none!important; }
+}
