@@ -1235,3 +1235,30 @@
   box-shadow:none!important;
   border-radius:2px!important;
 }
+
+
+/* Subtle interaction polish: responsive halo and quiet processing state. */
+#growth-chat-launcher:hover .growth-chat-orb:before,
+#growth-chat-launcher:focus-visible .growth-chat-orb:before{
+  animation-duration:5.5s!important;
+  filter:drop-shadow(0 0 4px rgba(120,169,255,.38))!important;
+}
+#growth-chat-launcher.is-thinking .growth-chat-orb:before{
+  animation-duration:2.8s!important;
+  filter:drop-shadow(0 0 5px rgba(120,169,255,.52))!important;
+}
+#growth-chat-launcher.is-thinking .growth-chat-orb:after{
+  animation:growthOrbThinking 1.8s ease-in-out infinite!important;
+}
+@keyframes growthOrbThinking{
+  0%,100%{filter:brightness(1) saturate(1)}
+  50%{filter:brightness(1.12) saturate(1.08)}
+}
+@media(prefers-reduced-motion:reduce){
+  #growth-chat-launcher:hover .growth-chat-orb:before,
+  #growth-chat-launcher:focus-visible .growth-chat-orb:before,
+  #growth-chat-launcher.is-thinking .growth-chat-orb:before,
+  #growth-chat-launcher.is-thinking .growth-chat-orb:after{
+    animation:none!important;filter:none!important;
+  }
+}
