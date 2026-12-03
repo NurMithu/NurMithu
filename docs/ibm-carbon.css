@@ -6514,21 +6514,6 @@ body:has(.consult-hero) :is(
   background-color:#F4F4F4!important;
   border-color:#0F62FE!important;
 }
-/* Keep non-interactive editorial panels visually stable on hover. */
-body:has(.consult-hero) :is(
-  .proof-item,
-  .purpose-card,
-  .method-card,
-  .career-history,
-  .credentials,
-  #project-lab .lab-panel,
-  #project-lab .coefficient-lab,
-  #approach .workflow-panel,
-  #approach .workflow-steps>div
-):hover{
-  background-color:inherit;
-  border-color:#C6C6C6!important;
-}
 @media (prefers-reduced-motion:reduce){
   body:has(.consult-hero) :is(
     .proof-item,.purpose-card,.service-card,.project,.method-card,
