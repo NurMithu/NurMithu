@@ -7984,7 +7984,7 @@ body:has(.consult-hero) .header .menu:hover{
 }
 
 
-/* Refined striped wordmark: restrained navy, muted blue detail, balanced spacing. */
+/* Refined striped wordmark: deep navy with a clearly visible Carbon blue accent. */
 body:has(.consult-hero) .header .logo{
   padding-left:0!important;
   font-family:"IBM Plex Sans",Arial,sans-serif!important;
@@ -7998,10 +7998,10 @@ body:has(.consult-hero) .header .logo{
     to bottom,
     #071F3D 0,
     #071F3D 5px,
-    #315A7D 5px,
-    #315A7D 6px,
-    transparent 6px,
-    transparent 8px
+    #0F62FE 5px,
+    #0F62FE 7px,
+    transparent 7px,
+    transparent 9px
   )!important;
   -webkit-background-clip:text!important;
   background-clip:text!important;
