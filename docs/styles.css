@@ -8344,58 +8344,87 @@ html body #contact.contact-consult .contact-main > p:not(.eyebrow){
 }
 
 
-/* Visible pipeline traveller: one signal physically travels through all five stages. */
-@keyframes workflowDotJourney{
+
+/* Premium analytics pipeline: travelling signal, active-stage focus and illuminated connectors. */
+@keyframes pipelineSignalTravel{
   0%{left:10%}
   25%{left:30%}
   50%{left:50%}
   75%{left:70%}
   100%{left:90%}
 }
-@keyframes workflowStageArrival{
-  0%,13%,100%{
+@keyframes pipelineRailFlow{
+  from{background-position:100% 0}
+  to{background-position:-200% 0}
+}
+@keyframes pipelineStageFocus{
+  0%,17%,100%{
     border-color:#DCE5F0;
-    box-shadow:0 2px 8px rgba(18,38,63,.035);
     background:#FFFFFF;
+    box-shadow:0 2px 8px rgba(18,38,63,.035);
+    transform:translateY(0);
   }
-  5%,9%{
+  5%,12%{
     border-color:#0F62FE;
-    box-shadow:0 0 0 3px rgba(15,98,254,.10),0 10px 26px rgba(15,98,254,.13);
-    background:#F8FBFF;
+    background:#F4F8FF;
+    box-shadow:0 0 0 3px rgba(15,98,254,.10),0 12px 30px rgba(15,98,254,.15);
+    transform:translateY(-4px);
   }
+}
+@keyframes pipelineIconPulse{
+  0%,17%,100%{border-color:#DCE5F0;background:#F7FAFE;box-shadow:none}
+  5%,12%{border-color:#0F62FE;background:#EAF2FF;box-shadow:0 0 0 5px rgba(15,98,254,.10),0 0 22px rgba(15,98,254,.22)}
+}
+@keyframes pipelineArrowFocus{
+  0%,100%{color:#8AADE8;border-color:#D7E5FA;box-shadow:0 2px 6px rgba(15,98,254,.08)}
+  50%{color:#FFFFFF;border-color:#0F62FE;background:#0F62FE;box-shadow:0 0 0 5px rgba(15,98,254,.10),0 0 18px rgba(15,98,254,.30)}
 }
 .decision-flow{overflow:visible}
+.decision-flow::before{
+  background:linear-gradient(90deg,#D7E5FA 0%,#D7E5FA 35%,#0F62FE 48%,#D7E5FA 61%,#D7E5FA 100%);
+  background-size:220% 100%;
+  animation:pipelineRailFlow 3.2s linear infinite;
+}
 .decision-flow::after{
   content:"";
-  position:absolute;z-index:6;
-  top:33px;left:10%;
-  width:12px;height:12px;border-radius:50%;
-  background:#0F62FE;
-  border:2px solid #FFFFFF;
-  box-shadow:0 0 0 4px rgba(15,98,254,.18),0 0 17px 5px rgba(15,98,254,.48);
-  transform:translateX(-50%);
-  pointer-events:none;
-  animation:workflowDotJourney 8s cubic-bezier(.45,0,.25,1) infinite;
+  position:absolute;z-index:8;top:27px;left:10%;
+  width:18px;height:18px;border-radius:50%;
+  background:radial-gradient(circle at 50% 50%,#FFFFFF 0 19%,#0F62FE 23% 58%,#FFFFFF 62% 72%,#0F62FE 76%);
+  border:1px solid #FFFFFF;
+  box-shadow:0 0 0 5px rgba(15,98,254,.13),0 0 18px 7px rgba(15,98,254,.48),0 0 34px rgba(15,98,254,.25);
+  transform:translateX(-50%);pointer-events:none;
+  animation:pipelineSignalTravel 7s cubic-bezier(.45,0,.25,1) infinite;
 }
 .decision-flow li{
-  animation:workflowStageArrival 8s ease-in-out infinite;
+  position:relative;
+  animation:pipelineStageFocus 7s ease-in-out infinite;
 }
-.decision-flow li:nth-child(1){animation-delay:0s}
-.decision-flow li:nth-child(2){animation-delay:2s}
-.decision-flow li:nth-child(3){animation-delay:4s}
-.decision-flow li:nth-child(4){animation-delay:6s}
-.decision-flow li:nth-child(5){animation-delay:7.2s}
+.decision-flow li .decision-flow-icon{
+  animation:pipelineIconPulse 7s ease-in-out infinite;
+}
+.decision-flow li:not(:last-child)::after{
+  animation:pipelineArrowFocus 1.4s ease-in-out infinite;
+}
+.decision-flow li:nth-child(1),.decision-flow li:nth-child(1) .decision-flow-icon{animation-delay:0s}
+.decision-flow li:nth-child(2),.decision-flow li:nth-child(2) .decision-flow-icon{animation-delay:1.75s}
+.decision-flow li:nth-child(3),.decision-flow li:nth-child(3) .decision-flow-icon{animation-delay:3.5s}
+.decision-flow li:nth-child(4),.decision-flow li:nth-child(4) .decision-flow-icon{animation-delay:5.25s}
+.decision-flow li:nth-child(5),.decision-flow li:nth-child(5) .decision-flow-icon{animation-delay:7s}
+.decision-flow li:nth-child(1)::after{animation-delay:0s}
+.decision-flow li:nth-child(2)::after{animation-delay:.25s}
+.decision-flow li:nth-child(3)::after{animation-delay:.5s}
+.decision-flow li:nth-child(4)::after{animation-delay:.75s}
 @media(max-width:900px){
   .decision-flow::after{display:none}
-  .decision-flow li{animation:none}
+  .decision-flow::before{display:none}
+  .decision-flow li{animation:pipelineStageFocus 7s ease-in-out infinite}
+  .decision-flow li .decision-flow-icon{animation:pipelineIconPulse 7s ease-in-out infinite}
+}
+@media(max-width:600px){
+  .decision-flow li:not(:last-child)::after{animation:pipelineArrowFocus 1.4s ease-in-out infinite}
 }
 @media(prefers-reduced-motion:reduce){
-  /* Explicitly requested motion: retain only the slow, non-flashing pipeline signal. */
-  .decision-flow::after{animation:workflowDotJourney 8s cubic-bezier(.45,0,.25,1) infinite!important}
-  .decision-flow li{animation:workflowStageArrival 8s ease-in-out infinite!important}
-  .decision-flow li:nth-child(1){animation-delay:0s!important}
-  .decision-flow li:nth-child(2){animation-delay:2s!important}
-  .decision-flow li:nth-child(3){animation-delay:4s!important}
-  .decision-flow li:nth-child(4){animation-delay:6s!important}
-  .decision-flow li:nth-child(5){animation-delay:7.2s!important}
+  .decision-flow::before,.decision-flow::after,
+  .decision-flow li,.decision-flow li .decision-flow-icon,
+  .decision-flow li:not(:last-child)::after{animation:none!important}
 }
