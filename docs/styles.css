@@ -8381,10 +8381,10 @@ html body #contact.contact-consult .contact-main > p:not(.eyebrow){
   animation:workflowStageArrival 8s ease-in-out infinite;
 }
 .decision-flow li:nth-child(1){animation-delay:0s}
-.decision-flow li:nth-child(2){animation-delay:-2s}
-.decision-flow li:nth-child(3){animation-delay:-4s}
-.decision-flow li:nth-child(4){animation-delay:-6s}
-.decision-flow li:nth-child(5){animation-delay:-7.2s}
+.decision-flow li:nth-child(2){animation-delay:2s}
+.decision-flow li:nth-child(3){animation-delay:4s}
+.decision-flow li:nth-child(4){animation-delay:6s}
+.decision-flow li:nth-child(5){animation-delay:7.2s}
 @media(max-width:900px){
   .decision-flow::after{display:none}
   .decision-flow li{animation:none}
@@ -8394,8 +8394,8 @@ html body #contact.contact-consult .contact-main > p:not(.eyebrow){
   .decision-flow::after{animation:workflowDotJourney 8s cubic-bezier(.45,0,.25,1) infinite!important}
   .decision-flow li{animation:workflowStageArrival 8s ease-in-out infinite!important}
   .decision-flow li:nth-child(1){animation-delay:0s!important}
-  .decision-flow li:nth-child(2){animation-delay:-2s!important}
-  .decision-flow li:nth-child(3){animation-delay:-4s!important}
-  .decision-flow li:nth-child(4){animation-delay:-6s!important}
-  .decision-flow li:nth-child(5){animation-delay:-7.2s!important}
+  .decision-flow li:nth-child(2){animation-delay:2s!important}
+  .decision-flow li:nth-child(3){animation-delay:4s!important}
+  .decision-flow li:nth-child(4){animation-delay:6s!important}
+  .decision-flow li:nth-child(5){animation-delay:7.2s!important}
 }
