@@ -8212,3 +8212,133 @@ html body #contact.contact-consult .contact-main > p:not(.eyebrow){
 @media(prefers-reduced-motion:reduce){
   .decision-flow li:not(:last-child)::after{animation:none!important}
 }
+
+
+/* Benchmark-led workflow refinement: Carbon clarity + visual data-pipeline structure. */
+@keyframes workflowRailSignal{
+  from{background-position:100% 0}
+  to{background-position:-100% 0}
+}
+@keyframes workflowArrowNudge{
+  0%,100%{opacity:.76;transform:translateX(0)}
+  50%{opacity:1;transform:translateX(3px)}
+}
+.workflow-meta{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:16px;margin:0 0 10px;
+  color:#6F6F6F;font:600 9px/1.4 "IBM Plex Mono",monospace;
+  letter-spacing:.09em;text-transform:uppercase;
+}
+.workflow-meta span:last-child{color:#0F62FE}
+.decision-flow{
+  position:relative;isolation:isolate;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:13px;margin:0 0 36px;padding:0;
+  border:0;background:transparent;
+}
+.decision-flow::before{
+  content:"";position:absolute;z-index:-1;
+  left:8%;right:8%;top:39px;height:1px;
+  background:linear-gradient(90deg,#D8E4F5 0%,#0F62FE 48%,#D8E4F5 100%);
+  background-size:200% 100%;
+  animation:workflowRailSignal 7s linear infinite;
+}
+.decision-flow li,
+.decision-flow li:first-child,
+.decision-flow li:last-child{
+  display:flex;flex-direction:column;align-items:center;
+  min-width:0;min-height:190px;padding:17px 13px 16px;
+  border:1px solid #DCE5F0;border-radius:7px;
+  background:linear-gradient(180deg,#FFFFFF 0%,#FBFDFF 100%);
+  box-shadow:0 2px 8px rgba(18,38,63,.035);
+  text-align:center;
+  transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease;
+}
+.decision-flow li:hover{
+  transform:translateY(-3px);
+  border-color:#A6C8FF;
+  box-shadow:0 9px 24px rgba(15,98,254,.085);
+}
+.decision-flow-icon{
+  flex:0 0 44px;width:44px;height:44px;margin:0 0 15px;
+  border:1px solid #C9DAF2;border-radius:7px;
+  background:#FFFFFF;color:#0F62FE;
+  box-shadow:0 0 0 5px #FFFFFF;
+}
+.decision-flow-icon svg{width:25px;height:25px}
+.decision-flow-step{
+  margin-top:1px;color:#0F62FE;
+  font:600 9px/1.5 "IBM Plex Mono",monospace;
+  letter-spacing:.075em;
+}
+.decision-flow strong{
+  margin-top:7px;color:#161616;
+  font:600 13px/1.35 "IBM Plex Sans",sans-serif;
+}
+.decision-flow small{
+  max-width:190px;margin-top:7px;
+  color:#697586;font:400 11px/1.55 "IBM Plex Sans",sans-serif;
+}
+.decision-flow li:not(:last-child)::after{
+  content:"→";display:grid;place-items:center;
+  position:absolute;z-index:4;top:27px;right:-19px;
+  width:25px;height:25px;
+  border:1px solid #D7E5FA;border-radius:50%;
+  background:#FFFFFF;color:#0F62FE;
+  font:600 15px/1 "IBM Plex Sans",sans-serif;
+  opacity:1;transform:none;
+  box-shadow:0 2px 6px rgba(15,98,254,.08);
+  animation:workflowArrowNudge 2.2s ease-in-out infinite;
+  filter:none;
+}
+.decision-flow li:nth-child(1)::after{animation-delay:0s}
+.decision-flow li:nth-child(2)::after{animation-delay:.35s}
+.decision-flow li:nth-child(3)::after{animation-delay:.7s}
+.decision-flow li:nth-child(4)::after{animation-delay:1.05s}
+@media(max-width:900px){
+  .decision-flow{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .decision-flow::before{display:none}
+  .decision-flow li,.decision-flow li:first-child,.decision-flow li:last-child{
+    min-height:180px;padding:16px 12px;border:1px solid #DCE5F0
+  }
+  .decision-flow li:nth-child(3){border-right:1px solid #DCE5F0}
+  .decision-flow li:nth-child(4){padding-left:12px}
+  .decision-flow li:nth-child(3)::after{display:none}
+  .decision-flow li:nth-child(4)::after{display:grid}
+}
+@media(max-width:600px){
+  .decision-flow{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .workflow-meta{font-size:8px}
+  .decision-flow li,.decision-flow li:first-child,.decision-flow li:last-child{
+    min-height:176px;padding:15px 10px
+  }
+  .decision-flow li:nth-child(2)::after,.decision-flow li:nth-child(4)::after{display:none}
+  .decision-flow li:nth-child(1)::after,.decision-flow li:nth-child(3)::after{
+    display:grid;right:-19px;top:27px
+  }
+}
+@media(max-width:390px){
+  .decision-flow{grid-template-columns:1fr;gap:11px}
+  .decision-flow li,.decision-flow li:first-child,.decision-flow li:last-child,
+  .decision-flow li:nth-child(3),.decision-flow li:nth-child(4){
+    display:flex;flex-direction:row;align-items:center;gap:13px;
+    min-height:0;padding:13px 14px;border:1px solid #DCE5F0;
+    text-align:left;
+  }
+  .decision-flow-icon{flex:0 0 40px;width:40px;height:40px;margin:0}
+  .decision-flow-step,.decision-flow strong,.decision-flow small{margin-top:0;text-align:left}
+  .decision-flow li{position:relative;display:grid;grid-template-columns:40px 1fr;column-gap:12px;row-gap:3px}
+  .decision-flow li .decision-flow-icon{grid-row:1/4}
+  .decision-flow li .decision-flow-step,
+  .decision-flow li strong,.decision-flow li small{grid-column:2}
+  .decision-flow li:not(:last-child)::after{
+    content:"↓";top:auto;right:50%;bottom:-13px;
+    width:24px;height:20px;transform:translateX(50%);
+    font-size:14px;animation:none;box-shadow:none;
+  }
+  .decision-flow li:nth-child(2)::after,.decision-flow li:nth-child(4)::after{display:grid}
+}
+@media(prefers-reduced-motion:reduce){
+  .decision-flow::before,.decision-flow li:not(:last-child)::after{animation:none!important}
+  .decision-flow li{transition:none!important}
+}
