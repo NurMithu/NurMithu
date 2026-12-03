@@ -7852,13 +7852,15 @@ body:has(.consult-hero) .header .logo:before{
   position:absolute!important;
   left:0!important;
   top:50%!important;
-  width:18px!important;
-  height:19px!important;
+  width:23px!important;
+  height:25px!important;
   transform:translateY(-50%)!important;
   background:
-    linear-gradient(#0F62FE 0 0) 0 1px/18px 3px no-repeat,
-    linear-gradient(#0F62FE 0 0) 0 8px/12px 3px no-repeat,
-    linear-gradient(#0F62FE 0 0) 0 15px/15px 3px no-repeat!important;
+    linear-gradient(#0F62FE 0 0) 0 0/23px 4px no-repeat,
+    linear-gradient(#0F62FE 0 0) 0 5px/16px 4px no-repeat,
+    linear-gradient(#0F62FE 0 0) 0 10px/21px 4px no-repeat,
+    linear-gradient(#0F62FE 0 0) 0 15px/13px 4px no-repeat,
+    linear-gradient(#0F62FE 0 0) 0 20px/19px 4px no-repeat!important;
 }
 body:has(.consult-hero) .header .logo:after{
   content:none!important;
