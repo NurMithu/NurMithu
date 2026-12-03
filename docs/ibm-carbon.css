@@ -8106,3 +8106,65 @@ body:has(.consult-hero) #contact .contact-response-note{margin-top:17px!importan
   body:has(.consult-hero) #contact .contact-social a{transition:none!important}
 }
 
+
+
+/* Restrained Opera GX-inspired crimson light: ambient motion confined to the hero portrait panel. */
+body:has(.consult-hero) .consult-hero-visual{
+  isolation:isolate!important;
+  overflow:hidden!important;
+  background:
+    radial-gradient(ellipse at 78% 24%,rgba(190,24,52,.13),transparent 42%),
+    radial-gradient(ellipse at 18% 82%,rgba(112,12,31,.09),transparent 48%),
+    #E8E8E8!important;
+}
+body:has(.consult-hero) .consult-hero-visual:before{
+  content:""!important;
+  position:absolute!important;
+  z-index:-1!important;
+  width:74%!important;
+  height:125%!important;
+  top:-14%!important;
+  right:-13%!important;
+  pointer-events:none!important;
+  background:radial-gradient(ellipse,rgba(174,18,48,.24) 0%,rgba(174,18,48,.10) 34%,transparent 70%)!important;
+  filter:blur(20px)!important;
+  transform:translate3d(0,0,0)!important;
+  animation:crimsonAmbient 17s ease-in-out infinite alternate!important;
+}
+body:has(.consult-hero) .consult-hero-visual:after{
+  content:""!important;
+  position:absolute!important;
+  z-index:0!important;
+  width:145%!important;
+  height:58%!important;
+  left:-23%!important;
+  top:20%!important;
+  border:1px solid rgba(150,18,43,.18)!important;
+  border-radius:50%!important;
+  transform:rotate(-22deg)!important;
+  box-shadow:0 0 26px rgba(155,15,43,.07),inset 0 0 22px rgba(155,15,43,.035)!important;
+  pointer-events:none!important;
+  animation:crimsonOrbit 24s linear infinite!important;
+}
+body:has(.consult-hero) .portrait-frame,
+body:has(.consult-hero) .portrait-note,
+body:has(.consult-hero) .visual-index{
+  position:relative!important;
+  z-index:1!important;
+}
+body:has(.consult-hero) .portrait-frame{
+  box-shadow:0 24px 60px rgba(57,57,57,.13),0 0 28px rgba(145,17,43,.10)!important;
+}
+@keyframes crimsonAmbient{
+  0%{transform:translate3d(5%,-2%,0) scale(.94);opacity:.72}
+  100%{transform:translate3d(-8%,5%,0) scale(1.09);opacity:1}
+}
+@keyframes crimsonOrbit{
+  0%{transform:rotate(-22deg) translateX(-1.5%)}
+  50%{transform:rotate(-16deg) translateX(1.5%)}
+  100%{transform:rotate(-22deg) translateX(-1.5%)}
+}
+@media(prefers-reduced-motion:reduce){
+  body:has(.consult-hero) .consult-hero-visual:before,
+  body:has(.consult-hero) .consult-hero-visual:after{animation:none!important}
+}
