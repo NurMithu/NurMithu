@@ -7984,24 +7984,24 @@ body:has(.consult-hero) .header .menu:hover{
 }
 
 
-/* High-contrast striped wordmark: heavier type, dark ink, narrow stripe gaps. */
+/* Refined striped wordmark: restrained navy, muted blue detail, balanced spacing. */
 body:has(.consult-hero) .header .logo{
   padding-left:0!important;
   font-family:"IBM Plex Sans",Arial,sans-serif!important;
-  font-size:27px!important;
+  font-size:26px!important;
   font-weight:700!important;
-  line-height:1.08!important;
-  letter-spacing:-.025em!important;
+  line-height:1.1!important;
+  letter-spacing:-.03em!important;
   white-space:nowrap!important;
   color:transparent!important;
   background-image:repeating-linear-gradient(
     to bottom,
-    #001B44 0,
-    #001B44 5px,
-    #123D68 5px,
-    #123D68 6px,
+    #071F3D 0,
+    #071F3D 5px,
+    #315A7D 5px,
+    #315A7D 6px,
     transparent 6px,
-    transparent 7px
+    transparent 8px
   )!important;
   -webkit-background-clip:text!important;
   background-clip:text!important;
@@ -8015,6 +8015,6 @@ body:has(.consult-hero) .header .logo:after{
 @media(max-width:600px){
   body:has(.consult-hero) .header .logo{
     font-size:22px!important;
-    letter-spacing:-.02em!important;
+    letter-spacing:-.025em!important;
   }
 }
