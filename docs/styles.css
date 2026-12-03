@@ -8074,3 +8074,30 @@ html body #contact.contact-consult .contact-main > p:not(.eyebrow){
   .decision-flow li::after{display:none}
 }
 @media(prefers-reduced-motion:reduce){.decision-flow *{transition:none!important;animation:none!important}}
+
+
+/* Subtle, sequential motion for the analytics pipeline. */
+@keyframes pipelineIconPulse{
+  0%,100%{transform:translateY(0);box-shadow:0 0 0 0 rgba(15,98,254,0);border-color:#C6D8F2}
+  35%{transform:translateY(-3px);box-shadow:0 5px 16px rgba(15,98,254,.12);border-color:#0F62FE}
+}
+@keyframes pipelineArrowFlow{
+  0%,100%{opacity:.45;transform:translateX(0) rotate(45deg)}
+  45%{opacity:1;transform:translateX(3px) rotate(45deg)}
+}
+.decision-flow li:nth-child(1) .decision-flow-icon{animation:pipelineIconPulse 4.5s ease-in-out infinite;animation-delay:0s}
+.decision-flow li:nth-child(2) .decision-flow-icon{animation:pipelineIconPulse 4.5s ease-in-out infinite;animation-delay:.65s}
+.decision-flow li:nth-child(3) .decision-flow-icon{animation:pipelineIconPulse 4.5s ease-in-out infinite;animation-delay:1.3s}
+.decision-flow li:nth-child(4) .decision-flow-icon{animation:pipelineIconPulse 4.5s ease-in-out infinite;animation-delay:1.95s}
+.decision-flow li:nth-child(5) .decision-flow-icon{animation:pipelineIconPulse 4.5s ease-in-out infinite;animation-delay:2.6s}
+.decision-flow li:not(:last-child)::after{
+  animation:pipelineArrowFlow 1.8s ease-in-out infinite;
+  animation-delay:calc(var(--pipeline-step, 0) * .25s);
+}
+.decision-flow li:nth-child(1){--pipeline-step:0}
+.decision-flow li:nth-child(2){--pipeline-step:1}
+.decision-flow li:nth-child(3){--pipeline-step:2}
+.decision-flow li:nth-child(4){--pipeline-step:3}
+@media(prefers-reduced-motion:reduce){
+  .decision-flow .decision-flow-icon,.decision-flow li::after{animation:none!important}
+}
