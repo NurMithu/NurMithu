@@ -8031,3 +8031,16 @@ body:has(.consult-hero) #contact .contact-main h2,
 body:has(.consult-hero) #contact .contact-main>p:not(.eyebrow){
   color:#FFFFFF!important;
 }
+
+/* Free consultation CTA: clear primary accent, consistent with Carbon blue. */
+body:has(.consult-hero) .consult-hero-copy .consultation-cta{position:relative!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;min-height:48px!important;padding:0 17px!important;border:1px solid #0F62FE!important;border-radius:2px!important;background:#0F62FE!important;color:#FFFFFF!important;font-weight:600!important;box-shadow:0 5px 16px rgba(15,98,254,.22)!important;transition:background .18s ease,box-shadow .18s ease,transform .18s ease!important}
+body:has(.consult-hero) .consult-hero-copy .consultation-cta:hover{background:#0043CE!important;border-color:#0043CE!important;box-shadow:0 8px 22px rgba(15,98,254,.28)!important;transform:translateY(-2px)!important}
+body:has(.consult-hero) .consultation-cta svg{width:19px!important;height:19px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.7!important;stroke-linecap:round!important;stroke-linejoin:round!important;flex:0 0 auto!important}
+body:has(.consult-hero) .consultation-cta .consultation-free{margin-left:2px!important;padding:3px 6px!important;border-radius:2px!important;background:#FFFFFF!important;color:#0043CE!important;font:600 10px/1 "IBM Plex Mono",monospace!important;letter-spacing:.06em!important}
+body:has(.consult-hero) .foot-social{display:flex!important;align-items:center!important;gap:10px!important;margin-top:20px!important}
+body:has(.consult-hero) .foot-social a{display:grid!important;place-items:center!important;width:40px!important;height:40px!important;border:1px solid #525252!important;border-radius:2px!important;color:#F4F4F4!important;background:transparent!important;transition:background .16s ease,border-color .16s ease,color .16s ease!important}
+body:has(.consult-hero) .foot-social a:hover{background:#0F62FE!important;border-color:#0F62FE!important;color:#FFFFFF!important}
+body:has(.consult-hero) .foot-social svg{width:19px!important;height:19px!important;fill:currentColor!important;stroke:none!important}
+body:has(.consult-hero) .foot-social a:last-child svg{fill:none!important;stroke:currentColor!important;stroke-width:1.7!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+@media(max-width:600px){body:has(.consult-hero) .consult-hero-copy .consultation-cta{width:100%!important;justify-content:center!important}}
+@media(prefers-reduced-motion:reduce){body:has(.consult-hero) .consult-hero-copy .consultation-cta,body:has(.consult-hero) .foot-social a{transition:none!important}}
