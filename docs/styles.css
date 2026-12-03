@@ -7407,15 +7407,15 @@ html body #contact.contact-consult .contact-main > p:not(.eyebrow){
 
 /* Browser-inspired navigation interaction — contained entirely in the menu bar. */
 .header{
-  border-bottom:1px solid rgba(165,29,61,.22);
+  border-bottom:1px solid rgba(15,98,254,.22);
 }
 .header::after{
   height:2px;
   background:linear-gradient(90deg,
     transparent 0%,
-    rgba(165,29,61,.08) 12%,
-    rgba(165,29,61,.78) 50%,
-    rgba(165,29,61,.08) 88%,
+    rgba(15,98,254,.08) 12%,
+    rgba(15,98,254,.78) 50%,
+    rgba(15,98,254,.08) 88%,
     transparent 100%);
   background-size:200% 100%;
   animation:nav-crimson-sweep 6s linear infinite;
@@ -7445,10 +7445,10 @@ html body #contact.contact-consult .contact-main > p:not(.eyebrow){
   z-index:-1;
   inset:0;
   background:linear-gradient(112deg,
-    rgba(165,29,61,.035) 0%,
-    rgba(165,29,61,.13) 48%,
+    rgba(15,98,254,.035) 0%,
+    rgba(15,98,254,.13) 48%,
     rgba(255,255,255,.62) 52%,
-    rgba(165,29,61,.045) 100%);
+    rgba(15,98,254,.045) 100%);
   background-size:230% 100%;
   background-position:100% 0;
   opacity:0;
@@ -7460,7 +7460,7 @@ html body #contact.contact-consult .contact-main > p:not(.eyebrow){
   bottom:4px;
   height:2px;
   border-radius:2px;
-  background:linear-gradient(90deg,transparent,#A51D3D,transparent);
+  background:linear-gradient(90deg,transparent,#0F62FE,transparent);
   transform:scaleX(0);
   opacity:0;
   transition:transform .28s cubic-bezier(.2,.75,.25,1),opacity .2s ease;
@@ -7468,10 +7468,10 @@ html body #contact.contact-consult .contact-main > p:not(.eyebrow){
 #primary-nav a:not(.nav-cta):hover,
 #primary-nav a:not(.nav-cta):focus-visible,
 #primary-nav a:not(.nav-cta).is-active{
-  color:#8F1834;
-  background:rgba(165,29,61,.065);
-  border-color:rgba(165,29,61,.22);
-  box-shadow:0 3px 12px rgba(116,20,44,.08),inset 0 1px rgba(255,255,255,.8);
+  color:#0043CE;
+  background:rgba(15,98,254,.065);
+  border-color:rgba(15,98,254,.22);
+  box-shadow:0 3px 12px rgba(15,98,254,.08),inset 0 1px rgba(255,255,255,.8);
   transform:translateY(-2px);
 }
 #primary-nav a:not(.nav-cta):hover::before,
@@ -7490,11 +7490,11 @@ html body #contact.contact-consult .contact-main > p:not(.eyebrow){
   overflow:hidden;
   min-height:40px;
   padding:0 16px;
-  border:1px solid #9D1B3A;
+  border:1px solid #0F62FE;
   border-radius:5px;
   color:#fff;
-  background:#8F1834;
-  box-shadow:0 2px 7px rgba(116,20,44,.13);
+  background:#0043CE;
+  box-shadow:0 2px 7px rgba(15,98,254,.13);
   transition:background .22s ease,border-color .22s ease,box-shadow .22s ease,transform .22s ease;
 }
 #primary-nav .nav-cta::before{
@@ -7509,9 +7509,9 @@ html body #contact.contact-consult .contact-main > p:not(.eyebrow){
 #primary-nav .nav-cta:hover,
 #primary-nav .nav-cta:focus-visible{
   color:#fff;
-  background:#641329;
-  border-color:#641329;
-  box-shadow:0 5px 16px rgba(116,20,44,.22);
+  background:#0043CE;
+  border-color:#0043CE;
+  box-shadow:0 5px 16px rgba(15,98,254,.22);
   transform:translateY(-2px);
 }
 #primary-nav .nav-cta:hover::before,
@@ -7522,8 +7522,8 @@ html body #contact.contact-consult .contact-main > p:not(.eyebrow){
   transition:color .22s ease,text-shadow .22s ease,transform .22s ease;
 }
 .logo:hover{
-  color:#8F1834;
-  text-shadow:0 2px 14px rgba(165,29,61,.13);
+  color:#0043CE;
+  text-shadow:0 2px 14px rgba(15,98,254,.13);
   transform:translateY(-1px);
 }
 @keyframes nav-link-sheen{
