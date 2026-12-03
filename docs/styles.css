@@ -8101,3 +8101,54 @@ html body #contact.contact-consult .contact-main > p:not(.eyebrow){
 @media(prefers-reduced-motion:reduce){
   .decision-flow .decision-flow-icon,.decision-flow li::after{animation:none!important}
 }
+
+
+/* High-visibility sequential data-flow animation: a clear stage-by-stage signal. */
+@keyframes pipelineStageHighlight{
+  0%,12%,100%{
+    transform:translateY(0) scale(1);
+    border-color:#C6D8F2;
+    background:#FFFFFF;
+    box-shadow:0 0 0 0 rgba(15,98,254,0);
+  }
+  5%{
+    transform:translateY(-7px) scale(1.12);
+    border-color:#0F62FE;
+    background:#EEF5FF;
+    box-shadow:0 0 0 6px rgba(15,98,254,.13),0 9px 24px rgba(15,98,254,.24);
+  }
+}
+@keyframes pipelineStageText{
+  0%,12%,100%{color:#161616}
+  5%{color:#0F62FE}
+}
+@keyframes pipelineArrowSignal{
+  0%,100%{opacity:.3;filter:drop-shadow(0 0 0 rgba(15,98,254,0));transform:translateX(0) rotate(45deg)}
+  50%{opacity:1;filter:drop-shadow(0 0 5px rgba(15,98,254,.8));transform:translateX(5px) rotate(45deg)}
+}
+.decision-flow li .decision-flow-icon{
+  position:relative;
+  animation:pipelineStageHighlight 3.2s cubic-bezier(.4,0,.2,1) infinite;
+  will-change:transform,box-shadow;
+}
+.decision-flow li:nth-child(1) .decision-flow-icon{animation-delay:0s}
+.decision-flow li:nth-child(2) .decision-flow-icon{animation-delay:.64s}
+.decision-flow li:nth-child(3) .decision-flow-icon{animation-delay:1.28s}
+.decision-flow li:nth-child(4) .decision-flow-icon{animation-delay:1.92s}
+.decision-flow li:nth-child(5) .decision-flow-icon{animation-delay:2.56s}
+.decision-flow li strong{animation:pipelineStageText 3.2s ease-in-out infinite}
+.decision-flow li:nth-child(1) strong{animation-delay:0s}
+.decision-flow li:nth-child(2) strong{animation-delay:.64s}
+.decision-flow li:nth-child(3) strong{animation-delay:1.28s}
+.decision-flow li:nth-child(4) strong{animation-delay:1.92s}
+.decision-flow li:nth-child(5) strong{animation-delay:2.56s}
+.decision-flow li:not(:last-child)::after{
+  animation:pipelineArrowSignal 1.25s ease-in-out infinite;
+}
+.decision-flow li:nth-child(1)::after{animation-delay:.25s}
+.decision-flow li:nth-child(2)::after{animation-delay:.9s}
+.decision-flow li:nth-child(3)::after{animation-delay:1.55s}
+.decision-flow li:nth-child(4)::after{animation-delay:2.2s}
+@media(prefers-reduced-motion:reduce){
+  .decision-flow .decision-flow-icon,.decision-flow li strong,.decision-flow li::after{animation:none!important;will-change:auto}
+}
