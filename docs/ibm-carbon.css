@@ -6569,3 +6569,16 @@ body:has(.consult-hero) #case-studies .projects>.project:not(.feature){
     grid-column:auto!important;
   }
 }
+
+/* HOMEPAGE METHOD GRID BALANCE
+   Four process stages read more evenly as a two-by-two grid.
+   Tablet keeps the same balanced pair layout; mobile stacks the cards. */
+body:has(.consult-hero) #approach .method-grid{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  align-items:stretch!important;
+}
+@media(max-width:600px){
+  body:has(.consult-hero) #approach .method-grid{
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+}
