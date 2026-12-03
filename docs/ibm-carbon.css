@@ -7982,3 +7982,24 @@ body:has(.consult-hero) .header .menu:hover{
   body:has(.consult-hero) .header nav a:after,
   body:has(.consult-hero) .header nav .nav-cta{transition:none!important}
 }
+
+
+/* Striped wordmark treatment — horizontal bands integrated into the name. */
+body:has(.consult-hero) .header .logo{
+  padding-left:0!important;
+  color:transparent!important;
+  background-image:repeating-linear-gradient(
+    to bottom,
+    #0F62FE 0,
+    #0F62FE 2px,
+    transparent 2px,
+    transparent 4px
+  )!important;
+  -webkit-background-clip:text!important;
+  background-clip:text!important;
+  -webkit-text-fill-color:transparent!important;
+}
+body:has(.consult-hero) .header .logo:before{
+  content:none!important;
+  display:none!important;
+}
