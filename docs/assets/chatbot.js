@@ -71,6 +71,12 @@
   errorBox.setAttribute("role", "alert");
   const history = [];
   let busy = false;
+  let responseStateTimer = null;
+
+  function setOrbState(state) {
+    launcher.classList.remove("is-listening", "is-thinking", "is-responding");
+    if (state !== "idle") launcher.classList.add("is-" + state);
+  }
 
   function addMessage(role, text) {
     const node = document.createElement("div");
@@ -179,6 +185,7 @@
     if (greetingTimer) window.clearTimeout(greetingTimer);
     collapseGreeting(true);
     panel.classList.add("is-open");
+    if (!busy) setOrbState("listening");
     launcher.setAttribute("aria-expanded", "true");
     if (!messagesEl.childElementCount) {
       addMessage("assistant", "Welcome. I’m the AI assistant for Nur A Alam’s portfolio. Ask me about the projects, analytical methods, services, or how data science can help with a business challenge. If you would like to discuss a project, I can help you get started.");
@@ -192,6 +199,9 @@
 
   function closeChat() {
     panel.classList.remove("is-open");
+    window.clearTimeout(responseStateTimer);
+    if (!busy) setOrbState("idle");
+    else launcher.classList.remove("is-listening", "is-responding");
     launcher.setAttribute("aria-expanded", "false");
     launcher.focus();
   }
@@ -217,7 +227,8 @@
     input.value = "";
     input.style.height = "auto";
     busy = true;
-    launcher.classList.add("is-thinking");
+    window.clearTimeout(responseStateTimer);
+    setOrbState("thinking");
     send.disabled = true;
     const typing = document.createElement("div");
     typing.className = "growth-chat-typing";
@@ -257,6 +268,7 @@
       history.push({ role: "assistant", content: answer });
       addMessage("assistant", answer);
       while (history.length > 8) history.shift();
+      setOrbState("responding");
     } catch (error) {
       history.pop();
       showError(error.name === "AbortError"
@@ -266,7 +278,15 @@
       window.clearTimeout(timeoutId);
       typing.remove();
       busy = false;
-      launcher.classList.remove("is-thinking");
+      if (panel.classList.contains("is-open")) {
+        if (!launcher.classList.contains("is-responding")) setOrbState("listening");
+        responseStateTimer = window.setTimeout(() => {
+          if (!busy && panel.classList.contains("is-open")) setOrbState("listening");
+          else if (!busy) setOrbState("idle");
+        }, 1450);
+      } else {
+        setOrbState("idle");
+      }
       send.disabled = false;
       input.focus();
     }
