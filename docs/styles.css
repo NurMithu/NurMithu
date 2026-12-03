@@ -8345,7 +8345,7 @@ html body #contact.contact-consult .contact-main > p:not(.eyebrow){
 
 
 
-/* Premium analytics pipeline: travelling signal, active-stage focus and illuminated connectors. */
+/* Refined analytics pipeline: clear travelling signal with restrained stage emphasis. */
 @keyframes pipelineSignalTravel{
   0%{left:10%}
   25%{left:30%}
@@ -8365,33 +8365,33 @@ html body #contact.contact-consult .contact-main > p:not(.eyebrow){
     transform:translateY(0);
   }
   5%,12%{
-    border-color:#0F62FE;
-    background:#F4F8FF;
-    box-shadow:0 0 0 3px rgba(15,98,254,.10),0 12px 30px rgba(15,98,254,.15);
-    transform:translateY(-4px);
+    border-color:#8DB5F8;
+    background:#F8FAFF;
+    box-shadow:0 0 0 2px rgba(15,98,254,.055),0 7px 18px rgba(15,98,254,.075);
+    transform:translateY(-2px);
   }
 }
 @keyframes pipelineIconPulse{
   0%,17%,100%{border-color:#DCE5F0;background:#F7FAFE;box-shadow:none}
-  5%,12%{border-color:#0F62FE;background:#EAF2FF;box-shadow:0 0 0 5px rgba(15,98,254,.10),0 0 22px rgba(15,98,254,.22)}
+  5%,12%{border-color:#8DB5F8;background:#F0F5FF;box-shadow:0 0 0 3px rgba(15,98,254,.07),0 0 12px rgba(15,98,254,.11)}
 }
 @keyframes pipelineArrowFocus{
-  0%,100%{color:#8AADE8;border-color:#D7E5FA;box-shadow:0 2px 6px rgba(15,98,254,.08)}
-  50%{color:#FFFFFF;border-color:#0F62FE;background:#0F62FE;box-shadow:0 0 0 5px rgba(15,98,254,.10),0 0 18px rgba(15,98,254,.30)}
+  0%,17%,100%{color:#8AADE8;border-color:#D7E5FA;background:transparent;box-shadow:0 1px 4px rgba(15,98,254,.045)}
+  5%,12%{color:#0F62FE;border-color:#9DBCF0;background:#F2F6FF;box-shadow:0 0 0 2px rgba(15,98,254,.055)}
 }
 .decision-flow{overflow:visible}
 .decision-flow::before{
   background:linear-gradient(90deg,#D7E5FA 0%,#D7E5FA 35%,#0F62FE 48%,#D7E5FA 61%,#D7E5FA 100%);
   background-size:220% 100%;
-  animation:pipelineRailFlow 3.2s linear infinite;
+  animation:pipelineRailFlow 5s linear infinite;
 }
 .decision-flow::after{
   content:"";
-  position:absolute;z-index:8;top:27px;left:10%;
-  width:18px;height:18px;border-radius:50%;
-  background:radial-gradient(circle at 50% 50%,#FFFFFF 0 19%,#0F62FE 23% 58%,#FFFFFF 62% 72%,#0F62FE 76%);
+  position:absolute;z-index:8;top:29px;left:10%;
+  width:15px;height:15px;border-radius:50%;
+  background:radial-gradient(circle at 50% 50%,#FFFFFF 0 20%,#0F62FE 25% 62%,#FFFFFF 66% 75%,#0F62FE 79%);
   border:1px solid #FFFFFF;
-  box-shadow:0 0 0 5px rgba(15,98,254,.13),0 0 18px 7px rgba(15,98,254,.48),0 0 34px rgba(15,98,254,.25);
+  box-shadow:0 0 0 3px rgba(15,98,254,.09),0 0 12px 4px rgba(15,98,254,.25),0 0 22px rgba(15,98,254,.12);
   transform:translateX(-50%);pointer-events:none;
   animation:pipelineSignalTravel 7s cubic-bezier(.45,0,.25,1) infinite;
 }
@@ -8403,7 +8403,7 @@ html body #contact.contact-consult .contact-main > p:not(.eyebrow){
   animation:pipelineIconPulse 7s ease-in-out infinite;
 }
 .decision-flow li:not(:last-child)::after{
-  animation:pipelineArrowFocus 1.4s ease-in-out infinite;
+  animation:pipelineArrowFocus 7s ease-in-out infinite;
 }
 .decision-flow li:nth-child(1),.decision-flow li:nth-child(1) .decision-flow-icon{animation-delay:0s}
 .decision-flow li:nth-child(2),.decision-flow li:nth-child(2) .decision-flow-icon{animation-delay:1.75s}
@@ -8411,9 +8411,9 @@ html body #contact.contact-consult .contact-main > p:not(.eyebrow){
 .decision-flow li:nth-child(4),.decision-flow li:nth-child(4) .decision-flow-icon{animation-delay:5.25s}
 .decision-flow li:nth-child(5),.decision-flow li:nth-child(5) .decision-flow-icon{animation-delay:7s}
 .decision-flow li:nth-child(1)::after{animation-delay:0s}
-.decision-flow li:nth-child(2)::after{animation-delay:.25s}
-.decision-flow li:nth-child(3)::after{animation-delay:.5s}
-.decision-flow li:nth-child(4)::after{animation-delay:.75s}
+.decision-flow li:nth-child(2)::after{animation-delay:1.75s}
+.decision-flow li:nth-child(3)::after{animation-delay:3.5s}
+.decision-flow li:nth-child(4)::after{animation-delay:5.25s}
 @media(max-width:900px){
   .decision-flow::after{display:none}
   .decision-flow::before{display:none}
@@ -8421,7 +8421,7 @@ html body #contact.contact-consult .contact-main > p:not(.eyebrow){
   .decision-flow li .decision-flow-icon{animation:pipelineIconPulse 7s ease-in-out infinite}
 }
 @media(max-width:600px){
-  .decision-flow li:not(:last-child)::after{animation:pipelineArrowFocus 1.4s ease-in-out infinite}
+  .decision-flow li:not(:last-child)::after{animation:pipelineArrowFocus 7s ease-in-out infinite}
 }
 @media(prefers-reduced-motion:reduce){
   .decision-flow::before,.decision-flow::after,
