@@ -1,31 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 430" role="img" aria-labelledby="t d">
 <title id="t">Inventory replenishment decision flow</title>
 <desc id="d">A decision flow connecting SKU demand forecast, lead time, safety stock and reorder review.</desc>
-<style>
-  .forecast-line{stroke-dasharray:190;stroke-dashoffset:190;animation:draw-forecast 1.45s cubic-bezier(.22,.7,.25,1) .2s forwards}
-  .flow-arrow{stroke-dasharray:70;stroke-dashoffset:70;animation:draw-arrow .55s ease-out 1.15s forwards}
-  .buffer-bar{transform-box:fill-box;transform-origin:bottom;transform:scaleY(.08);animation:raise-bar .55s cubic-bezier(.2,.75,.25,1) forwards}
-  .buffer-bar:nth-child(1){animation-delay:.62s}
-  .buffer-bar:nth-child(2){animation-delay:.72s}
-  .buffer-bar:nth-child(3){animation-delay:.82s}
-  .buffer-bar:nth-child(4){animation-delay:.92s}
-  .buffer-bar:nth-child(5){animation-delay:1.02s}
-  .decision-track{stroke-dasharray:105;stroke-dashoffset:105;animation:draw-track .65s ease-out 1.65s forwards}
-  .decision-marker{opacity:0;animation:marker-arrive .45s ease-out 2.05s forwards}
-  .tradeoff-panel{opacity:0;animation:panel-arrive .6s ease-out 1.9s forwards}
-  @keyframes draw-forecast{to{stroke-dashoffset:0}}
-  @keyframes draw-arrow{to{stroke-dashoffset:0}}
-  @keyframes raise-bar{to{transform:scaleY(1)}}
-  @keyframes draw-track{to{stroke-dashoffset:0}}
-  @keyframes marker-arrive{to{opacity:1}}
-  @keyframes panel-arrive{to{opacity:1}}
-  @media(prefers-reduced-motion:reduce){
-    *,*::before,*::after{animation:none!important;transition:none!important}
-    .forecast-line,.flow-arrow,.decision-track{stroke-dashoffset:0}
-    .buffer-bar{transform:scaleY(1)}
-    .decision-marker,.tradeoff-panel{opacity:1}
-  }
-</style>
+
 <rect width="720" height="430" rx="22" fill="#f1f4f3"/>
 <text x="42" y="48" fill="#557766" font-family="Arial" font-size="13" font-weight="700" letter-spacing="2">DEMAND / INVENTORY PLANNING</text>
 <text x="42" y="84" fill="#1c3029" font-family="Arial" font-size="27" font-weight="700">Forecasts become stock decisions</text>
@@ -45,7 +21,7 @@
     <rect class="buffer-bar" x="412" y="190" width="20" height="45" rx="3"/>
   </g>
   <text x="302" y="263" fill="#34493d" font-size="13" font-weight="700">Lead time + safety stock</text>
-  <path class="flow-arrow" d="M468 213h42m-9-8 9 8-9 8" fill="none" stroke="#9aab9f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="animation-delay:1.55s"/>
+  <path class="flow-arrow" d="M468 213h42m-9-8 9 8-9 8" fill="none" stroke="#9aab9f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
   <rect x="518" y="150" width="160" height="126" rx="16" fill="#243c31"/>
   <text x="540" y="183" fill="#c6d8cc" font-size="12" font-weight="700">03 / DECISION</text>
   <path class="decision-track" d="M544 213h105" stroke="#6d947a" stroke-width="8" stroke-linecap="round"/>
