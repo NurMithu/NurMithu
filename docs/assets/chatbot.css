@@ -828,3 +828,11 @@
   .growth-chat-orb{animation:none!important}
   #growth-chat-launcher{transition:none!important}
 }
+
+
+/* Keep the assistant glyph upright while the orb's light ring rotates. */
+.growth-chat-orb-core{animation:growthOrbCounterRotate 12s linear infinite}
+@keyframes growthOrbCounterRotate{to{transform:rotate(-360deg)}}
+@media(prefers-reduced-motion:reduce){
+  .growth-chat-orb-core{animation:none!important}
+}
