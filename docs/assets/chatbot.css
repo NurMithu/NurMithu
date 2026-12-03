@@ -1262,3 +1262,47 @@
     animation:none!important;filter:none!important;
   }
 }
+
+
+/* Orb interaction states: idle, listening, thinking and response confirmation. */
+#growth-chat-launcher .growth-chat-orb:before{
+  animation-duration:9s!important;
+  filter:drop-shadow(0 0 2px rgba(15,98,254,.2))!important;
+}
+#growth-chat-launcher.is-listening .growth-chat-orb:before{
+  animation-duration:6.4s!important;
+  filter:drop-shadow(0 0 3px rgba(120,169,255,.34))!important;
+}
+#growth-chat-launcher.is-listening .growth-chat-orb:after{
+  animation:growthOrbListening 3.6s ease-in-out infinite!important;
+}
+@keyframes growthOrbListening{
+  0%,100%{filter:brightness(1) saturate(1)}
+  50%{filter:brightness(1.055) saturate(1.035)}
+}
+#growth-chat-launcher.is-thinking .growth-chat-orb:before{
+  animation-duration:2.8s!important;
+  filter:drop-shadow(0 0 5px rgba(120,169,255,.58))!important;
+}
+#growth-chat-launcher.is-responding .growth-chat-orb:before{
+  animation-duration:3.8s!important;
+  filter:drop-shadow(0 0 6px rgba(120,169,255,.62))!important;
+}
+#growth-chat-launcher.is-responding .growth-chat-orb:after{
+  animation:growthOrbResponded .72s cubic-bezier(.2,.75,.25,1) 2!important;
+}
+@keyframes growthOrbResponded{
+  0%{filter:brightness(1) saturate(1);transform:scale(1)}
+  45%{filter:brightness(1.16) saturate(1.1);transform:scale(1.035)}
+  100%{filter:brightness(1) saturate(1);transform:scale(1)}
+}
+@media(prefers-reduced-motion:reduce){
+  #growth-chat-launcher.is-listening .growth-chat-orb:before,
+  #growth-chat-launcher.is-listening .growth-chat-orb:after,
+  #growth-chat-launcher.is-thinking .growth-chat-orb:before,
+  #growth-chat-launcher.is-thinking .growth-chat-orb:after,
+  #growth-chat-launcher.is-responding .growth-chat-orb:before,
+  #growth-chat-launcher.is-responding .growth-chat-orb:after{
+    animation:none!important;filter:none!important;transform:none!important;
+  }
+}
