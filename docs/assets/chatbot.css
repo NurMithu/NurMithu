@@ -1022,3 +1022,13 @@
 @media(prefers-reduced-motion:reduce){
  #growth-chat-launcher .growth-chat-orb:before{animation:none!important}
 }
+
+
+/* Final correction: keep the AI mark as plain lettering inside the circular orb — no rectangular badge. */
+#growth-chat-launcher .growth-chat-orb-core{
+  width:auto!important;height:auto!important;min-width:0!important;min-height:0!important;
+  padding:0!important;border:0!important;border-radius:50%!important;
+  background:transparent!important;color:#FFFFFF!important;
+  font:750 15px/1 "IBM Plex Sans",Arial,sans-serif!important;
+  letter-spacing:.015em!important;box-shadow:none!important;
+}
