@@ -270,3 +270,24 @@ document.addEventListener("load",event=>{
   syncMotionPreference();
 })();
 
+
+
+// Reading-progress indicator: the thin crimson edge tracks page position.
+(()=>{
+  const header=document.querySelector(".header");
+  if(!header)return;
+  let scheduled=false;
+  const update=()=>{
+    const root=document.documentElement;
+    const max=root.scrollHeight-window.innerHeight;
+    const progress=max>0?Math.min(100,Math.max(0,(window.scrollY/max)*100)):0;
+    header.style.setProperty("--page-progress",progress.toFixed(2)+"%");
+    scheduled=false;
+  };
+  const requestUpdate=()=>{
+    if(!scheduled){scheduled=true;window.requestAnimationFrame(update);}
+  };
+  window.addEventListener("scroll",requestUpdate,{passive:true});
+  window.addEventListener("resize",requestUpdate,{passive:true});
+  update();
+})();
