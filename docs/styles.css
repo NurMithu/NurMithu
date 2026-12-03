@@ -8390,6 +8390,12 @@ html body #contact.contact-consult .contact-main > p:not(.eyebrow){
   .decision-flow li{animation:none}
 }
 @media(prefers-reduced-motion:reduce){
-  /* The user has explicitly requested the travelling signal animation. */
-  .decision-flow::after,.decision-flow li{animation-duration:8s!important}
+  /* Explicitly requested motion: retain only the slow, non-flashing pipeline signal. */
+  .decision-flow::after{animation:workflowDotJourney 8s cubic-bezier(.45,0,.25,1) infinite!important}
+  .decision-flow li{animation:workflowStageArrival 8s ease-in-out infinite!important}
+  .decision-flow li:nth-child(1){animation-delay:0s!important}
+  .decision-flow li:nth-child(2){animation-delay:-2s!important}
+  .decision-flow li:nth-child(3){animation-delay:-4s!important}
+  .decision-flow li:nth-child(4){animation-delay:-6s!important}
+  .decision-flow li:nth-child(5){animation-delay:-7.2s!important}
 }
