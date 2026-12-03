@@ -7405,69 +7405,55 @@ html body #contact.contact-consult .contact-main > p:not(.eyebrow){
   color:#FFFFFF;
 }
 
-
-/* Restrained crimson ambient motion — Opera GX-inspired, adapted for a corporate portfolio. */
-.consult-hero{
+/* Navigation-only motion: a fine crimson light sweep and precise link underline. */
+.header{
   position:relative;
   isolation:isolate;
 }
-.consult-hero::before{
+.header::after{
   content:"";
   position:absolute;
-  z-index:-1;
-  inset:12px -5vw 18px;
+  left:0;
+  right:0;
+  bottom:0;
+  height:1px;
   pointer-events:none;
-  background:
-    radial-gradient(ellipse at 78% 42%,rgba(190,24,55,.105),transparent 34%),
-    radial-gradient(ellipse at 14% 78%,rgba(150,18,42,.055),transparent 30%);
-  background-size:150% 150%;
-  animation:crimson-ambient 16s ease-in-out infinite alternate;
+  background:linear-gradient(90deg,
+    transparent 0%,
+    rgba(170,24,52,.12) 18%,
+    rgba(190,28,58,.72) 48%,
+    rgba(170,24,52,.12) 78%,
+    transparent 100%);
+  background-size:220% 100%;
+  animation:nav-crimson-sweep 8s ease-in-out infinite;
 }
-.consult-hero-visual{
-  overflow:hidden;
+#primary-nav a:not(.nav-cta){
+  position:relative;
 }
-.consult-hero-visual::before{
+#primary-nav a:not(.nav-cta)::after{
   content:"";
   position:absolute;
-  z-index:0;
-  width:min(76%,390px);
-  aspect-ratio:1;
-  border-radius:50%;
-  pointer-events:none;
-  background:radial-gradient(circle,rgba(190,24,55,.19) 0%,rgba(190,24,55,.09) 34%,rgba(190,24,55,0) 70%);
-  filter:blur(9px);
-  animation:crimson-breathe 8s ease-in-out infinite;
+  left:10px;
+  right:10px;
+  bottom:5px;
+  height:1px;
+  background:linear-gradient(90deg,transparent,#A51D3D,transparent);
+  transform:scaleX(0);
+  transform-origin:center;
+  opacity:0;
+  transition:transform .28s ease,opacity .28s ease;
 }
-.consult-hero-visual::after{
-  content:"";
-  position:absolute;
-  z-index:0;
-  width:min(79%,410px);
-  aspect-ratio:1;
-  border:1px solid rgba(160,24,48,.17);
-  border-radius:50%;
-  pointer-events:none;
-  transform:scale(.88) rotate(-18deg);
-  box-shadow:0 0 35px rgba(160,24,48,.055),inset 0 0 30px rgba(160,24,48,.035);
-  animation:crimson-orbit 24s linear infinite;
+#primary-nav a:not(.nav-cta):hover::after,
+#primary-nav a:not(.nav-cta):focus-visible::after{
+  transform:scaleX(1);
+  opacity:1;
 }
-.consult-hero-visual .portrait-frame{
-  z-index:1;
-}
-@keyframes crimson-ambient{
-  0%{background-position:0% 35%;opacity:.62}
-  100%{background-position:100% 65%;opacity:1}
-}
-@keyframes crimson-breathe{
-  0%,100%{transform:scale(.91);opacity:.62}
-  50%{transform:scale(1.07);opacity:1}
-}
-@keyframes crimson-orbit{
-  from{transform:scale(.88) rotate(-18deg)}
-  to{transform:scale(.88) rotate(342deg)}
+@keyframes nav-crimson-sweep{
+  0%{background-position:100% 0;opacity:.45}
+  50%{opacity:.9}
+  100%{background-position:-120% 0;opacity:.45}
 }
 @media(prefers-reduced-motion:reduce){
-  .consult-hero::before,.consult-hero-visual::before,.consult-hero-visual::after{
-    animation:none!important;
-  }
+  .header::after{animation:none}
+  #primary-nav a:not(.nav-cta)::after{transition:none}
 }
