@@ -8458,3 +8458,138 @@ html body #contact.contact-consult .contact-main > p:not(.eyebrow){
 @media(max-width:900px){.services-grid-three{grid-template-columns:1fr 1fr}.services-grid-three .service-card:last-child{grid-column:1/-1}.services-intro{grid-template-columns:1fr;gap:17px}}
 @media(max-width:600px){.services-grid-three{grid-template-columns:1fr}.services-grid-three .service-card:last-child{grid-column:auto}.services-grid-three .service-card{padding:24px}.services-footer{align-items:flex-start;flex-direction:column;gap:18px}.services-footer .btn{white-space:normal}}
 @media(prefers-reduced-motion:reduce){.services-grid-three .service-card,.services-grid-three .service-evidence .service-link{transition:none}}
+
+
+
+/* Homepage layout alignment: one consistent content grid and tighter section rhythm. */
+body:has(.consult-hero) .container,
+body:has(.consult-hero) .purpose-inner,
+body:has(.consult-hero) .engagement-section .engagement-principles{
+  width:min(1160px,calc(100% - 48px));
+  margin-left:auto;
+  margin-right:auto;
+}
+body:has(.consult-hero) .section.container{
+  padding-top:82px;
+  padding-bottom:82px;
+}
+body:has(.consult-hero) .services-section,
+body:has(.consult-hero) .tools-section{
+  padding-top:82px;
+  padding-bottom:82px;
+}
+body:has(.consult-hero) .consult-hero{
+  min-height:0;
+  padding-top:66px;
+  padding-bottom:66px;
+  gap:48px;
+  grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);
+}
+body:has(.consult-hero) .consult-hero-visual{
+  min-height:420px;
+}
+body:has(.consult-hero) .proof-grid{
+  gap:20px;
+  padding-top:24px;
+  padding-bottom:24px;
+}
+body:has(.consult-hero) .purpose-section{
+  padding:66px 24px 62px;
+}
+body:has(.consult-hero) .purpose-heading{
+  margin-bottom:27px;
+}
+body:has(.consult-hero) .section-kicker{
+  margin-bottom:23px;
+}
+body:has(.consult-hero) .services-intro{
+  gap:38px;
+  margin-bottom:32px;
+}
+body:has(.consult-hero) #case-studies .services-heading{
+  gap:34px;
+  margin-bottom:34px;
+}
+body:has(.consult-hero) #case-studies .project-shortcuts{
+  margin-bottom:25px;
+}
+body:has(.consult-hero) #engagements.section.container,
+body:has(.consult-hero) #engagement-options.section.container,
+body:has(.consult-hero) #faq.section.container,
+body:has(.consult-hero) #approach.section.container{
+  padding-top:76px;
+  padding-bottom:76px;
+}
+body:has(.consult-hero) .recruiter-section,
+body:has(.consult-hero) .toolkit-section{
+  padding-top:76px;
+  padding-bottom:76px;
+}
+body:has(.consult-hero) .contact.contact-consult{
+  padding-top:76px;
+  padding-bottom:76px;
+}
+@media(max-width:900px){
+  body:has(.consult-hero) .consult-hero{
+    padding-top:52px;
+    padding-bottom:52px;
+    gap:34px;
+  }
+  body:has(.consult-hero) .consult-hero-visual{min-height:370px}
+  body:has(.consult-hero) .section.container,
+  body:has(.consult-hero) .services-section,
+  body:has(.consult-hero) .tools-section{
+    padding-top:66px;
+    padding-bottom:66px;
+  }
+  body:has(.consult-hero) .purpose-section{
+    padding-top:58px;
+    padding-bottom:56px;
+  }
+}
+@media(max-width:600px){
+  body:has(.consult-hero) .container,
+  body:has(.consult-hero) .purpose-inner,
+  body:has(.consult-hero) .engagement-section .engagement-principles{
+    width:calc(100% - 36px);
+  }
+  body:has(.consult-hero) .consult-hero{
+    padding-top:38px;
+    padding-bottom:42px;
+    gap:28px;
+    grid-template-columns:minmax(0,1fr);
+  }
+  body:has(.consult-hero) .consult-hero-visual{min-height:330px;padding:24px}
+  body:has(.consult-hero) .section.container,
+  body:has(.consult-hero) .services-section,
+  body:has(.consult-hero) .tools-section,
+  body:has(.consult-hero) #engagements.section.container,
+  body:has(.consult-hero) #engagement-options.section.container,
+  body:has(.consult-hero) #faq.section.container,
+  body:has(.consult-hero) #approach.section.container,
+  body:has(.consult-hero) .recruiter-section,
+  body:has(.consult-hero) .toolkit-section,
+  body:has(.consult-hero) .contact.contact-consult{
+    padding-top:50px;
+    padding-bottom:50px;
+  }
+  body:has(.consult-hero) .purpose-section{
+    padding:46px 18px 44px;
+  }
+  body:has(.consult-hero) .proof-grid{
+    padding-top:20px;
+    padding-bottom:20px;
+    gap:17px;
+  }
+  body:has(.consult-hero) .section-kicker{
+    margin-bottom:18px;
+  }
+  body:has(.consult-hero) .services-intro{
+    gap:14px;
+    margin-bottom:24px;
+  }
+  body:has(.consult-hero) #case-studies .services-heading{
+    gap:16px;
+    margin-bottom:25px;
+  }
+}
