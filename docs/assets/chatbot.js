@@ -217,6 +217,7 @@
     input.value = "";
     input.style.height = "auto";
     busy = true;
+    launcher.classList.add("is-thinking");
     send.disabled = true;
     const typing = document.createElement("div");
     typing.className = "growth-chat-typing";
@@ -265,6 +266,7 @@
       window.clearTimeout(timeoutId);
       typing.remove();
       busy = false;
+      launcher.classList.remove("is-thinking");
       send.disabled = false;
       input.focus();
     }
