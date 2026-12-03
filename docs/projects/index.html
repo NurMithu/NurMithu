@@ -1,78 +1,76 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Business Analytics Case Studies & Projects | Nur A Alam</title><meta name="description" content="Explore independent business analytics case studies in customer intelligence, retention, demand forecasting, financial risk and commercial reporting by Nur A Alam."><link rel="canonical" href="https://nur-alam-analytics.github.io/projects/"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="../styles.css"><style>
-/* Project archive — clean, static and evidence-led. */
-.archive-hero{max-width:1280px;padding:88px 0 48px}
+/* Editorial case-study archive: no decorative thumbnails or motion. */
+.archive-hero{max-width:1280px;padding:88px 0 46px}
 .archive-hero .eyebrow{margin:0 0 18px;color:#0F62FE;font:600 11px/1.5 "IBM Plex Mono",monospace;letter-spacing:.1em}
 .archive-hero h1{max-width:850px;margin:0;color:#161616;font:600 clamp(44px,5.6vw,70px)/1.06 "IBM Plex Sans",Arial,sans-serif;letter-spacing:-.05em}
 .archive-hero h1 em{color:#0F62FE;font-style:normal}
 .archive-hero>p:not(.eyebrow){max-width:720px;margin:22px 0 0;color:#525252;font:400 16px/1.75 "IBM Plex Sans",Arial,sans-serif}
-.archive-meta{display:flex;flex-wrap:wrap;gap:10px 25px;margin-top:27px;padding:17px 0 0;border-top:1px solid #E0E0E0;color:#525252;font:600 10px/1.6 "IBM Plex Mono",monospace;letter-spacing:.045em}
+.archive-meta{display:flex;flex-wrap:wrap;gap:10px 25px;margin-top:26px;padding:17px 0 0;border-top:1px solid #E0E0E0;color:#525252;font:600 10px/1.6 "IBM Plex Mono",monospace;letter-spacing:.045em}
 .archive-meta span{display:inline-flex;align-items:center;gap:8px}
 .archive-meta span:before{content:"";width:5px;height:5px;background:#0F62FE}
 .archive-content{padding:18px 0 88px}
-.archive-content>.section-kicker{display:flex;align-items:end;justify-content:space-between;gap:20px;margin:0 0 18px;padding:0 0 13px;border-bottom:1px solid #A8A8A8}
+.archive-content>.section-kicker{display:flex;align-items:end;justify-content:space-between;gap:20px;margin:0 0 0;padding:0 0 15px;border-bottom:1px solid #A8A8A8}
 .archive-content>.section-kicker span{color:#161616;font:600 20px/1.3 "IBM Plex Sans",Arial,sans-serif;letter-spacing:-.02em}
 .archive-content>.section-kicker p{margin:0;color:#6F6F6F;font:600 10px/1.5 "IBM Plex Mono",monospace;letter-spacing:.06em}
-.archive-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:18px}
-.archive-card{display:flex;min-width:0;flex-direction:column;padding:22px 23px 20px;border:1px solid #D8D8D8;border-radius:2px;background:#FFF;box-shadow:none}
+.archive-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;column-gap:34px;row-gap:0}
+.archive-card{position:relative;display:flex;min-width:0;flex-direction:column;padding:26px 0 25px;border:0;border-bottom:1px solid #D8D8D8;border-radius:0;background:transparent;box-shadow:none}
 .archive-card:hover{border-color:#8D8D8D}
-.archive-visual{display:block;height:164px;margin:-22px -23px 19px;overflow:hidden;background:#F4F4F4;border-bottom:1px solid #E0E0E0}
-.archive-visual img{display:block;width:100%;height:100%;padding:13px 18px;box-sizing:border-box;object-fit:contain}
-.archive-card>span{color:#0F62FE;font:600 10px/1.5 "IBM Plex Mono",monospace;letter-spacing:.065em}
-.archive-card h2{margin:9px 0;color:#161616;font:600 22px/1.25 "IBM Plex Sans",Arial,sans-serif;letter-spacing:-.025em}
-.archive-card>p{max-width:62ch;min-height:4.9em;margin:0;color:#525252;font:400 13px/1.7 "IBM Plex Sans",Arial,sans-serif}
-.archive-evidence{display:flex;min-height:88px;flex-direction:column;justify-content:center;gap:5px;margin-top:16px;padding:11px 13px;border-left:3px solid #0F62FE;background:#F4F4F4}
-.archive-evidence>span{color:#6F6F6F;font:600 9px/1.45 "IBM Plex Mono",monospace;letter-spacing:.055em}
-.archive-evidence>strong{color:#161616;font:600 18px/1.3 "IBM Plex Sans",Arial,sans-serif;letter-spacing:-.02em}
+.archive-card>span{color:#0F62FE;font:600 10px/1.5 "IBM Plex Mono",monospace;letter-spacing:.075em}
+.archive-card h2{max-width:25ch;margin:10px 0 10px;color:#161616;font:600 24px/1.2 "IBM Plex Sans",Arial,sans-serif;letter-spacing:-.035em}
+.archive-card>p{max-width:58ch;min-height:4.9em;margin:0;color:#525252;font:400 14px/1.7 "IBM Plex Sans",Arial,sans-serif}
+.archive-evidence{display:flex;min-height:91px;flex-direction:column;justify-content:center;gap:5px;margin-top:17px;padding:12px 14px;border-left:2px solid #0F62FE;background:#F4F4F4}
+.archive-evidence>span{color:#6F6F6F;font:600 9px/1.45 "IBM Plex Mono",monospace;letter-spacing:.06em}
+.archive-evidence>strong{color:#161616;font:600 19px/1.3 "IBM Plex Sans",Arial,sans-serif;letter-spacing:-.025em}
 .archive-evidence>small{color:#525252;font:400 11px/1.5 "IBM Plex Sans",Arial,sans-serif}
-.archive-decision{min-height:75px;margin-top:13px;padding:10px 12px;border:1px solid #E0E0E0}
-.archive-decision>span{color:#0F62FE;font:600 9px/1.5 "IBM Plex Mono",monospace;letter-spacing:.07em}
-.archive-decision>p{margin:5px 0 0;color:#393939;font:400 12px/1.6 "IBM Plex Sans",Arial,sans-serif}
-.archive-tags{margin-top:13px;padding-top:11px;border-top:1px solid #E0E0E0;color:#6F6F6F;font:600 9px/1.6 "IBM Plex Mono",monospace;letter-spacing:.035em}
-.archive-links{display:flex;align-items:center;flex-wrap:wrap;gap:8px 19px;margin-top:auto;padding-top:13px}
+.archive-decision{min-height:76px;margin-top:13px;padding:10px 0 0;border-top:1px solid #E0E0E0}
+.archive-decision>span{color:#0F62FE;font:600 9px/1.5 "IBM Plex Mono",monospace;letter-spacing:.075em}
+.archive-decision>p{margin:5px 0 0;color:#393939;font:400 12px/1.65 "IBM Plex Sans",Arial,sans-serif}
+.archive-tags{margin-top:13px;padding-top:10px;color:#6F6F6F;font:600 9px/1.6 "IBM Plex Mono",monospace;letter-spacing:.04em}
+.archive-links{display:flex;align-items:center;flex-wrap:wrap;gap:8px 20px;margin-top:auto;padding-top:15px}
 .archive-links a,.archive-back a{color:#0F62FE;font:600 12px/1.6 "IBM Plex Sans",Arial,sans-serif;text-decoration:none;text-underline-offset:3px}
 .archive-links a:hover,.archive-back a:hover{text-decoration:underline;color:#0043CE}
-.archive-group-label{grid-column:1/-1;display:flex;align-items:baseline;justify-content:space-between;gap:20px;margin:20px 0 0;padding:19px 0 11px;border-top:1px solid #A8A8A8}
-.archive-group-label span{color:#161616;font:600 12px/1.5 "IBM Plex Mono",monospace;letter-spacing:.075em}
+.archive-group-label{grid-column:1/-1;display:flex;align-items:baseline;justify-content:space-between;gap:20px;margin:14px 0 0;padding:24px 0 8px;border-top:1px solid #8D8D8D}
+.archive-group-label span{color:#161616;font:600 11px/1.5 "IBM Plex Mono",monospace;letter-spacing:.08em}
 .archive-group-label p{max-width:55ch;margin:0;color:#6F6F6F;font:400 12px/1.6 "IBM Plex Sans",Arial,sans-serif;text-align:right}
-.archive-note{margin-top:26px;padding:17px 19px;border-left:3px solid #8D8D8D;background:#F4F4F4;color:#525252;font:400 12px/1.75 "IBM Plex Sans",Arial,sans-serif}
+.archive-note{margin-top:28px;padding:17px 19px;border-left:3px solid #8D8D8D;background:#F4F4F4;color:#525252;font:400 12px/1.75 "IBM Plex Sans",Arial,sans-serif}
 .archive-back{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px 24px;margin-top:23px;padding-top:18px;border-top:1px solid #E0E0E0}
 .archive-back a{color:#393939}
-.archive-visual:focus-visible,.archive-links a:focus-visible,.archive-back a:focus-visible{outline:2px solid #0F62FE;outline-offset:4px}
+.archive-links a:focus-visible,.archive-back a:focus-visible{outline:2px solid #0F62FE;outline-offset:4px}
 @media(max-width:760px){
-.archive-hero{padding:68px 0 37px}.archive-hero h1{font-size:clamp(42px,10vw,58px)}.archive-hero>p:not(.eyebrow){font-size:15px}
-.archive-meta{gap:8px 16px}.archive-content{padding-bottom:62px}
-.archive-content>.section-kicker{align-items:flex-start;flex-direction:column;gap:6px}
-.archive-grid{grid-template-columns:minmax(0,1fr);gap:14px}.archive-card{padding:19px}
-.archive-visual{height:165px;margin:-19px -19px 17px}.archive-card h2{font-size:21px}
-.archive-card>p,.archive-evidence,.archive-decision{min-height:0}
-.archive-group-label{display:block;margin-top:10px}.archive-group-label p{margin-top:5px;text-align:left}
-.archive-back{flex-direction:column}
+ .archive-hero{padding:68px 0 37px}.archive-hero h1{font-size:clamp(42px,10vw,58px)}.archive-hero>p:not(.eyebrow){font-size:15px}
+ .archive-meta{gap:8px 16px}.archive-content{padding-bottom:62px}
+ .archive-content>.section-kicker{align-items:flex-start;flex-direction:column;gap:6px}
+ .archive-grid{grid-template-columns:minmax(0,1fr);column-gap:0}
+ .archive-card{padding:22px 0}.archive-card h2{font-size:22px}
+ .archive-card>p,.archive-evidence,.archive-decision{min-height:0}
+ .archive-group-label{display:block;margin-top:10px}.archive-group-label p{margin-top:5px;text-align:left}
+ .archive-back{flex-direction:column}
 }
 </style><meta name="robots" content="index,follow,max-image-preview:large"><meta name="author" content="Nur A Alam"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:site_name" content="Nur A Alam | E-commerce & Business Analytics"><meta property="og:title" content="Business Analytics Case Studies | Nur A Alam"><meta property="og:description" content="Explore six independent business analytics case studies in customer retention, demand forecasting, financial risk, customer sentiment and SQL analytics, with methods and source code."><meta property="og:url" content="https://nur-alam-analytics.github.io/projects/"><meta property="og:image" content="https://nur-alam-analytics.github.io/assets/nur-a-alam-portrait.jpg?v=5"><meta property="og:image:alt" content="Nur A Alam, data science and machine learning practitioner"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Business Analytics Case Studies | Nur A Alam"><meta name="twitter:description" content="Explore six independent business analytics case studies in customer retention, demand forecasting, financial risk, customer sentiment and SQL analytics, with methods and source code."><meta name="twitter:image" content="https://nur-alam-analytics.github.io/assets/nur-a-alam-portrait.jpg?v=5"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://nur-alam-analytics.github.io/projects/#webpage","url":"https://nur-alam-analytics.github.io/projects/","name":"Business Analytics Case Studies | Nur A Alam","description":"Explore six independent business analytics case studies in customer retention, demand forecasting, financial risk, customer sentiment and SQL analytics, with methods and source code.","inLanguage":"en","author":{"@id":"https://nur-alam-analytics.github.io/#person"},"isPartOf":{"@id":"https://nur-alam-analytics.github.io/#website"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://nur-alam-analytics.github.io/"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://nur-alam-analytics.github.io/projects/"}]}]}</script><link rel="icon" type="image/svg+xml" href="/assets/favicon.svg"><link rel="stylesheet" href="../ibm-carbon.css">
 </head><body><header class="header"><div class="container nav"><a class="logo" href="../">N<span>.</span>A</a><a class="skip-link" href="#main-content">Skip to content</a><button class="menu" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation">☰</button><nav id="primary-nav" aria-label="Primary navigation"><a href="../#about">About</a><a href="../#services">What I Do</a><a href="../#case-studies">Case Studies</a><a href="./" aria-current="page">Project Archive</a><a class="nav-cta" href="../#contact">Let's Talk ↗</a></nav></div></header><main id="main-content"><section class="archive-hero container"><p class="eyebrow">BUSINESS ANALYTICS / SELECTED WORK</p><h1>See how I turn data into <em>business decisions.</em></h1><p>These projects show how I investigate practical business questions: which customers may need attention, how reliable a sales forecast is, where inventory decisions involve trade-offs and which transactions or customer feedback deserve review. Each case study explains the business question, data used, analysis, findings and limitations—so you can judge both the result and how it could inform a decision.</p><div class="archive-meta"><span>06 ANALYTICS CASE STUDIES</span><span>CUSTOMER · MARKETING · OPERATIONS</span><span>BUSINESS QUESTION · EVIDENCE · NEXT STEP</span></div></section><section class="container archive-content"><div class="section-kicker"><span>Explore the case studies</span><p>START WITH THE BUSINESS QUESTION</p></div><div class="archive-grid">
 <article class="archive-card">
-<a class="archive-visual" href="stocksense-demand-planning/" aria-label="Open StockSense demand planning case study"><img src="../assets/visual-inventory-planning.svg" alt="Inventory planning workflow connecting demand forecasts, safety stock and reorder decisions" loading="lazy" decoding="async"></a>
+
 <span>01 / INVENTORY PLANNING</span><h2>StockSense demand planning</h2><p>Tests product-level demand forecasts and replenishment rules, comparing estimated missed sales with the extra cash tied up in excess stock.</p>
 <div class="archive-evidence"><span>THREE 21-DAY BACKTEST WINDOWS</span><strong>38.5% lower simulated lost sales</strong><small>WAPE improved 9.9% relatively · excess-stock cash increased 18.6%</small></div>
 <div class="archive-decision"><span>DECISION LENS</span><p>Compare lost-sales reduction with the extra cash tied up in stock before selecting a replenishment policy.</p></div>
 <div class="archive-tags">DEMAND FORECASTING · BACKTESTING</div><div class="archive-links"><a href="stocksense-demand-planning/">Case study ↗</a><a href="https://github.com/NurMithu/stocksense" target="_blank" rel="noreferrer noopener">Source code ↗</a></div>
 </article>
 <article class="archive-card">
-<a class="archive-visual" href="customer-churn-clv/" aria-label="Open Customer churn and lifetime value case study"><img src="../assets/visual-churn-retention.svg" alt="Customer lifecycle, churn risk and retention review workflow" loading="lazy" decoding="async"></a>
+
 <span>02 / CUSTOMER ANALYTICS</span><h2>Customer churn &amp; lifetime value</h2><p>Looks at which customers may be becoming inactive and how much they have spent historically. It also shows the risk of flagging many customers who may not actually churn.</p>
 <div class="archive-evidence"><span>HELD-OUT MODEL EVIDENCE</span><strong>ROC AUC 0.789</strong><small>Recall 0.61 · Precision 0.11 at the reported 0.5 threshold</small></div>
 <div class="archive-decision"><span>DECISION LENS</span><p>Use risk scores to prioritise retention review, while accounting for the low precision at the reported threshold.</p></div>
 <div class="archive-tags">PYTHON · CLASSIFICATION · CLV</div><div class="archive-links"><a href="customer-churn-clv/">Case study ↗</a><a href="https://github.com/NurMithu/Zephyr_Retail_Churn_CLV_Analysis" target="_blank" rel="noreferrer noopener">Source code ↗</a></div>
 </article>
 <article class="archive-card">
-<a class="archive-visual" href="retail-sales-forecasting/" aria-label="Open Retail sales forecasting case study"><img src="../assets/visual-retail-calendar.svg" alt="Retail demand forecasting and calendar feature illustration" loading="lazy" decoding="async"></a>
+
 <span>03 / RETAIL FORECASTING</span><h2>Retail sales forecasting</h2><p>Forecasts daily sales across a sample of retail stores using past sales, promotions and seasonal patterns, then tests the forecasts against a later period.</p>
 <div class="archive-evidence"><span>42-DAY CHRONOLOGICAL HOLDOUT</span><strong>13.19% RMSPE</strong><small>Random Forest 14.99% · Linear Regression 22.32%</small></div>
 <div class="archive-decision"><span>DECISION LENS</span><p>Compare store-level forecasts with simple baselines before using them to inform short-term sales and inventory planning.</p></div>
 <div class="archive-tags">PYTHON · XGBOOST · FORECASTING</div><div class="archive-links"><a href="retail-sales-forecasting/">Case study ↗</a><a href="https://github.com/NurMithu/sales-forecasting-rossmann" target="_blank" rel="noreferrer noopener">Source code ↗</a><a href="https://sales-forecasting-rossmann-2vkhappr8sgdidmbvkorvl.streamlit.app/" target="_blank" rel="noreferrer noopener">Live demo ↗</a></div>
 </article>
 <article class="archive-card">
-<a class="archive-visual" href="enterprise-sql-analytics/" aria-label="Open Enterprise SQL business analytics case study"><img src="../assets/ecommerce-data-quality.svg" alt="Eight retail source tables moving through SQL staging and validation into analytical views" loading="lazy" decoding="async"></a>
+
 <span>04 / BUSINESS ANALYTICS</span><h2>Enterprise SQL business analytics</h2><p>Connects separate retail data tables, checks their quality and builds reusable views for customer, product and store analysis.</p>
 <div class="archive-evidence"><span>DOCUMENTED ANALYTICS WORKFLOW</span><strong>8 source files · 10 SQL scripts</strong><small>Customer, product and store analysis · fictional 1997–1998 data</small></div>
 <div class="archive-decision"><span>DECISION LENS</span><p>Build consistent customer, product and store views to support repeatable KPI analysis and commercial review.</p></div>
@@ -80,14 +78,14 @@
 </article>
 <div class="archive-group-label"><span>ADDITIONAL ANALYTICAL CAPABILITIES</span><p>Broader examples of customer-experience analysis and transaction-risk modelling.</p></div>
 <article class="archive-card">
-<a class="archive-visual" href="customer-sentiment/" aria-label="Open Customer sentiment analysis case study"><img src="../assets/visual-sentiment-topics.svg" alt="Customer feedback themes and sentiment classification illustration" loading="lazy" decoding="async"></a>
+
 <span>05 / CUSTOMER VOICE</span><h2>Customer sentiment analysis</h2><p>Groups historical airline comments by positive, neutral or negative sentiment and identifies recurring complaint themes for closer service review.</p>
 <div class="archive-evidence"><span>14,427 AIRLINE TWEETS</span><strong>Macro F1 0.713</strong><small>VADER rule-based baseline 0.513</small></div>
 <div class="archive-decision"><span>DECISION LENS</span><p>Use classified feedback themes to guide service investigation, while reviewing model errors and ambiguous comments.</p></div>
 <div class="archive-tags">NLP · TEXT CLASSIFICATION</div><div class="archive-links"><a href="customer-sentiment/">Case study ↗</a><a href="https://github.com/NurMithu/sentiment-analysis" target="_blank" rel="noreferrer noopener">Source code ↗</a><a href="https://sentiment-analysis-ytcvdn7yhftrexed7yoczj.streamlit.app/" target="_blank" rel="noreferrer noopener">Live demo ↗</a></div>
 </article>
 <article class="archive-card">
-<a class="archive-visual" href="fraud-detection/" aria-label="Open Credit card fraud detection case study"><img src="../assets/fraud-predictive-visual.svg" alt="Fraud detection model evaluation and transaction review workflow" loading="lazy" decoding="async"></a>
+
 <span>06 / FINANCIAL RISK</span><h2>Credit card fraud detection</h2><p>Tests whether transaction patterns can help identify payments that deserve fraud review, while examining the balance between missed fraud and false alerts.</p>
 <div class="archive-evidence"><span>UNTOUCHED TEST SET</span><strong>81.2% precision · 83.7% recall</strong><small>PR-AUC 0.833 · sampled fraud prevalence 0.984% (original data ≈0.17%)</small></div>
 <div class="archive-decision"><span>DECISION LENS</span><p>Examine precision-recall trade-offs and model explanations before considering how rare-event alerts should be reviewed.</p></div>
