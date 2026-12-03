@@ -8342,3 +8342,54 @@ html body #contact.contact-consult .contact-main > p:not(.eyebrow){
   .decision-flow::before,.decision-flow li:not(:last-child)::after{animation:none!important}
   .decision-flow li{transition:none!important}
 }
+
+
+/* Visible pipeline traveller: one signal physically travels through all five stages. */
+@keyframes workflowDotJourney{
+  0%{left:10%}
+  25%{left:30%}
+  50%{left:50%}
+  75%{left:70%}
+  100%{left:90%}
+}
+@keyframes workflowStageArrival{
+  0%,13%,100%{
+    border-color:#DCE5F0;
+    box-shadow:0 2px 8px rgba(18,38,63,.035);
+    background:#FFFFFF;
+  }
+  5%,9%{
+    border-color:#0F62FE;
+    box-shadow:0 0 0 3px rgba(15,98,254,.10),0 10px 26px rgba(15,98,254,.13);
+    background:#F8FBFF;
+  }
+}
+.decision-flow{overflow:visible}
+.decision-flow::after{
+  content:"";
+  position:absolute;z-index:6;
+  top:33px;left:10%;
+  width:12px;height:12px;border-radius:50%;
+  background:#0F62FE;
+  border:2px solid #FFFFFF;
+  box-shadow:0 0 0 4px rgba(15,98,254,.18),0 0 17px 5px rgba(15,98,254,.48);
+  transform:translateX(-50%);
+  pointer-events:none;
+  animation:workflowDotJourney 8s cubic-bezier(.45,0,.25,1) infinite;
+}
+.decision-flow li{
+  animation:workflowStageArrival 8s ease-in-out infinite;
+}
+.decision-flow li:nth-child(1){animation-delay:0s}
+.decision-flow li:nth-child(2){animation-delay:-2s}
+.decision-flow li:nth-child(3){animation-delay:-4s}
+.decision-flow li:nth-child(4){animation-delay:-6s}
+.decision-flow li:nth-child(5){animation-delay:-7.2s}
+@media(max-width:900px){
+  .decision-flow::after{display:none}
+  .decision-flow li{animation:none}
+}
+@media(prefers-reduced-motion:reduce){
+  /* The user has explicitly requested the travelling signal animation. */
+  .decision-flow::after,.decision-flow li{animation-duration:8s!important}
+}
