@@ -8023,42 +8023,49 @@ html body #contact.contact-consult .contact-main > p:not(.eyebrow){
 }
 
 
-/* Decision journey: place the analytics pipeline with the methodology it explains. */
+/* Five-stage analytics pipeline in the Method section. */
 .decision-flow{
-  list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:0;margin:30px 0 34px;padding:22px 20px;
-  border:1px solid #D8E4F5;background:linear-gradient(115deg,#FFFFFF 0%,#F7FAFF 100%);
+  --flow-line:#C8D9F1;
+  list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:0;margin:30px 0 34px;padding:24px 18px;
+  border:1px solid #D8E4F5;background:linear-gradient(115deg,#FFFFFF 0%,#F5F9FF 100%);
 }
 .decision-flow li{
   position:relative;display:flex;flex-direction:column;align-items:flex-start;
-  min-width:0;padding:0 22px;border-right:1px solid #D8E4F5;
+  min-width:0;padding:0 15px;border-right:1px solid #D8E4F5;
 }
 .decision-flow li:first-child{padding-left:4px}
-.decision-flow li:last-child{border-right:0}
+.decision-flow li:last-child{padding-right:2px;border-right:0}
 .decision-flow li:not(:last-child)::after{
-  content:"";position:absolute;top:22px;right:-5px;width:9px;height:9px;
+  content:"";position:absolute;top:17px;right:-5px;width:9px;height:9px;
   border-top:1.5px solid #0F62FE;border-right:1.5px solid #0F62FE;
-  transform:rotate(45deg);background:#F9FBFF;z-index:1;
+  transform:rotate(45deg);background:#F8FBFF;z-index:1;
 }
 .decision-flow-icon{
-  display:grid;place-items:center;width:42px;height:42px;margin-bottom:12px;
+  display:grid;place-items:center;width:40px;height:40px;margin-bottom:12px;
   border:1px solid #C6D8F2;border-radius:4px;background:#FFFFFF;color:#0F62FE;
 }
-.decision-flow-icon svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.decision-flow-step{font:600 9px/1.4 "IBM Plex Mono",monospace;letter-spacing:.07em;color:#0F62FE}
-.decision-flow strong{margin-top:5px;font:600 14px/1.35 "IBM Plex Sans",sans-serif;color:#161616}
-.decision-flow small{margin-top:4px;font:400 11px/1.5 "IBM Plex Sans",sans-serif;color:#6F6F6F}
-@media(max-width:700px){
-  .decision-flow{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 0;padding:18px 14px}
-  .decision-flow li{padding:0 14px}
-  .decision-flow li:nth-child(2){border-right:0}
-  .decision-flow li:nth-child(2)::after{display:none}
-  .decision-flow li:nth-child(3){padding-left:14px}
+.decision-flow-icon svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.decision-flow-step{font:600 9px/1.4 "IBM Plex Mono",monospace;letter-spacing:.06em;color:#0F62FE}
+.decision-flow strong{margin-top:5px;font:600 13px/1.35 "IBM Plex Sans",sans-serif;color:#161616}
+.decision-flow small{margin-top:5px;font:400 11px/1.5 "IBM Plex Sans",sans-serif;color:#6F6F6F}
+@media(max-width:900px){
+  .decision-flow{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 0}
+  .decision-flow li:nth-child(3){border-right:0}
+  .decision-flow li:nth-child(3)::after{display:none}
+  .decision-flow li:nth-child(4){padding-left:4px}
 }
-@media(max-width:420px){
+@media(max-width:600px){
+  .decision-flow{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 0;padding:18px 14px}
+  .decision-flow li,.decision-flow li:first-child,.decision-flow li:nth-child(4){padding:0 12px}
+  .decision-flow li:nth-child(2),.decision-flow li:nth-child(4){border-right:0}
+  .decision-flow li:nth-child(2)::after,.decision-flow li:nth-child(4)::after{display:none}
+  .decision-flow li:nth-child(3){border-right:1px solid #D8E4F5}
+}
+@media(max-width:390px){
   .decision-flow{grid-template-columns:1fr;gap:15px}
-  .decision-flow li,.decision-flow li:first-child,.decision-flow li:nth-child(3){
-    display:grid;grid-template-columns:42px 1fr;column-gap:12px;align-items:center;
+  .decision-flow li,.decision-flow li:first-child,.decision-flow li:nth-child(3),.decision-flow li:nth-child(4){
+    display:grid;grid-template-columns:40px 1fr;column-gap:12px;align-items:center;
     padding:0 0 14px;border-right:0;border-bottom:1px solid #E5EDF8;
   }
   .decision-flow li:last-child{padding-bottom:0;border-bottom:0}
