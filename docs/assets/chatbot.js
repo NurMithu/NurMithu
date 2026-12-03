@@ -13,7 +13,12 @@
   launcher.title = "Ask about analytics";
   launcher.setAttribute("aria-expanded", "false");
   launcher.setAttribute("aria-controls", "growth-chat-panel");
-  launcher.innerHTML = '<span class="growth-chat-orb" aria-hidden="true"><span class="growth-chat-orb-core"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-6.5A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8 11h8M8 14.5h5"/></svg></span></span><span class="growth-chat-sr-only">Ask about analytics</span>';
+  launcher.innerHTML = '<span class="growth-chat-orb" aria-hidden="true"><span class="growth-chat-orb-core"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-6.5A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8 11h8M8 14.5h5"/></svg></span></span><span class="growth-chat-launcher-copy"><strong>AI ASSISTANT</strong><span>How can I help with your analytics?</span></span><span class="growth-chat-sr-only">Ask about analytics</span>';
+  const launcherDismiss = document.createElement("button");
+  launcherDismiss.type = "button";
+  launcherDismiss.className = "growth-chat-launcher-dismiss";
+  launcherDismiss.setAttribute("aria-label", "Dismiss assistant greeting");
+  launcherDismiss.textContent = "×";
 
   const panel = document.createElement("section");
   panel.id = "growth-chat-panel";
@@ -34,7 +39,33 @@
     </form>
     <div class="growth-chat-footnote">Please don't share passwords, payment details or confidential customer data. AI responses may occasionally be inaccurate.</div>
   `;
-  document.body.append(launcher, panel);
+  document.body.append(launcher, launcherDismiss, panel);
+
+  const greetingDismissedKey = "growth-chat-greeting-dismissed";
+  let greetingTimer = null;
+  function collapseGreeting(remember = false) {
+    launcher.classList.remove("is-expanded");
+    launcherDismiss.classList.remove("is-visible");
+    if (remember) {
+      try { sessionStorage.setItem(greetingDismissedKey, "1"); } catch (_) {}
+    }
+  }
+  function expandGreeting() {
+    if (panel.classList.contains("is-open")) return;
+    launcher.classList.add("is-expanded");
+    launcherDismiss.classList.add("is-visible");
+  }
+  try {
+    if (!sessionStorage.getItem(greetingDismissedKey)) {
+      greetingTimer = window.setTimeout(expandGreeting, 12000);
+    }
+  } catch (_) {
+    greetingTimer = window.setTimeout(expandGreeting, 12000);
+  }
+  launcherDismiss.addEventListener("click", event => {
+    event.stopPropagation();
+    collapseGreeting(true);
+  });
 
   const messagesEl = panel.querySelector(".growth-chat-messages");
   const form = panel.querySelector("form");
@@ -150,6 +181,8 @@
   }
 
   function openChat() {
+    if (greetingTimer) window.clearTimeout(greetingTimer);
+    collapseGreeting(true);
     panel.classList.add("is-open");
     launcher.setAttribute("aria-expanded", "true");
     if (!messagesEl.childElementCount) {
