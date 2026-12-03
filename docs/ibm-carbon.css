@@ -7674,3 +7674,22 @@ body:has(.consult-hero) #home .consult-hero-visual .portrait-note small{
   body:has(.consult-hero) #home .consult-hero-visual .portrait-note{padding:19px 18px 18px!important}
   body:has(.consult-hero) #home .consult-hero-visual .portrait-note b{font-size:26px!important}
 }
+
+
+/* Keep the profile descriptor on one line with the site's IBM Plex typography. */
+body:has(.consult-hero) #home .consult-hero-visual .portrait-note span{
+  white-space:nowrap!important;
+  font-family:"IBM Plex Sans",Arial,sans-serif!important;
+  font-size:clamp(7px,2.2vw,9px)!important;
+  font-weight:600!important;
+  line-height:1.35!important;
+  letter-spacing:.075em!important;
+  word-break:normal!important;
+  overflow-wrap:normal!important;
+}
+@media(min-width:601px){
+  body:has(.consult-hero) #home .consult-hero-visual .portrait-note span{
+    font-size:9px!important;
+    letter-spacing:.09em!important;
+  }
+}
