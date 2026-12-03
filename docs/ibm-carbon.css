@@ -7693,3 +7693,56 @@ body:has(.consult-hero) #home .consult-hero-visual .portrait-note span{
     letter-spacing:.09em!important;
   }
 }
+
+
+/* Caption typography refinement: stronger hierarchy and clearer reading. */
+body:has(.consult-hero) #home .consult-hero-visual .portrait-note{
+  padding:24px 26px 22px!important;
+  gap:10px!important;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+body:has(.consult-hero) #home .consult-hero-visual .portrait-note span{
+  display:block!important;
+  width:100%!important;
+  white-space:nowrap!important;
+  font-family:"IBM Plex Sans",Arial,sans-serif!important;
+  font-size:10px!important;
+  font-weight:600!important;
+  line-height:1.4!important;
+  letter-spacing:.055em!important;
+  color:#393939!important;
+}
+body:has(.consult-hero) #home .consult-hero-visual .portrait-note b{
+  font-family:"IBM Plex Sans",Arial,sans-serif!important;
+  font-size:30px!important;
+  font-weight:600!important;
+  line-height:1.18!important;
+  letter-spacing:-.025em!important;
+  color:#161616!important;
+}
+body:has(.consult-hero) #home .consult-hero-visual .portrait-note small{
+  font-family:"IBM Plex Sans",Arial,sans-serif!important;
+  font-size:12px!important;
+  font-weight:400!important;
+  line-height:1.55!important;
+  letter-spacing:.01em!important;
+  color:#525252!important;
+}
+@media(max-width:600px){
+  body:has(.consult-hero) #home .consult-hero-visual .portrait-note{
+    padding:20px 18px 19px!important;
+    gap:9px!important;
+  }
+  body:has(.consult-hero) #home .consult-hero-visual .portrait-note span{
+    font-size:9px!important;
+    letter-spacing:.035em!important;
+  }
+  body:has(.consult-hero) #home .consult-hero-visual .portrait-note b{
+    font-size:27px!important;
+  }
+  body:has(.consult-hero) #home .consult-hero-visual .portrait-note small{
+    font-size:11px!important;
+    line-height:1.5!important;
+  }
+}
