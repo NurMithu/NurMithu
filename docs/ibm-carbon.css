@@ -8016,3 +8016,11 @@ body:has(.consult-hero) .header .logo:after{
     letter-spacing:-.03em!important;
   }
 }
+
+/* Contact process: restore clear white type on the dark contact panel. */
+body:has(.consult-hero) #contact .contact-next h3,
+body:has(.consult-hero) #contact .contact-next li,
+body:has(.consult-hero) #contact .contact-next li b,
+body:has(.consult-hero) #contact .contact-next li span{
+  color:#FFFFFF!important;
+}
