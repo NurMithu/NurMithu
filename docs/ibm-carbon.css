@@ -7984,22 +7984,37 @@ body:has(.consult-hero) .header .menu:hover{
 }
 
 
-/* Striped wordmark treatment — horizontal bands integrated into the name. */
+/* Distinctive striped wordmark — visible horizontal bands integrated into the name. */
 body:has(.consult-hero) .header .logo{
   padding-left:0!important;
+  font-family:"IBM Plex Sans",Arial,sans-serif!important;
+  font-size:24px!important;
+  font-weight:700!important;
+  line-height:1!important;
+  letter-spacing:-.055em!important;
+  white-space:nowrap!important;
   color:transparent!important;
   background-image:repeating-linear-gradient(
     to bottom,
     #0F62FE 0,
-    #0F62FE 2px,
-    transparent 2px,
-    transparent 4px
+    #0F62FE 3px,
+    #0043CE 3px,
+    #0043CE 4px,
+    transparent 4px,
+    transparent 6px
   )!important;
   -webkit-background-clip:text!important;
   background-clip:text!important;
   -webkit-text-fill-color:transparent!important;
 }
-body:has(.consult-hero) .header .logo:before{
+body:has(.consult-hero) .header .logo:before,
+body:has(.consult-hero) .header .logo:after{
   content:none!important;
   display:none!important;
+}
+@media(max-width:600px){
+  body:has(.consult-hero) .header .logo{
+    font-size:21px!important;
+    letter-spacing:-.05em!important;
+  }
 }
