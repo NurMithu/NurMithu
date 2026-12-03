@@ -17,9 +17,8 @@
   const greeting = document.createElement("aside");
   greeting.className = "growth-chat-greeting";
   greeting.setAttribute("aria-label", "AI assistant introduction");
-  greeting.innerHTML = '<span class="growth-chat-greeting-label"><span class="growth-chat-greeting-status"></span>AI ASSISTANT</span><button class="growth-chat-greeting-close" type="button" aria-label="Dismiss label">×</button>';
+  greeting.innerHTML = '<span class="growth-chat-greeting-label">AI</span>';
   const launcherDismiss = greeting.querySelector(".growth-chat-greeting-close");
-  const greetingAction = greeting.querySelector(".growth-chat-greeting-action");
 
   const panel = document.createElement("section");
   panel.id = "growth-chat-panel";
@@ -61,10 +60,7 @@
   } catch (_) {
     greetingTimer = window.setTimeout(expandGreeting, 12000);
   }
-  launcherDismiss.addEventListener("click", event => {
-    event.stopPropagation();
-    collapseGreeting(true);
-  });
+  greeting.addEventListener("click", openChat);
 
   const messagesEl = panel.querySelector(".growth-chat-messages");
   const form = panel.querySelector("form");
@@ -200,7 +196,6 @@
     launcher.focus();
   }
 
-  greetingAction.addEventListener("click", openChat);
   launcher.addEventListener("click", () => panel.classList.contains("is-open") ? closeChat() : openChat());
   close.addEventListener("click", closeChat);
   document.addEventListener("keydown", event => {
