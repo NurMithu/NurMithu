@@ -17,7 +17,7 @@
   const greeting = document.createElement("aside");
   greeting.className = "growth-chat-greeting";
   greeting.setAttribute("aria-label", "AI assistant introduction");
-  greeting.innerHTML = '<div class="growth-chat-greeting-top"><span class="growth-chat-greeting-status"></span><span>AI ASSISTANT</span></div><button class="growth-chat-greeting-close" type="button" aria-label="Dismiss greeting">×</button><p>How can I help with your analytics?</p><button class="growth-chat-greeting-action" type="button">Start a conversation <span aria-hidden="true">→</span></button>';
+  greeting.innerHTML = '<span class="growth-chat-greeting-label"><span class="growth-chat-greeting-status"></span>AI ASSISTANT</span><button class="growth-chat-greeting-close" type="button" aria-label="Dismiss label">×</button>';
   const launcherDismiss = greeting.querySelector(".growth-chat-greeting-close");
   const greetingAction = greeting.querySelector(".growth-chat-greeting-action");
 
