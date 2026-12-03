@@ -8183,3 +8183,47 @@ body:has(.consult-hero) .header nav a:not(.nav-cta):active:after{
   background:#0F62FE!important;
   transform:scaleX(1)!important;
 }
+
+
+/* FINAL PRIMARY NAV AUDIT
+   One interaction language across homepage and project archive.
+   Standard links: Carbon blue text + matching underline; no red/grey hover fills.
+   The consultation CTA keeps its separate button treatment. */
+#primary-nav a:not(.nav-cta):hover,
+#primary-nav a:not(.nav-cta):focus-visible,
+#primary-nav a:not(.nav-cta):active,
+#primary-nav a:not(.nav-cta).is-active,
+#primary-nav a:not(.nav-cta)[aria-current="page"],
+body:has(.consult-hero) .header nav a:not(.nav-cta):hover,
+body:has(.consult-hero) .header nav a:not(.nav-cta):focus-visible,
+body:has(.consult-hero) .header nav a:not(.nav-cta):active{
+  color:#0F62FE!important;
+  background:transparent!important;
+  border-color:transparent!important;
+}
+#primary-nav a:not(.nav-cta):hover::after,
+#primary-nav a:not(.nav-cta):focus-visible::after,
+#primary-nav a:not(.nav-cta):active::after,
+#primary-nav a:not(.nav-cta).is-active::after,
+#primary-nav a:not(.nav-cta)[aria-current="page"]::after,
+body:has(.consult-hero) .header nav a:not(.nav-cta):hover::after,
+body:has(.consult-hero) .header nav a:not(.nav-cta):focus-visible::after{
+  background:#0F62FE!important;
+  opacity:1!important;
+  transform:scaleX(1)!important;
+}
+#primary-nav a:not(.nav-cta):hover::before,
+#primary-nav a:not(.nav-cta):focus-visible::before{
+  background:transparent!important;
+  animation:none!important;
+  opacity:0!important;
+}
+@media(max-width:1000px){
+  #primary-nav a:not(.nav-cta):hover,
+  #primary-nav a:not(.nav-cta):focus-visible,
+  #primary-nav a:not(.nav-cta).is-active,
+  #primary-nav a:not(.nav-cta)[aria-current="page"]{
+    color:#0F62FE!important;
+    background:transparent!important;
+  }
+}
