@@ -7612,3 +7612,65 @@ body:has(.consult-hero) #home .consult-hero-visual .portrait-note{
     padding:17px!important;
   }
 }
+
+
+/* Final mobile/desktop portrait-caption alignment: one shared content edge. */
+body:has(.consult-hero) #home .consult-hero-visual{
+  box-sizing:border-box!important;
+  align-items:stretch!important;
+  padding:18px!important;
+  gap:0!important;
+}
+body:has(.consult-hero) #home .consult-hero-visual .portrait-frame{
+  box-sizing:border-box!important;
+  width:100%!important;
+  max-width:none!important;
+  margin:0!important;
+  transform:none!important;
+}
+body:has(.consult-hero) #home .consult-hero-visual .portrait-note{
+  box-sizing:border-box!important;
+  align-self:stretch!important;
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:22px 24px 20px!important;
+  border:1px solid #E0E0E0!important;
+  border-top:0!important;
+  border-left:3px solid #0F62FE!important;
+  background:#FFFFFF!important;
+  box-shadow:none!important;
+  text-align:left!important;
+  gap:8px!important;
+}
+body:has(.consult-hero) #home .consult-hero-visual .portrait-note span{
+  margin:0!important;
+  font-size:9px!important;
+  line-height:1.55!important;
+  letter-spacing:.14em!important;
+  color:#525252!important;
+}
+body:has(.consult-hero) #home .consult-hero-visual .portrait-note b{
+  margin:0!important;
+  font-size:clamp(25px,3vw,30px)!important;
+  line-height:1.2!important;
+  letter-spacing:-.035em!important;
+  color:#161616!important;
+}
+body:has(.consult-hero) #home .consult-hero-visual .portrait-note small{
+  display:block!important;
+  margin:2px 0 0!important;
+  padding:10px 0 0!important;
+  border-top:1px solid #E0E0E0!important;
+  font-size:10px!important;
+  line-height:1.6!important;
+  letter-spacing:.04em!important;
+  color:#6F6F6F!important;
+}
+@media(max-width:600px){
+  body:has(.consult-hero) #home .consult-hero-visual{padding:12px!important}
+  body:has(.consult-hero) #home .consult-hero-visual .portrait-frame{height:350px!important}
+  body:has(.consult-hero) #home .consult-hero-visual .portrait-note{padding:19px 18px 18px!important}
+  body:has(.consult-hero) #home .consult-hero-visual .portrait-note b{font-size:26px!important}
+}
