@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-labelledby="title desc">
+<title id="title">StockSense demand chart animation</title>
+<desc id="desc">An illustrative animated demand chart with two gently moving lines. This is a visual animation, not live data or a reproduction of measured backtest values.</desc>
+<defs>
+  <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#101f35"/><stop offset="1" stop-color="#071321"/></linearGradient>
+  <linearGradient id="fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#42a5f5" stop-opacity=".22"/><stop offset="1" stop-color="#42a5f5" stop-opacity="0"/></linearGradient>
+  <filter id="glow"><feGaussianBlur stdDeviation="5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <clipPath id="plot"><rect x="92" y="116" width="790" height="310" rx="3"/></clipPath>
+</defs>
+<rect width="960" height="540" rx="18" fill="url(#panel)"/>
+<text x="76" y="62" fill="#f4f7fb" font-family="Arial,sans-serif" font-size="23" font-weight="700" letter-spacing="1.5">DEMAND PATTERN</text>
+<text x="76" y="91" fill="#9eb2c9" font-family="Arial,sans-serif" font-size="13" letter-spacing="1.1">STOCKSENSE · FORECASTING VISUAL</text>
+<rect x="690" y="42" width="194" height="31" rx="15.5" fill="#253c55" stroke="#49627c"/>
+<circle cx="708" cy="57.5" r="4" fill="#f0b45b"/>
+<text x="721" y="62" fill="#d8e3ef" font-family="Arial,sans-serif" font-size="10.5" font-weight="700" letter-spacing=".8">ILLUSTRATIVE MOTION</text>
+<g stroke="#31465e" stroke-width="1" opacity=".72">
+<path d="M92 140H882 M92 210H882 M92 280H882 M92 350H882 M92 420H882"/>
+<path d="M92 116V426 M250 116V426 M408 116V426 M566 116V426 M724 116V426 M882 116V426" opacity=".5"/>
+</g>
+<g fill="#8fa5bd" font-family="Arial,sans-serif" font-size="12">
+<text x="92" y="455">PAST</text><text x="882" y="455" text-anchor="end">TIME</text>
+<text x="62" y="145" text-anchor="end">HIGH</text><text x="62" y="425" text-anchor="end">LOW</text>
+</g>
+<g clip-path="url(#plot)">
+<path d="M92 295 C150 268 182 225 250 244 S350 320 408 273 S510 188 566 226 S660 315 724 260 S825 180 882 212 L882 426 L92 426Z" fill="url(#fill)"/>
+<path d="M92 295 C150 268 182 225 250 244 S350 320 408 273 S510 188 566 226 S660 315 724 260 S825 180 882 212" fill="none" stroke="#42a5f5" stroke-width="4" stroke-linecap="round" filter="url(#glow)">
+<animate attributeName="d" dur="7s" repeatCount="indefinite" values="M92 295 C150 268 182 225 250 244 S350 320 408 273 S510 188 566 226 S660 315 724 260 S825 180 882 212;M92 315 C150 285 182 250 250 220 S350 285 408 300 S510 225 566 195 S660 275 724 290 S825 210 882 185;M92 275 C150 300 182 205 250 260 S350 335 408 250 S510 205 566 245 S660 295 724 235 S825 165 882 230;M92 295 C150 268 182 225 250 244 S350 320 408 273 S510 188 566 226 S660 315 724 260 S825 180 882 212"/>
+</path>
+<path d="M92 330 C155 310 190 270 250 282 S350 345 408 315 S510 245 566 260 S660 340 724 305 S825 230 882 252" fill="none" stroke="#f0b45b" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="8 7">
+<animate attributeName="d" dur="8.5s" repeatCount="indefinite" values="M92 330 C155 310 190 270 250 282 S350 345 408 315 S510 245 566 260 S660 340 724 305 S825 230 882 252;M92 345 C155 320 190 290 250 270 S350 320 408 330 S510 270 566 240 S660 310 724 325 S825 250 882 225;M92 315 C155 335 190 255 250 300 S350 365 408 295 S510 260 566 280 S660 325 724 280 S825 215 882 270;M92 330 C155 310 190 270 250 282 S350 345 408 315 S510 245 566 260 S660 340 724 305 S825 230 882 252"/>
+</path>
+<path d="M92 295 C150 268 182 225 250 244 S350 320 408 273 S510 188 566 226 S660 315 724 260 S825 180 882 212" fill="none" stroke="#42a5f5" stroke-width="1.5" opacity=".45" stroke-dasharray="3 11">
+<animate attributeName="stroke-dashoffset" from="0" to="-140" dur="5s" repeatCount="indefinite"/>
+</path>
+</g>
+<g transform="translate(94 490)" font-family="Arial,sans-serif" font-size="13">
+<path d="M0 0H28" stroke="#42a5f5" stroke-width="4" stroke-linecap="round"/><text x="39" y="5" fill="#d7e4f2">Demand curve</text>
+<path d="M190 0H218" stroke="#f0b45b" stroke-width="4" stroke-dasharray="7 5" stroke-linecap="round"/><text x="229" y="5" fill="#d7e4f2">Forecast trend</text>
+<text x="788" y="5" fill="#9eb2c9" text-anchor="end" font-size="10">VISUAL ONLY · NOT LIVE DATA</text>
+</g>
+</svg>
