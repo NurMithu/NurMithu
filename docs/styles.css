@@ -8437,7 +8437,7 @@ html body #contact.contact-consult .contact-main > p:not(.eyebrow){
 .services-intro-copy{max-width:470px}
 .services-intro-copy p{font-size:13px;line-height:1.85;color:var(--muted);margin:0 0 12px}
 .services-intro-copy .services-intro-support{font-size:15px;line-height:1.65;color:var(--ink);margin-bottom:12px}
-.services-grid-three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+.services-grid-three{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:stretch}
 .services-grid-three .service-card{display:flex;flex-direction:column;min-height:100%;padding:27px 25px;background:#fff;border:1px solid var(--line);transition:border-color .25s,box-shadow .25s}
 .services-grid-three .service-card:hover{transform:none;border-color:#A8A8A8;box-shadow:0 8px 24px rgba(0,0,0,.045)}
 .service-category{display:block;font:700 9px Manrope,sans-serif;letter-spacing:.13em;color:#6F6F6F}
@@ -8455,7 +8455,7 @@ html body #contact.contact-consult .contact-main > p:not(.eyebrow){
 .services-footer p{max-width:760px;font-size:12px;line-height:1.9;color:var(--muted);margin:0}
 .services-footer p strong{color:var(--ink)}
 .services-footer .btn{flex-shrink:0;white-space:nowrap}
-@media(max-width:900px){.services-grid-three{grid-template-columns:1fr 1fr}.services-grid-three .service-card:last-child{grid-column:1/-1}.services-intro{grid-template-columns:1fr;gap:17px}}
+@media(max-width:900px){.services-grid-three{grid-template-columns:1fr 1fr}.services-grid-three .service-card:last-child{grid-column:auto}.services-intro{grid-template-columns:1fr;gap:17px}}
 @media(max-width:600px){.services-grid-three{grid-template-columns:1fr}.services-grid-three .service-card:last-child{grid-column:auto}.services-grid-three .service-card{padding:24px}.services-footer{align-items:flex-start;flex-direction:column;gap:18px}.services-footer .btn{white-space:normal}}
 @media(prefers-reduced-motion:reduce){.services-grid-three .service-card,.services-grid-three .service-evidence .service-link{transition:none}}
 
