@@ -8152,3 +8152,63 @@ html body #contact.contact-consult .contact-main > p:not(.eyebrow){
 @media(prefers-reduced-motion:reduce){
   .decision-flow .decision-flow-icon,.decision-flow li strong,.decision-flow li::after{animation:none!important;will-change:auto}
 }
+
+
+/* Premium directional connectors — arrows only, no animated stage spotlight. */
+@keyframes premiumArrowTravel{
+  0%,100%{opacity:.62;transform:translateX(0);text-shadow:0 0 0 rgba(15,98,254,0)}
+  50%{opacity:1;transform:translateX(7px);text-shadow:0 0 12px rgba(15,98,254,.45)}
+}
+.decision-flow li .decision-flow-icon,
+.decision-flow li strong{animation:none!important;will-change:auto}
+.decision-flow li:not(:last-child)::after{
+  content:"→";
+  display:block;
+  position:absolute;
+  top:10px;
+  right:-17px;
+  z-index:3;
+  width:34px;
+  height:30px;
+  border:0;
+  background:transparent;
+  color:#0F62FE;
+  font:500 29px/26px "IBM Plex Sans",sans-serif;
+  text-align:center;
+  transform:none;
+  opacity:.8;
+  animation:premiumArrowTravel 1.65s cubic-bezier(.4,0,.2,1) infinite;
+  filter:drop-shadow(0 2px 5px rgba(15,98,254,.16));
+}
+.decision-flow li:nth-child(1)::after{animation-delay:0s}
+.decision-flow li:nth-child(2)::after{animation-delay:.32s}
+.decision-flow li:nth-child(3)::after{animation-delay:.64s}
+.decision-flow li:nth-child(4)::after{animation-delay:.96s}
+@media(max-width:900px){
+  .decision-flow li:not(:last-child)::after{right:-16px}
+  .decision-flow li:nth-child(3)::after{display:none}
+  .decision-flow li:nth-child(4)::after{display:block}
+}
+@media(max-width:600px){
+  .decision-flow li:nth-child(2)::after,
+  .decision-flow li:nth-child(4)::after{display:none}
+  .decision-flow li:nth-child(1)::after,
+  .decision-flow li:nth-child(3)::after{
+    display:block;right:-16px;top:9px
+  }
+}
+@media(max-width:390px){
+  .decision-flow li:not(:last-child)::after{
+    content:"↓";top:auto;right:50%;bottom:-16px;
+    width:28px;height:25px;transform:translateX(50%);
+    font-size:25px;line-height:24px;
+    animation:premiumArrowTravelVertical 1.65s ease-in-out infinite;
+  }
+  @keyframes premiumArrowTravelVertical{
+    0%,100%{opacity:.62;transform:translate(50%,0)}
+    50%{opacity:1;transform:translate(50%,5px);text-shadow:0 0 12px rgba(15,98,254,.45)}
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .decision-flow li:not(:last-child)::after{animation:none!important}
+}
