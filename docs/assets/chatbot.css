@@ -861,7 +861,7 @@
 .growth-chat-launcher-copy strong{font-size:11px;line-height:1.2;letter-spacing:.09em;font-weight:750;color:#fff}
 .growth-chat-launcher-copy span{font-size:12px;line-height:1.35;font-weight:450;color:rgba(255,255,255,.88)}
 #growth-chat-launcher.is-expanded{
-  width:clamp(300px, max-content, 390px);max-width:calc(100vw - 36px);
+  width:min(390px,calc(100vw - 36px));max-width:calc(100vw - 36px);
   height:76px;padding:8px 22px 8px 9px;gap:12px;
   background:linear-gradient(110deg,#0F62FE 0%,#0043CE 100%);
   box-shadow:0 12px 34px rgba(15,98,254,.27),0 2px 8px rgba(15,98,254,.14);
