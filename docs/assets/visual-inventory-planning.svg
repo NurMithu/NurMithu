@@ -1,1 +1,61 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 430" role="img" aria-labelledby="t d"><title id="t">Inventory replenishment decision flow</title><desc id="d">A decision flow connecting SKU demand forecast, lead time, safety stock and reorder review.</desc><rect width="720" height="430" rx="22" fill="#f1f4f3"/><text x="42" y="48" fill="#557766" font-family="Arial" font-size="13" font-weight="700" letter-spacing="2">DEMAND / INVENTORY PLANNING</text><text x="42" y="84" fill="#1c3029" font-family="Arial" font-size="27" font-weight="700">Forecasts become stock decisions</text><g font-family="Arial"><rect x="42" y="150" width="180" height="126" rx="16" fill="#fff" stroke="#d5dfda"/><text x="64" y="183" fill="#6c8877" font-size="12" font-weight="700">01 / FORECAST</text><path d="M66 242l28-18 25 8 28-35 29 12 23-23" fill="none" stroke="#5c8a70" stroke-width="3" stroke-linecap="round"/><text x="64" y="263" fill="#34493d" font-size="13" font-weight="700">SKU demand</text><path d="M230 213h42m-9-8 9 8-9 8" fill="none" stroke="#9aab9f" stroke-width="2"/><rect x="280" y="150" width="180" height="126" rx="16" fill="#fff" stroke="#d5dfda"/><text x="302" y="183" fill="#6c8877" font-size="12" font-weight="700">02 / BUFFER</text><g fill="#d9e6dc"><rect x="304" y="207" width="20" height="28" rx="3"/><rect x="331" y="195" width="20" height="40" rx="3"/><rect x="358" y="184" width="20" height="51" rx="3"/><rect x="385" y="201" width="20" height="34" rx="3"/><rect x="412" y="190" width="20" height="45" rx="3"/></g><text x="302" y="263" fill="#34493d" font-size="13" font-weight="700">Lead time + safety stock</text><path d="M468 213h42m-9-8 9 8-9 8" fill="none" stroke="#9aab9f" stroke-width="2"/><rect x="518" y="150" width="160" height="126" rx="16" fill="#243c31"/><text x="540" y="183" fill="#c6d8cc" font-size="12" font-weight="700">03 / DECISION</text><path d="M544 213h105" stroke="#6d947a" stroke-width="8" stroke-linecap="round"/><path d="M602 198v30" stroke="#e4c79a" stroke-width="3"/><text x="540" y="263" fill="#fff" font-size="13" font-weight="700">Reorder review</text><rect x="42" y="316" width="636" height="55" rx="10" fill="#e3ebe5"/><text x="62" y="340" fill="#3d5c49" font-family="Arial" font-size="13" font-weight="700">Backtest the trade-off</text><text x="62" y="359" fill="#718077" font-family="Arial" font-size="12">Stockout exposure  ·  excess inventory  ·  service level</text><text x="42" y="402" fill="#8a978f" font-family="Arial" font-size="11">Decision framework illustration · not live inventory recommendations.</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 430" role="img" aria-labelledby="t d">
+<title id="t">Inventory replenishment decision flow</title>
+<desc id="d">A decision flow connecting SKU demand forecast, lead time, safety stock and reorder review.</desc>
+<style>
+  .forecast-line{stroke-dasharray:190;stroke-dashoffset:190;animation:draw-forecast 1.45s cubic-bezier(.22,.7,.25,1) .2s forwards}
+  .flow-arrow{stroke-dasharray:70;stroke-dashoffset:70;animation:draw-arrow .55s ease-out 1.15s forwards}
+  .buffer-bar{transform-box:fill-box;transform-origin:bottom;transform:scaleY(.08);animation:raise-bar .55s cubic-bezier(.2,.75,.25,1) forwards}
+  .buffer-bar:nth-child(1){animation-delay:.62s}
+  .buffer-bar:nth-child(2){animation-delay:.72s}
+  .buffer-bar:nth-child(3){animation-delay:.82s}
+  .buffer-bar:nth-child(4){animation-delay:.92s}
+  .buffer-bar:nth-child(5){animation-delay:1.02s}
+  .decision-track{stroke-dasharray:105;stroke-dashoffset:105;animation:draw-track .65s ease-out 1.65s forwards}
+  .decision-marker{opacity:0;animation:marker-arrive .45s ease-out 2.05s forwards}
+  .tradeoff-panel{opacity:0;animation:panel-arrive .6s ease-out 1.9s forwards}
+  @keyframes draw-forecast{to{stroke-dashoffset:0}}
+  @keyframes draw-arrow{to{stroke-dashoffset:0}}
+  @keyframes raise-bar{to{transform:scaleY(1)}}
+  @keyframes draw-track{to{stroke-dashoffset:0}}
+  @keyframes marker-arrive{to{opacity:1}}
+  @keyframes panel-arrive{to{opacity:1}}
+  @media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .forecast-line,.flow-arrow,.decision-track{stroke-dashoffset:0}
+    .buffer-bar{transform:scaleY(1)}
+    .decision-marker,.tradeoff-panel{opacity:1}
+  }
+</style>
+<rect width="720" height="430" rx="22" fill="#f1f4f3"/>
+<text x="42" y="48" fill="#557766" font-family="Arial" font-size="13" font-weight="700" letter-spacing="2">DEMAND / INVENTORY PLANNING</text>
+<text x="42" y="84" fill="#1c3029" font-family="Arial" font-size="27" font-weight="700">Forecasts become stock decisions</text>
+<g font-family="Arial">
+  <rect x="42" y="150" width="180" height="126" rx="16" fill="#fff" stroke="#d5dfda"/>
+  <text x="64" y="183" fill="#6c8877" font-size="12" font-weight="700">01 / FORECAST</text>
+  <path class="forecast-line" d="M66 242l28-18 25 8 28-35 29 12 23-23" fill="none" stroke="#5c8a70" stroke-width="3" stroke-linecap="round"/>
+  <text x="64" y="263" fill="#34493d" font-size="13" font-weight="700">SKU demand</text>
+  <path class="flow-arrow" d="M230 213h42m-9-8 9 8-9 8" fill="none" stroke="#9aab9f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="280" y="150" width="180" height="126" rx="16" fill="#fff" stroke="#d5dfda"/>
+  <text x="302" y="183" fill="#6c8877" font-size="12" font-weight="700">02 / BUFFER</text>
+  <g fill="#d9e6dc">
+    <rect class="buffer-bar" x="304" y="207" width="20" height="28" rx="3"/>
+    <rect class="buffer-bar" x="331" y="195" width="20" height="40" rx="3"/>
+    <rect class="buffer-bar" x="358" y="184" width="20" height="51" rx="3"/>
+    <rect class="buffer-bar" x="385" y="201" width="20" height="34" rx="3"/>
+    <rect class="buffer-bar" x="412" y="190" width="20" height="45" rx="3"/>
+  </g>
+  <text x="302" y="263" fill="#34493d" font-size="13" font-weight="700">Lead time + safety stock</text>
+  <path class="flow-arrow" d="M468 213h42m-9-8 9 8-9 8" fill="none" stroke="#9aab9f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="animation-delay:1.55s"/>
+  <rect x="518" y="150" width="160" height="126" rx="16" fill="#243c31"/>
+  <text x="540" y="183" fill="#c6d8cc" font-size="12" font-weight="700">03 / DECISION</text>
+  <path class="decision-track" d="M544 213h105" stroke="#6d947a" stroke-width="8" stroke-linecap="round"/>
+  <path class="decision-marker" d="M602 198v30" stroke="#e4c79a" stroke-width="3" stroke-linecap="round"/>
+  <text x="540" y="263" fill="#fff" font-size="13" font-weight="700">Reorder review</text>
+</g>
+<g class="tradeoff-panel">
+  <rect x="42" y="316" width="636" height="55" rx="10" fill="#e3ebe5"/>
+  <text x="62" y="340" fill="#3d5c49" font-family="Arial" font-size="13" font-weight="700">Backtest the trade-off</text>
+  <text x="62" y="359" fill="#718077" font-family="Arial" font-size="12">Stockout exposure  ·  excess inventory  ·  service level</text>
+</g>
+<text x="42" y="402" fill="#8a978f" font-family="Arial" font-size="11">Decision framework illustration · not live inventory recommendations.</text>
+</svg>
