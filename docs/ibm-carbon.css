@@ -8168,3 +8168,18 @@ body:has(.consult-hero) .portrait-frame{
   body:has(.consult-hero) .consult-hero-visual:before,
   body:has(.consult-hero) .consult-hero-visual:after{animation:none!important}
 }
+
+
+/* Navigation hover consistency: every standard menu link uses the same Carbon blue. */
+body:has(.consult-hero) .header nav a:not(.nav-cta):hover,
+body:has(.consult-hero) .header nav a:not(.nav-cta):focus-visible,
+body:has(.consult-hero) .header nav a:not(.nav-cta):active{
+  color:#0F62FE!important;
+  background:transparent!important;
+}
+body:has(.consult-hero) .header nav a:not(.nav-cta):hover:after,
+body:has(.consult-hero) .header nav a:not(.nav-cta):focus-visible:after,
+body:has(.consult-hero) .header nav a:not(.nav-cta):active:after{
+  background:#0F62FE!important;
+  transform:scaleX(1)!important;
+}
