@@ -13,7 +13,7 @@
   launcher.title = "Ask about analytics";
   launcher.setAttribute("aria-expanded", "false");
   launcher.setAttribute("aria-controls", "growth-chat-panel");
-  launcher.innerHTML = '<span class="growth-chat-orb" aria-hidden="true"><span class="growth-chat-orb-core"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-6.5A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8 11h8M8 14.5h5"/></svg></span></span><span class="growth-chat-sr-only">Ask about analytics</span>';
+  launcher.innerHTML = '<span class="growth-chat-orb" aria-hidden="true"><span class="growth-chat-orb-core">AI</span></span><span class="growth-chat-sr-only">Ask about analytics</span>';
   const greeting = document.createElement("aside");
   greeting.className = "growth-chat-greeting";
   greeting.setAttribute("aria-label", "AI assistant introduction");
