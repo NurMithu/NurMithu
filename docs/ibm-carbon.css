@@ -4974,6 +4974,8 @@ body:has(.consult-hero) #case-studies h2,
 body:has(.consult-hero) #approach h2,
 body:has(.consult-hero) #profile h2,
 body:has(.consult-hero) .contact h2,
+body:has(.consult-hero) .purpose-heading h2,
+body:has(.consult-hero) .engagement-intro h2,
 body:has(.consult-hero) .section h2{
   font-size:var(--plex-section-size)!important;
   line-height:var(--plex-section-leading)!important;
