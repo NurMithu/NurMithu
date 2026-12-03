@@ -937,3 +937,24 @@
   #growth-chat-launcher .growth-chat-orb:before{animation:none}
   .growth-chat-greeting{transition:none}
 }
+
+/* IBM-inspired launcher: circular orb with a separate compact white AI tag */
+#growth-chat-launcher{
+  right:28px;bottom:28px;width:62px;height:62px;min-width:62px;
+  display:grid;place-items:center;padding:0;border:0;border-radius:50%;
+  background:transparent;box-shadow:none;
+}
+#growth-chat-launcher:hover{transform:translateY(-2px);background:transparent;box-shadow:none}
+#growth-chat-launcher .growth-chat-orb{width:62px;height:62px;flex:0 0 62px}
+.growth-chat-greeting{
+  right:101px;bottom:43px;min-height:32px;width:auto;max-width:calc(100vw - 150px);
+  padding:0 13px;border:1px solid #E0E0E0;border-radius:2px;background:#FFFFFF;
+  box-shadow:0 3px 12px rgba(0,0,0,.12);cursor:pointer;
+}
+.growth-chat-greeting:after{display:none}
+.growth-chat-greeting-label{font:600 12px/1 IBM Plex Sans,system-ui,sans-serif;letter-spacing:.04em;color:#161616}
+@media(max-width:600px){
+  #growth-chat-launcher{right:15px;bottom:15px;width:58px;height:58px;min-width:58px}
+  #growth-chat-launcher .growth-chat-orb{width:58px;height:58px;flex-basis:58px}
+  .growth-chat-greeting{right:82px;bottom:28px;min-height:30px;padding:0 11px}
+}
