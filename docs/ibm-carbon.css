@@ -8024,3 +8024,10 @@ body:has(.consult-hero) #contact .contact-next li b,
 body:has(.consult-hero) #contact .contact-next li span{
   color:#FFFFFF!important;
 }
+
+/* Contact hero copy: high-contrast white text on the blue background. */
+body:has(.consult-hero) #contact .contact-main>.eyebrow,
+body:has(.consult-hero) #contact .contact-main h2,
+body:has(.consult-hero) #contact .contact-main>p:not(.eyebrow){
+  color:#FFFFFF!important;
+}
