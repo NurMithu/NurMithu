@@ -7841,7 +7841,7 @@ body:has(.consult-hero) .header .logo{
   flex-direction:row!important;
   align-items:center!important;
   justify-content:center!important;
-  padding-left:14px!important;
+  padding-left:27px!important;
   color:#161616!important;
   font:600 21px/1 "IBM Plex Sans",Arial,sans-serif!important;
   letter-spacing:-.045em!important;
@@ -7851,10 +7851,14 @@ body:has(.consult-hero) .header .logo:before{
   content:""!important;
   position:absolute!important;
   left:0!important;
-  top:1px!important;
-  bottom:1px!important;
-  width:3px!important;
-  background:#0F62FE!important;
+  top:50%!important;
+  width:18px!important;
+  height:19px!important;
+  transform:translateY(-50%)!important;
+  background:
+    linear-gradient(#0F62FE 0 0) 0 1px/18px 3px no-repeat,
+    linear-gradient(#0F62FE 0 0) 0 8px/12px 3px no-repeat,
+    linear-gradient(#0F62FE 0 0) 0 15px/15px 3px no-repeat!important;
 }
 body:has(.consult-hero) .header .logo:after{
   content:none!important;
