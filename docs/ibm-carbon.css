@@ -6463,3 +6463,65 @@ body:has(.consult-hero) .engagement-card{
   border-color:#C6C6C6!important;
 }
 
+/* HOMEPAGE CARD GEOMETRY & INTERACTION CONSISTENCY
+   One shared Carbon-inspired treatment for homepage card components:
+   square geometry, Gray 30 outline, no resting shadow, and restrained
+   150ms surface/border feedback. No lift or scale animation. */
+body:has(.consult-hero) :is(
+  .proof-item,
+  .purpose-card,
+  .service-card,
+  .project,
+  .method-card,
+  .toolkit-card,
+  .career-history,
+  .credentials,
+  #project-lab .lab-panel,
+  #project-lab .coefficient-lab,
+  #approach .workflow-panel,
+  #approach .workflow-steps>div
+){
+  box-sizing:border-box!important;
+  border:1px solid #C6C6C6!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  transition:background-color 150ms cubic-bezier(.2,0,.38,.9),
+             border-color 150ms cubic-bezier(.2,0,.38,.9)!important;
+}
+body:has(.consult-hero) :is(
+  .proof-item,
+  .purpose-card,
+  .service-card,
+  .project,
+  .method-card,
+  .toolkit-card,
+  .career-history,
+  .credentials,
+  #project-lab .lab-panel,
+  #project-lab .coefficient-lab,
+  #approach .workflow-panel,
+  #approach .workflow-steps>div
+):hover{
+  transform:none!important;
+  box-shadow:none!important;
+}
+/* Only interactive card families receive hover-state emphasis. */
+body:has(.consult-hero) :is(
+  .service-card,
+  .project,
+  .toolkit-card
+):hover{
+  background-color:#F4F4F4!important;
+  border-color:#0F62FE!important;
+}
+@media (prefers-reduced-motion:reduce){
+  body:has(.consult-hero) :is(
+    .proof-item,.purpose-card,.service-card,.project,.method-card,
+    .toolkit-card,.career-history,.credentials,
+    #project-lab .lab-panel,#project-lab .coefficient-lab,
+    #approach .workflow-panel,#approach .workflow-steps>div
+  ){
+    transition:none!important;
+  }
+}
+
