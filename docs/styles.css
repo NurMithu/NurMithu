@@ -8593,3 +8593,30 @@ body:has(.consult-hero) .contact.contact-consult{
     margin-bottom:25px;
   }
 }
+
+
+/* Services intro: use the full right-hand column instead of leaving unused space. */
+body:has(.consult-hero) .services-intro{
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:38px;
+  align-items:end;
+}
+body:has(.consult-hero) .services-intro-copy{
+  width:100%;
+  max-width:none;
+}
+body:has(.consult-hero) .services-intro-copy p{
+  max-width:none;
+  font-size:14px;
+  line-height:1.75;
+}
+body:has(.consult-hero) .services-intro-copy .services-intro-support{
+  font-size:16px;
+  line-height:1.6;
+}
+@media(max-width:900px){
+  body:has(.consult-hero) .services-intro{
+    grid-template-columns:minmax(0,1fr);
+    gap:17px;
+  }
+}
