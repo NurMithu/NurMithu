@@ -9,10 +9,11 @@
   const launcher = document.createElement("button");
   launcher.id = "growth-chat-launcher";
   launcher.type = "button";
-  launcher.setAttribute("aria-label", "Open AI assistant");
+  launcher.setAttribute("aria-label", "Open analytics assistant");
+  launcher.title = "Ask about analytics";
   launcher.setAttribute("aria-expanded", "false");
   launcher.setAttribute("aria-controls", "growth-chat-panel");
-  launcher.innerHTML = '<span class="growth-chat-launcher-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-6.5A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8 11h8M8 14.5h5"/></svg></span><span class="growth-chat-launcher-copy"><strong>Ask AI</strong><small>About data &amp; projects</small></span>';
+  launcher.innerHTML = '<span class="growth-chat-orb" aria-hidden="true"><span class="growth-chat-orb-core"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-6.5A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8 11h8M8 14.5h5"/></svg></span></span><span class="growth-chat-sr-only">Ask about analytics</span>';
 
   const panel = document.createElement("section");
   panel.id = "growth-chat-panel";
