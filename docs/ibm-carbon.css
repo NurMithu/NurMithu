@@ -6582,3 +6582,169 @@ body:has(.consult-hero) #approach .method-grid{
     grid-template-columns:minmax(0,1fr)!important;
   }
 }
+
+/* HOMEPAGE PROFILE EVIDENCE — REFINED EDITORIAL HIERARCHY
+   Keep the biography calm and readable; make career and study evidence
+   feel like one deliberately structured, Carbon-inspired information group. */
+body:has(.consult-hero) #profile .recruiter-grid{
+  grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr)!important;
+  gap:clamp(34px,5vw,64px)!important;
+  align-items:start!important;
+  margin-top:32px!important;
+}
+body:has(.consult-hero) #profile .recruiter-copy h2{
+  max-width:14ch!important;
+  font-size:clamp(36px,4.1vw,50px)!important;
+  line-height:1.08!important;
+  letter-spacing:-.045em!important;
+}
+body:has(.consult-hero) #profile .recruiter-copy>p{
+  max-width:56ch!important;
+  margin:18px 0!important;
+  font-size:13px!important;
+  line-height:1.82!important;
+  color:#525252!important;
+}
+body:has(.consult-hero) #profile .recruiter-actions{
+  margin-top:26px!important;
+}
+body:has(.consult-hero) #profile .profile-evidence{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  gap:14px!important;
+  min-width:0!important;
+  border:0!important;
+  background:transparent!important;
+}
+body:has(.consult-hero) #profile .career-history,
+body:has(.consult-hero) #profile .credentials{
+  min-width:0!important;
+  overflow:hidden!important;
+  border:1px solid #C6C6C6!important;
+  border-top:2px solid #0F62FE!important;
+  background:#FFFFFF!important;
+}
+body:has(.consult-hero) #profile .profile-panel-heading{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  gap:6px!important;
+  padding:17px 20px!important;
+  border-bottom:1px solid #E0E0E0!important;
+  background:#F4F4F4!important;
+}
+body:has(.consult-hero) #profile .profile-panel-heading>span{
+  color:#161616!important;
+  font:600 10px/1.4 "IBM Plex Mono",monospace!important;
+  letter-spacing:.09em!important;
+}
+body:has(.consult-hero) #profile .profile-panel-heading small{
+  color:#525252!important;
+  font:400 12px/1.5 "IBM Plex Sans",Arial,sans-serif!important;
+}
+body:has(.consult-hero) #profile .career-history ol{
+  position:relative!important;
+  display:grid!important;
+  gap:0!important;
+  margin:0!important;
+  padding:10px 18px 12px 38px!important;
+  list-style:none!important;
+}
+body:has(.consult-hero) #profile .career-history ol:before{
+  content:""!important;
+  position:absolute!important;
+  top:25px!important;
+  bottom:27px!important;
+  left:23px!important;
+  width:1px!important;
+  background:#C6C6C6!important;
+}
+body:has(.consult-hero) #profile .career-history li{
+  position:relative!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  gap:4px!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:13px 14px!important;
+  border-bottom:1px solid #E0E0E0!important;
+  background:#FFFFFF!important;
+}
+body:has(.consult-hero) #profile .career-history li:last-child{
+  border-bottom:0!important;
+  border-left:3px solid #0F62FE!important;
+  background:#EDF5FF!important;
+}
+body:has(.consult-hero) #profile .career-history li:before{
+  content:""!important;
+  position:absolute!important;
+  top:19px!important;
+  left:-20px!important;
+  width:8px!important;
+  height:8px!important;
+  border:2px solid #FFFFFF!important;
+  border-radius:50%!important;
+  background:#6F6F6F!important;
+  box-shadow:0 0 0 1px #8D8D8D!important;
+}
+body:has(.consult-hero) #profile .career-history li:last-child:before{
+  background:#0F62FE!important;
+  box-shadow:0 0 0 1px #0F62FE!important;
+}
+body:has(.consult-hero) #profile .career-history li>span,
+body:has(.consult-hero) #profile .credentials>div>span{
+  color:#525252!important;
+  font:500 9px/1.4 "IBM Plex Mono",monospace!important;
+  letter-spacing:.08em!important;
+}
+body:has(.consult-hero) #profile .career-history li>b,
+body:has(.consult-hero) #profile .credentials b{
+  color:#161616!important;
+  font:600 14px/1.4 "IBM Plex Sans",Arial,sans-serif!important;
+}
+body:has(.consult-hero) #profile .career-history li>small,
+body:has(.consult-hero) #profile .credentials small{
+  color:#525252!important;
+  font:400 11px/1.55 "IBM Plex Sans",Arial,sans-serif!important;
+}
+body:has(.consult-hero) #profile .credentials>div:not(.profile-panel-heading){
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  gap:5px!important;
+  padding:14px 20px!important;
+  border-bottom:1px solid #E0E0E0!important;
+  border-left:3px solid transparent!important;
+  background:#FFFFFF!important;
+}
+body:has(.consult-hero) #profile .credentials>div:last-child{
+  border-bottom:0!important;
+}
+body:has(.consult-hero) #profile .credentials>div:nth-child(2){
+  border-left-color:#0F62FE!important;
+  background:#EDF5FF!important;
+}
+@media(max-width:900px){
+  body:has(.consult-hero) #profile .recruiter-grid{
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+    gap:28px!important;
+  }
+  body:has(.consult-hero) #profile .recruiter-copy h2{
+    font-size:clamp(32px,4vw,42px)!important;
+  }
+}
+@media(max-width:650px){
+  body:has(.consult-hero) #profile .recruiter-grid{
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:28px!important;
+    margin-top:24px!important;
+  }
+  body:has(.consult-hero) #profile .recruiter-copy h2{
+    max-width:17ch!important;
+    font-size:clamp(32px,8vw,40px)!important;
+  }
+  body:has(.consult-hero) #profile .profile-evidence{
+    gap:12px!important;
+  }
+}
