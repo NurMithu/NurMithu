@@ -1707,3 +1707,74 @@ body:has(.consult-hero) #case-studies .project.feature .result{
     transition:none!important;
   }
 }
+
+
+/* VISUAL CLARITY AUDIT FIX
+   Give homepage project charts enough space and keep captions outside the image. */
+body:has(.consult-hero) #case-studies .project:not(.feature) .visual{
+  height:320px!important;
+  min-height:320px!important;
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:space-between!important;
+  gap:8px!important;
+  padding:12px 14px!important;
+  overflow:hidden!important;
+}
+body:has(.consult-hero) #case-studies .project .visual-figure{
+  display:flex!important;
+  flex:1 1 auto!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:100%!important;
+  min-height:0!important;
+  padding:0!important;
+}
+body:has(.consult-hero) #case-studies .project:not(.feature) .visual-figure img{
+  display:block!important;
+  width:100%!important;
+  height:auto!important;
+  max-height:280px!important;
+  object-fit:contain!important;
+  object-position:center!important;
+}
+body:has(.consult-hero) #case-studies .project .visual-overlay{
+  position:static!important;
+  inset:auto!important;
+  z-index:1!important;
+  flex:0 0 auto!important;
+  width:100%!important;
+  padding:8px 10px!important;
+  background:#EDF5FF!important;
+  border:1px solid #D0E2FF!important;
+}
+body:has(.consult-hero) #case-studies .project.feature .visual{
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:center!important;
+  gap:10px!important;
+}
+body:has(.consult-hero) #case-studies .project.feature .visual-figure img{
+  display:block!important;
+  width:100%!important;
+  height:auto!important;
+  max-height:330px!important;
+  object-fit:contain!important;
+}
+@media(max-width:700px){
+  body:has(.consult-hero) #case-studies .project:not(.feature) .visual{
+    height:250px!important;
+    min-height:250px!important;
+    padding:10px!important;
+  }
+  body:has(.consult-hero) #case-studies .project:not(.feature) .visual-figure img{
+    max-height:205px!important;
+  }
+  body:has(.consult-hero) #case-studies .project.feature .visual{
+    height:250px!important;
+    min-height:250px!important;
+  }
+  body:has(.consult-hero) #case-studies .project.feature .visual-figure img{
+    max-height:190px!important;
+  }
+}
