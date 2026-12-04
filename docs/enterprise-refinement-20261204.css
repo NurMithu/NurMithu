@@ -1416,3 +1416,154 @@ body:has(.consult-hero) #services .services-footer p{
     transition:none!important;
   }
 }
+
+
+/* Editorial flow pass: make the hand-off between services, proof and engagement feel intentional. */
+body:has(.consult-hero) #services{
+  position:relative!important;
+  padding-bottom:clamp(58px,7vw,92px)!important;
+}
+body:has(.consult-hero) #services .services-footer{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:24px!important;
+}
+body:has(.consult-hero) #services .services-footer p{
+  margin:0!important;
+  flex:1 1 auto!important;
+}
+body:has(.consult-hero) #services .services-footer .btn{
+  flex:0 0 auto!important;
+  white-space:nowrap!important;
+}
+body:has(.consult-hero) #case-studies{
+  position:relative!important;
+  padding-top:clamp(54px,6vw,82px)!important;
+  border-top:1px solid #D0D0D0!important;
+}
+body:has(.consult-hero) #case-studies:before{
+  content:"FROM CAPABILITY TO EVIDENCE"!important;
+  display:block!important;
+  width:max-content!important;
+  max-width:100%!important;
+  margin:0 0 28px!important;
+  padding:7px 10px!important;
+  border-left:2px solid #0F62FE!important;
+  background:#EDF5FF!important;
+  color:#0043CE!important;
+  font:600 9px/1.4 "IBM Plex Mono",monospace!important;
+  letter-spacing:.09em!important;
+}
+body:has(.consult-hero) #case-studies .project-shortcuts{
+  margin:28px 0 34px!important;
+}
+body:has(.consult-hero) #case-studies .project-shortcuts a{
+  min-height:150px!important;
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:space-between!important;
+  padding:20px!important;
+  border:1px solid #D0D0D0!important;
+  border-top:2px solid #8D8D8D!important;
+  background:#F4F4F4!important;
+  transition:border-color .18s ease,background-color .18s ease,transform .18s ease!important;
+}
+body:has(.consult-hero) #case-studies .project-shortcuts a:hover{
+  border-top-color:#0F62FE!important;
+  background:#EDF5FF!important;
+  transform:translateY(-2px)!important;
+}
+body:has(.consult-hero) #case-studies .project-shortcuts a span{
+  color:#0043CE!important;
+  font:600 9px/1.5 "IBM Plex Mono",monospace!important;
+  letter-spacing:.07em!important;
+}
+body:has(.consult-hero) #case-studies .project-shortcuts a strong{
+  color:#161616!important;
+  font-size:15px!important;
+  line-height:1.35!important;
+}
+body:has(.consult-hero) #case-studies .project-shortcuts a em{
+  color:#0043CE!important;
+  font-size:11px!important;
+  font-style:normal!important;
+  font-weight:600!important;
+}
+body:has(.consult-hero) #engagements{
+  position:relative!important;
+  border-top:1px solid #D0D0D0!important;
+  padding-top:clamp(54px,6vw,82px)!important;
+}
+body:has(.consult-hero) #engagements .section-kicker:first-child{
+  margin-bottom:26px!important;
+}
+body:has(.consult-hero) #engagements .engagement-intro{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) minmax(260px,.72fr)!important;
+  align-items:end!important;
+  gap:clamp(24px,5vw,70px)!important;
+  padding-bottom:28px!important;
+  border-bottom:1px solid #D0D0D0!important;
+}
+body:has(.consult-hero) #engagements .engagement-intro h2{
+  max-width:17ch!important;
+  margin:0!important;
+}
+body:has(.consult-hero) #engagements .engagement-intro>p{
+  margin:0 0 4px!important;
+}
+body:has(.consult-hero) #engagements .section-kicker:not(:first-child){
+  margin-top:52px!important;
+  padding-top:24px!important;
+  border-top:1px solid #E0E0E0!important;
+}
+body:has(.consult-hero) #approach{
+  border-top:1px solid #D0D0D0!important;
+  padding-top:clamp(54px,6vw,82px)!important;
+}
+body:has(.consult-hero) #approach .workflow-meta{
+  margin-top:28px!important;
+  padding:12px 0!important;
+  border-top:1px solid #D0D0D0!important;
+  border-bottom:1px solid #D0D0D0!important;
+}
+body:has(.consult-hero) #engagement-options{
+  border-top:1px solid #D0D0D0!important;
+  padding-top:clamp(54px,6vw,82px)!important;
+}
+@media(max-width:900px){
+  body:has(.consult-hero) #engagements .engagement-intro{
+    grid-template-columns:1fr!important;
+    align-items:start!important;
+    gap:12px!important;
+  }
+}
+@media(max-width:650px){
+  body:has(.consult-hero) #services .services-footer{
+    display:grid!important;
+    grid-template-columns:1fr!important;
+    gap:18px!important;
+    align-items:start!important;
+  }
+  body:has(.consult-hero) #services .services-footer .btn{
+    width:100%!important;
+    white-space:normal!important;
+    justify-content:center!important;
+  }
+  body:has(.consult-hero) #case-studies:before{
+    margin-bottom:20px!important;
+  }
+  body:has(.consult-hero) #case-studies .project-shortcuts a{
+    min-height:130px!important;
+    padding:17px!important;
+  }
+  body:has(.consult-hero) #engagements .engagement-intro{
+    padding-bottom:22px!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  body:has(.consult-hero) #case-studies .project-shortcuts a{
+    transition:none!important;
+  }
+}
