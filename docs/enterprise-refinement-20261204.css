@@ -1095,3 +1095,71 @@ body:has(.consult-hero) button:focus-visible{
     transition:none!important;
   }
 }
+
+
+/* Conversion-focused hero: make the intended client and first action unmistakable. */
+body:has(.consult-hero) #home .consult-hero-copy{
+  max-width:720px!important;
+}
+body:has(.consult-hero) #home .consult-lead{
+  max-width:56ch!important;
+  font-size:clamp(15px,1.22vw,17px)!important;
+  line-height:1.76!important;
+}
+body:has(.consult-hero) #home .hero-actions{
+  display:flex!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  gap:12px!important;
+  margin-top:24px!important;
+}
+body:has(.consult-hero) #home .hero-actions .hero-primary{
+  min-height:52px!important;
+  padding:0 22px!important;
+  font-size:13px!important;
+  font-weight:600!important;
+  letter-spacing:0!important;
+  box-shadow:0 2px 0 rgba(0,0,0,.08)!important;
+}
+body:has(.consult-hero) #home .hero-actions .hero-secondary{
+  min-height:52px!important;
+  padding:0 20px!important;
+  border:1px solid #8D8D8D!important;
+  background:transparent!important;
+  color:#161616!important;
+  font-size:13px!important;
+  font-weight:600!important;
+}
+body:has(.consult-hero) #home .hero-actions .hero-secondary:hover{
+  border-color:#0F62FE!important;
+  background:#EDF5FF!important;
+  color:#002D9C!important;
+}
+body:has(.consult-hero) #home .hero-assurance{
+  margin:11px 0 0!important;
+  max-width:56ch!important;
+  color:#525252!important;
+  font-size:11px!important;
+  line-height:1.6!important;
+}
+body:has(.consult-hero) #home .hero-meta{
+  margin-top:23px!important;
+  font-size:10px!important;
+  letter-spacing:.075em!important;
+}
+@media(max-width:650px){
+  body:has(.consult-hero) #home .hero-actions{
+    display:grid!important;
+    grid-template-columns:1fr!important;
+    align-items:stretch!important;
+    gap:10px!important;
+  }
+  body:has(.consult-hero) #home .hero-actions .btn{
+    width:100%!important;
+    justify-content:center!important;
+    text-align:center!important;
+  }
+  body:has(.consult-hero) #home .hero-assurance{
+    font-size:11px!important;
+  }
+}
