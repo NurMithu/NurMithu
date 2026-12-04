@@ -677,3 +677,82 @@ body:has(.consult-hero) #home .portrait-note {
   opacity: 1 !important;
   transform: none !important;
 }
+
+
+/* --------------------------------------------------------------------------
+   Compact homepage vertical rhythm: reduce oversized gaps without crowding
+   -------------------------------------------------------------------------- */
+body:has(.consult-hero) #home.consult-hero{
+  padding-top:clamp(48px,5.2vw,66px)!important;
+  padding-bottom:clamp(42px,4.8vw,60px)!important;
+}
+body:has(.consult-hero) .proof-grid{
+  padding-top:20px!important;
+  padding-bottom:20px!important;
+}
+body:has(.consult-hero) .proof-grid .proof-item{
+  padding-top:14px!important;
+  padding-bottom:14px!important;
+}
+body:has(.consult-hero) .purpose-section{
+  padding-top:clamp(38px,4vw,50px)!important;
+  padding-bottom:clamp(36px,3.8vw,48px)!important;
+}
+body:has(.consult-hero) #services.section.container,
+body:has(.consult-hero) #case-studies.section.container,
+body:has(.consult-hero) #free-tools.section.container,
+body:has(.consult-hero) #engagements.section.container,
+body:has(.consult-hero) #approach.section.container,
+body:has(.consult-hero) #profile.recruiter-section,
+body:has(.consult-hero) #engagement-options.section.container,
+body:has(.consult-hero) #faq.section.container,
+body:has(.consult-hero) .toolkit-section,
+body:has(.consult-hero) #contact.contact-consult{
+  padding-top:clamp(42px,4.2vw,56px)!important;
+  padding-bottom:clamp(42px,4.2vw,56px)!important;
+}
+body:has(.consult-hero) #services .section-kicker,
+body:has(.consult-hero) #case-studies .section-kicker{
+  margin-bottom:18px!important;
+}
+body:has(.consult-hero) #services .services-intro{
+  margin-bottom:24px!important;
+  gap:14px!important;
+}
+body:has(.consult-hero) #case-studies .services-heading{
+  gap:14px!important;
+  margin-bottom:22px!important;
+}
+body:has(.consult-hero) #case-studies .project-shortcuts{
+  margin-bottom:20px!important;
+}
+@media(max-width:760px){
+  body:has(.consult-hero) #home.consult-hero{
+    padding-top:38px!important;
+    padding-bottom:36px!important;
+  }
+  body:has(.consult-hero) .proof-grid{
+    padding-top:12px!important;
+    padding-bottom:12px!important;
+  }
+  body:has(.consult-hero) .purpose-section{
+    padding-top:32px!important;
+    padding-bottom:32px!important;
+  }
+  body:has(.consult-hero) #services.section.container,
+  body:has(.consult-hero) #case-studies.section.container,
+  body:has(.consult-hero) #free-tools.section.container,
+  body:has(.consult-hero) #engagements.section.container,
+  body:has(.consult-hero) #approach.section.container,
+  body:has(.consult-hero) #profile.recruiter-section,
+  body:has(.consult-hero) #engagement-options.section.container,
+  body:has(.consult-hero) #faq.section.container,
+  body:has(.consult-hero) .toolkit-section,
+  body:has(.consult-hero) #contact.contact-consult{
+    padding-top:36px!important;
+    padding-bottom:36px!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  body:has(.consult-hero) *{scroll-behavior:auto!important}
+}
