@@ -570,3 +570,67 @@ body:has(.consult-hero) .portrait-note {
     max-width: 164px;
   }
 }
+
+
+/* Carbon accessibility and surface-rhythm pass — 2026-12-04.
+   Keep small text and interactive labels at WCAG AA contrast on light surfaces.
+   Preserve the existing page structure, components, and responsive layout. */
+:root {
+  --paper: #F4F4F4;
+  --ink: #161616;
+  --muted: #525252;
+  --line: #D0D7DE;
+  --green: #0043CE;
+  --dark: #0043CE;
+  --surface: #FFFFFF;
+  --accent: #0F62FE;
+  --accent-strong: #0043CE;
+}
+body:has(.consult-hero) .hero-positioning span,
+body:has(.consult-hero) .section-kicker span {
+  color: #0043CE;
+}
+body:has(.consult-hero) .header nav .nav-cta,
+body:has(.consult-hero) .hero-actions .hero-primary {
+  border-color: #0043CE;
+  background: #0043CE;
+  color: #FFFFFF;
+}
+body:has(.consult-hero) .header nav .nav-cta:hover,
+body:has(.consult-hero) .hero-actions .hero-primary:hover {
+  border-color: #002D9C;
+  background: #002D9C;
+  color: #FFFFFF;
+}
+body:has(.consult-hero) .services-grid-three .service-evidence .service-link:hover {
+  color: #0043CE;
+}
+body:has(.consult-hero) .purpose-section {
+  background: #FFFFFF;
+}
+body:has(.consult-hero) .consult-hero-visual,
+body:has(.consult-hero) .hero-video-card {
+  background: #F4F4F4 !important;
+}
+body:has(.consult-hero) .toolkit-section {
+  background: #F4F4F4;
+}
+body:has(.consult-hero) .recruiter-section {
+  background: #FFFFFF;
+}
+body:has(.consult-hero) :focus-visible {
+  outline-color: #0F62FE;
+}
+@media (max-width: 850px) {
+  body:has(.consult-hero) .header nav {
+    color: #161616;
+  }
+}
+@media (max-width: 600px) {
+  body:has(.consult-hero) .consult-hero-visual {
+    min-height: 300px;
+  }
+  body:has(.consult-hero) .hero-actions .btn {
+    min-height: 46px;
+  }
+}
