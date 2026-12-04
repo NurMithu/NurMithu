@@ -1163,3 +1163,141 @@ body:has(.consult-hero) #home .hero-meta{
     font-size:11px!important;
   }
 }
+
+
+/* Case-study presentation pass: clearer editorial contrast and evidence hierarchy. */
+body:has(.consult-hero) #case-studies .projects{
+  align-items:stretch!important;
+  gap:18px!important;
+}
+body:has(.consult-hero) #case-studies .project:not(.feature){
+  display:flex!important;
+  flex-direction:column!important;
+  min-width:0!important;
+}
+body:has(.consult-hero) #case-studies .project:not(.feature) .visual{
+  flex:0 0 auto!important;
+  height:220px!important;
+  min-height:220px!important;
+}
+body:has(.consult-hero) #case-studies .project:not(.feature) .copy{
+  display:flex!important;
+  flex:1 1 auto!important;
+  flex-direction:column!important;
+}
+body:has(.consult-hero) #case-studies .project:not(.feature) .copy>p{
+  min-height:0!important;
+}
+body:has(.consult-hero) #case-studies .project:not(.feature) .links{
+  margin-top:auto!important;
+  padding-top:18px!important;
+}
+body:has(.consult-hero) #case-studies .project.feature{
+  display:grid!important;
+  grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr)!important;
+  min-height:390px!important;
+}
+body:has(.consult-hero) #case-studies .project.feature .visual{
+  height:100%!important;
+  min-height:390px!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  padding:28px!important;
+  background:#EDF5FF!important;
+}
+body:has(.consult-hero) #case-studies .project.feature .visual-figure{
+  width:100%!important;
+  max-width:640px!important;
+}
+body:has(.consult-hero) #case-studies .project.feature .visual-figure img{
+  width:100%!important;
+  max-height:300px!important;
+  object-fit:contain!important;
+}
+body:has(.consult-hero) #case-studies .project.feature .copy{
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:center!important;
+  padding:clamp(26px,3vw,42px)!important;
+}
+body:has(.consult-hero) #case-studies .project.feature .copy h3{
+  font-size:clamp(27px,3vw,36px)!important;
+}
+body:has(.consult-hero) #case-studies .project.feature .result{
+  margin:20px 0!important;
+}
+body:has(.consult-hero) #case-studies .project.feature .featured-decision{
+  margin-top:4px!important;
+}
+body:has(.consult-hero) #case-studies .project .visual-overlay{
+  z-index:2!important;
+  background:linear-gradient(90deg,rgba(244,244,244,.96),rgba(244,244,244,.78))!important;
+  border-top:1px solid #D1D1D1!important;
+  padding:10px 16px!important;
+}
+body:has(.consult-hero) #case-studies .project.feature .visual-overlay{
+  background:linear-gradient(90deg,rgba(237,245,255,.96),rgba(237,245,255,.78))!important;
+  border-color:#D0DFF7!important;
+}
+body:has(.consult-hero) #case-studies .project .visual-overlay small{
+  color:#0043CE!important;
+  font-family:"IBM Plex Mono",monospace!important;
+  font-size:9px!important;
+  letter-spacing:.08em!important;
+}
+body:has(.consult-hero) #case-studies .project .visual-overlay span{
+  color:#393939!important;
+  font-size:10px!important;
+}
+body:has(.consult-hero) #case-studies .project .copy>small{
+  color:#0043CE!important;
+  font-family:"IBM Plex Mono",monospace!important;
+  font-size:10px!important;
+  letter-spacing:.07em!important;
+}
+body:has(.consult-hero) #case-studies .project .links a{
+  display:inline-flex!important;
+  align-items:center!important;
+  min-height:34px!important;
+  text-underline-offset:3px!important;
+}
+body:has(.consult-hero) #case-studies .project .links a:hover{
+  text-decoration:underline!important;
+}
+@media(max-width:900px){
+  body:has(.consult-hero) #case-studies .project.feature{
+    grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)!important;
+  }
+  body:has(.consult-hero) #case-studies .project.feature .visual{
+    min-height:360px!important;
+  }
+}
+@media(max-width:700px){
+  body:has(.consult-hero) #case-studies .project.feature{
+    grid-template-columns:1fr!important;
+  }
+  body:has(.consult-hero) #case-studies .project.feature .visual{
+    min-height:230px!important;
+    height:230px!important;
+    padding:18px!important;
+  }
+  body:has(.consult-hero) #case-studies .project.feature .visual-figure img{
+    max-height:165px!important;
+  }
+  body:has(.consult-hero) #case-studies .project:not(.feature) .visual{
+    height:205px!important;
+    min-height:205px!important;
+  }
+  body:has(.consult-hero) #case-studies .project .copy{
+    padding:22px 19px!important;
+  }
+  body:has(.consult-hero) #case-studies .project .links{
+    gap:8px 16px!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  body:has(.consult-hero) #case-studies .project{
+    transition:none!important;
+  }
+}
