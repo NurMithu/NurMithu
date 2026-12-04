@@ -3,7 +3,7 @@
 <desc id="d">Reported metrics: churn ROC AUC 0.789, recall 0.61, precision 0.11, and customer lifetime value regression R squared 0.455.</desc>
 <rect width="1200" height="660" rx="24" fill="#f3f6f2"/>
 <text x="64" y="76" font-family="Arial,sans-serif" font-size="18" font-weight="700" letter-spacing="3" fill="#527a65">ZEPHYR RETAIL / MODEL EVALUATION</text>
-<text x="64" y="128" font-family="Arial,sans-serif" font-size="38" font-weight="700" fill="#18221f">Churn prediction & customer value</text>
+<text x="64" y="128" font-family="Arial,sans-serif" font-size="38" font-weight="700" fill="#18221f">Churn prediction &amp; customer value</text>
 <text x="64" y="165" font-family="Arial,sans-serif" font-size="17" fill="#69736e">Metrics reported in the repository README · portfolio case-study dataset</text>
 <g font-family="Arial,sans-serif">
 <text x="65" y="242" font-size="16" font-weight="700" fill="#355543">CHURN CLASSIFICATION</text>
