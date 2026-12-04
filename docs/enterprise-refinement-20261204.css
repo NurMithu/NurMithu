@@ -85,7 +85,7 @@ body:has(.consult-hero) .hero-positioning span {
 body:has(.consult-hero) .consult-hero h1 {
   max-width: 700px;
   color: #161616;
-  font: 600 clamp(48px, 5.3vw, 72px)/1.035 "IBM Plex Sans", Arial, sans-serif;
+  font: 600 clamp(42px, 4.3vw, 60px)/1.045 "IBM Plex Sans", Arial, sans-serif;
   letter-spacing: -.055em;
 }
 body:has(.consult-hero) .consult-hero h1 em {
