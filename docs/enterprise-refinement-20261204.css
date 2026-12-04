@@ -656,3 +656,24 @@ body:has(.consult-hero) .portrait-frame img {
   transform: none !important;
   filter: none !important;
 }
+
+/* Static profile presentation: keep the existing portrait and remove all motion
+   from the hero image, its frame, the caption and the surrounding visual. */
+body:has(.consult-hero) #home .consult-hero-visual,
+body:has(.consult-hero) #home .consult-hero-visual *,
+body:has(.consult-hero) #home .consult-hero-visual::before,
+body:has(.consult-hero) #home .consult-hero-visual::after {
+  animation: none !important;
+  transition: none !important;
+}
+body:has(.consult-hero) #home .consult-hero-visual {
+  opacity: 1 !important;
+  transform: none !important;
+  background: #F4F4F4 !important;
+}
+body:has(.consult-hero) #home .portrait-frame,
+body:has(.consult-hero) #home .portrait-frame img,
+body:has(.consult-hero) #home .portrait-note {
+  opacity: 1 !important;
+  transform: none !important;
+}
