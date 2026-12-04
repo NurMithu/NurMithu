@@ -288,6 +288,9 @@ body:has(.consult-hero) #faq .services-heading h2 em {
 body:has(.consult-hero) .services-section {
   background: #F4F4F4;
 }
+body:has(.consult-hero) .services-grid-three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
 body:has(.consult-hero) .services-grid-three .service-card {
   border: 1px solid #D0D7DE;
   border-radius: 0;
@@ -401,6 +404,9 @@ body:has(.consult-hero) #case-studies .project {
     font-size: 12px;
     gap: 8px;
   }
+}
+@media (max-width: 1000px) {
+  body:has(.consult-hero) .services-grid-three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 900px) {
   body:has(.consult-hero) .container { width: min(100% - 48px, 760px); }
