@@ -1301,3 +1301,118 @@ body:has(.consult-hero) #case-studies .project .links a:hover{
     transition:none!important;
   }
 }
+
+
+/* Service architecture pass: three primary commercial pillars, three supporting capabilities. */
+body:has(.consult-hero) #services .services-intro{
+  margin-bottom:30px!important;
+}
+body:has(.consult-hero) #services .services-grid-three{
+  align-items:stretch!important;
+  gap:16px!important;
+}
+body:has(.consult-hero) #services .service-card{
+  min-width:0!important;
+  border:1px solid #D0D0D0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  transition:border-color .18s ease,background-color .18s ease,transform .18s ease!important;
+}
+body:has(.consult-hero) #services .service-card:nth-child(-n+3){
+  padding:clamp(22px,2.1vw,30px)!important;
+  border-top:3px solid #0F62FE!important;
+  background:#FFFFFF!important;
+}
+body:has(.consult-hero) #services .service-card:nth-child(-n+3) .service-category{
+  color:#0043CE!important;
+  font-family:"IBM Plex Mono",monospace!important;
+  font-size:10px!important;
+  letter-spacing:.075em!important;
+}
+body:has(.consult-hero) #services .service-card:nth-child(-n+3) h3{
+  max-width:16ch!important;
+  font-size:clamp(22px,2vw,27px)!important;
+  line-height:1.18!important;
+  letter-spacing:-.035em!important;
+}
+body:has(.consult-hero) #services .service-card:nth-child(-n+3) .service-outcome{
+  font-size:14px!important;
+  line-height:1.55!important;
+  font-weight:600!important;
+}
+body:has(.consult-hero) #services .service-card:nth-child(n+4){
+  padding:22px!important;
+  border-top:2px solid #8D8D8D!important;
+  background:#F4F4F4!important;
+}
+body:has(.consult-hero) #services .service-card:nth-child(n+4) .service-category{
+  color:#525252!important;
+  font-family:"IBM Plex Mono",monospace!important;
+  font-size:9px!important;
+  letter-spacing:.065em!important;
+}
+body:has(.consult-hero) #services .service-card:nth-child(n+4) h3{
+  max-width:22ch!important;
+  font-size:clamp(18px,1.65vw,22px)!important;
+  line-height:1.22!important;
+  letter-spacing:-.025em!important;
+}
+body:has(.consult-hero) #services .service-card:nth-child(n+4) .service-outcome{
+  font-size:13px!important;
+  line-height:1.55!important;
+  font-weight:600!important;
+}
+body:has(.consult-hero) #services .service-card:nth-child(n+4) .service-detail{
+  border-color:#D0D0D0!important;
+}
+body:has(.consult-hero) #services .service-card:hover{
+  transform:translateY(-2px)!important;
+  border-color:#8D8D8D!important;
+  box-shadow:0 6px 18px rgba(22,34,51,.05)!important;
+}
+body:has(.consult-hero) #services .service-evidence{
+  padding-top:15px!important;
+  border-top:1px solid #D0D0D0!important;
+}
+body:has(.consult-hero) #services .service-evidence>span{
+  color:#525252!important;
+  font-family:"IBM Plex Mono",monospace!important;
+  font-size:9px!important;
+  letter-spacing:.07em!important;
+}
+body:has(.consult-hero) #services .services-footer{
+  margin-top:24px!important;
+  padding:24px clamp(20px,3vw,34px)!important;
+  border-left:3px solid #0F62FE!important;
+  background:#EDF5FF!important;
+}
+body:has(.consult-hero) #services .services-footer p{
+  max-width:82ch!important;
+  color:#262626!important;
+  line-height:1.75!important;
+}
+@media(max-width:900px){
+  body:has(.consult-hero) #services .services-grid-three{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+  body:has(.consult-hero) #services .service-card:nth-child(n){
+    padding:22px!important;
+  }
+}
+@media(max-width:650px){
+  body:has(.consult-hero) #services .services-grid-three{
+    grid-template-columns:1fr!important;
+    gap:12px!important;
+  }
+  body:has(.consult-hero) #services .service-card:nth-child(n){
+    padding:21px 19px!important;
+  }
+  body:has(.consult-hero) #services .service-card:nth-child(-n+3){
+    border-top-width:3px!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  body:has(.consult-hero) #services .service-card{
+    transition:none!important;
+  }
+}
