@@ -634,3 +634,15 @@ body:has(.consult-hero) :focus-visible {
     min-height: 46px;
   }
 }
+
+ 
+/* Final contrast correction for small labels on light portfolio surfaces. */
+body:has(.consult-hero) .hero-meta,
+body:has(.consult-hero) .proof-index,
+body:has(.consult-hero) .meta,
+body:has(.consult-hero) .strip small,
+body:has(.consult-hero) .visual label,
+body:has(.consult-hero) .copy > small,
+body:has(.consult-hero) .result span {
+  color: #525252 !important;
+}
