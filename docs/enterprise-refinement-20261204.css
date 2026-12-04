@@ -646,3 +646,13 @@ body:has(.consult-hero) .copy > small,
 body:has(.consult-hero) .result span {
   color: #525252 !important;
 }
+
+
+/* Keep the homepage profile photograph completely static. Preserve its existing image, crop and dimensions. */
+body:has(.consult-hero) .portrait-frame,
+body:has(.consult-hero) .portrait-frame img {
+  animation: none !important;
+  transition: none !important;
+  transform: none !important;
+  filter: none !important;
+}
