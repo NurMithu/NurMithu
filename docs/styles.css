@@ -9522,3 +9522,20 @@ body:has(.consult-hero) #home .hero-profile-copy small{
     gap:clamp(30px,4vw,58px)!important;
   }
 }
+
+
+/* HERO ALIGNMENT REFINEMENT: align the video frame with the headline, not the full text column. */
+@media(min-width:901px){
+  body:has(.consult-hero) #home.consult-hero{
+    align-items:start!important;
+    grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)!important;
+    column-gap:clamp(30px,4vw,58px)!important;
+  }
+  body:has(.consult-hero) #home .consult-hero-copy{align-self:start!important}
+  body:has(.consult-hero) #home .consult-hero-visual{align-self:start!important;margin-top:10px!important}
+  body:has(.consult-hero) #home .hero-media-stage,
+  body:has(.consult-hero) #home .hero-video-shell,
+  body:has(.consult-hero) #home .hero-profile-card{width:100%!important;max-width:none!important;box-sizing:border-box!important}
+  body:has(.consult-hero) #home .hero-video-shell{position:relative!important;display:block!important;aspect-ratio:16 / 9!important;overflow:hidden!important;margin:0!important}
+  body:has(.consult-hero) #home .hero-workflow-video{display:block!important;width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important}
+}
