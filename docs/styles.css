@@ -8617,3 +8617,81 @@ body:has(.consult-hero) .services-intro-copy p{
   line-height:1.75;
   color:var(--muted);
 }
+
+
+/* Commercial conversion upgrade: clear hero actions and focused diagnostic offers. */
+body:has(.consult-hero) .hero-actions{
+  display:flex;align-items:center;flex-wrap:wrap;gap:18px;margin:26px 0 18px;
+}
+body:has(.consult-hero) .hero-actions .btn{min-height:48px;justify-content:center}
+body:has(.consult-hero) .hero-secondary-link{
+  display:inline-flex;align-items:center;min-height:44px;
+  color:var(--ink);font-size:13px;font-weight:700;
+  text-decoration:underline;text-decoration-color:#A8A8A8;text-underline-offset:5px;
+}
+body:has(.consult-hero) .hero-secondary-link:hover{color:#0F62FE;text-decoration-color:#0F62FE}
+body:has(.consult-hero) .hero-meta{line-height:1.9}
+.diagnostic-offers{
+  margin:38px 0 30px;padding:30px 0 0;border-top:1px solid var(--line);
+}
+.diagnostic-intro{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,.8fr);
+  gap:34px;align-items:end;margin-bottom:22px;
+}
+.diagnostic-intro h3{
+  max-width:680px;margin:12px 0 0;
+  font:700 clamp(26px,3vw,38px)/1.16 Manrope,sans-serif;letter-spacing:-.045em;color:var(--ink);
+}
+.diagnostic-intro>p{max-width:510px;margin:0;color:var(--muted);font-size:13px;line-height:1.8}
+.diagnostic-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:stretch}
+.diagnostic-card{
+  display:flex;flex-direction:column;min-width:0;padding:23px 21px 20px;
+  background:#fff;border:1px solid var(--line);border-top:3px solid #0F62FE;
+  transition:border-color .2s,box-shadow .2s;
+}
+.diagnostic-card:hover{border-color:#A8A8A8;box-shadow:0 8px 24px rgba(0,0,0,.045)}
+.diagnostic-number{font:700 9px/1.5 "IBM Plex Mono",monospace;letter-spacing:.08em;color:#525252}
+.diagnostic-card h4{margin:16px 0 10px;font:700 20px/1.25 Manrope,sans-serif;letter-spacing:-.035em;color:var(--ink)}
+.diagnostic-card p{font-size:12px;line-height:1.75;color:var(--muted);margin:0 0 14px}
+.diagnostic-card .diagnostic-fit{min-height:64px}
+.diagnostic-includes,.diagnostic-output{padding-top:13px;margin-top:5px;border-top:1px solid var(--line)}
+.diagnostic-includes>b,.diagnostic-output>b{display:block;margin-bottom:8px;font:700 8px/1.5 Manrope,sans-serif;letter-spacing:.14em;color:#525252}
+.diagnostic-includes ul{margin:0;padding-left:17px}
+.diagnostic-includes li{font-size:11px;line-height:1.65;color:var(--muted);padding:2px 0}
+.diagnostic-output p{margin:0 0 12px}
+.diagnostic-link{
+  display:flex;align-items:center;justify-content:center;min-height:42px;
+  margin-top:auto;padding:10px 12px;background:#0F62FE;color:#fff;
+  font-size:11px;font-weight:700;text-align:center;text-decoration:none;
+  transition:background .2s;
+}
+.diagnostic-link:hover{background:#0043CE;color:#fff}
+.diagnostic-evidence{
+  display:block;margin-top:12px;color:#393939;font-size:10px;line-height:1.6;
+  font-weight:600;text-decoration:underline;text-decoration-color:#C6C6C6;text-underline-offset:3px;
+}
+.diagnostic-evidence:hover{color:#0F62FE}
+.diagnostic-scope-note{
+  margin:18px 0 0;padding:15px 17px;background:#EDF5FF;border-left:3px solid #0F62FE;
+  color:#393939;font-size:11px;line-height:1.75;
+}
+.diagnostic-scope-note strong{color:#161616}
+@media(max-width:900px){
+  .diagnostic-grid{grid-template-columns:1fr 1fr}
+  .diagnostic-card:last-child{grid-column:1/-1}
+  .diagnostic-intro{grid-template-columns:1fr;gap:12px}
+}
+@media(max-width:600px){
+  body:has(.consult-hero) .hero-actions{align-items:stretch;flex-direction:column;gap:12px}
+  body:has(.consult-hero) .hero-actions .btn{width:100%}
+  body:has(.consult-hero) .hero-secondary-link{justify-content:center}
+  .diagnostic-offers{margin-top:28px;padding-top:24px}
+  .diagnostic-grid{grid-template-columns:1fr}
+  .diagnostic-card:last-child{grid-column:auto}
+  .diagnostic-card{padding:22px 19px}
+  .diagnostic-card .diagnostic-fit{min-height:0}
+  .diagnostic-intro h3{font-size:29px}
+}
+@media(prefers-reduced-motion:reduce){
+  .diagnostic-card,.diagnostic-link{transition:none}
+}
