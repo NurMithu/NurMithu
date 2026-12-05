@@ -9696,6 +9696,7 @@ body:has(.consult-hero) #home .hero-profile-copy small{
 .brand-trust-heading h2{margin:0;color:#161616;font:600 clamp(20px,2.4vw,27px)/1.25 "IBM Plex Sans",Arial,sans-serif;letter-spacing:-.035em}
 .brand-marquee{overflow:hidden;position:relative;mask-image:linear-gradient(to right,transparent 0,#000 4%,#000 96%,transparent 100%)}
 .brand-marquee-track{display:flex;width:max-content;align-items:center;animation:brand-marquee-scroll 64s linear infinite;will-change:transform}
+.brand-marquee-duplicate{display:flex;align-items:center;flex:0 0 auto}
 .brand-marquee:hover .brand-marquee-track{animation-play-state:paused}
 .brand-market-group{display:flex;align-items:center;flex:0 0 auto;gap:clamp(24px,3vw,42px);padding:7px clamp(18px,2vw,30px) 10px}
 .brand-market-label{align-self:center;display:flex;align-items:center;flex:0 0 auto;min-height:36px;padding:0 14px;border-left:1px solid #A8B0B8;border-right:1px solid #A8B0B8;color:#6F6F6F;font:600 9px "IBM Plex Mono",monospace;letter-spacing:.12em;white-space:nowrap}
