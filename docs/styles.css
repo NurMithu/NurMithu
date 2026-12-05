@@ -9194,3 +9194,104 @@ body:has(.consult-hero) .hero-profile-copy small{font-size:9px}
     font-size:6px;
   }
 }
+
+
+/* Section 01 corrective layout: remove the inherited grey portrait-stage treatment. */
+#home .consult-hero-visual{
+  position:relative !important;
+  display:block !important;
+  min-height:0 !important;
+  height:auto !important;
+  padding:0 !important;
+  margin:0 !important;
+  align-self:center !important;
+  justify-content:initial !important;
+  background:transparent !important;
+  border:0 !important;
+}
+#home .hero-media-stage{
+  position:relative !important;
+  display:block !important;
+  width:100% !important;
+  max-width:590px !important;
+  margin:0 auto !important;
+  padding:0 0 22px !important;
+}
+#home .hero-video-shell{
+  position:relative !important;
+  display:block !important;
+  width:100% !important;
+  aspect-ratio:16 / 9 !important;
+  overflow:hidden !important;
+  border:1px solid #D6E0E8 !important;
+  border-radius:2px !important;
+  background:#10283C !important;
+  box-shadow:0 18px 44px rgba(16,40,60,.13) !important;
+}
+#home .hero-workflow-video{
+  display:block !important;
+  width:100% !important;
+  height:100% !important;
+  object-fit:cover !important;
+  object-position:center !important;
+  filter:saturate(.48) contrast(.96) brightness(.88) !important;
+}
+#home .hero-video-shell::after{
+  content:"" !important;
+  position:absolute !important;
+  inset:0 !important;
+  z-index:1 !important;
+  display:block !important;
+  background:linear-gradient(115deg,rgba(5,26,46,.28),rgba(15,98,254,.12)) !important;
+  pointer-events:none !important;
+}
+#home .hero-video-label{
+  top:12px !important;
+  left:12px !important;
+  z-index:2 !important;
+  padding:5px 8px !important;
+  background:rgba(248,250,252,.88) !important;
+  color:#243746 !important;
+  border:1px solid rgba(255,255,255,.55) !important;
+  font-size:7px !important;
+  letter-spacing:.055em !important;
+  backdrop-filter:blur(5px) !important;
+}
+#home .hero-profile-card{
+  position:absolute !important;
+  left:16px !important;
+  bottom:0 !important;
+  z-index:3 !important;
+  display:flex !important;
+  align-items:center !important;
+  gap:9px !important;
+  width:min(248px,calc(100% - 32px)) !important;
+  min-height:0 !important;
+  padding:7px 10px 7px 7px !important;
+  background:#fff !important;
+  border:1px solid #E1E6EA !important;
+  box-shadow:0 8px 22px rgba(16,40,60,.13) !important;
+}
+#home .hero-profile-photo{
+  display:block !important;
+  flex:0 0 48px !important;
+  width:48px !important;
+  height:48px !important;
+  object-fit:cover !important;
+  object-position:center 30% !important;
+}
+#home .hero-profile-copy{gap:2px !important}
+#home .hero-profile-copy span{font-size:7px !important;letter-spacing:.05em !important}
+#home .hero-profile-copy strong{font-size:13px !important;line-height:1.25 !important}
+#home .hero-profile-copy small{font-size:8px !important;line-height:1.3 !important}
+@media(max-width:900px){
+  #home .consult-hero-visual{width:100% !important;max-width:760px !important}
+  #home .hero-media-stage{max-width:680px !important;margin:0 auto !important}
+}
+@media(max-width:600px){
+  #home .hero-media-stage{padding-bottom:18px !important}
+  #home .hero-profile-card{left:9px !important;width:min(228px,calc(100% - 18px)) !important}
+  #home .hero-profile-photo{flex-basis:42px !important;width:42px !important;height:42px !important}
+  #home .hero-profile-copy strong{font-size:12px !important}
+  #home .hero-video-label{top:8px !important;left:8px !important;font-size:6px !important}
+}
