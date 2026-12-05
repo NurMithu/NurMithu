@@ -8805,3 +8805,106 @@ body:has(.consult-hero) main a{
 @media(min-width:761px) and (max-width:1024px){
   body:has(.consult-hero){--home-gutter:24px}
 }
+
+
+/* BRAND STRIP REFINEMENT 2026-12-05: restrained editorial logo rail. */
+body:has(.consult-hero) .brand-trust-strip{
+  padding:42px 0 44px!important;
+  background:#FFFFFF!important;
+  border-top:1px solid #D1D1D1!important;
+  border-bottom:1px solid #D1D1D1!important;
+}
+body:has(.consult-hero) .brand-trust-inner{
+  max-width:1240px!important;
+}
+body:has(.consult-hero) .brand-trust-heading{
+  display:block!important;
+  margin:0 0 23px!important;
+}
+body:has(.consult-hero) .brand-trust-kicker{
+  display:block!important;
+  margin:0 0 9px!important;
+  color:#525252!important;
+  font:600 9px/1.5 "IBM Plex Mono",monospace!important;
+  letter-spacing:.09em!important;
+}
+body:has(.consult-hero) .brand-trust-heading h2{
+  margin:0!important;
+  color:#161616!important;
+  font:600 clamp(22px,2.4vw,29px)/1.2 "IBM Plex Sans",Arial,sans-serif!important;
+  letter-spacing:-.04em!important;
+}
+body:has(.consult-hero) .brand-marquee{
+  padding:7px 0!important;
+  border-top:1px solid #E0E0E0!important;
+  border-bottom:1px solid #E0E0E0!important;
+  mask-image:linear-gradient(to right,transparent 0,#000 2.5%,#000 97.5%,transparent 100%)!important;
+}
+body:has(.consult-hero) .brand-marquee-track{
+  animation-duration:88s!important;
+}
+body:has(.consult-hero) .brand-marquee:hover .brand-marquee-track,
+body:has(.consult-hero) .brand-marquee:focus-within .brand-marquee-track{
+  animation-play-state:paused!important;
+}
+body:has(.consult-hero) .brand-market-group{
+  gap:clamp(18px,2.2vw,30px)!important;
+  padding:5px clamp(14px,1.7vw,24px)!important;
+}
+body:has(.consult-hero) .brand-logo-item{
+  min-width:clamp(132px,13vw,166px)!important;
+  height:64px!important;
+  gap:9px!important;
+  padding:7px 10px!important;
+  opacity:.88!important;
+  border-right:1px solid #E0E0E0!important;
+}
+body:has(.consult-hero) .brand-logo-image{
+  width:34px!important;
+  height:34px!important;
+  max-width:42px!important;
+  max-height:42px!important;
+  object-fit:contain!important;
+}
+body:has(.consult-hero) .brand-logo-item img[src*="Best-In-Bed"]{
+  width:52px!important;
+  height:36px!important;
+  max-width:52px!important;
+}
+body:has(.consult-hero) .brand-logo-item img[src*="fishwife-logo"]{
+  width:40px!important;
+  height:40px!important;
+}
+body:has(.consult-hero) .brand-wordmark{
+  color:#262626!important;
+  font:600 17px/1.15 "IBM Plex Sans",Arial,sans-serif!important;
+  letter-spacing:-.035em!important;
+}
+body:has(.consult-hero) .brand-logo-item:hover{
+  opacity:1!important;
+}
+@media(max-width:700px){
+  body:has(.consult-hero) .brand-trust-strip{padding:32px 0 34px!important}
+  body:has(.consult-hero) .brand-trust-heading{margin-bottom:17px!important}
+  body:has(.consult-hero) .brand-marquee{padding:5px 0!important}
+  body:has(.consult-hero) .brand-market-group{gap:14px!important;padding:5px 10px!important}
+  body:has(.consult-hero) .brand-logo-item{
+    min-width:126px!important;
+    height:58px!important;
+    gap:8px!important;
+    padding:6px 8px!important;
+  }
+  body:has(.consult-hero) .brand-logo-image{width:29px!important;height:29px!important}
+  body:has(.consult-hero) .brand-wordmark{font-size:15px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  body:has(.consult-hero) .brand-marquee{mask-image:none!important}
+  body:has(.consult-hero) .brand-marquee-track{
+    width:100%!important;
+    animation:none!important;
+    flex-wrap:wrap!important;
+    justify-content:center!important;
+  }
+  body:has(.consult-hero) .brand-marquee-duplicate{display:none!important}
+  body:has(.consult-hero) .brand-market-group{flex-wrap:wrap!important;justify-content:center!important}
+}
