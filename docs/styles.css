@@ -9727,3 +9727,23 @@ body:has(.consult-hero) #home .hero-profile-copy small{
  .brand-wordmark{font-size:19px}
 }
 @media(prefers-reduced-motion:reduce){.brand-marquee-track{animation:none}.brand-marquee-duplicate{display:none}}
+
+
+/* Buyer-role profiles: clearly presented as market examples, never testimonials. */
+.decision-maker-section{padding:76px 24px 72px;background:#fff;border-bottom:1px solid #E0E0E0}
+.decision-maker-inner{width:min(1160px,100%);margin:0 auto}
+.decision-maker-heading{max-width:780px;margin:0 0 30px}
+.decision-maker-kicker{display:block;margin:0 0 15px;color:#6F6F6F;font:600 10px/1.4 "IBM Plex Mono",monospace;letter-spacing:.12em}
+.decision-maker-heading h2{margin:0 0 14px;color:#161616;font:600 clamp(30px,3.8vw,44px)/1.13 "IBM Plex Sans",Arial,sans-serif;letter-spacing:-.04em}
+.decision-maker-heading>p{max-width:700px;margin:0;color:#525252;font:400 15px/1.75 "IBM Plex Sans",Arial,sans-serif}
+.decision-maker-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.decision-maker-card{display:flex;align-items:flex-start;gap:17px;min-width:0;padding:23px 20px;background:#F4F4F4;border:1px solid #E0E0E0;border-radius:3px}
+.decision-maker-avatar{display:flex;align-items:center;justify-content:center;flex:0 0 58px;width:58px;height:58px;border-radius:50%;background:#DDE8F5;color:#0F3F78;font:600 17px/1 "IBM Plex Sans",Arial,sans-serif;letter-spacing:-.04em}
+.decision-maker-copy{min-width:0}
+.decision-maker-brand{display:block;margin:0 0 7px;color:#0F62FE;font:600 9px/1.4 "IBM Plex Mono",monospace;letter-spacing:.1em}
+.decision-maker-copy h3{margin:0 0 4px;color:#161616;font:600 19px/1.25 "IBM Plex Sans",Arial,sans-serif;letter-spacing:-.02em}
+.decision-maker-role{margin:0 0 10px!important;color:#393939!important;font:600 12px/1.5 "IBM Plex Sans",Arial,sans-serif!important}
+.decision-maker-copy p:last-child{margin:0;color:#525252;font:400 12px/1.65 "IBM Plex Sans",Arial,sans-serif}
+.decision-maker-note{margin:16px 0 0;color:#6F6F6F;font:400 11px/1.6 "IBM Plex Sans",Arial,sans-serif}
+@media(max-width:900px){.decision-maker-grid{grid-template-columns:1fr}.decision-maker-card{padding:20px}.decision-maker-copy p:last-child{font-size:13px}}
+@media(max-width:600px){.decision-maker-section{padding:58px 18px 54px}.decision-maker-heading h2{font-size:32px}.decision-maker-heading>p{font-size:14px}.decision-maker-card{gap:14px;padding:18px}.decision-maker-avatar{flex-basis:50px;width:50px;height:50px;font-size:15px}}
