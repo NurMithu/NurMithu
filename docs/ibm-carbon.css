@@ -8713,3 +8713,38 @@ body:has(.consult-hero) #home .consult-hero-visual{
   body:has(.consult-hero) #home .hero-actions{margin-top:18px!important}
   body:has(.consult-hero) #home .hero-meta{margin-top:14px!important}
 }
+
+
+/* HERO FINISH: sharper hierarchy, readable credentials and matched top alignment. */
+body:has(.consult-hero) #home .consult-hero-copy h1{
+  max-width:650px;
+  text-wrap:balance;
+}
+body:has(.consult-hero) #home .consult-lead{
+  max-width:590px;
+}
+body:has(.consult-hero) #home .consult-detail{
+  max-width:570px;
+}
+body:has(.consult-hero) #home .hero-specialties{
+  margin-top:15px;
+  line-height:1.8;
+}
+body:has(.consult-hero) #home .hero-actions{
+  margin-top:20px!important;
+}
+body:has(.consult-hero) #home .hero-meta{
+  max-width:620px;
+  font-size:9px!important;
+  line-height:1.85!important;
+  letter-spacing:.015em;
+}
+body:has(.consult-hero) #home .consult-hero-visual{
+  margin-top:4px!important;
+}
+@media(max-width:600px){
+  body:has(.consult-hero) #home .hero-meta{
+    font-size:8.5px!important;
+    line-height:1.9!important;
+  }
+}
