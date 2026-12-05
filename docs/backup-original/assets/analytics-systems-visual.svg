@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 760" role="img" aria-labelledby="t d">
+<title id="t">Customer analytics data architecture</title><desc id="d">A visual map from commerce, marketing and customer systems through a validated data layer to customer and growth decisions.</desc>
+<defs><pattern id="g" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#173136" stroke-opacity=".045"/></pattern><linearGradient id="f" x1="0" x2="1"><stop stop-color="#173136"/><stop offset=".6" stop-color="#176b68"/><stop offset="1" stop-color="#b58a52"/></linearGradient></defs>
+<rect width="1600" height="760" rx="30" fill="#f8f6f1"/><rect x="18" y="18" width="1564" height="724" rx="26" fill="url(#g)"/>
+<text x="86" y="94" font-family="Arial,sans-serif" font-size="14" font-weight="600" letter-spacing="3" fill="#176b68">DATA → ANALYSIS → DECISION</text>
+<text x="86" y="140" font-family="Arial,sans-serif" font-size="37" font-weight="600" fill="#173136">A practical customer analytics stack.</text>
+<text x="86" y="171" font-family="Arial,sans-serif" font-size="15" fill="#687678">The work is not the dashboard. It is making the underlying customer view reliable enough to act on.</text>
+<g font-family="Arial,sans-serif">
+<g transform="translate(86 220)">
+<rect width="380" height="355" rx="22" fill="#fff" stroke="#173136" stroke-opacity=".11"/>
+<text x="28" y="43" font-size="12" font-weight="600" letter-spacing="2" fill="#8a9496">01 / BUSINESS SOURCES</text>
+<g transform="translate(28 72)">
+<rect width="324" height="54" rx="12" fill="#e9f1ef"/><text x="20" y="33" font-size="14" font-weight="600" fill="#173136">Commerce</text><text x="150" y="33" font-size="11" fill="#687678">orders · products · customers</text>
+<rect y="68" width="324" height="54" rx="12" fill="#f2ede4"/><text x="20" y="101" font-size="14" font-weight="600" fill="#173136">Marketing</text><text x="150" y="101" font-size="11" fill="#687678">spend · campaigns · channels</text>
+<rect y="136" width="324" height="54" rx="12" fill="#f7e9e5"/><text x="20" y="169" font-size="14" font-weight="600" fill="#173136">Lifecycle</text><text x="150" y="169" font-size="11" fill="#687678">CRM · email · engagement</text>
+<rect y="204" width="324" height="54" rx="12" fill="#f1f2ef"/><text x="20" y="237" font-size="14" font-weight="600" fill="#173136">Files &amp; exports</text><text x="150" y="237" font-size="11" fill="#687678">CSV · Excel · ad hoc data</text>
+</g></g>
+<path d="M466 398h70" stroke="#176b68" stroke-width="5"/><path d="M520 384l17 14-17 14" fill="none" stroke="#176b68" stroke-width="5"/>
+<g transform="translate(536 245)">
+<rect width="470" height="305" rx="22" fill="#173136"/>
+<text x="30" y="46" font-size="12" font-weight="600" letter-spacing="2" fill="#9ecbc6">02 / DATA FOUNDATION</text>
+<text x="30" y="88" font-size="29" font-weight="600" fill="#fff">Reliable before intelligent.</text>
+<g transform="translate(30 119)">
+<rect width="410" height="46" rx="23" fill="#fff" fill-opacity=".08"/><rect width="315" height="46" rx="23" fill="#176b68"/><text x="18" y="29" font-size="11" font-weight="600" fill="#fff">CLEAN / STANDARDIZE</text>
+<rect y="61" width="410" height="46" rx="23" fill="#fff" fill-opacity=".08"/><rect width="352" height="46" rx="23" fill="#4d7774"/><text x="18" y="90" font-size="11" font-weight="600" fill="#fff">VALIDATE / RECONCILE</text>
+<rect y="122" width="410" height="46" rx="23" fill="#fff" fill-opacity=".08"/><rect width="246" height="46" rx="23" fill="#b58a52"/><text x="18" y="151" font-size="11" font-weight="600" fill="#fff">MODEL / REUSE</text>
+</g></g>
+<path d="M1006 398h70" stroke="#176b68" stroke-width="5"/><path d="M1060 384l17 14-17 14" fill="none" stroke="#176b68" stroke-width="5"/>
+<g transform="translate(1076 220)">
+<rect width="420" height="355" rx="22" fill="#fff" stroke="#173136" stroke-opacity=".11"/>
+<text x="28" y="43" font-size="12" font-weight="600" letter-spacing="2" fill="#8a9496">03 / DECISION OUTPUTS</text>
+<g transform="translate(28 73)">
+<rect width="364" height="72" rx="14" fill="#e9f1ef"/><text x="20" y="28" font-size="10" font-weight="600" fill="#176b68">CUSTOMER VALUE</text><text x="20" y="51" font-size="16" font-weight="600" fill="#173136">LTV · cohorts · RFM · repeat rate</text>
+<rect y="88" width="364" height="72" rx="14" fill="#f2ede4"/><text x="20" y="116" font-size="10" font-weight="600" fill="#9a713d">MARKETING</text><text x="20" y="139" font-size="16" font-weight="600" fill="#173136">CAC · channel quality · efficiency</text>
+<rect y="176" width="364" height="72" rx="14" fill="#f7e9e5"/><text x="20" y="204" font-size="10" font-weight="600" fill="#b34f3f">PREDICTIVE</text><text x="20" y="227" font-size="16" font-weight="600" fill="#173136">Churn · forecast · segmentation</text>
+</g></g>
+</g>
+<text x="86" y="655" font-family="Arial,sans-serif" font-size="12" font-weight="600" fill="#176b68">PRINCIPLE</text><text x="86" y="681" font-family="Arial,sans-serif" font-size="17" fill="#536367">Use the simplest defensible method that answers the business question.</text>
+
+</svg>

@@ -1,0 +1,124 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Returns Experience and Customer Retention | Nur A Alam</title><meta name="description" content="Use return-resolution data and repeat-purchase cohorts to understand how post-purchase service relates to customer retention."><meta name="author" content="Nur A Alam"><meta name="robots" content="index,follow"><link rel="canonical" href="https://nur-alam-analytics.github.io/insights/return-experience-customer-retention/"><meta property="og:type" content="article"><meta property="og:title" content="Returns Experience and Customer Retention"><meta property="og:description" content="Use return-resolution data and repeat-purchase cohorts to understand how post-purchase service relates to customer retention, with U.S. retail evidence and SQL Server."><meta property="og:url" content="https://nur-alam-analytics.github.io/insights/return-experience-customer-retention/"><meta property="og:image" content="https://nur-alam-analytics.github.io/assets/return-experience-retention.svg"><meta property="article:published_time" content="2026-11-29"><meta property="og:locale" content="en_US"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="The return experience is part of customer retention"><meta name="twitter:description" content="Use return-resolution data and repeat-purchase cohorts to understand how post-purchase service relates to customer retention, with U.S. retail evidence and SQL Server."><meta name="twitter:image" content="https://nur-alam-analytics.github.io/assets/return-experience-retention.svg"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"The return experience is part of customer retention","description":"Use return-resolution data and repeat-purchase cohorts to understand how post-purchase service relates to customer retention, with U.S. retail evidence and SQL Server.","image":["https://nur-alam-analytics.github.io/assets/return-experience-retention.svg"],"author":{"@type":"Person","name":"Nur A Alam","url":"https://nur-alam-analytics.github.io/"},"datePublished":"2026-11-29","dateModified":"2026-11-29","mainEntityOfPage":"https://nur-alam-analytics.github.io/insights/return-experience-customer-retention/","articleSection":"Customer experience analytics"}</script><style>:root{--bg:#F4F4F4;--ink:#161616;--muted:#525252;--line:rgba(0,17,65,.13);--violet:#0F62FE;--teal:#4589FF;--gold:#6F6F6F}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.72 system-ui,-apple-system,"Segoe UI",sans-serif}.shell{width:min(1060px,calc(100% - 40px));margin:auto}header{position:sticky;top:0;background:rgba(244,244,244,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);z-index:2}.nav{height:66px;display:flex;align-items:center;justify-content:space-between}.nav a,.crumb a{color:var(--muted);text-decoration:none;font-size:13px}.brand{font-size:19px!important;font-weight:800;color:var(--ink)!important;letter-spacing:-.04em}.brand i{color:var(--teal);font-style:normal}.crumb{padding:26px 0 0;color:var(--muted);font-size:13px}.layout{display:grid;grid-template-columns:minmax(0,740px) 220px;gap:55px;padding:38px 0 85px}.kicker{font:700 11px ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}h1{font-size:clamp(38px,5.5vw,62px);line-height:1.03;letter-spacing:-.06em;margin:14px 0 16px}.dek{font-size:19px;color:var(--muted);line-height:1.55}.meta{font-size:12px;color:var(--muted);padding:18px 0;border-bottom:1px solid var(--line)}.cover{margin:28px 0 35px;padding:15px;border:1px solid var(--line);border-radius:18px;background:#EDF5FF}.cover img{display:block;width:100%;max-height:390px;object-fit:contain}.prose{color:#393939}.prose h2{font-size:29px;line-height:1.15;letter-spacing:-.045em;color:var(--ink);margin:43px 0 13px}.prose h3{font-size:20px;color:var(--ink);margin:27px 0 8px}.prose li{margin:8px 0}.prose a{color:#0043CE;text-underline-offset:3px}.prose strong{color:var(--ink)}.prose pre{white-space:pre;overflow-x:auto;padding:18px;border-radius:13px;background:#161616;color:#E8E8E8;font:13px/1.65 ui-monospace,Consolas,monospace}.formula,.callout{margin:20px 0;padding:17px 20px;border-radius:13px;background:#FFFFFF;border:1px solid var(--line)}.formula{font:600 14px/1.7 ui-monospace,monospace;overflow-wrap:anywhere}.callout{border-left:3px solid var(--teal);background:rgba(69,137,255,.07)}.toc{position:sticky;top:95px;padding:18px;border:1px solid var(--line);border-radius:14px;background:#FFFFFFa8;height:max-content}.toc b{font-size:11px;letter-spacing:.1em;text-transform:uppercase}.toc a{display:block;text-decoration:none;color:var(--muted);font-size:12px;padding:7px 0}.share{margin:35px 0;display:flex;gap:10px;flex-wrap:wrap}.share a,.cta a{padding:10px 15px;border-radius:9px;text-decoration:none;font-size:13px;font-weight:700;background:#FFFFFF;border:1px solid var(--line)}.share a:first-child,.cta a{background:linear-gradient(100deg,var(--violet),var(--teal));color:#FFFFFF;border:0}.cta{margin-top:35px;padding:28px;border-radius:17px;background:#161616;color:#FFFFFF}.cta h2{font-size:29px;line-height:1.1;margin:8px 0}.cta p{color:#D1D1D1}.cta a{background:#FFFFFF;color:#161616}.sources{font-size:14px}footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:12px;display:flex;justify-content:space-between}@media(max-width:820px){.layout{grid-template-columns:1fr}.toc{display:none}}@media(max-width:560px){.shell{width:calc(100% - 30px)}.dek{font-size:17px}.prose h2{font-size:25px}footer{display:block}}</style><link rel="stylesheet" href="../../ibm-carbon.css">
+</head><body><header><div class="shell nav"><a class="brand" href="../../">Nur<i>-A-</i>Alam</a><a href="../">← All insights</a></div></header><div class="shell crumb"><a href="../../">Home</a> / <a href="../">Insights</a> / Returns & customer experience</div><main class="shell layout"><article><div class="kicker">Customer experience analytics · US e-commerce</div><h1>The return experience is part of customer retention</h1><p class="dek">Use return-resolution data and repeat-purchase cohorts to understand how post-purchase service relates to customer retention, with U.S. retail evidence and SQL Server.</p><div class="meta">By Nur A Alam · November 29, 2026 · 10 min read</div><figure class="cover"><img src="../../assets/return-experience-retention.svg" alt="Customer return journey connected to repeat purchase and retention" loading="eager" decoding="async"></figure><div class="prose"><p>A return is not only a reverse-logistics event. It is also a moment when a customer decides whether the retailer has made a difficult situation easy or harder. A fast refund, clear status updates and a fair resolution may protect trust; a confusing process can make a customer reluctant to buy again.</p>
+<p>That does not mean every return predicts churn. Some returns are routine, and a customer can return one item while remaining highly valuable. The useful question is whether the <strong>experience and resolution</strong> around a return are associated with later customer behavior.</p>
+<div class="callout"><strong>Scope:</strong> the statistics below describe U.S. retail estimates and consumer survey responses. They are context for prioritizing measurement, not a forecast for any individual store.</div>
+<h2 id="evidence">1. What the U.S. evidence says</h2>
+<div class="formula">2025 NRF / Happy Returns findings · U.S. retail context</div>
+<ul>
+<li><strong>19.3%:</strong> estimated share of U.S. online sales expected to be returned in 2025.</li>
+<li><strong>71%:</strong> consumers surveyed said they were less likely to shop again with a retailer after a poor returns experience, up from 67% in 2024.</li>
+<li><strong>82%:</strong> consumers surveyed said free returns were an important consideration when shopping online.</li>
+</ul>
+<p>The survey included 2,006 consumers who had returned an online purchase in the prior 12 months and 358 e-commerce professionals at large U.S. merchants. The 19.3% figure is an industry estimate; the 71% and 82% figures are self-reported consumer responses. They are not observed repeat-purchase rates and do not establish that a poor return experience caused a specific customer to churn.</p>
+<h2 id="measure">2. Measure the return experience as a customer event</h2>
+<p>Build a timeline that connects the original order, return request, return receipt, refund or exchange, support contacts and the next purchase. Keep the dates separate: request date, carrier receipt date and refund completion date answer different operational questions.</p>
+<ul>
+<li><strong>Resolution time:</strong> elapsed time from an approved return request to completed refund or exchange.</li>
+<li><strong>Repeat purchase:</strong> whether the customer places another valid order within a fixed window after the original purchase or return resolution.</li>
+<li><strong>Contribution after returns:</strong> customer contribution after refunds and variable return-handling costs, where those costs are available.</li>
+<li><strong>Customer effort:</strong> contacts, escalations and unresolved cases associated with the return.</li>
+</ul>
+<p>Do not label a customer as “at risk” simply because they returned an item. Segment by return reason, resolution time, refund method, product category and whether the customer contacted support.</p>
+<h2 id="sql">3. Compare repeat purchase after early returns in SQL Server</h2>
+<p>This descriptive template assumes <code>dbo.Orders(OrderID, CustomerID, OrderDate, OrderStatus)</code> and <code>dbo.Returns(ReturnID, OrderID, ResolvedAt, ReturnStatus)</code>. It compares customers with a finalized return resolution in the first 30 days after their first valid order against customers without a finalized return in that period. Only customers with a complete 90-day observation window are included.</p>
+<pre><code>DECLARE @CohortStart date = '2025-01-01';
+DECLARE @CohortEnd   date = '2026-01-01'; -- exclusive
+DECLARE @AsOfDate    date = '2026-11-29';
+
+WITH valid_orders AS (
+    SELECT
+        OrderID,
+        CustomerID,
+        CAST(OrderDate AS date) AS OrderDate
+    FROM dbo.Orders
+    WHERE OrderStatus IN ('paid', 'fulfilled')
+      AND CustomerID IS NOT NULL
+      AND CAST(OrderDate AS date) &lt;= @AsOfDate
+),
+ranked_first_orders AS (
+    SELECT
+        CustomerID,
+        OrderID AS FirstOrderID,
+        OrderDate AS FirstOrderDate,
+        ROW_NUMBER() OVER (
+            PARTITION BY CustomerID
+            ORDER BY OrderDate, OrderID
+        ) AS OrderRank
+    FROM valid_orders
+),
+first_orders AS (
+    SELECT CustomerID, FirstOrderID, FirstOrderDate
+    FROM ranked_first_orders
+    WHERE OrderRank = 1
+),
+cohort AS (
+    SELECT CustomerID, FirstOrderID, FirstOrderDate
+    FROM first_orders
+    WHERE FirstOrderDate &gt;= @CohortStart
+      AND FirstOrderDate &lt;  @CohortEnd
+      AND DATEADD(day, 90, FirstOrderDate) &lt;= @AsOfDate
+),
+early_return AS (
+    SELECT
+        c.CustomerID,
+        MIN(CAST(r.ResolvedAt AS date)) AS FirstReturnResolution
+    FROM cohort AS c
+    JOIN valid_orders AS o
+      ON o.OrderID = c.FirstOrderID
+    JOIN dbo.Returns AS r
+      ON r.OrderID = o.OrderID
+    WHERE r.ReturnStatus IN ('refunded', 'exchanged')
+      AND CAST(r.ResolvedAt AS date) &gt;= c.FirstOrderDate
+      AND CAST(r.ResolvedAt AS date) &lt; DATEADD(day, 30, c.FirstOrderDate)
+    GROUP BY c.CustomerID
+),
+customer_outcomes AS (
+    SELECT
+        c.CustomerID,
+        CASE WHEN er.CustomerID IS NULL
+             THEN 'No finalized return in first 30 days'
+             ELSE 'Finalized return in first 30 days'
+        END AS ReturnGroup,
+        COUNT(DISTINCT CASE
+            WHEN o.OrderDate &gt; c.FirstOrderDate
+             AND o.OrderDate &lt; DATEADD(day, 90, c.FirstOrderDate)
+            THEN o.OrderID END) AS RepeatOrders
+    FROM cohort AS c
+    LEFT JOIN early_return AS er
+      ON er.CustomerID = c.CustomerID
+    LEFT JOIN valid_orders AS o
+      ON o.CustomerID = c.CustomerID
+    GROUP BY c.CustomerID,
+        CASE WHEN er.CustomerID IS NULL
+             THEN 'No finalized return in first 30 days'
+             ELSE 'Finalized return in first 30 days'
+        END
+)
+SELECT
+    ReturnGroup,
+    COUNT(*) AS Customers,
+    SUM(CASE WHEN RepeatOrders &gt; 0 THEN 1 ELSE 0 END)
+        AS CustomersWithRepeatOrder,
+    CAST(100.0 * AVG(CASE WHEN RepeatOrders &gt; 0
+                          THEN 1.0 ELSE 0.0 END)
+         AS decimal(6,2)) AS RepeatCustomerRate90d,
+    AVG(CAST(RepeatOrders AS decimal(12,4))) AS RepeatOrdersPerCustomer
+FROM customer_outcomes
+GROUP BY ReturnGroup;</code></pre>
+<p><strong>Important:</strong> this is an observational comparison, not a causal estimate. Returners and non-returners can differ in product, fit, customer intent, order value, acquisition channel and season. The query also uses a simple finalized-return status list; align it with your own returns lifecycle and avoid counting a request as a completed resolution.</p>
+<h2 id="interpret">4. Avoid confusing association with causation</h2>
+<ul>
+<li>Compare within product category, acquisition month and first-order value bands.</li>
+<li>Separate customer-initiated returns from damaged, incorrect or late deliveries.</li>
+<li>Measure time to refund and number of support contacts, not only whether a return occurred.</li>
+<li>Report customer counts and confidence intervals; small segments can produce unstable rates.</li>
+<li>Where operationally possible, test a process improvement such as clearer status updates or faster refund authorization and compare outcomes with a suitable control.</li>
+</ul>
+<h2 id="actions">5. Turn the signal into service improvements</h2>
+<p>If repeat purchase is weaker after slow resolutions, investigate refund-processing delays and communication gaps before offering a blanket discount. If returns cluster around a product variant, improve sizing, product detail or quality control. If damage dominates, examine packaging and carrier handling. The intervention should address the reason the customer had to return the item.</p>
+<div class="callout"><strong>Decision principle:</strong> optimize for a fair, low-friction resolution and sustainable contribution, not for suppressing legitimate returns. A restrictive policy can reduce return cost while damaging customer trust.</div>
+<h2 id="sources">Sources and methodology</h2>
+<p>The 2025 Retail Returns Landscape was produced by the National Retail Federation and Happy Returns. Its consumer survey covered 2,006 U.S. consumers who had returned an online purchase in the previous 12 months; its merchant survey covered 358 e-commerce professionals at large U.S. merchants. The survey findings are self-reported and should not be interpreted as causal customer-level behavior.</p>
+<p class="sources"><a href="https://nrf.com/media-center/press-releases/consumers-expected-to-return-nearly-850-billion-in-merchandise-in-2025" target="_blank" rel="noopener">NRF: 2025 Retail Returns Landscape findings and survey methodology</a>.</p><div class="share"><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fnur-alam-analytics.github.io%2Finsights%2Freturn-experience-customer-retention%2F" target="_blank" rel="noopener">Share on LinkedIn ↗</a><a href="../">Explore more insights</a></div><section class="cta"><div class="kicker">Turn analysis into action</div><h2>Need a clearer view of customer growth?</h2><p>Let's discuss the business question, the data available and a practical way to measure what matters.</p><a href="../../#consultation">Book a free 30-minute call ↗</a></section></div>
+<div class="related"><div class="category">Related project</div><a href="../../projects/customer-sentiment/">Explore the customer sentiment and complaint analysis ↗</a></div>
+</article><aside class="toc"><b>In this guide</b><a href="#evidence">1. What the U.S. evidence says</a><a href="#measure">2. Measure the return experience as a customer event</a><a href="#sql">3. Compare repeat purchase after early returns in SQL Server</a><a href="#interpret">4. Avoid confusing association with causation</a><a href="#actions">5. Turn the signal into service improvements</a><a href="#sources">Sources and methodology</a></aside></main><footer class="shell"><span>© 2026 Nur A Alam · Customer &amp; Growth Analytics</span><span><a href="../../">Portfolio</a> · <a href="../">Insights</a></span></footer></body></html>

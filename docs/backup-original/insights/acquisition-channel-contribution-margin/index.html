@@ -1,0 +1,86 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Acquisition Channel Margin by Cohort | Nur A Alam</title><meta name="description" content="Move beyond attributed revenue and compare mature acquisition cohorts using contribution margin, CAC and a practical SQL Server workflow."><meta name="author" content="Nur A Alam"><meta name="robots" content="index,follow"><link rel="canonical" href="https://nur-alam-analytics.github.io/insights/acquisition-channel-contribution-margin/"><meta property="og:type" content="article"><meta property="og:title" content="Acquisition Channel Margin by Cohort"><meta property="og:description" content="Move beyond attributed revenue and compare mature acquisition cohorts using contribution margin, CAC and a practical SQL Server workflow."><meta property="og:url" content="https://nur-alam-analytics.github.io/insights/acquisition-channel-contribution-margin/"><meta property="og:image" content="https://nur-alam-analytics.github.io/assets/acquisition-channel-contribution.svg"><meta property="article:published_time" content="2026-11-29"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="How to measure acquisition channel contribution margin by cohort"><meta name="twitter:description" content="Move beyond attributed revenue and compare mature acquisition cohorts using contribution margin, CAC and a practical SQL Server workflow."><meta name="twitter:image" content="https://nur-alam-analytics.github.io/assets/acquisition-channel-contribution.svg"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to measure acquisition channel contribution margin by cohort","description":"Move beyond attributed revenue and compare mature acquisition cohorts using contribution margin, CAC and a practical SQL Server workflow.","image":["https://nur-alam-analytics.github.io/assets/acquisition-channel-contribution.svg"],"author":{"@type":"Person","name":"Nur A Alam","url":"https://nur-alam-analytics.github.io/"},"datePublished":"2026-11-29","dateModified":"2026-11-29","mainEntityOfPage":"https://nur-alam-analytics.github.io/insights/acquisition-channel-contribution-margin/","articleSection":"Acquisition economics"}</script><style>:root{--bg:#F4F4F4;--ink:#161616;--muted:#525252;--line:rgba(0,17,65,.13);--violet:#0F62FE;--teal:#4589FF;--gold:#6F6F6F}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.72 system-ui,-apple-system,"Segoe UI",sans-serif}.shell{width:min(1060px,calc(100% - 40px));margin:auto}header{position:sticky;top:0;background:rgba(244,244,244,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);z-index:2}.nav{height:66px;display:flex;align-items:center;justify-content:space-between}.nav a,.crumb a{color:var(--muted);text-decoration:none;font-size:13px}.brand{font-size:19px!important;font-weight:800;color:var(--ink)!important;letter-spacing:-.04em}.brand i{color:var(--teal);font-style:normal}.crumb{padding:26px 0 0;color:var(--muted);font-size:13px}.layout{display:grid;grid-template-columns:minmax(0,740px) 220px;gap:55px;padding:38px 0 85px}.kicker{font:700 11px ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}h1{font-size:clamp(38px,5.5vw,62px);line-height:1.03;letter-spacing:-.06em;margin:14px 0 16px}.dek{font-size:19px;color:var(--muted);line-height:1.55}.meta{font-size:12px;color:var(--muted);padding:18px 0;border-bottom:1px solid var(--line)}.cover{margin:28px 0 35px;padding:15px;border:1px solid var(--line);border-radius:18px;background:#EDF5FF}.cover img{display:block;width:100%;max-height:390px;object-fit:contain}.prose{color:#393939}.prose h2{font-size:29px;line-height:1.15;letter-spacing:-.045em;color:var(--ink);margin:43px 0 13px}.prose p{margin:0 0 18px}.prose li{margin:8px 0}.prose ul{padding-left:22px}.prose a{color:#0043CE;text-underline-offset:3px}.prose strong{color:var(--ink)}.prose pre{white-space:pre;overflow-x:auto;padding:18px;border-radius:13px;background:#161616;color:#E8E8E8;font:13px/1.65 ui-monospace,Consolas,monospace}.formula,.callout{margin:20px 0;padding:17px 20px;border-radius:13px;background:#FFFFFF;border:1px solid var(--line)}.formula{font:600 14px/1.7 ui-monospace,monospace;overflow-wrap:anywhere}.callout{border-left:3px solid var(--teal);background:rgba(69,137,255,.07)}.toc{position:sticky;top:95px;padding:18px;border:1px solid var(--line);border-radius:14px;background:#FFFFFFa8;height:max-content}.toc b{font-size:11px;letter-spacing:.1em;text-transform:uppercase}.toc a{display:block;text-decoration:none;color:var(--muted);font-size:12px;padding:7px 0}.sources{font-size:14px}.cta{margin-top:35px;padding:28px;border-radius:17px;background:#161616;color:#FFFFFF}.cta h2{font-size:29px;line-height:1.1;margin:8px 0}.cta p{color:#D1D1D1}.cta a{display:inline-block;padding:10px 15px;border-radius:9px;text-decoration:none;font-size:13px;font-weight:700;background:#FFFFFF;color:#161616}.related{margin:32px 0;padding-top:22px;border-top:1px solid var(--line)}.related a{display:block;color:#0043CE;margin:9px 0}footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:12px;display:flex;justify-content:space-between}@media(max-width:820px){.layout{grid-template-columns:1fr}.toc{display:none}}@media(max-width:560px){.shell{width:calc(100% - 30px)}.dek{font-size:17px}.prose h2{font-size:25px}footer{display:block}}</style><link rel="stylesheet" href="../../ibm-carbon.css">
+</head><body><header><div class="shell nav"><a class="brand" href="../../">Nur<i>-A-</i>Alam</a><a href="../">← All insights</a></div></header><div class="shell crumb"><a href="../../">Home</a> / <a href="../">Insights</a> / Acquisition economics</div><main class="shell layout"><article><div class="kicker">Acquisition economics · E-commerce analytics</div><h1>How to measure acquisition channel contribution margin by cohort</h1><p class="dek">Move beyond attributed revenue and compare mature acquisition cohorts using contribution margin, CAC and a practical SQL Server workflow.</p><div class="meta">By Nur A Alam · November 29, 2026 · 11 min read</div><figure class="cover"><img src="../../assets/acquisition-channel-contribution.svg" alt="Which acquisition channel brings customers who actually contribute profit?" loading="eager" decoding="async"></figure><div class="prose">
+<p>Two acquisition channels can produce the same revenue and very different customer economics. One may attract first-time buyers who use large discounts, return more products or rarely order again. Another may bring customers whose first basket is smaller but whose subsequent contribution is stronger. Revenue-only reporting can hide that difference.</p>
+<p>The useful question is not simply which channel generated the most sales. It is which channel acquired customers who generated the most <strong>contribution after variable costs</strong>, over a comparable observation window, relative to the cost of acquiring them.</p>
+<div class="callout"><strong>Core principle:</strong> compare acquisition cohorts on a consistent time horizon. Do not compare a six-month-old cohort with a two-week-old cohort and call the difference channel quality.</div>
+<h2 id="margin">1. Revenue is not contribution</h2>
+<p>Gross revenue can be reduced by discounts, refunds and returns before it becomes net revenue. Net revenue still does not account for all costs that vary with serving and selling an order. Depending on the store's accounting policy, contribution may subtract product cost, payment processing, pick-and-pack, shipping subsidy, marketplace fees and variable marketing costs.</p>
+<div class="formula">Order contribution = Net sales − COGS − variable fulfillment − payment fees − other variable costs</div>
+<p>Be precise about the layer you are measuring. If paid-media spend is used to calculate acquisition cost separately, do not subtract that same spend again from customer contribution and then subtract CAC a second time. Keep the cost bridge explicit.</p>
+<h2 id="evidence">2. What benchmark data can and cannot tell you</h2>
+<p>Ecom CFO's October 5, 2026 benchmark page reports 2025 median contribution margins of 29.7% for private DTC brands under $10 million in revenue, 27.3% for brands between $10 million and $50 million, and 13.0% for brands above $50 million. Its annual benchmark is based on 18 private DTC brands and normalized client financial statements. These are useful context, not universal targets: the sample is small, commercially sourced and split by company revenue size, not acquisition channel.</p>
+<p>The same report defines contribution margin as gross profit less variable selling costs, including advertising and variable non-advertising costs such as merchant fees, fulfillment and reverse logistics. That definition reinforces why a channel dashboard based on attributed revenue alone is incomplete.</p>
+<h2 id="cohorts">3. Build a comparable acquisition cohort</h2>
+<p>Assign each customer to one acquisition channel using a documented attribution rule. Examples include first-touch, last non-direct touch or a controlled platform-specific rule. Keep the rule stable across the comparison and label unknown or conflicting records rather than silently assigning them to a channel.</p>
+<p>Then define a common maturity window, such as 180 days after the customer's first paid order. Include only customers whose full window has elapsed. Use net sales and variable costs consistently, and exclude canceled test orders, duplicate orders and unresolved transactions according to a written policy.</p>
+<h2 id="sql">4. SQL Server: compare contribution and CAC by cohort</h2>
+<p>Assumed tables: <code>dbo.Customers</code> has one row per customer with <code>customer_id</code>, <code>first_paid_order_at</code> and <code>acquisition_channel</code>. <code>dbo.Orders</code> has order-level <code>net_sales</code>, <code>cogs</code>, <code>fulfillment_cost</code>, <code>payment_fee</code> and a normalized paid status. <code>dbo.ChannelSpend</code> has monthly channel spend. The query uses a 180-day contribution window and counts mature first-order cohorts only. Cost columns should be reconciled and non-null or normalized upstream.</p>
+<pre><code>DECLARE @AsOfDate date = '2026-11-29';
+DECLARE @WindowDays int = 180;
+
+WITH customer_cohort AS (
+    SELECT
+        c.customer_id,
+        c.acquisition_channel,
+        CAST(c.first_paid_order_at AS date) AS acquired_date,
+        DATEFROMPARTS(YEAR(c.first_paid_order_at),
+                      MONTH(c.first_paid_order_at), 1) AS acquisition_month
+    FROM dbo.Customers c
+    WHERE c.first_paid_order_at IS NOT NULL
+      AND c.acquisition_channel IS NOT NULL
+      AND DATEADD(day, @WindowDays, c.first_paid_order_at) <= @AsOfDate
+),
+customer_value AS (
+    SELECT
+        cc.customer_id,
+        cc.acquisition_channel,
+        cc.acquisition_month,
+        COALESCE(SUM(o.net_sales - o.cogs
+                   - o.fulfillment_cost - o.payment_fee), 0)
+            AS contribution_180d
+    FROM customer_cohort cc
+    LEFT JOIN dbo.Orders o
+      ON o.customer_id = cc.customer_id
+     AND o.order_date >= cc.acquired_date
+     AND o.order_date < DATEADD(day, @WindowDays, cc.acquired_date)
+     AND o.order_status IN ('paid', 'fulfilled')
+    GROUP BY cc.customer_id, cc.acquisition_channel,
+             cc.acquisition_month
+),
+cohort_summary AS (
+    SELECT acquisition_channel, acquisition_month,
+           COUNT(*) AS new_customers,
+           AVG(contribution_180d) AS contribution_per_customer,
+           SUM(contribution_180d) AS cohort_contribution
+    FROM customer_value
+    GROUP BY acquisition_channel, acquisition_month
+),
+spend AS (
+    SELECT channel AS acquisition_channel,
+           spend_month AS acquisition_month,
+           SUM(spend_amount) AS channel_spend
+    FROM dbo.ChannelSpend
+    GROUP BY channel, spend_month
+)
+SELECT c.acquisition_channel, c.acquisition_month,
+       c.new_customers, s.channel_spend,
+       s.channel_spend / NULLIF(c.new_customers, 0) AS blended_cac,
+       c.contribution_per_customer, c.cohort_contribution,
+       c.contribution_per_customer
+         - s.channel_spend / NULLIF(c.new_customers, 0)
+           AS contribution_after_cac_per_customer
+FROM cohort_summary c
+LEFT JOIN spend s
+  ON s.acquisition_channel = c.acquisition_channel
+ AND s.acquisition_month = c.acquisition_month
+ORDER BY c.acquisition_month, c.acquisition_channel;</code></pre>
+<p><strong>Interpretation:</strong> the last column is a simplified 180-day contribution after blended acquisition cost per new customer. It is not full accounting profit. It excludes fixed overhead and depends on the cost definitions supplied. Spend allocation and customer attribution must use compatible channel and month rules. If spend includes prospecting and retargeting but customers are assigned first-touch, document that mismatch rather than presenting CAC as perfectly attributable.</p>
+<h2 id="decisions">5. Turn the comparison into a decision</h2>
+<ul><li><strong>Scale carefully:</strong> a channel has positive contribution after CAC across several mature cohorts, not just one unusually strong month.</li><li><strong>Investigate the gap:</strong> high revenue but weak contribution may indicate discounts, returns, low-margin products or expensive fulfillment.</li><li><strong>Wait for maturity:</strong> newer cohorts have not completed the observation window. Mark them as immature instead of filling missing months with assumptions.</li><li><strong>Test incrementality:</strong> attributed channel contribution does not prove the channel caused the purchases. Use holdouts or geo experiments when the budget decision warrants causal evidence.</li></ul>
+<h2 id="caveats">6. Important measurement caveats</h2>
+<p>Customer-level channel labels are not causal truth. Cookie loss, cross-device journeys, view-through claims, branded search and overlapping platform windows can all affect attribution. A customer may see multiple channels before purchasing. This cohort analysis is a diagnostic view of observed customers, not a substitute for an experiment.</p>
+<p>Also decide how to handle refunds that arrive after the 180-day window, subscription revenue, gift cards, taxes, shipping income and one-time versus repeat orders. Your finance and analytics definitions should reconcile to the same source of truth.</p>
+<h2 id="sources">Sources and methodology</h2>
+<div class="sources"><ol><li><a href="https://ecomcfo.co/benchmark/" target="_blank" rel="noopener">Ecom CFO, Ecommerce P&amp;L Benchmarks by Revenue Size</a>, October 5, 2026. 2025 annual benchmark: 18 private DTC brands; financial-statement data normalized by the publisher. Contribution-margin figures are medians by annual revenue cohort. Specialist-provider sample, not a representative census.</li></ol></div><div class="related"><strong>Continue reading</strong><a href="../acquisition-channel-profitability-analysis/">Which acquisition channel brings profitable customers, not just cheap ones? ↗</a><a href="../ltv-cac/">LTV:CAC is not a strategy ↗</a></div><section class="cta"><div class="kicker">Turn analysis into action</div><h2>Make your customer data more useful.</h2><p>If you are evaluating acquisition efficiency, retention or subscription revenue, let's discuss the decision and the data behind it.</p><a href="../../#consultation">Book a free 30-minute call ↗</a></section></div>
+<div class="related"><div class="category">Related project</div><a href="../../projects/enterprise-sql-analytics/">Explore the enterprise SQL analytics project ↗</a></div>
+</article><aside class="toc"><b>In this article</b><a href="#margin">Revenue is not contribution</a><a href="#evidence">Benchmark evidence</a><a href="#cohorts">Build comparable cohorts</a><a href="#sql">SQL Server workflow</a><a href="#decisions">Business decisions</a><a href="#caveats">Measurement caveats</a><a href="#sources">Sources and methodology</a></aside></main><footer class="shell"><span>© 2026 Nur A Alam · Customer &amp; Growth Analytics</span><span><a href="../../">Portfolio</a> · <a href="../">Insights</a> · <a href="../../#consultation">Contact</a></span></footer></body></html>

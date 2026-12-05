@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E-commerce Cohort Retention Analysis | Nur A Alam</title>
+<meta name="description" content="See when customers return, which acquisition cohorts retain and where repeat-purchase momentum fades with practical cohort analysis.">
+<meta name="author" content="Nur A Alam"><meta name="robots" content="index,follow">
+<link rel="canonical" href="https://nur-alam-analytics.github.io/insights/cohort-retention/">
+<meta property="og:type" content="article"><meta property="og:title" content="E-commerce Cohort Retention Analysis"><meta property="og:description" content="A blended repeat-purchase rate can hide when customers return, which acquisition cohorts retain and where momentum fades. Learn how to build a practical cohort view."><meta property="og:url" content="https://nur-alam-analytics.github.io/insights/cohort-retention/"><meta property="og:image" content="https://nur-alam-analytics.github.io/assets/retention-pattern-visual.svg">
+<meta property="article:published_time" content="2026-11-29"><meta property="og:locale" content="en_US"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Your repeat-purchase rate is hiding the real retention story | Insights — Nur A Alam"><meta name="twitter:description" content="A blended repeat-purchase rate can hide when customers return, which acquisition cohorts retain and where momentum fades. Learn how to build a practical cohort view."><meta name="twitter:image" content="https://nur-alam-analytics.github.io/assets/retention-pattern-visual.svg"><meta property="article:author" content="Nur A Alam"><meta property="article:section" content="Retention & cohorts">
+<meta name="theme-color" content="#F4F4F4">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Your repeat-purchase rate is hiding the real retention story","description":"A blended repeat-purchase rate can hide when customers return, which acquisition cohorts retain and where momentum fades. Learn how to build a practical cohort view.","image":["https://nur-alam-analytics.github.io/../assets/retention-pattern-visual.svg"],"author":{"@type":"Person","name":"Nur A Alam","url":"https://nur-alam-analytics.github.io/"},"publisher":{"@type":"Person","name":"Nur A Alam"},"datePublished":"2026-11-29","dateModified":"2026-11-29","mainEntityOfPage":"https://nur-alam-analytics.github.io/insights/cohort-retention/","articleSection":"Retention & cohorts"}</script>
+<style>
+:root{--bg:#F4F4F4;--paper:#FFFFFF;--ink:#161616;--muted:#525252;--line:rgba(0,17,65,.13);--violet:#0F62FE;--teal:#4589FF;--gold:#6F6F6F;--max:1100px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(55vw 50vh at 8% 0%,rgba(15,98,254,.10),transparent 70%),radial-gradient(45vw 45vh at 95% 10%,rgba(69,137,255,.08),transparent 70%)}
+.shell{width:min(var(--max),calc(100% - 44px));margin:auto}header{position:sticky;top:0;z-index:5;background:rgba(244,244,244,.9);backdrop-filter:blur(15px);border-bottom:1px solid var(--line)}.nav{height:66px;display:flex;align-items:center;justify-content:space-between}.brand{font-weight:800;letter-spacing:-.04em;text-decoration:none;font-size:19px}.brand i{font-style:normal;color:var(--teal)}.nav a:last-child{font-size:13px;color:var(--muted);text-decoration:none}.crumb{padding:27px 0 0;font-size:13px;color:var(--muted)}.crumb a{color:var(--muted);text-decoration:none}.crumb a:hover{color:var(--violet)}
+.layout{display:grid;grid-template-columns:minmax(0,760px) 240px;gap:64px;align-items:start;padding:40px 0 90px}.category{font:11px ui-monospace,Menlo,monospace;text-transform:uppercase;letter-spacing:.13em;color:var(--gold);font-weight:700}.article-head h1{font-size:clamp(38px,5.4vw,62px);line-height:1.02;letter-spacing:-.06em;margin:15px 0 18px}.dek{font-size:19px;color:var(--muted);line-height:1.55;margin:0 0 22px}.byline{display:flex;flex-wrap:wrap;gap:12px;align-items:center;color:var(--muted);font-size:12px;padding-bottom:25px;border-bottom:1px solid var(--line)}.byline strong{color:var(--ink)}.cover{margin:30px 0 38px;background:#F4F4F4;border:1px solid var(--line);border-radius:18px;overflow:hidden;padding:20px;min-height:230px;display:grid;place-items:center}.cover img{max-height:290px;width:100%;object-fit:contain}
+.prose{font-size:16px;line-height:1.82;color:#393939}.prose h2{font-size:30px;line-height:1.15;letter-spacing:-.045em;color:var(--ink);margin:48px 0 15px}.prose h3{font-size:21px;line-height:1.25;letter-spacing:-.025em;color:var(--ink);margin:28px 0 9px}.prose p{margin:0 0 18px}.prose ul,.prose ol{padding-left:23px;margin:0 0 22px}.prose li{padding-left:5px;margin:7px 0}.prose a{color:#0043CE;text-underline-offset:3px}.prose strong{color:var(--ink)}.prose table{width:100%;border-collapse:collapse;margin:20px 0 28px;font-size:14px;background:rgba(255,255,255,.75);border:1px solid var(--line)}.prose th,.prose td{text-align:left;padding:12px;border-bottom:1px solid var(--line);vertical-align:top}.prose th{background:#EDF5FF;color:var(--ink)}.prose tr:last-child td{border-bottom:0}.note{margin:24px 0;padding:18px 20px;border-left:3px solid var(--teal);background:rgba(69,137,255,.07);border-radius:0 12px 12px 0;color:#393939}.formula{padding:17px 20px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.8);font:600 14px/1.7 ui-monospace,Menlo,monospace;color:#393939;margin:18px 0 24px;overflow-wrap:anywhere}
+.toc{position:sticky;top:100px;padding:20px;border:1px solid var(--line);border-radius:15px;background:rgba(255,255,255,.66)}.toc strong{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.1em;margin-bottom:12px}.toc a{display:block;font-size:13px;color:var(--muted);text-decoration:none;padding:7px 0;line-height:1.4}.toc a:hover{color:var(--violet)}.share{display:flex;flex-wrap:wrap;gap:10px;margin:36px 0}.share a,.cta a{display:inline-block;padding:10px 15px;border-radius:9px;text-decoration:none;font-size:13px;font-weight:700;border:1px solid var(--line);background:#FFFFFF;color:var(--ink)}.share a.primary,.cta a.primary{border:0;background:linear-gradient(100deg,var(--violet),var(--teal));color:white}
+.cta{margin-top:46px;padding:30px;border-radius:18px;background:#161616;color:white}.cta h2{font-size:30px;line-height:1.08;letter-spacing:-.04em;margin:8px 0}.cta p{color:#C6C6C6;margin:0 0 18px}.cta a{border:0}.cta a.primary{background:#FFFFFF;color:#161616}.related{margin-top:42px;padding-top:25px;border-top:1px solid var(--line)}.related a{display:block;color:var(--ink);font-weight:700;text-decoration:none;margin:12px 0}.related a:hover{color:var(--violet)}
+footer{border-top:1px solid var(--line);padding:27px 0 38px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:20px}footer a{color:var(--ink);text-decoration:none}
+@media(max-width:850px){.layout{grid-template-columns:1fr;gap:24px}.toc{position:static;order:-1;display:none}.article-head h1{font-size:clamp(36px,9vw,54px)}}
+@media(max-width:560px){.shell{width:calc(100% - 30px)}.layout{padding-top:27px}.dek{font-size:17px}.prose{font-size:15px}.prose h2{font-size:26px}.cover{min-height:180px;padding:12px}footer{flex-direction:column}}
+</style>
+<link rel="stylesheet" href="../../ibm-carbon.css">
+</head>
+<body>
+<header><div class="shell nav"><a class="brand" href="../../">Nur<i>-A-</i>Alam</a><a href="../">← All insights</a></div></header>
+<div class="shell crumb"><a href="../../">Home</a> / <a href="../">Insights</a> / Retention & cohorts</div>
+<main class="shell layout">
+<article>
+<header class="article-head" style="position:static;background:none;backdrop-filter:none;border:0">
+<div class="category">Retention & cohorts</div><h1>Your repeat-purchase rate is hiding the real retention story</h1><p class="dek">A blended repeat-purchase rate can hide when customers return, which acquisition cohorts retain and where momentum fades. Learn how to build a practical cohort view.</p>
+<div class="byline"><strong>By Nur A Alam</strong><span>November 29, 2026</span><span>8 min read</span></div>
+</header>
+<figure class="cover" aria-label="Customer cohort retention curves showing repeat-purchase behavior over time"><svg class="cohort-retention-art" style="display:block;width:100%;height:auto;max-height:none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 700" role="img" aria-labelledby="t d">
+<title id="t">Customer retention cohort analysis</title><desc id="d">A cohort retention heatmap and repeat-purchase curve used to identify retention leakage and durable customer value.</desc>
+<defs><pattern id="g" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#262626" stroke-opacity=".045"/></pattern><linearGradient id="curve" x1="0" x2="1"><stop stop-color="#262626"/><stop offset=".65" stop-color="#525252"/><stop offset="1" stop-color="#8D8D8D"/></linearGradient></defs>
+<rect width="1600" height="700" rx="30" fill="#F4F4F4"/><rect x="18" y="18" width="1564" height="664" rx="26" fill="url(#g)"/>
+<text x="88" y="98" font-family="Arial,sans-serif" font-size="14" font-weight="600" letter-spacing="3" fill="#525252">RETENTION / COHORT ANALYSIS</text>
+<text x="88" y="144" font-family="Arial,sans-serif" font-size="37" font-weight="600" fill="#262626">Find where repeat behavior strengthens or leaks.</text>
+<text x="88" y="174" font-family="Arial,sans-serif" font-size="15" fill="#6F6F6F">Cohorts make retention differences visible across acquisition periods and purchase cycles.</text>
+<g font-family="Arial,sans-serif">
+<g transform="translate(88 220)">
+<rect width="860" height="360" rx="22" fill="#FFFFFF" stroke="#262626" stroke-opacity=".11"/>
+<text x="28" y="40" font-size="11" font-weight="600" letter-spacing="2" fill="#8D8D8D">COHORT RETENTION HEATMAP</text>
+<g transform="translate(28 70)">
+<text x="0" y="24" font-size="10" font-weight="600" fill="#8D8D8D">COHORT</text>
+<g fill="#6F6F6F" font-size="10"><text x="115" y="24">M0</text><text x="177" y="24">M1</text><text x="239" y="24">M2</text><text x="301" y="24">M3</text><text x="363" y="24">M4</text><text x="425" y="24">M5</text><text x="487" y="24">M6</text></g>
+<g font-size="10" fill="#6F6F6F">
+<text y="62">JAN</text><text y="98">FEB</text><text y="134">MAR</text><text y="170">APR</text><text y="206">MAY</text><text y="242">JUN</text>
+</g>
+<g stroke="#FFFFFF" stroke-width="4">
+<g fill="#262626"><rect x="112" y="38" width="48" height="28" rx="6"/><rect x="174" y="38" width="48" height="28" rx="6" fill="#525252"/><rect x="236" y="38" width="48" height="28" rx="6" fill="#8D8D8D"/><rect x="298" y="38" width="48" height="28" rx="6" fill="#A8A8A8"/><rect x="360" y="38" width="48" height="28" rx="6" fill="#E0E0E0"/><rect x="422" y="38" width="48" height="28" rx="6" fill="#E8E8E8"/><rect x="484" y="38" width="48" height="28" rx="6" fill="#F4F4F4"/>
+<rect x="112" y="74" width="48" height="28" rx="6"/><rect x="174" y="74" width="48" height="28" rx="6" fill="#6F6F6F"/><rect x="236" y="74" width="48" height="28" rx="6" fill="#A8A8A8"/><rect x="298" y="74" width="48" height="28" rx="6" fill="#C6C6C6"/><rect x="360" y="74" width="48" height="28" rx="6" fill="#E8E8E8"/><rect x="422" y="74" width="48" height="28" rx="6" fill="#F4F4F4"/>
+<rect x="112" y="110" width="48" height="28" rx="6"/><rect x="174" y="110" width="48" height="28" rx="6" fill="#8D8D8D"/><rect x="236" y="110" width="48" height="28" rx="6" fill="#A8A8A8"/><rect x="298" y="110" width="48" height="28" rx="6" fill="#D1D1D1"/><rect x="360" y="110" width="48" height="28" rx="6" fill="#E8E8E8"/>
+<rect x="112" y="146" width="48" height="28" rx="6"/><rect x="174" y="146" width="48" height="28" rx="6" fill="#525252"/><rect x="236" y="146" width="48" height="28" rx="6" fill="#8D8D8D"/><rect x="298" y="146" width="48" height="28" rx="6" fill="#C6C6C6"/><rect x="360" y="146" width="48" height="28" rx="6" fill="#E0E0E0"/>
+<rect x="112" y="182" width="48" height="28" rx="6"/><rect x="174" y="182" width="48" height="28" rx="6" fill="#6F6F6F"/><rect x="236" y="182" width="48" height="28" rx="6" fill="#A8A8A8"/><rect x="298" y="182" width="48" height="28" rx="6" fill="#D1D1D1"/>
+<rect x="112" y="218" width="48" height="28" rx="6"/><rect x="174" y="218" width="48" height="28" rx="6" fill="#6F6F6F"/><rect x="236" y="218" width="48" height="28" rx="6" fill="#A8A8A8"/>
+</g></g>
+<g transform="translate(560 70)">
+<text x="0" y="24" font-size="10" font-weight="600" fill="#8D8D8D">READING THE PATTERN</text>
+<path d="M0 56h245" stroke="#E0E0E0" stroke-width="8" stroke-linecap="round"/><path d="M0 56h175" stroke="#525252" stroke-width="8" stroke-linecap="round"/>
+<text x="0" y="85" font-size="12" fill="#525252">stronger repeat behavior</text>
+<path d="M0 124h245" stroke="#E0E0E0" stroke-width="8" stroke-linecap="round"/><path d="M0 124h95" stroke="#8D8D8D" stroke-width="8" stroke-linecap="round"/>
+<text x="0" y="153" font-size="12" fill="#525252">retention leakage</text>
+<path d="M0 192 C45 175 70 210 110 188 S170 165 245 176" fill="none" stroke="url(#curve)" stroke-width="5" stroke-linecap="round"/>
+<text x="0" y="222" font-size="12" fill="#525252">repeat-purchase signal over time</text>
+</g></g>
+<g transform="translate(992 220)">
+<rect width="520" height="360" rx="22" fill="#262626"/>
+<text x="30" y="42" font-size="11" font-weight="600" letter-spacing="2" fill="#A6C8FF">WHAT THIS CAN INFORM</text>
+<g transform="translate(30 78)">
+<rect width="460" height="68" rx="14" fill="#FFFFFF" fill-opacity=".07"/><text x="20" y="27" font-size="10" font-weight="600" fill="#78A9FF">COHORT QUALITY</text><text x="20" y="50" font-size="15" font-weight="600" fill="#FFFFFF">Which acquisition periods retain better?</text>
+<rect y="84" width="460" height="68" rx="14" fill="#FFFFFF" fill-opacity=".07"/><text x="20" y="111" font-size="10" font-weight="600" fill="#C6C6C6">CUSTOMER VALUE</text><text x="20" y="134" font-size="15" font-weight="600" fill="#FFFFFF">Where does repeat value compound?</text>
+<rect y="168" width="460" height="68" rx="14" fill="#FFFFFF" fill-opacity=".07"/><text x="20" y="195" font-size="10" font-weight="600" fill="#C6C6C6">RETENTION ACTION</text><text x="20" y="218" font-size="15" font-weight="600" fill="#FFFFFF">Which customers need attention first?</text>
+</g>
+</g>
+</g>
+
+</svg></figure>
+<div class="prose">
+<p>A store can report a healthy repeat-purchase rate and still have a retention problem. The reason is simple: one blended number combines customers who have been buying for years with customers acquired last month. It tells you how many people have purchased again, but not <em>when</em> they came back, how quickly newer customers drop away, or which acquisition sources bring customers with lasting value.</p>
+<p>To understand the customer relationship over time, move from a single repeat-purchase metric to a cohort view. It is one of the most useful ways to connect acquisition quality with retention performance.</p>
+<h2 id="blended">Why blended repeat-purchase rates can mislead</h2>
+<p>A repeat-purchase rate is useful as a high-level pulse. A common definition is:</p>
+<div class="formula">Repeat-purchase rate = Customers with 2+ orders ÷ Customers with at least 1 order × 100</div>
+<p>The definition should match the period and customer population you are evaluating. If the denominator includes every customer in the store, older customers have had more time to place another order than recent first-time buyers. That difference can make the overall rate look stable while the newest acquisition cohorts are weakening.</p>
+<p>It also hides timing. A customer who returns in 20 days and a customer who returns after 11 months may both count as repeat purchasers, even though those patterns imply different replenishment cycles and marketing opportunities.</p>
+<h2 id="cohort">Build a practical customer cohort view</h2>
+<p>A cohort groups customers who share a starting event. For e-commerce retention, a useful starting point is the month of a customer's first completed order.</p>
+<ol>
+<li><strong>Set the customer definition.</strong> Decide how you handle guest checkouts, merged profiles, cancellations, refunds and test orders. A customer ID must represent the same person consistently.</li>
+<li><strong>Find each customer's first order date.</strong> This assigns the customer to an acquisition cohort, such as January or February.</li>
+<li><strong>Choose the return event.</strong> For a store, this may be a second completed order. Define whether a refunded or cancelled order counts.</li>
+<li><strong>Count distinct returning customers by period.</strong> Avoid counting orders when the question is how many customers returned.</li>
+<li><strong>Compare cohorts at the same age.</strong> Compare Month 2 with Month 2, not a mature cohort's Month 12 with a new cohort's Month 2.</li>
+</ol>
+<div class="formula">Cohort retention in Month N = Customers from the cohort who ordered in Month N ÷ Original cohort size × 100</div>
+<p>For example, if 500 customers made their first purchase in January and 125 of them placed another order in Month 2, the Month 2 repeat activity for that cohort is 25%. This is a cohort-specific view, not a prediction of future behavior.</p>
+<h2 id="read">How to read the pattern</h2>
+<p>Look for changes in the shape of the cohort table or retention curve rather than searching for one universal benchmark.</p>
+<ul>
+<li><strong>Newer cohorts fall faster:</strong> investigate changes in acquisition channel mix, discount intensity, product expectations, delivery experience and first-order quality.</li>
+<li><strong>One channel retains better:</strong> compare customers acquired from that channel at the same cohort age, then check order value and contribution margin before shifting budget.</li>
+<li><strong>A drop appears at a consistent time:</strong> examine replenishment timing, product lifecycle, post-purchase communication and the customer experience before that point.</li>
+<li><strong>Some products bring customers back more often:</strong> explore first-product cohorts and complementary product journeys.</li>
+</ul>
+<div class="note"><strong>Important:</strong> Recent cohorts have less observation time. Do not interpret missing future months as zero retention. Compare only periods that have fully elapsed for each cohort.</div>
+<h2 id="actions">Turn the analysis into action</h2>
+<p>A cohort chart becomes valuable when it changes a decision. If customers acquired through a particular campaign return less often, review the offer and audience quality. If a product category creates strong second-order behavior, test whether it deserves more acquisition emphasis. If customers tend to return around a predictable replenishment window, plan useful reminders around that cycle rather than sending every customer the same message.</p>
+<p>For an agency, this analysis can also improve client conversations. Instead of reporting only campaign-attributed revenue, show whether newly acquired customers return and how their value develops over time. That connects marketing performance with the longer customer relationship.</p>
+<h2 id="checklist">A practical retention analysis checklist</h2>
+<ul><li>One consistent customer identity across orders</li><li>A documented definition of a valid order and repeat purchase</li><li>First-order month assigned to each customer</li><li>Distinct customers counted by cohort age</li><li>Channel, campaign and first-product comparisons where data quality allows</li><li>Recent cohorts excluded from incomplete periods</li><li>Findings connected to a specific retention or acquisition decision</li></ul>
+<p>The goal is not to produce a more complicated dashboard. It is to see which customer relationships are strengthening, which are fading and what your team should investigate next.</p><section id="sql-retention-matrix">
+<h2>SQL Server workflow: build a monthly retention matrix</h2>
+<p>The query below returns one row per acquisition cohort and cohort age (Month 0 to Month 11). It counts <strong>distinct customers active in each calendar month</strong>, not orders. The output is in long format so Power BI, Excel or another reporting tool can pivot it into a retention heatmap.</p>
+<div class="formula">Assumed fields: dbo.Orders(CustomerID, OrderID, OrderDate, OrderStatus)</div>
+<pre><code>DECLARE @CohortStart date = '2025-01-01';
+DECLARE @CohortEnd   date = '2026-01-01';
+DECLARE @AsOfDate    date = '2026-11-29';
+
+-- Find each customer's first valid order using ALL available history.
+WITH first_order AS (
+    SELECT
+        CustomerID,
+        MIN(CAST(OrderDate AS date)) AS FirstOrderDate
+    FROM dbo.Orders
+    WHERE OrderStatus = 'Completed'
+      AND CustomerID IS NOT NULL
+    GROUP BY CustomerID
+),
+customer_cohorts AS (
+    SELECT
+        CustomerID,
+        DATEFROMPARTS(YEAR(FirstOrderDate), MONTH(FirstOrderDate), 1)
+            AS CohortMonth
+    FROM first_order
+    WHERE FirstOrderDate &gt;= @CohortStart
+      AND FirstOrderDate &lt;  @CohortEnd
+),
+cohort_sizes AS (
+    SELECT CohortMonth, COUNT(*) AS CohortSize
+    FROM customer_cohorts
+    GROUP BY CohortMonth
+),
+customer_activity_months AS (
+    -- One row per customer per active month, even with multiple orders.
+    SELECT DISTINCT
+        CustomerID,
+        DATEFROMPARTS(YEAR(OrderDate), MONTH(OrderDate), 1) AS ActivityMonth
+    FROM dbo.Orders
+    WHERE OrderStatus = 'Completed'
+      AND CustomerID IS NOT NULL
+      AND CAST(OrderDate AS date) <= @AsOfDate
+),
+month_offsets AS (
+    SELECT MonthOffset
+    FROM (VALUES (0),(1),(2),(3),(4),(5),(6),(7),(8),(9),(10),(11)) AS n(MonthOffset)
+),
+cohort_grid AS (
+    SELECT
+        cs.CohortMonth,
+        cs.CohortSize,
+        mo.MonthOffset,
+        DATEADD(month, mo.MonthOffset, cs.CohortMonth) AS ActivityMonth
+    FROM cohort_sizes AS cs
+    CROSS JOIN month_offsets AS mo
+    -- Keep only calendar months that have fully elapsed.
+    WHERE EOMONTH(DATEADD(month, mo.MonthOffset, cs.CohortMonth))
+          &lt;= @AsOfDate
+),
+active_counts AS (
+    SELECT
+        cc.CohortMonth,
+        DATEDIFF(month, cc.CohortMonth, am.ActivityMonth) AS MonthOffset,
+        COUNT(DISTINCT cc.CustomerID) AS ActiveCustomers
+    FROM customer_cohorts AS cc
+    JOIN customer_activity_months AS am
+      ON am.CustomerID = cc.CustomerID
+    GROUP BY
+        cc.CohortMonth,
+        DATEDIFF(month, cc.CohortMonth, am.ActivityMonth)
+)
+SELECT
+    g.CohortMonth,
+    g.MonthOffset,
+    g.CohortSize,
+    COALESCE(a.ActiveCustomers, 0) AS ActiveCustomers,
+    CAST(
+        100.0 * COALESCE(a.ActiveCustomers, 0)
+        / NULLIF(g.CohortSize, 0)
+        AS decimal(6,2)
+    ) AS ActiveRetentionPct
+FROM cohort_grid AS g
+LEFT JOIN active_counts AS a
+  ON a.CohortMonth = g.CohortMonth
+ AND a.MonthOffset = g.MonthOffset
+ORDER BY g.CohortMonth, g.MonthOffset;</code></pre>
+<h3>How to read the output correctly</h3>
+<ul>
+<li><strong>Month 0:</strong> should be 100% because cohort membership is defined by a first completed order in that month. Treat this as a data-quality check.</li>
+<li><strong>Month 1, 2, 3:</strong> each cell asks what share of the original cohort placed at least one completed order in that calendar month.</li>
+<li><strong>A zero:</strong> the month has fully elapsed and no cohort customers were active.</li>
+<li><strong>A missing future month:</strong> the observation window has not fully elapsed. It is not zero retention and should not be included in averages.</li>
+</ul>
+<div class="note"><strong>Definition matters:</strong> This is “active in Month N” retention. A customer who skips Month 2 and buys again in Month 3 is counted in Month 3, so the percentage can rise. It is not a continuous-survival curve. If you need “purchased in every month since acquisition,” calculate that separately and label it clearly.</div>
+<p>For a channel comparison, add the customer's acquisition channel to the cohort table and group by it only after validating channel attribution. Always calculate the first order from full history before restricting the displayed cohort date range; otherwise older customers may be incorrectly classified as new.</p>
+</section>
+</div>
+<div class="share"><a class="primary" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fnur-alam-analytics.github.io%2Finsights%2Fcohort-retention%2F" target="_blank" rel="noopener">Share on LinkedIn ↗</a><a href="../">Explore more insights</a></div>
+<section class="cta"><div class="category" style="color:#A6C8FF">Put the insight to work</div><h2>Have a customer growth question?</h2><p>Let's discuss the decision you need to make, the data you already have and the analysis that could help.</p><a class="primary" href="../../#consultation">Book a free 30-minute call ↗</a></section>
+<div class="related"><div class="category">Keep exploring</div><a href="../ltv-cac/">LTV:CAC is not a strategy: build a customer value view ↗</a><a href="../rfm-segmentation/">RFM segmentation: turn order history into useful groups ↗</a></div>
+</article>
+<aside class="toc"><strong>In this article</strong><a href="#blended">Why blended rates mislead</a><a href="#cohort">Build a cohort view</a><a href="#read">Read the pattern</a><a href="#actions">Turn analysis into action</a><a href="#checklist">A practical checklist</a><a href="#sql-retention-matrix">SQL Server retention matrix</a></aside>
+</main>
+<footer class="shell"><span>© 2026 Nur A Alam · Customer &amp; Growth Analytics</span><span><a href="../../">Portfolio</a> · <a href="../">Insights</a> · <a href="../../#consultation">Contact</a></span></footer>
+</body></html>
