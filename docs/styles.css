@@ -10113,3 +10113,12 @@ body:has(.consult-hero) #home .hero-profile-copy small{
 @media(max-width:650px){
   .testimonial-card-typology::after{right:-90px;top:-85px}
 }
+
+
+/* Homepage hero: refined eyebrow and clear editorial hierarchy */
+#home .hero-eyebrow{margin:0 0 22px;font:700 10px/1.5 Manrope,sans-serif;letter-spacing:.17em;text-transform:uppercase;color:#525252}
+#home .consult-hero-copy h1{max-width:720px;letter-spacing:-.055em;line-height:1.04}
+#home .consult-lead{max-width:620px}
+#home .hero-specialties{max-width:620px;line-height:2}
+#home .hero-personal-promise{max-width:600px}
+@media(max-width:600px){#home .hero-eyebrow{font-size:9px;letter-spacing:.14em;margin-bottom:17px}#home .consult-hero-copy h1{line-height:1.08}}
