@@ -8555,3 +8555,33 @@ body:has(.consult-hero) #contact .contact-links .consultation-button{
     transition-duration:.01ms!important;
   }
 }
+
+
+/* HERO PANEL FIX: this stylesheet loads after styles.css, so override its original grey visual panel here. */
+body:has(.consult-hero) #home.consult-hero .consult-hero-visual{
+  min-height:0!important;
+  height:auto!important;
+  padding:0!important;
+  background:transparent!important;
+  background-image:none!important;
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  overflow:visible!important;
+  isolation:auto!important;
+}
+body:has(.consult-hero) #home.consult-hero .hero-media-stage{
+  width:100%!important;
+  min-height:0!important;
+  margin:0!important;
+  padding:0!important;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+@media(max-width:760px){
+  body:has(.consult-hero) #home.consult-hero .consult-hero-visual{
+    min-height:0!important;
+    padding:0!important;
+  }
+}
