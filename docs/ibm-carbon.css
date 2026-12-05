@@ -9112,3 +9112,220 @@ body:has(.consult-hero) .purpose-section .purpose-audience p{
   body:has(.consult-hero) .purpose-section .purpose-heading>p:last-child{font-size:15px!important}
   body:has(.consult-hero) .purpose-section .purpose-audience{padding:21px!important}
 }
+
+
+/* CASE STUDIES — EDITORIAL REFINEMENT 2026-12-05. */
+body:has(.consult-hero) #case-studies{
+  padding-top:clamp(62px,7vw,92px)!important;
+  padding-bottom:clamp(62px,7vw,92px)!important;
+  background:#FFFFFF!important;
+}
+body:has(.consult-hero) #case-studies>.section-kicker{
+  margin-bottom:26px!important;
+}
+body:has(.consult-hero) #case-studies .case-study-intro{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) minmax(300px,.78fr)!important;
+  align-items:end!important;
+  gap:36px!important;
+  margin-bottom:30px!important;
+}
+body:has(.consult-hero) #case-studies .case-study-title h2{
+  max-width:14ch!important;
+  margin:10px 0 0!important;
+  color:#161616!important;
+  font:600 clamp(34px,4vw,48px)/1.08 "IBM Plex Sans",Arial,sans-serif!important;
+  letter-spacing:-.05em!important;
+  text-wrap:balance!important;
+}
+body:has(.consult-hero) #case-studies .case-study-title h2 em{
+  color:#0F62FE!important;
+  font-style:normal!important;
+}
+body:has(.consult-hero) #case-studies .case-study-overline{
+  color:#525252!important;
+  font:600 9px/1.5 "IBM Plex Mono",monospace!important;
+  letter-spacing:.1em!important;
+}
+body:has(.consult-hero) #case-studies .case-study-intro-copy>p:first-child{
+  margin:0 0 13px!important;
+  color:#393939!important;
+  font:400 15px/1.75 "IBM Plex Sans",Arial,sans-serif!important;
+}
+body:has(.consult-hero) #case-studies .case-study-intro-copy .lab-note{
+  margin:0!important;
+  padding:13px 15px!important;
+  background:#F4F4F4!important;
+  border-left:2px solid #8D8D8D!important;
+  color:#525252!important;
+  font:400 11px/1.65 "IBM Plex Sans",Arial,sans-serif!important;
+}
+body:has(.consult-hero) #case-studies .case-study-proof{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:0!important;
+  margin:0 0 26px!important;
+  border-top:1px solid #D1D1D1!important;
+  border-bottom:1px solid #D1D1D1!important;
+}
+body:has(.consult-hero) #case-studies .case-study-proof>div{
+  min-width:0!important;
+  padding:17px 20px 18px!important;
+  border-right:1px solid #E0E0E0!important;
+}
+body:has(.consult-hero) #case-studies .case-study-proof>div:first-child{padding-left:0!important}
+body:has(.consult-hero) #case-studies .case-study-proof>div:last-child{border-right:0!important}
+body:has(.consult-hero) #case-studies .case-study-proof span{
+  display:block!important;
+  margin-bottom:8px!important;
+  color:#0F62FE!important;
+  font:600 9px/1.5 "IBM Plex Mono",monospace!important;
+  letter-spacing:.06em!important;
+}
+body:has(.consult-hero) #case-studies .case-study-proof strong{
+  display:block!important;
+  margin-bottom:5px!important;
+  color:#161616!important;
+  font:600 14px/1.35 "IBM Plex Sans",Arial,sans-serif!important;
+}
+body:has(.consult-hero) #case-studies .case-study-proof p{
+  margin:0!important;
+  color:#6F6F6F!important;
+  font:400 11px/1.55 "IBM Plex Sans",Arial,sans-serif!important;
+}
+body:has(.consult-hero) #case-studies .project-filters{
+  display:flex!important;
+  flex-wrap:wrap!important;
+  gap:8px!important;
+  margin:0 0 10px!important;
+}
+body:has(.consult-hero) #case-studies .filter-chip{
+  min-height:36px!important;
+  padding:8px 13px!important;
+  border:1px solid #C6C6C6!important;
+  border-radius:2px!important;
+  background:#FFFFFF!important;
+  color:#393939!important;
+  font:500 11px/1.4 "IBM Plex Sans",Arial,sans-serif!important;
+}
+body:has(.consult-hero) #case-studies .filter-chip.active,
+body:has(.consult-hero) #case-studies .filter-chip[aria-pressed="true"]{
+  border-color:#0F62FE!important;
+  background:#EDF5FF!important;
+  color:#0043CE!important;
+}
+body:has(.consult-hero) #case-studies .filter-status{
+  margin:0 0 18px!important;
+  color:#6F6F6F!important;
+  font:400 11px/1.5 "IBM Plex Sans",Arial,sans-serif!important;
+}
+body:has(.consult-hero) #case-studies .project-shortcuts{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  gap:1px!important;
+  margin:0 0 24px!important;
+  background:#D1D1D1!important;
+  border:1px solid #D1D1D1!important;
+}
+body:has(.consult-hero) #case-studies .project-shortcuts a{
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:space-between!important;
+  gap:12px!important;
+  min-width:0!important;
+  min-height:138px!important;
+  padding:17px 16px!important;
+  background:#F4F4F4!important;
+  text-decoration:none!important;
+}
+body:has(.consult-hero) #case-studies .project-shortcuts a>span{
+  color:#0F62FE!important;
+  font:600 9px/1.5 "IBM Plex Mono",monospace!important;
+  letter-spacing:.06em!important;
+}
+body:has(.consult-hero) #case-studies .project-shortcuts a strong{
+  color:#161616!important;
+  font:600 13px/1.4 "IBM Plex Sans",Arial,sans-serif!important;
+}
+body:has(.consult-hero) #case-studies .project-shortcuts a em{
+  color:#0043CE!important;
+  font:600 10px/1.5 "IBM Plex Sans",Arial,sans-serif!important;
+  font-style:normal!important;
+}
+body:has(.consult-hero) #case-studies .project-shortcuts a:hover{
+  background:#EDF5FF!important;
+}
+body:has(.consult-hero) #case-studies .projects>.project{
+  overflow:hidden!important;
+  min-width:0!important;
+  border:1px solid #D1D1D1!important;
+  border-radius:2px!important;
+  background:#FFFFFF!important;
+  box-shadow:none!important;
+}
+body:has(.consult-hero) #case-studies .projects>.project .visual{
+  border-radius:0!important;
+  background:#F4F4F4!important;
+}
+body:has(.consult-hero) #case-studies .projects>.project .copy{
+  padding:22px!important;
+}
+body:has(.consult-hero) #case-studies .projects>.project .copy>small{
+  color:#525252!important;
+  font:600 9px/1.5 "IBM Plex Mono",monospace!important;
+  letter-spacing:.06em!important;
+}
+body:has(.consult-hero) #case-studies .projects>.project .copy h3{
+  color:#161616!important;
+  font:600 21px/1.2 "IBM Plex Sans",Arial,sans-serif!important;
+  letter-spacing:-.025em!important;
+}
+body:has(.consult-hero) #case-studies .projects>.project .copy>p{
+  color:#525252!important;
+  font:400 13px/1.7 "IBM Plex Sans",Arial,sans-serif!important;
+}
+body:has(.consult-hero) #case-studies .projects>.project .result{
+  padding:14px!important;
+  border:1px solid #D1D1D1!important;
+  background:#F4F4F4!important;
+}
+body:has(.consult-hero) #case-studies .projects>.project .result b{
+  color:#0043CE!important;
+  font:600 18px/1.25 "IBM Plex Sans",Arial,sans-serif!important;
+}
+body:has(.consult-hero) #case-studies .projects>.project .result span{
+  color:#525252!important;
+  font:400 11px/1.6 "IBM Plex Sans",Arial,sans-serif!important;
+}
+body:has(.consult-hero) #case-studies .projects>.project .links{
+  gap:9px!important;
+}
+body:has(.consult-hero) #case-studies .projects>.project .links a{
+  color:#0043CE!important;
+  font:600 11px/1.5 "IBM Plex Sans",Arial,sans-serif!important;
+}
+@media(max-width:900px){
+  body:has(.consult-hero) #case-studies .case-study-intro{
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:18px!important;
+  }
+  body:has(.consult-hero) #case-studies .project-shortcuts{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+}
+@media(max-width:700px){
+  body:has(.consult-hero) #case-studies .case-study-proof{
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+  body:has(.consult-hero) #case-studies .case-study-proof>div{
+    padding:13px 0!important;
+    border-right:0!important;
+    border-bottom:1px solid #E0E0E0!important;
+  }
+  body:has(.consult-hero) #case-studies .case-study-proof>div:last-child{border-bottom:0!important}
+  body:has(.consult-hero) #case-studies .project-shortcuts{
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+  body:has(.consult-hero) #case-studies .project-shortcuts a{min-height:0!important;padding:15px!important}
+  body:has(.consult-hero) #case-studies .projects>.project .copy{padding:18px!important}
+}
