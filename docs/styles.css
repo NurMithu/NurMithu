@@ -9688,38 +9688,40 @@ body:has(.consult-hero) #home .hero-profile-copy small{
 }
 
 
-/* Brand marquee: recognizable logo marks paired with brand-style wordmarks. */
+/* Global brand marquee: country groups, logo marks and brand-inspired wordmarks. */
 .brand-trust-strip{overflow:hidden;padding:34px 0 38px;background:#F4F4F4;border-top:1px solid #E0E0E0;border-bottom:1px solid #E0E0E0}
 .brand-trust-inner{max-width:1280px}
 .brand-trust-heading{display:flex;align-items:baseline;justify-content:space-between;gap:24px;margin-bottom:25px}
 .brand-trust-kicker{font:600 9px "IBM Plex Mono",monospace;letter-spacing:.12em;color:#6F6F6F;white-space:nowrap}
 .brand-trust-heading h2{margin:0;color:#161616;font:600 clamp(20px,2.4vw,27px)/1.25 "IBM Plex Sans",Arial,sans-serif;letter-spacing:-.035em}
 .brand-marquee{overflow:hidden;position:relative;mask-image:linear-gradient(to right,transparent 0,#000 4%,#000 96%,transparent 100%)}
-.brand-marquee-track{display:flex;width:max-content;animation:brand-marquee-scroll 48s linear infinite;will-change:transform}
+.brand-marquee-track{display:flex;width:max-content;align-items:center;animation:brand-marquee-scroll 64s linear infinite;will-change:transform}
 .brand-marquee:hover .brand-marquee-track{animation-play-state:paused}
-.brand-marquee-group{display:flex;align-items:center;flex:0 0 auto;gap:clamp(30px,4vw,58px);padding:7px clamp(18px,2.2vw,32px) 10px}
-.brand-logo-item{display:flex;align-items:center;justify-content:center;gap:11px;flex:0 0 auto;min-width:clamp(145px,15vw,190px);height:66px;padding:8px 12px;opacity:.92;white-space:nowrap}
+.brand-market-group{display:flex;align-items:center;flex:0 0 auto;gap:clamp(24px,3vw,42px);padding:7px clamp(18px,2vw,30px) 10px}
+.brand-market-label{align-self:center;display:flex;align-items:center;flex:0 0 auto;min-height:36px;padding:0 14px;border-left:1px solid #A8B0B8;border-right:1px solid #A8B0B8;color:#6F6F6F;font:600 9px "IBM Plex Mono",monospace;letter-spacing:.12em;white-space:nowrap}
+.brand-logo-item{display:flex;align-items:center;justify-content:center;gap:10px;flex:0 0 auto;min-width:clamp(138px,14vw,176px);height:66px;padding:8px 10px;opacity:.93;white-space:nowrap}
 .brand-logo-image{display:block;flex:0 0 auto;width:34px;height:34px;max-width:44px;max-height:44px;object-fit:contain}
-.brand-wordmark{display:inline-block;color:#20252A;font-size:20px;line-height:1;letter-spacing:-.045em;font-weight:650}
+.brand-logo-item img[src$=".ico"]{width:34px;height:34px}
+.brand-logo-item img[src*="Best-In-Bed"]{width:54px;height:38px;max-width:54px}
+.brand-logo-item img[src*="fishwife-logo"]{width:44px;height:44px}
+.brand-wordmark{display:inline-block;color:#20252A;font-size:19px;line-height:1;letter-spacing:-.045em;font-weight:650}
 .brand-ridge .brand-wordmark{font-family:Arial,sans-serif;font-weight:800;letter-spacing:.055em;text-transform:uppercase}
-.brand-brooklinen .brand-wordmark{font-family:Georgia,serif;font-weight:600;letter-spacing:-.055em}
-.brand-caraway .brand-wordmark{font-family:Georgia,serif;font-weight:600;letter-spacing:-.065em}
-.brand-blueland .brand-wordmark{font-family:Arial,sans-serif;font-weight:750;letter-spacing:-.055em}
+.brand-brooklinen .brand-wordmark,.brand-caraway .brand-wordmark,.brand-fishwife .brand-wordmark,.brand-kotn .brand-wordmark,.brand-province .brand-wordmark{font-family:Georgia,serif;font-weight:600;letter-spacing:-.055em}
+.brand-blueland .brand-wordmark,.brand-bombas .brand-wordmark,.brand-owala .brand-wordmark,.brand-quince .brand-wordmark,.brand-tentree .brand-wordmark,.brand-knix .brand-wordmark{font-family:Arial,sans-serif;font-weight:750;letter-spacing:-.055em}
 .brand-graza .brand-wordmark{font-family:Georgia,serif;font-style:italic;font-weight:700;letter-spacing:-.06em}
-.brand-bombas .brand-wordmark{font-family:Arial,sans-serif;font-weight:800;letter-spacing:-.07em}
-.brand-owala .brand-wordmark{font-family:Arial,sans-serif;font-weight:800;letter-spacing:-.055em}
-.brand-fishwife .brand-wordmark{font-family:Georgia,serif;font-weight:700;letter-spacing:-.06em}
-.brand-quince .brand-wordmark{font-family:Georgia,serif;font-weight:600;letter-spacing:.015em}
-.brand-huel .brand-wordmark{font-family:Arial,sans-serif;font-weight:800;letter-spacing:-.07em;text-transform:lowercase}
+.brand-huel .brand-wordmark,.brand-wild .brand-wordmark,.brand-tala .brand-wordmark,.brand-frank-green .brand-wordmark,.brand-thankyou .brand-wordmark,.brand-frank-oak .brand-wordmark{font-family:Arial,sans-serif;font-weight:800;letter-spacing:-.06em}
+.brand-lucy-yak .brand-wordmark,.brand-passenger .brand-wordmark,.brand-keepcup .brand-wordmark{font-family:Arial,sans-serif;font-weight:700;letter-spacing:-.04em}
+.brand-wgac .brand-wordmark,.brand-flora-fauna .brand-wordmark{font-family:Georgia,serif;font-weight:700;letter-spacing:-.04em}
 @keyframes brand-marquee-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media(max-width:700px){
  .brand-trust-strip{padding:27px 0 30px}
  .brand-trust-heading{display:block;margin-bottom:20px}
  .brand-trust-kicker{display:block;margin-bottom:9px}
  .brand-trust-heading h2{font-size:21px}
- .brand-marquee-group{gap:24px}
- .brand-logo-item{min-width:145px;height:58px;gap:9px;padding:6px 8px}
+ .brand-market-group{gap:20px;padding:6px 14px}
+ .brand-market-label{font-size:8px;padding:0 9px;min-height:30px}
+ .brand-logo-item{min-width:132px;height:58px;gap:8px;padding:6px 7px}
  .brand-logo-image{width:29px;height:29px}
- .brand-wordmark{font-size:18px}
+ .brand-wordmark{font-size:17px}
 }
-@media(prefers-reduced-motion:reduce){.brand-marquee-track{animation:none}.brand-marquee-group[aria-hidden="true"]{display:none}}
+@media(prefers-reduced-motion:reduce){.brand-marquee-track{animation:none}.brand-marquee-duplicate{display:none}}
