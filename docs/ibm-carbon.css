@@ -9033,3 +9033,82 @@ body:has(.consult-hero) .testimonial-brand-mark{
   body:has(.consult-hero) .testimonial-card{padding:21px 19px 18px!important}
   body:has(.consult-hero) .testimonial-card blockquote{font-size:14px!important;line-height:1.7!important}
 }
+
+
+/* WHO I HELP — EDITORIAL FINISH 2026-12-05. */
+body:has(.consult-hero) .purpose-section{
+  padding:clamp(62px,7vw,92px) 0!important;
+  background:#FFFFFF!important;
+  border-bottom:1px solid #E0E0E0!important;
+}
+body:has(.consult-hero) .purpose-section .purpose-inner{
+  width:min(1240px,calc(100% - 64px))!important;
+  max-width:1240px!important;
+  grid-template-columns:minmax(0,1.08fr) minmax(300px,.82fr)!important;
+  column-gap:clamp(40px,6vw,88px)!important;
+}
+body:has(.consult-hero) .purpose-section .purpose-heading .section-kicker{
+  display:flex!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  gap:10px 18px!important;
+  margin:0 0 24px!important;
+}
+body:has(.consult-hero) .purpose-section .purpose-heading .section-kicker span{
+  color:#0F62FE!important;
+  font:600 10px/1.5 "IBM Plex Mono",monospace!important;
+  letter-spacing:.1em!important;
+}
+body:has(.consult-hero) .purpose-section .purpose-heading .section-kicker p{
+  margin:0!important;
+  color:#6F6F6F!important;
+  font:500 9px/1.5 "IBM Plex Mono",monospace!important;
+  letter-spacing:.075em!important;
+}
+body:has(.consult-hero) .purpose-section .purpose-heading h2{
+  max-width:15ch!important;
+  margin:0 0 18px!important;
+  color:#161616!important;
+  font:600 clamp(34px,4vw,48px)/1.08 "IBM Plex Sans",Arial,sans-serif!important;
+  letter-spacing:-.05em!important;
+  text-wrap:balance!important;
+}
+body:has(.consult-hero) .purpose-section .purpose-heading h2 em{
+  color:#0F62FE!important;
+  font-style:normal!important;
+}
+body:has(.consult-hero) .purpose-section .purpose-heading>p:last-child{
+  max-width:54ch!important;
+  margin:0!important;
+  color:#525252!important;
+  font:400 17px/1.72 "IBM Plex Sans",Arial,sans-serif!important;
+}
+body:has(.consult-hero) .purpose-section .purpose-audience{
+  padding:30px 30px 29px!important;
+  background:#F4F4F4!important;
+  border:1px solid #D1D1D1!important;
+  border-left:3px solid #0F62FE!important;
+}
+body:has(.consult-hero) .purpose-section .purpose-audience b{
+  margin-bottom:17px!important;
+  color:#161616!important;
+  font:600 10px/1.5 "IBM Plex Mono",monospace!important;
+  letter-spacing:.09em!important;
+}
+body:has(.consult-hero) .purpose-section .purpose-audience p{
+  color:#393939!important;
+  font:400 15px/1.8 "IBM Plex Sans",Arial,sans-serif!important;
+}
+@media(max-width:800px){
+  body:has(.consult-hero) .purpose-section .purpose-inner{
+    grid-template-columns:minmax(0,1fr)!important;
+    row-gap:28px!important;
+  }
+  body:has(.consult-hero) .purpose-section .purpose-heading h2{max-width:18ch!important}
+}
+@media(max-width:700px){
+  body:has(.consult-hero) .purpose-section .purpose-inner{width:calc(100% - 36px)!important}
+  body:has(.consult-hero) .purpose-section{padding:52px 0!important}
+  body:has(.consult-hero) .purpose-section .purpose-heading>p:last-child{font-size:15px!important}
+  body:has(.consult-hero) .purpose-section .purpose-audience{padding:21px!important}
+}
