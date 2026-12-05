@@ -9894,3 +9894,44 @@ body:has(.consult-hero) #home .hero-profile-copy small{
   .testimonial-card{transition:none!important}
   .testimonial-card:hover{transform:none!important}
 }
+
+
+/* Testimonial attribution refinement: editorial monograms and readable brand names. */
+.testimonial-avatar.testimonial-avatar-initials{
+  flex-basis:48px!important;
+  width:48px!important;height:48px!important;
+  border-radius:12px!important;
+  border:1px solid #C8D9F2!important;
+  background:linear-gradient(145deg,#F2F7FF 0%,#E4EEFF 100%)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 2px 7px rgba(15,98,254,.07)!important;
+  color:#124A9C!important;
+  font:600 13px/1 "IBM Plex Sans",Arial,sans-serif!important;
+  letter-spacing:.045em!important;
+}
+.testimonial-card-inventory .testimonial-avatar.testimonial-avatar-initials{
+  border-color:#B7E4C7!important;
+  background:linear-gradient(145deg,#F0FBF3 0%,#DDF5E4 100%)!important;
+  color:#176B35!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 2px 7px rgba(25,128,56,.07)!important;
+}
+.testimonial-card-marketing .testimonial-avatar.testimonial-avatar-initials{
+  border-color:#D9CCF7!important;
+  background:linear-gradient(145deg,#F8F5FF 0%,#ECE4FF 100%)!important;
+  color:#5B2AA8!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 2px 7px rgba(138,63,252,.07)!important;
+}
+.testimonial-brand-mark{
+  width:auto!important;min-width:44px!important;height:30px!important;
+  padding:0 8px!important;
+  border:1px solid #E0E0E0!important;
+  border-radius:3px!important;
+  background:#FAFBFC!important;
+  color:#525F6B!important;
+  font:600 9px/1 "IBM Plex Mono",monospace!important;
+  letter-spacing:.04em!important;
+  white-space:nowrap!important;
+}
+@media(max-width:650px){
+  .testimonial-avatar.testimonial-avatar-initials{flex-basis:44px!important;width:44px!important;height:44px!important}
+  .testimonial-brand-mark{min-width:40px!important;padding:0 6px!important;font-size:8px!important}
+}
