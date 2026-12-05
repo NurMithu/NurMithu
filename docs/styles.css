@@ -9672,3 +9672,17 @@ body:has(.consult-hero) #home .hero-profile-copy small{
   #home.consult-hero .hero-profile-copy strong{font-size:15px!important}
   #home.consult-hero .hero-profile-copy small{font-size:10px!important}
 }
+
+
+/* Prevent the browser's decoded first video frame from flashing before motion begins. */
+#home .hero-video-shell .hero-workflow-video{
+  opacity:0!important;
+  transition:opacity .22s ease-out!important;
+}
+#home .hero-video-shell.is-playing .hero-workflow-video,
+#home .hero-video-shell.video-fallback .hero-workflow-video{
+  opacity:1!important;
+}
+@media(prefers-reduced-motion:reduce){
+  #home .hero-video-shell .hero-workflow-video{transition:none!important}
+}
