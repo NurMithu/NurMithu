@@ -9213,7 +9213,7 @@ body:has(.consult-hero) .hero-profile-copy small{font-size:9px}
   position:relative !important;
   display:block !important;
   width:100% !important;
-  max-width:590px !important;
+  max-width:720px !important;
   margin:0 auto !important;
   padding:0 0 22px !important;
 }
