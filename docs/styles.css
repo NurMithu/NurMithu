@@ -9539,3 +9539,13 @@ body:has(.consult-hero) #home .hero-profile-copy small{
   body:has(.consult-hero) #home .hero-video-shell{position:relative!important;display:block!important;aspect-ratio:16 / 9!important;overflow:hidden!important;margin:0!important}
   body:has(.consult-hero) #home .hero-workflow-video{display:block!important;width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important}
 }
+
+
+/* HERO VIDEO SCALE: make the video approximately 30% wider on large desktop screens.
+   Keep the 16:9 frame intact; retain the balanced two-column layout on smaller screens. */
+@media(min-width:1200px){
+  body:has(.consult-hero) #home.consult-hero{
+    grid-template-columns:minmax(0,.68fr) minmax(0,1.32fr)!important;
+    column-gap:clamp(28px,3.5vw,52px)!important;
+  }
+}
