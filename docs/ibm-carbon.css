@@ -8748,3 +8748,60 @@ body:has(.consult-hero) #home .consult-hero-visual{
     line-height:1.9!important;
   }
 }
+
+
+/* HOMEPAGE FOUNDATION 2026-12-05: shared width, type rhythm and section spacing. */
+body:has(.consult-hero){
+  --home-content-width:1240px;
+  --home-gutter:32px;
+  --home-section-space:84px;
+  --home-section-space-mobile:48px;
+  --home-heading-color:#161616;
+  --home-body-color:#393939;
+  --home-muted-color:#525252;
+  --home-border-color:#D1D1D1;
+}
+body:has(.consult-hero) .container{
+  width:min(var(--home-content-width),calc(100% - (var(--home-gutter) * 2)))!important;
+  margin-inline:auto!important;
+}
+body:has(.consult-hero) main{
+  color:var(--home-body-color);
+  font-family:"IBM Plex Sans",Arial,sans-serif!important;
+}
+body:has(.consult-hero) main p,
+body:has(.consult-hero) main li{
+  text-wrap:pretty;
+}
+body:has(.consult-hero) main h1,
+body:has(.consult-hero) main h2,
+body:has(.consult-hero) main h3,
+body:has(.consult-hero) main h4{
+  font-family:"IBM Plex Sans",Arial,sans-serif!important;
+  color:var(--home-heading-color);
+  font-weight:600;
+  letter-spacing:-.04em;
+  text-wrap:balance;
+}
+body:has(.consult-hero) main > section.section.container{
+  padding-top:var(--home-section-space)!important;
+  padding-bottom:var(--home-section-space)!important;
+}
+body:has(.consult-hero) .section-kicker,
+body:has(.consult-hero) .brand-trust-kicker{
+  font-family:"IBM Plex Mono",monospace!important;
+  letter-spacing:.055em!important;
+}
+body:has(.consult-hero) main a{
+  text-underline-offset:3px;
+}
+@media(max-width:760px){
+  body:has(.consult-hero){--home-gutter:18px}
+  body:has(.consult-hero) main > section.section.container{
+    padding-top:var(--home-section-space-mobile)!important;
+    padding-bottom:var(--home-section-space-mobile)!important;
+  }
+}
+@media(min-width:761px) and (max-width:1024px){
+  body:has(.consult-hero){--home-gutter:24px}
+}
