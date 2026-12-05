@@ -10055,3 +10055,61 @@ body:has(.consult-hero) #home .hero-profile-copy small{
   .testimonial-attribution>div>span{font-size:10px!important}
 }
 @media(prefers-reduced-motion:reduce){.testimonial-card{transition:none!important}.testimonial-card:hover{transform:none!important}}
+
+
+/* TYPOLOGY card: a distinct, refined French skincare-inspired editorial treatment. */
+.testimonial-card-typology{
+  position:relative!important;
+  overflow:hidden!important;
+  border:1px solid #E5DED5!important;
+  border-top:2px solid #292724!important;
+  background:linear-gradient(145deg,#FFFDF9 0%,#F8F4EE 100%)!important;
+  box-shadow:0 4px 12px rgba(48,39,29,.035),0 18px 38px rgba(48,39,29,.045)!important;
+}
+.testimonial-card-typology::after{
+  content:"";
+  position:absolute;
+  right:-54px;top:-66px;
+  width:190px;height:190px;
+  border:1px solid rgba(91,77,61,.10);
+  border-radius:50%;
+  box-shadow:0 0 0 20px rgba(91,77,61,.025),0 0 0 40px rgba(91,77,61,.018);
+  pointer-events:none;
+}
+.testimonial-card-typology .testimonial-card-top,
+.testimonial-card-typology blockquote,
+.testimonial-card-typology .testimonial-attribution{position:relative;z-index:1}
+.testimonial-card-typology .testimonial-service{
+  color:#766B5E!important;
+  letter-spacing:.16em!important;
+}
+.testimonial-card-typology .testimonial-card-top{border-bottom-color:#EAE3D9!important}
+.testimonial-card-typology .testimonial-quote-open,
+.testimonial-card-typology .testimonial-quote-close{color:#8A765F!important}
+.testimonial-card-typology blockquote{color:#332F2A!important}
+.testimonial-card-typology .testimonial-attribution{border-top-color:#E7DED2!important}
+.testimonial-card-typology .testimonial-avatar.testimonial-avatar-initials{
+  border:1px solid #DCCDBB!important;
+  background:#EFE6DA!important;
+  color:#594A3B!important;
+}
+.testimonial-card-typology .testimonial-attribution strong{color:#28241F!important}
+.testimonial-card-typology .testimonial-attribution>div>span{color:#756B60!important}
+.testimonial-card-typology .testimonial-brand-mark{
+  position:relative;z-index:1;
+  padding:8px 10px!important;
+  border:1px solid #D9CDBE!important;
+  background:#F7F1E8!important;
+  color:#39332B!important;
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-size:10px!important;
+  font-weight:600!important;
+  letter-spacing:.15em!important;
+}
+.testimonial-card-typology:hover{
+  border-color:#CFC0AD!important;
+  box-shadow:0 8px 18px rgba(48,39,29,.05),0 24px 48px rgba(48,39,29,.075)!important;
+}
+@media(max-width:650px){
+  .testimonial-card-typology::after{right:-90px;top:-85px}
+}
