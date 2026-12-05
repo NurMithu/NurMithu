@@ -9549,3 +9549,79 @@ body:has(.consult-hero) #home .hero-profile-copy small{
     column-gap:clamp(28px,3.5vw,52px)!important;
   }
 }
+
+
+/* FINAL HERO VISUAL CLEANUP: remove the grey stage and use the full right column. */
+#home.consult-hero .consult-hero-visual,
+#home.consult-hero .consult-hero-visual::before,
+#home.consult-hero .consult-hero-visual::after,
+#home.consult-hero .hero-media-stage,
+#home.consult-hero .hero-media-stage::before,
+#home.consult-hero .hero-media-stage::after{
+  background:transparent!important;
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+}
+#home.consult-hero .consult-hero-visual,
+#home.consult-hero .hero-media-stage{
+  display:block!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:none!important;
+  height:auto!important;
+  min-height:0!important;
+  margin:0!important;
+  padding:0!important;
+  box-sizing:border-box!important;
+}
+#home.consult-hero .hero-media-stage{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  gap:14px!important;
+}
+#home.consult-hero .hero-video-shell{
+  display:block!important;
+  position:relative!important;
+  width:100%!important;
+  max-width:none!important;
+  margin:0!important;
+  padding:0!important;
+  aspect-ratio:16 / 9!important;
+  overflow:hidden!important;
+  box-sizing:border-box!important;
+  background:#10283C!important;
+  border:1px solid #D5DEE7!important;
+  border-radius:3px!important;
+  box-shadow:0 18px 42px rgba(16,40,60,.12)!important;
+}
+#home.consult-hero .hero-workflow-video{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  object-fit:contain!important;
+  object-position:center!important;
+}
+#home.consult-hero .hero-profile-card{
+  position:relative!important;
+  inset:auto!important;
+  display:flex!important;
+  width:100%!important;
+  max-width:none!important;
+  min-height:76px!important;
+  margin:0!important;
+  box-sizing:border-box!important;
+}
+@media(min-width:901px){
+  #home.consult-hero{
+    grid-template-columns:minmax(0,.68fr) minmax(0,1.32fr)!important;
+    align-items:start!important;
+    column-gap:clamp(28px,3.5vw,52px)!important;
+  }
+  #home.consult-hero .consult-hero-visual{align-self:start!important;margin-top:10px!important}
+}
+@media(max-width:900px){
+  #home.consult-hero{grid-template-columns:minmax(0,1fr)!important}
+  #home.consult-hero .consult-hero-visual{width:100%!important;max-width:none!important}
+}
