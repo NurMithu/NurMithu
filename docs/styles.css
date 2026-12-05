@@ -10122,3 +10122,230 @@ body:has(.consult-hero) #home .hero-profile-copy small{
 #home .hero-specialties{max-width:620px;line-height:2}
 #home .hero-personal-promise{max-width:600px}
 @media(max-width:600px){#home .hero-eyebrow{font-size:9px;letter-spacing:.14em;margin-bottom:17px}#home .consult-hero-copy h1{line-height:1.08}}
+
+
+/* Services: clearer three-pillar hierarchy with a quieter supporting capability. */
+body:has(.consult-hero) .services-section{
+  padding-top:clamp(68px,7vw,92px);
+  padding-bottom:clamp(68px,7vw,92px);
+}
+body:has(.consult-hero) .services-section>.section-kicker{
+  margin-bottom:20px;
+}
+body:has(.consult-hero) .services-section>.section-kicker span{
+  color:#0F62FE;
+  font:600 10px/1.6 "IBM Plex Mono",monospace;
+  letter-spacing:.09em;
+}
+body:has(.consult-hero) .services-section>.section-kicker p{
+  color:#6F6F6F;
+  font-size:10px;
+  letter-spacing:.11em;
+}
+body:has(.consult-hero) .services-intro{
+  grid-template-columns:minmax(0,1.08fr) minmax(300px,.92fr);
+  align-items:end;
+  gap:clamp(28px,4.5vw,64px);
+  margin-bottom:34px;
+}
+body:has(.consult-hero) .services-intro h2{
+  max-width:690px;
+  color:#161616;
+  font-size:clamp(34px,4vw,52px);
+  line-height:1.08;
+  letter-spacing:-.052em;
+}
+body:has(.consult-hero) .services-intro-copy{
+  max-width:500px;
+}
+body:has(.consult-hero) .services-intro-copy p{
+  color:#525252;
+  font-size:14px;
+  line-height:1.8;
+}
+body:has(.consult-hero) .services-intro-copy .services-intro-support{
+  margin-top:13px;
+  padding:12px 14px;
+  background:#F4F7FA;
+  border-left:2px solid #0F62FE;
+  color:#393939;
+  font-size:12px;
+  font-weight:600;
+}
+body:has(.consult-hero) .services-grid-three{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:14px;
+  align-items:stretch;
+}
+body:has(.consult-hero) .services-grid-three>.service-card:not(.service-card-supporting){
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  min-height:100%;
+  padding:25px 23px 22px;
+  background:#FFFFFF;
+  border:1px solid #DDE1E5;
+  border-top:3px solid #0F62FE;
+  border-radius:3px;
+  box-shadow:0 5px 18px rgba(22,22,22,.035);
+}
+body:has(.consult-hero) .services-grid-three .service-category{
+  color:#525252;
+  font:600 9px/1.6 "IBM Plex Mono",monospace;
+  letter-spacing:.055em;
+}
+body:has(.consult-hero) .services-grid-three .service-card h3{
+  margin:18px 0 12px;
+  color:#161616;
+  font-size:clamp(19px,1.8vw,23px);
+  line-height:1.22;
+  letter-spacing:-.035em;
+}
+body:has(.consult-hero) .services-grid-three .service-card .service-outcome{
+  margin:0 0 13px;
+  color:#262626;
+  font-size:13px;
+  line-height:1.6;
+  font-weight:700;
+}
+body:has(.consult-hero) .services-grid-three .service-card-heading>p:not(.service-outcome){
+  color:#525252;
+  font-size:12px;
+  line-height:1.8;
+}
+body:has(.consult-hero) .services-grid-three .service-details{
+  margin-top:8px;
+  padding-top:16px;
+  border-top:1px solid #E0E0E0;
+}
+body:has(.consult-hero) .services-grid-three .service-detail{
+  margin-bottom:13px;
+}
+body:has(.consult-hero) .services-grid-three .service-detail>span,
+body:has(.consult-hero) .services-grid-three .service-evidence>span{
+  color:#6F6F6F;
+  font:600 9px/1.5 "IBM Plex Mono",monospace;
+  letter-spacing:.08em;
+}
+body:has(.consult-hero) .services-grid-three .service-detail p{
+  margin:6px 0 0;
+  color:#525252;
+  font-size:11px;
+  line-height:1.75;
+}
+body:has(.consult-hero) .services-grid-three .service-evidence{
+  margin-top:auto;
+  padding-top:14px;
+  border-top:1px solid #E0E0E0;
+}
+body:has(.consult-hero) .services-grid-three .service-evidence .service-link{
+  color:#0F62FE;
+  font-size:11px;
+  line-height:1.65;
+}
+body:has(.consult-hero) .services-grid-three .service-evidence .service-link:hover{
+  color:#0043CE;
+  text-decoration:underline;
+}
+body:has(.consult-hero) .services-grid-three>.service-card-supporting{
+  grid-column:1 / -1;
+  display:grid;
+  grid-template-columns:minmax(220px,.85fr) minmax(0,1.15fr) minmax(190px,.7fr);
+  gap:24px;
+  align-items:center;
+  min-height:0;
+  padding:19px 23px;
+  background:#F4F7FA;
+  border:1px solid #DDE1E5;
+  border-radius:3px;
+}
+body:has(.consult-hero) .services-grid-three .service-card-supporting h3{
+  margin:8px 0;
+  font-size:18px;
+}
+body:has(.consult-hero) .services-grid-three .service-card-supporting .service-outcome{
+  margin-bottom:0;
+  font-size:12px;
+}
+body:has(.consult-hero) .services-grid-three .service-card-supporting .service-card-heading>p:not(.service-outcome){
+  display:none;
+}
+body:has(.consult-hero) .services-grid-three .service-card-supporting .service-details{
+  margin:0;
+  padding:0 0 0 22px;
+  border-top:0;
+  border-left:1px solid #DDE1E5;
+}
+body:has(.consult-hero) .services-grid-three .service-card-supporting .service-detail{
+  margin:0;
+}
+body:has(.consult-hero) .services-grid-three .service-card-supporting .service-detail:nth-child(2){
+  display:none;
+}
+body:has(.consult-hero) .services-grid-three .service-card-supporting .service-evidence{
+  margin:0;
+  padding:0 0 0 20px;
+  border-top:0;
+  border-left:1px solid #DDE1E5;
+}
+body:has(.consult-hero) .diagnostic-offers{
+  margin-top:36px;
+  padding-top:28px;
+  border-top:1px solid #DDE1E5;
+}
+body:has(.consult-hero) .diagnostic-intro h3{
+  color:#161616;
+  font-size:clamp(25px,3vw,34px);
+  line-height:1.15;
+  letter-spacing:-.04em;
+}
+body:has(.consult-hero) .diagnostic-grid{
+  gap:12px;
+}
+body:has(.consult-hero) .diagnostic-card{
+  border-radius:3px;
+  border-color:#DDE1E5;
+  box-shadow:none;
+}
+body:has(.consult-hero) .services-footer{
+  margin-top:28px;
+  padding:22px 24px;
+  background:#F4F7FA;
+  border:1px solid #DDE1E5;
+  border-radius:3px;
+}
+body:has(.consult-hero) .services-footer>p{
+  max-width:790px;
+  color:#393939;
+  font-size:13px;
+  line-height:1.8;
+}
+@media(max-width:900px){
+  body:has(.consult-hero) .services-intro{grid-template-columns:1fr;gap:15px}
+  body:has(.consult-hero) .services-intro-copy{max-width:720px}
+  body:has(.consult-hero) .services-grid-three{grid-template-columns:repeat(2,minmax(0,1fr))}
+  body:has(.consult-hero) .services-grid-three>.service-card-supporting{
+    grid-column:1 / -1;
+    grid-template-columns:1fr 1fr;
+  }
+  body:has(.consult-hero) .services-grid-three .service-card-supporting .service-evidence{
+    grid-column:1 / -1;
+    padding:13px 0 0;
+    border-left:0;
+    border-top:1px solid #DDE1E5;
+  }
+}
+@media(max-width:620px){
+  body:has(.consult-hero) .services-grid-three{grid-template-columns:1fr;gap:12px}
+  body:has(.consult-hero) .services-grid-three>.service-card:not(.service-card-supporting){padding:22px 19px}
+  body:has(.consult-hero) .services-grid-three>.service-card-supporting{grid-template-columns:1fr;gap:12px;padding:19px}
+  body:has(.consult-hero) .services-grid-three .service-card-supporting .service-details{
+    padding:13px 0 0;border-left:0;border-top:1px solid #DDE1E5;
+  }
+  body:has(.consult-hero) .services-grid-three .service-card-supporting .service-evidence{
+    padding:12px 0 0;border-top:1px solid #DDE1E5;
+  }
+  body:has(.consult-hero) .diagnostic-intro{grid-template-columns:1fr;gap:10px}
+  body:has(.consult-hero) .services-footer{padding:19px}
+}
