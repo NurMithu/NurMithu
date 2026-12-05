@@ -8623,3 +8623,93 @@ body:has(.consult-hero) #home .hero-meta strong{font-weight:700;color:#393939}
   body:has(.consult-hero) #home .hero-decision:nth-child(even){padding-left:12px;border-left:1px solid #DDE1E5}
   body:has(.consult-hero) #home .hero-decision:last-child{border-left:0;padding-left:0}
 }
+
+
+/* HERO ALIGNMENT REFINEMENT: clean left-aligned editorial flow, following the solo-specialist reference. */
+body:has(.consult-hero) #home.consult-hero{
+  align-items:start!important;
+}
+body:has(.consult-hero) #home .consult-hero-copy{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  justify-content:flex-start!important;
+  text-align:left!important;
+  min-width:0;
+  padding-top:4px;
+}
+body:has(.consult-hero) #home .consult-hero-copy h1{
+  width:100%;
+  max-width:680px;
+  margin:0 0 22px!important;
+  text-align:left!important;
+  font-size:clamp(42px,4.35vw,62px)!important;
+  line-height:1.045!important;
+  letter-spacing:-.055em!important;
+}
+body:has(.consult-hero) #home .consult-lead{
+  width:100%;
+  max-width:610px;
+  margin:0 0 13px!important;
+  text-align:left!important;
+  font-size:clamp(16px,1.2vw,18px)!important;
+  line-height:1.65!important;
+}
+body:has(.consult-hero) #home .consult-detail{
+  width:100%;
+  max-width:600px;
+  margin:0!important;
+  text-align:left!important;
+  font-size:13px!important;
+  line-height:1.72!important;
+}
+body:has(.consult-hero) #home .hero-specialties{
+  max-width:610px;
+  margin:18px 0 0;
+  color:#525252;
+  font:500 11px/1.9 "IBM Plex Sans",sans-serif;
+  text-align:left;
+}
+body:has(.consult-hero) #home .hero-specialties strong{color:#262626;font-weight:600}
+body:has(.consult-hero) #home .hero-specialties span{padding:0 5px;color:#0F62FE}
+body:has(.consult-hero) #home .hero-actions{
+  width:100%;
+  justify-content:flex-start!important;
+  align-items:center!important;
+  margin:22px 0 0!important;
+  gap:14px 20px!important;
+}
+body:has(.consult-hero) #home .hero-personal-promise{
+  margin:17px 0 0!important;
+  max-width:590px;
+  text-align:left!important;
+  font-size:12px!important;
+  line-height:1.65!important;
+}
+body:has(.consult-hero) #home .hero-meta{
+  width:100%;
+  max-width:610px;
+  margin:18px 0 0!important;
+  text-align:left!important;
+  font-size:8px!important;
+  line-height:1.8!important;
+}
+body:has(.consult-hero) #home .consult-hero-visual{
+  align-self:start!important;
+  margin-top:4px!important;
+}
+@media(max-width:900px){
+  body:has(.consult-hero) #home .consult-hero-copy{max-width:760px}
+  body:has(.consult-hero) #home .consult-hero-copy h1{max-width:760px}
+}
+@media(max-width:600px){
+  body:has(.consult-hero) #home .consult-hero-copy{padding-top:0}
+  body:has(.consult-hero) #home .consult-hero-copy h1{
+    font-size:clamp(39px,10vw,47px)!important;
+    line-height:1.07!important;
+    margin-bottom:17px!important;
+  }
+  body:has(.consult-hero) #home .hero-specialties{margin-top:14px;font-size:11px}
+  body:has(.consult-hero) #home .hero-actions{margin-top:18px!important}
+  body:has(.consult-hero) #home .hero-meta{margin-top:14px!important}
+}
