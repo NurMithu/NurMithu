@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 760" role="img" aria-labelledby="title desc">
+<title id="title">Customer acquisition cost and contribution payback framework</title>
+<desc id="desc">A U.S. direct-to-consumer acquisition economics dashboard. It traces advertising and acquisition costs to first-time customers, then cumulative contribution after discounts, refunds, product costs, fulfilment and payment fees. A payback timeline shows the point at which cumulative contribution covers customer acquisition cost. Illustrative only, with no observed company figures or benchmark claims.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#101a31"/><stop offset="1" stop-color="#183b59"/></linearGradient><pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#fff" stroke-opacity=".055"/></pattern><linearGradient id="accent" x1="0" x2="1"><stop stop-color="#55d6c3"/><stop offset="1" stop-color="#70a9ff"/></linearGradient></defs>
+<rect width="1440" height="760" rx="30" fill="url(#bg)"/><rect width="1440" height="760" rx="30" fill="url(#grid)"/>
+<g font-family="Arial,Helvetica,sans-serif">
+<text x="76" y="72" fill="#82d9ce" font-size="15" font-weight="700" letter-spacing="3">U.S. DTC &amp; E-COMMERCE • ACQUISITION ECONOMICS</text>
+<text x="76" y="130" fill="#fff" font-size="43" font-weight="700" letter-spacing="-1.2">When does a new customer pay back?</text>
+<text x="76" y="169" fill="#c0cede" font-size="19">CAC is the starting cost. Customer contribution shows how—and when—it is recovered.</text>
+<g transform="translate(76 210)">
+<rect width="1288" height="180" rx="20" fill="#fff"/>
+<text x="30" y="42" fill="#596b80" font-size="12" font-weight="700" letter-spacing="2">FROM ACQUISITION SPEND TO CUSTOMER ECONOMICS</text>
+<rect x="30" y="67" width="330" height="82" rx="12" fill="#eef3ff"/><text x="54" y="98" fill="#254b86" font-size="15" font-weight="700">1  Acquisition cost</text><text x="54" y="125" fill="#62748a" font-size="12">Media + agency / creative costs included by policy</text>
+<path d="M375 108H430" stroke="#6b91d8" stroke-width="4" stroke-linecap="round"/><path d="M418 96l14 12-14 12" fill="none" stroke="#6b91d8" stroke-width="4" stroke-linecap="round"/>
+<rect x="450" y="67" width="330" height="82" rx="12" fill="#f3f6fa"/><text x="474" y="98" fill="#253a55" font-size="15" font-weight="700">2  First-time customers</text><text x="474" y="125" fill="#62748a" font-size="12">Deduplicated new buyers—not clicks or orders</text>
+<path d="M795 108H850" stroke="#6b91d8" stroke-width="4" stroke-linecap="round"/><path d="M838 96l14 12-14 12" fill="none" stroke="#6b91d8" stroke-width="4" stroke-linecap="round"/>
+<rect x="870" y="67" width="388" height="82" rx="12" fill="#eaf8f5"/><text x="894" y="98" fill="#12665e" font-size="15" font-weight="700">3  Contribution over time</text><text x="894" y="125" fill="#547a75" font-size="12">Net sales less variable costs, tracked by cohort</text>
+</g>
+<g transform="translate(76 420)">
+<rect width="790" height="270" rx="20" fill="#fff"/>
+<text x="30" y="42" fill="#596b80" font-size="12" font-weight="700" letter-spacing="2">CUMULATIVE CONTRIBUTION VS. CAC</text>
+<text x="30" y="68" fill="#8996a6" font-size="12">Conceptual payback path • not measured company performance</text>
+<g transform="translate(80 95)">
+<path d="M0 0V135H650" fill="none" stroke="#9aa8b8" stroke-width="1.5"/>
+<g stroke="#e7ecf2"><path d="M0 45H650M0 90H650"/></g>
+<path d="M0 120 C100 115 150 100 230 85 S370 52 450 28 S560 12 650 4" fill="none" stroke="#178b80" stroke-width="5" stroke-linecap="round"/>
+<path d="M0 68H650" stroke="#d18b2e" stroke-width="2.5" stroke-dasharray="8 7"/>
+<path d="M420 0V135" stroke="#178b80" stroke-width="2" stroke-dasharray="5 6"/>
+<circle cx="420" cy="36" r="7" fill="#178b80" stroke="#fff" stroke-width="3"/>
+<g fill="#758397" font-size="11"><text x="-12" y="4" text-anchor="end">More</text><text x="-12" y="139" text-anchor="end">Less</text><text x="0" y="158">Acquisition</text><text x="215" y="158">Month 3</text><text x="410" y="158">Month 6</text><text x="620" y="158" text-anchor="end">Month 12</text></g>
+<text x="438" y="28" fill="#178b80" font-size="12" font-weight="700">Illustrative payback point</text>
+<text x="470" y="61" fill="#b6781f" font-size="11" font-weight="700">CAC to recover</text>
+</g>
+</g>
+<g transform="translate(892 420)">
+<rect width="472" height="270" rx="20" fill="#fff"/>
+<text x="30" y="42" fill="#596b80" font-size="12" font-weight="700" letter-spacing="2">CALCULATE THE RIGHT PAYBACK</text>
+<text x="30" y="80" fill="#182b45" font-size="18" font-weight="700">Customer acquisition cost</text>
+<text x="30" y="105" fill="#62748a" font-size="13">Eligible acquisition spend ÷ new customers acquired</text>
+<path d="M30 124H442" stroke="#e2e8f0"/>
+<text x="30" y="157" fill="#182b45" font-size="18" font-weight="700">Cumulative contribution</text>
+<text x="30" y="182" fill="#62748a" font-size="13">Net sales − discounts − refunds − variable costs</text>
+<rect x="30" y="205" width="412" height="42" rx="9" fill="#eaf8f5"/><text x="46" y="232" fill="#12665e" font-size="13" font-weight="700">Payback: when cumulative contribution ≥ CAC</text>
+</g>
+<text x="76" y="728" fill="#c0cede" font-size="12">Compare fully observed cohorts over equal time windows. Define included acquisition costs once; do not subtract the same spend twice.</text>
+</g></svg>

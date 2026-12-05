@@ -1,0 +1,82 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>E-commerce Returns & Product Profitability | Nur A Alam</title><meta name="description" content="Build a practical e-commerce returns analysis in SQL Server to identify refund patterns, net revenue leakage and product-level contribution risk."><meta name="author" content="Nur A Alam"><meta name="robots" content="index,follow"><link rel="canonical" href="https://nur-alam-analytics.github.io/insights/ecommerce-returns-profitability-analysis/"><meta property="og:type" content="article"><meta property="og:title" content="E-commerce Returns & Product Profitability"><meta property="og:description" content="Build a practical e-commerce returns analysis in SQL Server to identify refund patterns, net revenue leakage and product-level contribution risk."><meta property="og:url" content="https://nur-alam-analytics.github.io/insights/ecommerce-returns-profitability-analysis/"><meta property="og:image" content="https://nur-alam-analytics.github.io/assets/returns-profitability.svg"><meta property="article:published_time" content="2026-11-29"><meta property="og:locale" content="en_US"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Which products look profitable until returns arrive?"><meta name="twitter:description" content="Build a practical e-commerce returns analysis in SQL Server to identify refund patterns, net revenue leakage and product-level contribution risk."><meta name="twitter:image" content="https://nur-alam-analytics.github.io/assets/returns-profitability.svg"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Which products look profitable until returns arrive?","description":"Build a practical e-commerce returns analysis in SQL Server to identify refund patterns, net revenue leakage and product-level contribution risk.","image":["https://nur-alam-analytics.github.io/assets/returns-profitability.svg"],"author":{"@type":"Person","name":"Nur A Alam","url":"https://nur-alam-analytics.github.io/"},"datePublished":"2026-11-29","dateModified":"2026-11-29","mainEntityOfPage":"https://nur-alam-analytics.github.io/insights/ecommerce-returns-profitability-analysis/","articleSection":"Profitability & operations"}</script><style>:root{--bg:#F4F4F4;--ink:#161616;--muted:#525252;--line:rgba(0,17,65,.13);--violet:#0F62FE;--teal:#4589FF;--gold:#6F6F6F}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.72 system-ui,-apple-system,"Segoe UI",sans-serif}.shell{width:min(1060px,calc(100% - 40px));margin:auto}header{position:sticky;top:0;background:rgba(244,244,244,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);z-index:2}.nav{height:66px;display:flex;align-items:center;justify-content:space-between}.nav a,.crumb a{color:var(--muted);text-decoration:none;font-size:13px}.brand{font-size:19px!important;font-weight:800;color:var(--ink)!important;letter-spacing:-.04em}.brand i{color:var(--teal);font-style:normal}.crumb{padding:26px 0 0;color:var(--muted);font-size:13px}.layout{display:grid;grid-template-columns:minmax(0,740px) 220px;gap:55px;padding:38px 0 85px}.kicker{font:700 11px ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}h1{font-size:clamp(38px,5.5vw,62px);line-height:1.03;letter-spacing:-.06em;margin:14px 0 16px}.dek{font-size:19px;color:var(--muted);line-height:1.55}.meta{font-size:12px;color:var(--muted);padding:18px 0;border-bottom:1px solid var(--line)}.cover{margin:28px 0 35px;padding:15px;border:1px solid var(--line);border-radius:18px;background:#EDF5FF}.cover img{display:block;width:100%;max-height:390px;object-fit:contain}.prose{color:#393939}.prose h2{font-size:29px;line-height:1.15;letter-spacing:-.045em;color:var(--ink);margin:43px 0 13px}.prose h3{font-size:20px;color:var(--ink);margin:27px 0 8px}.prose li{margin:8px 0}.prose a{color:#0043CE;text-underline-offset:3px}.prose strong{color:var(--ink)}.prose pre{white-space:pre;overflow-x:auto;padding:18px;border-radius:13px;background:#161616;color:#E8E8E8;font:13px/1.65 ui-monospace,Consolas,monospace}.formula,.callout{margin:20px 0;padding:17px 20px;border-radius:13px;background:#FFFFFF;border:1px solid var(--line)}.formula{font:600 14px/1.7 ui-monospace,monospace;overflow-wrap:anywhere}.callout{border-left:3px solid var(--teal);background:rgba(69,137,255,.07)}.toc{position:sticky;top:95px;padding:18px;border:1px solid var(--line);border-radius:14px;background:#FFFFFFa8;height:max-content}.toc b{font-size:11px;letter-spacing:.1em;text-transform:uppercase}.toc a{display:block;text-decoration:none;color:var(--muted);font-size:12px;padding:7px 0}.share{margin:35px 0;display:flex;gap:10px;flex-wrap:wrap}.share a,.cta a{padding:10px 15px;border-radius:9px;text-decoration:none;font-size:13px;font-weight:700;background:#FFFFFF;border:1px solid var(--line)}.share a:first-child,.cta a{background:linear-gradient(100deg,var(--violet),var(--teal));color:#FFFFFF;border:0}.cta{margin-top:35px;padding:28px;border-radius:17px;background:#161616;color:#FFFFFF}.cta h2{font-size:29px;line-height:1.1;margin:8px 0}.cta p{color:#D1D1D1}.cta a{background:#FFFFFF;color:#161616}.sources{font-size:14px}footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:12px;display:flex;justify-content:space-between}@media(max-width:820px){.layout{grid-template-columns:1fr}.toc{display:none}}@media(max-width:560px){.shell{width:calc(100% - 30px)}.dek{font-size:17px}.prose h2{font-size:25px}footer{display:block}}</style><link rel="stylesheet" href="../../ibm-carbon.css">
+</head><body><header><div class="shell nav"><a class="brand" href="../../">Nur<i>-A-</i>Alam</a><a href="../">← All insights</a></div></header><div class="shell crumb"><a href="../../">Home</a> / <a href="../">Insights</a> / Returns & profitability</div><main class="shell layout"><article><div class="kicker">Profitability & operations · US e-commerce</div><h1>Which products look profitable until returns arrive?</h1><p class="dek">Build a practical e-commerce returns analysis in SQL Server to identify refund patterns, net revenue leakage and product-level contribution risk.</p><div class="meta">By Nur A Alam · November 29, 2026 · 10 min read</div><figure class="cover"><img src="../../assets/returns-profitability.svg" alt="Which products look profitable until returns arrive?" loading="eager" decoding="async"></figure><div class="prose">
+<p>A product can look like a bestseller in a sales dashboard and still destroy contribution after refunds, return shipping, handling and damaged inventory are included. A high return rate is not automatically bad, but unexplained return costs make product and acquisition decisions unreliable.</p>
+<p>This workflow connects orders, order items and returns so a growth or merchandising team can see where returned value is concentrated and which products need investigation.</p>
+<h2 id="define">1. Agree on what a return means</h2>
+<p>Separate a return request, an approved return, a received item, a refund and a restocked unit. These are different events. A refund can occur without a physical return, and an item can be returned without being resellable. Define the financial event and date that finance considers final.</p>
+<div class="callout">The example below assumes a line-item return table with a finalized refunded quantity and refund amount. Adapt names and status rules to your commerce platform and accounting policy.</div>
+<h2 id="schema">2. Start with a clear data model</h2>
+<pre><code>-- dbo.Orders: order_id, customer_id, order_date, order_status
+-- dbo.OrderItems: order_item_id, order_id, product_id,
+--                 quantity, net_line_revenue, unit_cost
+-- dbo.Returns: return_id, order_item_id, return_date,
+--              returned_quantity, refund_amount, return_status
+-- dbo.Products: product_id, product_name, category</code></pre>
+<p>Use a stable line-item key. Joining returns to orders only by customer or product can multiply values when a customer buys the same product several times.</p>
+<h2 id="sql">3. Calculate product-level return and contribution signals</h2>
+<p>This SQL Server example aggregates finalized returns at the order-item level before joining them to sales. It caps returned quantity at sold quantity for the rate calculation and flags data that exceeds the purchased quantity for investigation.</p>
+<pre><code>WITH return_by_item AS (
+    SELECT
+        r.order_item_id,
+        SUM(r.returned_quantity) AS returned_qty,
+        SUM(r.refund_amount) AS refund_amount
+    FROM dbo.Returns r
+    WHERE r.return_status IN ('received', 'refunded')
+    GROUP BY r.order_item_id
+),
+item_economics AS (
+    SELECT
+        oi.order_item_id,
+        oi.order_id,
+        oi.product_id,
+        oi.quantity,
+        oi.net_line_revenue,
+        oi.unit_cost,
+        COALESCE(r.returned_qty, 0) AS returned_qty,
+        COALESCE(r.refund_amount, 0) AS refund_amount
+    FROM dbo.OrderItems oi
+    LEFT JOIN return_by_item r
+      ON r.order_item_id = oi.order_item_id
+),
+product_summary AS (
+    SELECT
+        p.product_id,
+        p.product_name,
+        p.category,
+        SUM(e.quantity) AS units_sold,
+        SUM(e.returned_qty) AS units_returned,
+        SUM(e.net_line_revenue) AS sales_before_refunds,
+        SUM(e.refund_amount) AS refunds,
+        SUM(e.quantity * e.unit_cost) AS product_cost
+    FROM item_economics e
+    JOIN dbo.Products p
+      ON p.product_id = e.product_id
+    JOIN dbo.Orders o
+      ON o.order_id = e.order_id
+    WHERE o.order_status IN ('paid', 'fulfilled', 'partially_refunded', 'refunded')
+    GROUP BY p.product_id, p.product_name, p.category
+)
+SELECT
+    product_id,
+    product_name,
+    category,
+    units_sold,
+    units_returned,
+    CAST(units_returned * 1.0 /
+         NULLIF(units_sold, 0) AS decimal(8,4)) AS unit_return_rate,
+    sales_before_refunds,
+    refunds,
+    sales_before_refunds - refunds AS net_sales_after_refunds,
+    sales_before_refunds - refunds - product_cost
+        AS product_contribution_before_fulfillment
+FROM product_summary
+ORDER BY refunds DESC;</code></pre>
+<p>The contribution shown here is deliberately partial. It subtracts product cost on all units originally sold, even when returned units may later be restocked, so it is a conservative product-level view rather than a complete return-adjusted profit calculation. It also excludes shipping, payment fees, return labels, handling, damaged inventory recovery and marketing. Add recovery value and these costs only when reliable data is available, and label the result clearly.</p>
+<h2 id="diagnose">4. Find the reason, not just the rate</h2>
+<ul><li>Break returns down by product variant, size, category, supplier and reason code.</li><li>Compare first-time and returning customers, acquisition cohorts and promotional periods.</li><li>Separate fit or expectation issues from damage, fulfillment errors and changed minds.</li><li>Review the time between delivery and return to identify late-arriving cost.</li></ul>
+<p>A product with a high return rate but strong resale recovery may be healthier than a lower-return product with expensive damage. Pair return rate with refund value, recovery value and operational cost.</p>
+<h2 id="decisions">5. Turn the analysis into actions</h2>
+<ul><li>Improve product descriptions, imagery or size guidance when expectation mismatch dominates.</li><li>Investigate supplier or packaging issues when damage clusters by SKU or batch.</li><li>Review paid acquisition targeting if a campaign brings customers with unusually high return behavior.</li><li>Use return-adjusted contribution, not gross sales alone, when prioritizing products.</li></ul>
+<h2 id="checklist">Implementation checklist</h2>
+<ul><li>Confirm the line-item join key and refund status definitions.</li><li>Reconcile refund totals to finance or platform exports.</li><li>Check duplicate return records and returned quantities above sold quantities.</li><li>Report both unit return rate and refund value rate.</li><li>Keep partial contribution clearly separated from fully loaded profit.</li></ul>
+<p class="sources">For broader retail measurement context, see the <a href="https://www.iab.com/wp-content/uploads/2024/01/IAB_Retail_Media_Measurement_Guidelines_January2024.pdf" target="_blank" rel="noopener">IAB / MRC measurement guidelines</a>; for your own reporting, document the exact refund and cost definitions used.</p><div class="share"><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fnur-alam-analytics.github.io%2Finsights%2Fecommerce-returns-profitability-analysis%2F" target="_blank" rel="noopener">Share on LinkedIn ↗</a><a href="../">Explore more insights</a></div><section class="cta"><div class="kicker">Turn analysis into action</div><h2>Need a clearer view of customer growth?</h2><p>Let's discuss the business question, the data available and a practical way to measure what matters.</p><a href="../../#consultation">Book a free 30-minute call ↗</a></section></div></article><aside class="toc"><b>In this guide</b><a href="#define">1. Agree on what a return means</a><a href="#schema">2. Start with a clear data model</a><a href="#sql">3. Calculate product-level return and contribution signals</a><a href="#diagnose">4. Find the reason, not just the rate</a><a href="#decisions">5. Turn the analysis into actions</a><a href="#checklist">Implementation checklist</a></aside></main><footer class="shell"><span>© 2026 Nur A Alam · Customer &amp; Growth Analytics</span><span><a href="../../">Portfolio</a> · <a href="../">Insights</a></span></footer></body></html>
