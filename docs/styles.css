@@ -8695,3 +8695,144 @@ body:has(.consult-hero) .hero-meta{line-height:1.9}
 @media(prefers-reduced-motion:reduce){
   .diagnostic-card,.diagnostic-link{transition:none}
 }
+
+
+/* Hybrid editorial hero: commercial clarity, restrained blue, and the existing workflow media. */
+body:has(.consult-hero) .consult-hero{
+  min-height:0;
+  padding-top:clamp(54px,6.5vw,86px);
+  padding-bottom:clamp(58px,6.5vw,88px);
+  gap:clamp(34px,5vw,68px);
+  grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);
+  align-items:center;
+}
+body:has(.consult-hero) .consult-hero-copy{max-width:690px}
+body:has(.consult-hero) .hero-positioning{
+  display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;
+  margin:0 0 25px;color:#525252;
+  font:600 10px/1.6 "IBM Plex Mono",monospace;letter-spacing:.075em;
+}
+body:has(.consult-hero) .hero-positioning span:first-child{color:#0F62FE}
+body:has(.consult-hero) .hero-positioning span+span:before{
+  content:"/";display:inline-block;margin-right:12px;color:#A8A8A8;
+}
+body:has(.consult-hero) .consult-hero h1{
+  max-width:760px;margin:0 0 23px;
+  color:#161616;font-size:clamp(48px,5.35vw,74px);
+  line-height:1.035;letter-spacing:-.058em;font-weight:600;
+}
+body:has(.consult-hero) .consult-hero h1 em{
+  display:inline;color:#0F62FE;
+  font-family:"IBM Plex Serif",Georgia,serif;font-style:italic;font-weight:600;
+  letter-spacing:-.048em;
+}
+body:has(.consult-hero) .consult-lead{
+  max-width:650px;margin:0 0 14px;
+  color:#393939;font-size:clamp(16px,1.35vw,18px);line-height:1.72;
+}
+body:has(.consult-hero) .consult-detail{
+  max-width:620px;margin:0;color:#525252;font-size:14px;line-height:1.8;
+}
+body:has(.consult-hero) .hero-actions{
+  display:flex;align-items:center;flex-wrap:wrap;gap:14px 22px;margin:27px 0 17px;
+}
+body:has(.consult-hero) .hero-actions .btn.dark{
+  min-height:50px;padding:0 23px;background:#0F62FE;color:#fff;
+  border:1px solid #0F62FE;box-shadow:none;font-size:13px;font-weight:600;
+}
+body:has(.consult-hero) .hero-actions .btn.dark:hover{
+  background:#0043CE;border-color:#0043CE;transform:translateY(-1px);
+}
+body:has(.consult-hero) .hero-secondary-link{
+  min-height:46px;display:inline-flex;align-items:center;
+  color:#161616;font-size:13px;font-weight:600;
+  text-decoration:underline;text-decoration-color:#A8A8A8;text-underline-offset:5px;
+}
+body:has(.consult-hero) .hero-secondary-link:hover{color:#0F62FE;text-decoration-color:#0F62FE}
+body:has(.consult-hero) .hero-meta{
+  max-width:650px;margin-top:19px;color:#6F6F6F;
+  font:500 9px/1.9 "IBM Plex Mono",monospace;letter-spacing:.055em;
+}
+body:has(.consult-hero) .consult-hero-visual{
+  min-height:0;padding:0;border:0;background:transparent;
+  display:block;overflow:visible;isolation:auto;
+}
+.hero-media-stage{position:relative;width:100%;max-width:620px;margin:0 auto;padding:0 0 27px}
+.hero-video-shell{
+  position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;
+  border:1px solid #DDE2E5;background:#F8F6F1;
+  box-shadow:0 22px 58px rgba(22,35,45,.12);
+}
+.hero-workflow-video{
+  display:block;width:100%;height:100%;object-fit:contain;
+  background:#F8F6F1;
+}
+.hero-video-label{
+  position:absolute;top:13px;left:13px;z-index:2;
+  padding:7px 9px;background:rgba(255,255,255,.94);
+  color:#393939;border:1px solid rgba(22,35,45,.10);
+  font:600 8px/1.4 "IBM Plex Mono",monospace;letter-spacing:.08em;
+  pointer-events:none;
+}
+.hero-profile-card{
+  position:absolute;left:18px;bottom:0;z-index:3;
+  display:flex;align-items:center;gap:12px;
+  width:min(285px,calc(100% - 36px));padding:10px 14px 10px 10px;
+  background:#fff;border:1px solid #E0E0E0;
+  box-shadow:0 12px 32px rgba(22,35,45,.13);
+}
+.hero-profile-photo{
+  display:block;flex:0 0 62px;width:62px;height:62px;
+  object-fit:cover;object-position:center 30%;
+}
+.hero-profile-copy{display:flex;min-width:0;flex-direction:column;gap:3px}
+.hero-profile-copy span{
+  color:#0F62FE;font:600 8px/1.4 "IBM Plex Mono",monospace;letter-spacing:.07em;
+}
+.hero-profile-copy strong{color:#161616;font:600 15px/1.35 "IBM Plex Sans",sans-serif}
+.hero-profile-copy small{color:#6F6F6F;font-size:10px;line-height:1.4}
+@media(max-width:900px){
+  body:has(.consult-hero) .consult-hero{
+    grid-template-columns:minmax(0,1fr);gap:34px;
+    padding-top:52px;padding-bottom:58px;
+  }
+  body:has(.consult-hero) .consult-hero-copy{max-width:760px}
+  body:has(.consult-hero) .consult-hero-visual{width:100%;max-width:760px}
+  body:has(.consult-hero) .consult-hero h1{max-width:760px;font-size:clamp(48px,7vw,68px)}
+  .hero-media-stage{max-width:760px}
+}
+@media(max-width:600px){
+  body:has(.consult-hero) .consult-hero{
+    padding-top:39px;padding-bottom:48px;gap:26px;
+  }
+  body:has(.consult-hero) .hero-positioning{
+    gap:5px 9px;margin-bottom:18px;font-size:8px;letter-spacing:.045em;
+  }
+  body:has(.consult-hero) .hero-positioning span+span:before{margin-right:9px}
+  body:has(.consult-hero) .consult-hero h1{
+    margin-bottom:17px;font-size:clamp(40px,10.8vw,54px);line-height:1.06;
+    letter-spacing:-.055em;
+  }
+  body:has(.consult-hero) .consult-lead{font-size:15px;line-height:1.72}
+  body:has(.consult-hero) .consult-detail{font-size:13px;line-height:1.75}
+  body:has(.consult-hero) .hero-actions{
+    align-items:stretch;flex-direction:column;gap:9px;margin:22px 0 13px;
+  }
+  body:has(.consult-hero) .hero-actions .btn.dark{width:100%;justify-content:center}
+  body:has(.consult-hero) .hero-secondary-link{justify-content:center;min-height:42px}
+  body:has(.consult-hero) .hero-meta{font-size:8px;line-height:1.8;margin-top:14px}
+  .hero-media-stage{padding-bottom:22px}
+  .hero-video-shell{aspect-ratio:16/9}
+  .hero-video-label{top:8px;left:8px;padding:5px 6px;font-size:7px}
+  .hero-profile-card{
+    left:10px;width:min(252px,calc(100% - 20px));gap:9px;padding:8px 10px 8px 8px;
+  }
+  .hero-profile-photo{flex-basis:52px;width:52px;height:52px}
+  .hero-profile-copy span{font-size:7px}
+  .hero-profile-copy strong{font-size:13px}
+  .hero-profile-copy small{font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-workflow-video{scroll-behavior:auto}
+  body:has(.consult-hero) .hero-actions .btn.dark{transition:none}
+}
