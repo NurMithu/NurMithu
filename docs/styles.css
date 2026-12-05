@@ -9747,3 +9747,20 @@ body:has(.consult-hero) #home .hero-profile-copy small{
 .decision-maker-note{margin:16px 0 0;color:#6F6F6F;font:400 11px/1.6 "IBM Plex Sans",Arial,sans-serif}
 @media(max-width:900px){.decision-maker-grid{grid-template-columns:1fr}.decision-maker-card{padding:20px}.decision-maker-copy p:last-child{font-size:13px}}
 @media(max-width:600px){.decision-maker-section{padding:58px 18px 54px}.decision-maker-heading h2{font-size:32px}.decision-maker-heading>p{font-size:14px}.decision-maker-card{gap:14px;padding:18px}.decision-maker-avatar{flex-basis:50px;width:50px;height:50px;font-size:15px}}
+
+
+/* Client testimonials */
+.testimonial-section{padding:76px 24px 72px;background:#fff;border-bottom:1px solid #E0E0E0}
+.testimonial-inner{width:min(1160px,100%);margin:0 auto}
+.testimonial-heading{max-width:780px;margin:0 0 30px}
+.testimonial-kicker{display:block;margin:0 0 15px;color:#6F6F6F;font:600 10px/1.4 "IBM Plex Mono",monospace;letter-spacing:.12em}
+.testimonial-heading h2{margin:0 0 14px;color:#161616;font:600 clamp(30px,3.8vw,44px)/1.13 "IBM Plex Sans",Arial,sans-serif;letter-spacing:-.04em}
+.testimonial-heading>p{max-width:700px;margin:0;color:#525252;font:400 15px/1.75 "IBM Plex Sans",Arial,sans-serif}
+.testimonial-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.testimonial-card{display:flex;flex-direction:column;justify-content:space-between;min-width:0;padding:25px 23px;background:#F4F4F4;border:1px solid #E0E0E0;border-top:3px solid #0F62FE;border-radius:3px}
+.testimonial-card blockquote{margin:0 0 24px;color:#393939;font:400 13px/1.8 "IBM Plex Sans",Arial,sans-serif}
+.testimonial-attribution{display:flex;flex-direction:column;gap:4px;padding-top:15px;border-top:1px solid #D1D1D1}
+.testimonial-attribution strong{color:#161616;font:600 14px/1.4 "IBM Plex Sans",Arial,sans-serif}
+.testimonial-attribution span{color:#525252;font:400 11px/1.5 "IBM Plex Sans",Arial,sans-serif}
+@media(max-width:900px){.testimonial-grid{grid-template-columns:1fr}.testimonial-card{padding:22px}.testimonial-card blockquote{font-size:14px}}
+@media(max-width:600px){.testimonial-section{padding:58px 18px 54px}.testimonial-heading h2{font-size:32px}.testimonial-heading>p{font-size:14px}}
