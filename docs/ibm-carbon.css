@@ -8585,3 +8585,41 @@ body:has(.consult-hero) #home.consult-hero .hero-media-stage{
     padding:0!important;
   }
 }
+
+
+/* HERO COPY UPDATE: five concise service signals and a clear direct-access promise. */
+body:has(.consult-hero) #home .hero-positioning{
+  margin:0 0 18px;
+  color:#525252;
+  font:600 9px/1.6 "IBM Plex Mono",monospace;
+  letter-spacing:.075em;
+}
+body:has(.consult-hero) #home .hero-positioning span{padding:0 5px;color:#0F62FE}
+body:has(.consult-hero) #home .hero-decision-map{
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  row-gap:0;
+  margin-top:20px;
+}
+body:has(.consult-hero) #home .hero-decision:nth-child(4){border-left:0;padding-left:0}
+body:has(.consult-hero) #home .hero-personal-promise{
+  margin:16px 0 0;
+  max-width:590px;
+  color:#393939;
+  font-size:12px;
+  line-height:1.65;
+}
+body:has(.consult-hero) #home .hero-personal-promise strong{color:#161616;font-weight:600}
+body:has(.consult-hero) #home .hero-actions{margin-top:19px}
+body:has(.consult-hero) #home .hero-meta{
+  max-width:620px;
+  margin-top:14px;
+  font-size:8px;
+  line-height:1.8;
+}
+body:has(.consult-hero) #home .hero-meta strong{font-weight:700;color:#393939}
+@media(max-width:600px){
+  body:has(.consult-hero) #home .hero-decision-map{grid-template-columns:repeat(2,minmax(0,1fr))}
+  body:has(.consult-hero) #home .hero-decision:nth-child(odd){padding-left:0;border-left:0}
+  body:has(.consult-hero) #home .hero-decision:nth-child(even){padding-left:12px;border-left:1px solid #DDE1E5}
+  body:has(.consult-hero) #home .hero-decision:last-child{border-left:0;padding-left:0}
+}
