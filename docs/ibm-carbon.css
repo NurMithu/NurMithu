@@ -8908,3 +8908,128 @@ body:has(.consult-hero) .brand-logo-item:hover{
   body:has(.consult-hero) .brand-marquee-duplicate{display:none!important}
   body:has(.consult-hero) .brand-market-group{flex-wrap:wrap!important;justify-content:center!important}
 }
+
+
+/* TESTIMONIAL EDITORIAL REFINEMENT 2026-12-05. */
+body:has(.consult-hero) .testimonial-section{
+  padding:clamp(52px,6vw,82px) 0!important;
+  background:#F4F4F4!important;
+  border-top:1px solid #E0E0E0!important;
+  border-bottom:1px solid #E0E0E0!important;
+}
+body:has(.consult-hero) .testimonial-inner{
+  width:min(1240px,calc(100% - 64px))!important;
+  max-width:1240px!important;
+  margin-inline:auto!important;
+}
+body:has(.consult-hero) .testimonial-heading{
+  max-width:760px!important;
+  margin:0 0 30px!important;
+}
+body:has(.consult-hero) .testimonial-kicker{
+  display:block!important;
+  margin-bottom:11px!important;
+  color:#525252!important;
+  font:600 9px/1.5 "IBM Plex Mono",monospace!important;
+  letter-spacing:.1em!important;
+}
+body:has(.consult-hero) .testimonial-heading h2{
+  margin:0 0 12px!important;
+  color:#161616!important;
+  font:600 clamp(29px,3.5vw,42px)/1.12 "IBM Plex Sans",Arial,sans-serif!important;
+  letter-spacing:-.045em!important;
+}
+body:has(.consult-hero) .testimonial-heading p{
+  max-width:620px!important;
+  margin:0!important;
+  color:#525252!important;
+  font:400 16px/1.65 "IBM Plex Sans",Arial,sans-serif!important;
+}
+body:has(.consult-hero) .testimonial-grid{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  align-items:stretch!important;
+  gap:16px!important;
+}
+body:has(.consult-hero) .testimonial-card{
+  display:flex!important;
+  flex-direction:column!important;
+  min-width:0!important;
+  padding:25px 23px 21px!important;
+  background:#FFFFFF!important;
+  border:1px solid #D1D1D1!important;
+  border-radius:2px!important;
+  box-shadow:none!important;
+}
+body:has(.consult-hero) .testimonial-card-top{
+  margin-bottom:18px!important;
+}
+body:has(.consult-hero) .testimonial-service{
+  color:#525252!important;
+  font:600 9px/1.5 "IBM Plex Mono",monospace!important;
+  letter-spacing:.065em!important;
+}
+body:has(.consult-hero) .testimonial-card blockquote{
+  position:relative!important;
+  flex:1 1 auto!important;
+  margin:0 0 25px!important;
+  padding:0!important;
+  color:#262626!important;
+  font:400 15px/1.72 "IBM Plex Sans",Arial,sans-serif!important;
+  letter-spacing:-.008em!important;
+}
+body:has(.consult-hero) .testimonial-quote-open,
+body:has(.consult-hero) .testimonial-quote-close{
+  color:#0F62FE!important;
+  font-family:Georgia,serif!important;
+  font-size:25px!important;
+  line-height:0!important;
+}
+body:has(.consult-hero) .testimonial-attribution{
+  display:grid!important;
+  grid-template-columns:38px minmax(0,1fr) auto!important;
+  align-items:center!important;
+  gap:11px!important;
+  margin-top:auto!important;
+  padding-top:17px!important;
+  border-top:1px solid #E0E0E0!important;
+}
+body:has(.consult-hero) .testimonial-avatar{
+  display:grid!important;
+  place-items:center!important;
+  width:38px!important;
+  height:38px!important;
+  border:1px solid #C6C6C6!important;
+  border-radius:50%!important;
+  background:#F4F4F4!important;
+  color:#393939!important;
+  font:600 11px/1 "IBM Plex Sans",Arial,sans-serif!important;
+}
+body:has(.consult-hero) .testimonial-attribution strong{
+  display:block!important;
+  margin:0 0 4px!important;
+  color:#161616!important;
+  font:600 13px/1.3 "IBM Plex Sans",Arial,sans-serif!important;
+}
+body:has(.consult-hero) .testimonial-attribution div span{
+  display:block!important;
+  color:#525252!important;
+  font:400 11px/1.45 "IBM Plex Sans",Arial,sans-serif!important;
+}
+body:has(.consult-hero) .testimonial-brand-mark{
+  align-self:center!important;
+  color:#393939!important;
+  font:600 12px/1 "IBM Plex Sans",Arial,sans-serif!important;
+  letter-spacing:.025em!important;
+}
+@media(max-width:900px){
+  body:has(.consult-hero) .testimonial-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  body:has(.consult-hero) .testimonial-card:last-child{grid-column:1/-1!important}
+}
+@media(max-width:700px){
+  body:has(.consult-hero) .testimonial-inner{width:calc(100% - 36px)!important}
+  body:has(.consult-hero) .testimonial-grid{grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
+  body:has(.consult-hero) .testimonial-card:last-child{grid-column:auto!important}
+  body:has(.consult-hero) .testimonial-card{padding:21px 19px 18px!important}
+  body:has(.consult-hero) .testimonial-card blockquote{font-size:14px!important;line-height:1.7!important}
+}
