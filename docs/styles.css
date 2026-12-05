@@ -9704,13 +9704,13 @@ body:has(.consult-hero) #home .hero-profile-copy small{
 .brand-marquee-track{display:flex;width:max-content;animation:brand-marquee-scroll 42s linear infinite;will-change:transform}
 .brand-marquee:hover .brand-marquee-track,.brand-marquee:focus-within .brand-marquee-track{animation-play-state:paused}
 .brand-marquee-group{display:flex;align-items:center;flex:0 0 auto;gap:clamp(38px,5vw,76px);padding:7px clamp(19px,2.5vw,38px) 10px}
-.brand-logo-link{display:flex;align-items:center;justify-content:center;flex:0 0 auto;width:clamp(112px,12vw,160px);height:62px;padding:8px 12px;opacity:.84;transition:opacity .2s ease,transform .2s ease}
-.brand-logo-link:hover{opacity:1;transform:translateY(-2px)}
+.brand-logo-item{display:flex;align-items:center;justify-content:center;flex:0 0 auto;width:clamp(112px,12vw,160px);height:62px;padding:8px 12px;opacity:.84;transition:opacity .2s ease,transform .2s ease}
+.brand-logo-item:hover{opacity:1}
 .brand-logo-image{display:block;max-width:100%;max-height:46px;width:auto;height:auto;object-fit:contain}
-.brand-logo-link img[src$=".ico"]{width:42px;height:42px}
-.brand-logo-link img[src*="favicon"]{max-width:52px;max-height:52px}
-.brand-logo-link img[src*="Best-In-Bed"]{max-width:150px;max-height:40px}
-.brand-logo-link img[src*="fishwife-logo"]{max-width:140px;max-height:48px}
+.brand-logo-item img[src$=".ico"]{width:42px;height:42px}
+.brand-logo-item img[src*="favicon"]{max-width:52px;max-height:52px}
+.brand-logo-item img[src*="Best-In-Bed"]{max-width:150px;max-height:40px}
+.brand-logo-item img[src*="fishwife-logo"]{max-width:140px;max-height:48px}
 @keyframes brand-marquee-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media(max-width:700px){
  .brand-trust-strip{padding:27px 0 30px}
@@ -9718,7 +9718,7 @@ body:has(.consult-hero) #home .hero-profile-copy small{
  .brand-trust-kicker{display:block;margin-bottom:9px}
  .brand-trust-heading h2{font-size:21px}
  .brand-marquee-group{gap:38px}
- .brand-logo-link{width:104px;height:56px;padding:6px 8px}.brand-logo-image{max-height:42px}
+ .brand-logo-item{width:104px;height:56px;padding:6px 8px}.brand-logo-image{max-height:42px}
 }
 @media(prefers-reduced-motion:reduce){
  .brand-marquee-track{animation:none}
