@@ -9513,3 +9513,12 @@ body:has(.consult-hero) #home .hero-profile-copy small{
   body:has(.consult-hero) #home .hero-profile-copy strong{font-size:14px!important}
   body:has(.consult-hero) #home .hero-profile-copy small{font-size:9px!important}
 }
+
+
+/* Give the hero video a little more visual weight on desktop. Mobile remains full-width. */
+@media(min-width:901px){
+  body:has(.consult-hero) #home.consult-hero{
+    grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)!important;
+    gap:clamp(30px,4vw,58px)!important;
+  }
+}
