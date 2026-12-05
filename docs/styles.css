@@ -8836,3 +8836,48 @@ body:has(.consult-hero) .consult-hero-visual{
   .hero-workflow-video{scroll-behavior:auto}
   body:has(.consult-hero) .hero-actions .btn.dark{transition:none}
 }
+
+
+/* Services refinement: make the three e-commerce offers primary and supporting risk work secondary. */
+.services-section .section-kicker{margin-bottom:24px}
+.services-intro{grid-template-columns:1.05fr .95fr;gap:clamp(28px,5vw,72px);align-items:end;margin-bottom:36px}
+.services-intro h2{max-width:650px;line-height:1.08}
+.services-intro-copy{max-width:510px}
+.services-intro-copy p{font-size:14px;line-height:1.8;color:#525252}
+.services-intro-copy .services-intro-support{margin-top:14px;padding-left:14px;border-left:3px solid #0F62FE;color:#262626;font-size:13px;font-weight:600}
+.services-grid-three .service-card{border-radius:2px}
+.services-grid-three .service-card h3{max-width:25ch}
+.services-grid-three .service-card .service-outcome{max-width:40ch}
+.services-grid-three .service-card-supporting{
+  grid-column:1 / -1;
+  display:grid;
+  grid-template-columns:minmax(220px,.72fr) minmax(0,1.28fr);
+  column-gap:32px;
+  align-items:start;
+  min-height:0;
+  padding:22px 25px;
+  background:#EDF5FF;
+  border-color:#D0E2FF;
+}
+.services-grid-three .service-card-supporting .service-card-heading{grid-column:1}
+.services-grid-three .service-card-supporting .service-details{grid-column:2;grid-row:1 / span 2;margin-top:0;padding-top:0;border-top:0}
+.services-grid-three .service-card-supporting .service-evidence{grid-column:1;grid-row:2}
+.services-grid-three .service-card-supporting h3{font-size:19px;margin:10px 0 8px}
+.services-grid-three .service-card-supporting .service-outcome{font-size:13px}
+.services-grid-three .service-card-supporting .service-details p{font-size:12px}
+@media(max-width:850px){
+ .services-intro{grid-template-columns:1fr;gap:16px}
+ .services-grid-three .service-card-supporting{grid-template-columns:1fr;gap:0}
+ .services-grid-three .service-card-supporting .service-card-heading,
+ .services-grid-three .service-card-supporting .service-details,
+ .services-grid-three .service-card-supporting .service-evidence{grid-column:1;grid-row:auto}
+ .services-grid-three .service-card-supporting .service-details{margin-top:12px;padding-top:14px;border-top:1px solid #D0E2FF}
+}
+@media(max-width:600px){
+ .services-intro{margin-bottom:27px}
+ .services-grid-three{grid-template-columns:1fr;gap:12px}
+ .services-grid-three .service-card{padding:23px 20px}
+ .services-grid-three .service-card-supporting{padding:21px 20px}
+ .diagnostic-grid{grid-template-columns:1fr}
+ .diagnostic-card .diagnostic-fit{min-height:0}
+}
