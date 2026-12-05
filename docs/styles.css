@@ -9645,3 +9645,30 @@ body:has(.consult-hero) #home .hero-profile-copy small{
   outline:0!important;
   box-shadow:none!important;
 }
+
+
+/* DIRECT-ACCESS PORTRAIT: make the consultant photo clearly visible beside the hero video. */
+@media(min-width:601px){
+  #home.consult-hero .hero-profile-card{
+    min-height:132px!important;
+    padding:14px 18px!important;
+    gap:20px!important;
+  }
+  #home.consult-hero .hero-profile-photo{
+    flex:0 0 104px!important;
+    width:104px!important;
+    height:104px!important;
+    object-fit:cover!important;
+    object-position:center 26%!important;
+    border-radius:2px!important;
+    image-rendering:auto!important;
+  }
+  #home.consult-hero .hero-profile-copy strong{font-size:18px!important}
+  #home.consult-hero .hero-profile-copy small{font-size:12px!important}
+}
+@media(max-width:600px){
+  #home.consult-hero .hero-profile-card{min-height:88px!important;padding:10px 12px!important;gap:13px!important}
+  #home.consult-hero .hero-profile-photo{flex:0 0 68px!important;width:68px!important;height:68px!important;object-position:center 26%!important}
+  #home.consult-hero .hero-profile-copy strong{font-size:15px!important}
+  #home.consult-hero .hero-profile-copy small{font-size:10px!important}
+}
