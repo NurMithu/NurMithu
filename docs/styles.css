@@ -9625,3 +9625,23 @@ body:has(.consult-hero) #home .hero-profile-copy small{
   #home.consult-hero{grid-template-columns:minmax(0,1fr)!important}
   #home.consult-hero .consult-hero-visual{width:100%!important;max-width:none!important}
 }
+
+
+/* HERO BACKGROUND FINISH: keep the hero canvas light and remove any residual grey panel treatments. */
+#home.consult-hero,
+#home.consult-hero .consult-hero-copy,
+#home.consult-hero .consult-hero-visual,
+#home.consult-hero .hero-media-stage{
+  background-color:transparent!important;
+  background-image:none!important;
+}
+#home.consult-hero .consult-hero-visual,
+#home.consult-hero .hero-media-stage,
+#home.consult-hero .hero-media-stage::before,
+#home.consult-hero .hero-media-stage::after,
+#home.consult-hero .consult-hero-visual::before,
+#home.consult-hero .consult-hero-visual::after{
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+}
