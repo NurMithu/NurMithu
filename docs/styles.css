@@ -9713,6 +9713,7 @@ body:has(.consult-hero) #home .hero-profile-copy small{
 .brand-huel .brand-wordmark,.brand-wild .brand-wordmark,.brand-tala .brand-wordmark,.brand-frank-green .brand-wordmark,.brand-thankyou .brand-wordmark,.brand-frank-oak .brand-wordmark{font-family:Arial,sans-serif;font-weight:800;letter-spacing:-.06em}
 .brand-lucy-yak .brand-wordmark,.brand-passenger .brand-wordmark,.brand-keepcup .brand-wordmark,.brand-dash .brand-wordmark{font-family:Arial,sans-serif;font-weight:700;letter-spacing:-.04em}
 .brand-wgac .brand-wordmark,.brand-flora-fauna .brand-wordmark{font-family:Georgia,serif;font-weight:700;letter-spacing:-.04em}
+.brand-armedangels .brand-wordmark,.brand-snocks .brand-wordmark,.brand-koro .brand-wordmark,.brand-kapten-son .brand-wordmark,.brand-respire .brand-wordmark,.brand-cabaia .brand-wordmark,.brand-slip-francais .brand-wordmark,.brand-typology .brand-wordmark,.brand-balzac .brand-wordmark,.brand-velasca .brand-wordmark,.brand-rifo .brand-wordmark,.brand-coccinelle .brand-wordmark,.brand-erbolario .brand-wordmark,.brand-alessi .brand-wordmark,.brand-everdrop .brand-wordmark{font-family:Arial,sans-serif;font-weight:700;letter-spacing:-.045em}
 @keyframes brand-marquee-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media(max-width:700px){
  .brand-trust-strip{padding:27px 0 30px}
